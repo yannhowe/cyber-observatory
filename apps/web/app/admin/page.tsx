@@ -7,22 +7,35 @@ export const dynamic = "force-dynamic";
 
 export default async function Admin() {
   if (!(await requireOwner())) redirect("/admin/login");
-  const pending = await reviewerQuery<{ slug: string; publication_state: string; status: string; summary: string }>(
-    `SELECT slug, publication_state, status, summary FROM incidents WHERE publication_state <> 'published' OR status = 'claimed' ORDER BY slug`,
+  const pending = await reviewerQuery<{ id: string; slug: string; publication_state: string; status: string; summary: string }>(
+    `SELECT id, slug, publication_state, status, summary FROM incidents
+     WHERE publication_state <> 'published' OR status IN ('claimed', 'reported', 'corroborated', 'disputed')
+     ORDER BY slug`,
   );
-  const sources = await reviewerQuery<{ id: string; publisher: string; approval: string; health: string; last_success_at: string | null }>(
-    `SELECT id, publisher, approval, health, last_success_at::text FROM sources ORDER BY publisher`,
+  const evidence = await reviewerQuery<{ incident_id: string; predicate: string; value_text: string; mode: string; stance: string | null; title: string | null }>(
+    `SELECT i.id AS incident_id, a.predicate, a.value_text, a.mode, e.stance, art.title
+     FROM incidents i
+     JOIN assertions a ON a.incident_id = i.id
+     LEFT JOIN evidence e ON e.assertion_id = a.id
+     LEFT JOIN articles art ON art.id = e.article_id
+     WHERE i.publication_state <> 'published' OR i.status IN ('claimed', 'reported', 'corroborated', 'disputed')
+     ORDER BY i.slug, a.predicate`,
+  );
+  const sources = await reviewerQuery<{ id: string; publisher: string; approval: string; health: string; feed_url: string }>(
+    `SELECT id, publisher, approval, health, feed_url FROM sources ORDER BY publisher`,
   );
   const discoveries = await reviewerQuery<{ id: string; url: string; status: string }>(
     `SELECT id, url, status FROM discovery_candidates ORDER BY url`,
   );
+  const incidents = await reviewerQuery<{ slug: string; publication_state: string }>(
+    `SELECT slug, publication_state FROM incidents ORDER BY slug`,
+  );
   const spend = await reviewerQuery<{ reserved: string; actual: string; blocked: string }>(
     `SELECT COALESCE(SUM(reserved_usd),0)::text AS reserved, COALESCE(SUM(actual_usd),0)::text AS actual,
-            count(*) FILTER (WHERE status = 'blocked')::text AS blocked
-     FROM usage_ledger`,
+            count(*) FILTER (WHERE status = 'blocked')::text AS blocked FROM usage_ledger`,
   );
   const jobs = await reviewerQuery<{ status: string; n: string }>(`SELECT status, count(*)::text AS n FROM jobs GROUP BY status`);
-  const dead = await reviewerQuery<{ n: string }>(`SELECT count(*)::text AS n FROM jobs WHERE status = 'dead'`);
+  const fetches = await reviewerQuery<{ outcome: string; n: string }>(`SELECT outcome, count(*)::text AS n FROM fetch_runs GROUP BY outcome`);
   const merges = await reviewerQuery<{ id: string; redirect_slug: string; active: boolean }>(
     `SELECT id, redirect_slug, active FROM merges ORDER BY created_at DESC LIMIT 10`,
   );
@@ -35,12 +48,6 @@ export default async function Admin() {
   const audit = await reviewerQuery<{ actor: string; action: string; subject: string; reason: string; created_at: string }>(
     `SELECT actor, action, subject, reason, created_at::text FROM audit_events ORDER BY created_at DESC LIMIT 20`,
   );
-  const evidence = await reviewerQuery<{ slug: string; predicate: string; value_text: string; mode: string }>(
-    `SELECT i.slug, a.predicate, a.value_text, a.mode
-     FROM incidents i JOIN assertions a ON a.incident_id = i.id
-     WHERE i.slug IN ('review-queue-2026', 'harbourline-retail-2026', 'delta-claim-2026')
-     ORDER BY i.slug, a.predicate`,
-  );
 
   return (
     <div>
@@ -52,21 +59,60 @@ export default async function Admin() {
       </nav>
 
       <section id="review">
-        <h2 className="text-lg">Review and approval</h2>
-        <p className="text-sm">Evidence differences are shown before approval.</p>
-        <ul>{pending.map((row) => <li key={row.slug}>{row.slug} · {row.publication_state} · {row.status} · {row.summary}</li>)}</ul>
-        <ul className="text-sm">{evidence.map((row) => <li key={row.slug + row.predicate + row.mode}>{row.slug}: {row.predicate} {row.value_text} ({row.mode})</li>)}</ul>
-        <AdminForm action="approve"><label className="text-xs">Slug<input className="block w-full bg-ink border border-line px-2 py-1" name="slug" defaultValue="review-queue-2026" /></label></AdminForm>
-        <AdminForm action="confirm-claim"><label className="text-xs">Claim slug<input className="block w-full bg-ink border border-line px-2 py-1" name="slug" defaultValue="delta-claim-2026" /></label></AdminForm>
-        <AdminForm action="correct"><label className="text-xs">Correct slug<input className="block w-full bg-ink border border-line px-2 py-1" name="slug" defaultValue="harbourline-retail-2026" /></label></AdminForm>
+        <h2 className="text-lg mb-2">Review and approval</h2>
+        {pending.length === 0 && <p>No records are waiting for review.</p>}
+        {pending.map((row) => (
+          <article key={row.id} className="review-card">
+            <h3 className="text-base">{row.slug}</h3>
+            <p className="text-sm">{row.publication_state} · {row.status}</p>
+            <p className="text-sm mt-1">{row.summary}</p>
+            <h4 className="text-sm mt-2">Evidence differences</h4>
+            <ul className="text-sm">
+              {evidence.filter((item) => item.incident_id === row.id).map((item, index) => (
+                <li key={row.id + item.predicate + index}>{item.predicate}: {item.value_text} ({item.mode}){item.title ? ` · ${item.stance} · ${item.title}` : " · no linked source"}</li>
+              ))}
+            </ul>
+            {row.publication_state !== "published" && (
+              <AdminForm action="approve">
+                <input type="hidden" name="slug" value={row.slug} />
+                <p className="text-xs">Approve {row.slug}</p>
+              </AdminForm>
+            )}
+            {row.status === "claimed" && (
+              <AdminForm action="confirm-claim">
+                <input type="hidden" name="slug" value={row.slug} />
+                <p className="text-xs">Confirm claim {row.slug} without changing its ID</p>
+              </AdminForm>
+            )}
+          </article>
+        ))}
       </section>
 
       <section id="sources">
-        <h2 className="text-lg">Source discovery and approval</h2>
-        <ul>{sources.map((row) => <li key={row.id}>{row.publisher} · {row.approval} · {row.health} · {row.last_success_at || "never"}</li>)}</ul>
-        <AdminForm action="approve-source"><label className="text-xs">Source ID<input className="block w-full bg-ink border border-line px-2 py-1" name="id" defaultValue={sources[0]?.id || ""} /></label></AdminForm>
-        <ul>{discoveries.map((row) => <li key={row.id}>{row.url} · {row.status}</li>)}</ul>
-        <AdminForm action="approve-discovery"><label className="text-xs">Discovery ID<input className="block w-full bg-ink border border-line px-2 py-1" name="id" defaultValue={discoveries[0]?.id || ""} /></label></AdminForm>
+        <h2 className="text-lg mb-2">Source discovery and approval</h2>
+        {sources.map((row) => (
+          <div key={row.id} className="review-card">
+            <p>{row.publisher} · {row.approval} · {row.health}</p>
+            <p className="text-xs">{row.feed_url}</p>
+            {row.approval !== "approved" && (
+              <AdminForm action="approve-source">
+                <input type="hidden" name="id" value={row.id} />
+                <p className="text-xs">Approve this source</p>
+              </AdminForm>
+            )}
+          </div>
+        ))}
+        {discoveries.map((row) => (
+          <div key={row.id} className="review-card">
+            <p>{row.url} · {row.status}</p>
+            {row.status !== "approved" && (
+              <AdminForm action="approve-discovery">
+                <input type="hidden" name="id" value={row.id} />
+                <p className="text-xs">Approve discovery</p>
+              </AdminForm>
+            )}
+          </div>
+        ))}
       </section>
 
       <section id="costs">
@@ -77,30 +123,55 @@ export default async function Admin() {
       <section id="health">
         <h2 className="text-lg">Ingestion health</h2>
         <ul>{jobs.map((row) => <li key={row.status}>{row.status}: {row.n}</li>)}</ul>
-        <p>Dead letters: {dead[0]?.n || 0}</p>
+        <ul>{fetches.map((row) => <li key={row.outcome}>fetch {row.outcome}: {row.n}</li>)}</ul>
       </section>
 
       <section id="merges">
-        <h2 className="text-lg">Reversible merges and corrections</h2>
+        <h2 className="text-lg mb-2">Reversible merges and corrections</h2>
         <AdminForm action="merge">
-          <label className="text-xs">Source slug<input className="block w-full bg-ink border border-line px-2 py-1" name="source" defaultValue="review-queue-2026" /></label>
-          <label className="text-xs">Target slug<input className="block w-full bg-ink border border-line px-2 py-1" name="target" defaultValue="harbourline-retail-2026" /></label>
+          <label className="text-xs">Source record
+            <select className="block w-full bg-ink border border-line px-2 py-1" name="source" defaultValue={incidents.find((row) => row.publication_state !== "published")?.slug || incidents[0]?.slug}>
+              {incidents.map((row) => <option key={row.slug} value={row.slug}>{row.slug}</option>)}
+            </select>
+          </label>
+          <label className="text-xs">Target record
+            <select className="block w-full bg-ink border border-line px-2 py-1" name="target" defaultValue="harbourline-retail-2026">
+              {incidents.map((row) => <option key={row.slug} value={row.slug}>{row.slug}</option>)}
+            </select>
+          </label>
         </AdminForm>
-        <ul>{merges.map((row) => <li key={row.id}>{row.id} → {row.redirect_slug} · {row.active ? "active" : "undone"}</li>)}</ul>
-        <AdminForm action="undo-merge"><label className="text-xs">Merge ID<input className="block w-full bg-ink border border-line px-2 py-1" name="id" defaultValue={merges[0]?.id || ""} /></label></AdminForm>
+        {incidents.filter((row) => row.publication_state === "published").slice(0, 8).map((row) => (
+          <AdminForm key={row.slug} action="correct">
+            <input type="hidden" name="slug" value={row.slug} />
+            <p className="text-xs">Correct initial access for {row.slug} to inferred</p>
+          </AdminForm>
+        ))}
+        {merges.map((row) => (
+          <div key={row.id} className="review-card">
+            <p>{row.redirect_slug} · {row.active ? "active" : "undone"}</p>
+            {row.active && (
+              <AdminForm action="undo-merge">
+                <input type="hidden" name="id" value={row.id} />
+                <p className="text-xs">Undo this merge</p>
+              </AdminForm>
+            )}
+          </div>
+        ))}
       </section>
 
       <section id="taxonomy">
-        <h2 className="text-lg">Taxonomy management</h2>
-        <ul>{mappings.map((row) => <li key={row.id}>{row.category}: {row.rationale}</li>)}</ul>
-        <AdminForm action="taxonomy">
-          <label className="text-xs">Mapping ID<input className="block w-full bg-ink border border-line px-2 py-1" name="id" defaultValue={mappings[0]?.id || ""} /></label>
-          <label className="text-xs">Rationale<input className="block w-full bg-ink border border-line px-2 py-1" name="rationale" defaultValue="Owner reviewed fixture mapping" /></label>
-        </AdminForm>
+        <h2 className="text-lg mb-2">Taxonomy management</h2>
+        {mappings.map((row) => (
+          <AdminForm key={row.id} action="taxonomy">
+            <input type="hidden" name="id" value={row.id} />
+            <p className="text-sm">{row.category}</p>
+            <label className="text-xs">Rationale<textarea className="block w-full bg-ink border border-line p-2" name="rationale" defaultValue={row.rationale} /></label>
+          </AdminForm>
+        ))}
       </section>
 
       <section id="reports">
-        <h2 className="text-lg">Report preview and editing</h2>
+        <h2 className="text-lg mb-2">Report preview and editing</h2>
         {reports.map((row) => (
           <AdminForm key={row.id} action="edit-report">
             <input type="hidden" name="id" value={row.id} />
@@ -112,7 +183,7 @@ export default async function Admin() {
 
       <section id="audit">
         <h2 className="text-lg">Audit log</h2>
-        <ul>{audit.map((row) => <li key={row.created_at + row.action}>{row.created_at} · {row.actor} · {row.action} · {row.subject} · {row.reason}</li>)}</ul>
+        <ul>{audit.map((row) => <li key={row.created_at + row.action + row.subject}>{row.created_at} · {row.actor} · {row.action} · {row.subject} · {row.reason}</li>)}</ul>
       </section>
     </div>
   );

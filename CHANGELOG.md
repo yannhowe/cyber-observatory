@@ -15,3 +15,13 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Added owner console operations, translation withdrawal, fixture report types with snapshot members, and worker lease, archive and malicious-feed paths.
 - Added pixel-diff visual regression, axe checks, canonical and localisation fallback checks, secret scanning, dependency scanning and a local Trivy image scan.
 - Recorded remaining live-source, official taxonomy, offsite backup, hosted CI and production-release gates as open.
+
+## 25 December 2026 • Product-contract pass
+
+- Homepage now leads with the five journeys, then search, latest verified developments, reports, coverage and methodology.
+- Filters expose every specified facet with selectable controls and URL persistence.
+- Charts no longer print record UUIDs. Geographic, calendar, treemap, Sankey and graph views were redrawn.
+- Incident pages use organisation titles, readable source cards, evidence blocks and the specified locale list.
+- Owner review acts on listed records and shows evidence before approval.
+- Fixture ingestion walks the source registry. Production mode hides demo rows.
+

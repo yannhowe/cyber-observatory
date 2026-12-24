@@ -9,27 +9,26 @@ export default async function Threats({ searchParams }: { searchParams: Promise<
   const entities = await publicQuery<{ id: string; slug: string; name: string; kind: string; claim_only: boolean }>(
     `SELECT id, slug, name, kind, claim_only FROM public_entities ORDER BY kind, name LIMIT 40`,
   );
-  const edges = await publicQuery<{ id: string; relation: string; from_name: string; to_name: string; assertion_id: string | null }>(
-    `SELECT e.id, e.relation, f.name AS from_name, t.name AS to_name, e.assertion_id
+  const edges = await publicQuery<{ id: string; relation: string; from_id: string; to_id: string; from_name: string; to_name: string; assertion_id: string | null }>(
+    `SELECT e.id, e.relation, e.from_id, e.to_id, f.name AS from_name, t.name AS to_name, e.assertion_id
      FROM public_edges e
      JOIN public_entities f ON f.id = e.from_id
      JOIN public_entities t ON t.id = e.to_id
      LIMIT 40`,
   );
-  const regional = await publicQuery<{ id: string; slug: string }>(
-    `SELECT id, slug FROM public_incidents WHERE slug = 'harbourline-retail-2026'`,
-  );
   return (
     <div>
       <h1 className="text-2xl mb-2">Threats</h1>
-      <p className="text-sm mb-3">Graph expansion is bounded. Claims stay labelled. Cross-border incidents are counted once regionally. Harbourline regional ID: {regional[0]?.id}.</p>
+      <p className="text-sm mb-3">Graph expansion is bounded. Claims stay labelled. A cross-border incident is counted once regionally.</p>
       <KnowledgeGraph
         nodes={entities}
         edges={edges.map((edge) => ({
           id: edge.id,
           from: edge.from_name,
           to: edge.to_name,
-          relation: `${edge.relation}${edge.assertion_id ? " evidence" : " curated"}${edge.from_name.includes("Claim") ? " claim" : ""}`,
+          fromId: edge.from_id,
+          toId: edge.to_id,
+          relation: `${edge.relation}${edge.assertion_id ? " · evidence linked" : " · curated link"}`,
           href: `/threats?expand=${encodeURIComponent(edge.from_name)}`,
         }))}
       />

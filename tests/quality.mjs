@@ -62,13 +62,15 @@ await incident.close();
 
 try {
   const axe = await import("@axe-core/playwright");
-  const context = await browser.newContext();
-  const page = await context.newPage();
-  await page.goto(base + "/landscape?from=2026-03-01&to=2026-04-01&market=SG,MY", { waitUntil: "networkidle" });
-  const results = await new axe.AxeBuilder({ page }).analyze();
-  const serious = results.violations.filter((item) => ["serious", "critical"].includes(item.impact));
-  if (serious.length) failures.push(`axe serious violations: ${serious.map((item) => item.id).join(",")}`);
-  await context.close();
+  for (const route of ["/", "/landscape?from=2026-03-01&to=2026-04-01&market=SG,MY", "/incidents/harbourline-retail-2026", "/defence", "/vulnerabilities", "/threats"]) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto(base + route, { waitUntil: "networkidle" });
+    const results = await new axe.AxeBuilder({ page }).analyze();
+    const serious = results.violations.filter((item) => ["serious", "critical"].includes(item.impact));
+    if (serious.length) failures.push(`axe ${route}: ${serious.map((item) => item.id).join(",")}`);
+    await context.close();
+  }
 } catch (error) {
   failures.push(`axe not run: ${error.message}`);
 }

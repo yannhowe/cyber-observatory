@@ -1,5 +1,6 @@
 import { FilterBar } from "@/components/FilterBar";
-import { InteractiveBars, InteractiveHeat, Treemap } from "@/components/InteractiveCharts";
+import { CalendarHeatmap, GeographicHeatmap, InteractiveBars, Treemap } from "@/components/InteractiveCharts";
+import { facetOptions } from "@/lib/facets";
 import { drillHref, parseFilters, toQuery } from "@/lib/filters";
 import { groupMembers } from "@/lib/members";
 import { incidentsFor, knownVectorShare, scopedIds } from "@/lib/query";
@@ -9,6 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Landscape({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const filters = parseFilters(await searchParams);
+  const options = await facetOptions();
   const ids = await scopedIds(filters);
   const rows = await incidentsFor(ids);
   const share = await knownVectorShare(ids);
@@ -32,7 +34,12 @@ export default async function Landscape({ searchParams }: { searchParams: Promis
      WHERE i.id = ANY($1::uuid[]) ORDER BY 1, i.slug`,
     [safeIds],
   );
+  const dayRows = await publicQuery<{ key: string; slug: string; id: string }>(
+    `SELECT disclosed_on::text AS key, slug, id FROM public_incidents WHERE id = ANY($1::uuid[]) ORDER BY 1, slug`,
+    [safeIds],
+  );
   const series = groupMembers(seriesRows);
+  const days = groupMembers(dayRows);
   const markets = groupMembers(marketRows);
   const sectors = groupMembers(sectorRows);
   const qs = toQuery(filters);
@@ -51,7 +58,7 @@ export default async function Landscape({ searchParams }: { searchParams: Promis
         Known-vector share: {share.share === null ? "unavailable" : `${Math.round(share.share * 100)}%`} ({share.documented}/{share.confirmed || 0}).
         Equal previous window: {previous[0]?.n || 0} incidents. Updated from the current published revision.
       </p>
-      <FilterBar filters={filters} action="/landscape" />
+      <FilterBar filters={filters} action="/landscape" options={options} />
       <InteractiveBars
         title="Disclosure time series"
         unit="incidents"
@@ -59,15 +66,13 @@ export default async function Landscape({ searchParams }: { searchParams: Promis
           id: key, label: key, value: value.ids.length, members: value.ids, href: drillHref(filters, value.slugs),
         }))}
       />
-      <InteractiveHeat
-        title="Geographic heatmap"
+      <GeographicHeatmap
         marks={[...markets.entries()].map(([key, value]) => ({
           id: key, label: key, value: value.ids.length, members: value.ids, href: drillHref(filters, value.slugs, { market: key }),
         }))}
       />
-      <InteractiveHeat
-        title="Calendar heatmap"
-        marks={[...series.entries()].map(([key, value]) => ({
+      <CalendarHeatmap
+        marks={[...days.entries()].map(([key, value]) => ({
           id: `cal-${key}`, label: key, value: value.ids.length, members: value.ids, href: drillHref(filters, value.slugs),
         }))}
       />

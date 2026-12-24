@@ -5,10 +5,14 @@
 :root { color-scheme: dark; }
 html, body { background: #0e1412; color: #d5ddd8; }
 a { color: #e4c27a; }
-a:focus, button:focus, input:focus, select:focus { outline: 2px solid #d7a441; outline-offset: 2px; }
+a:focus, button:focus, input:focus, select:focus, textarea:focus { outline: 2px solid #d7a441; outline-offset: 2px; }
 table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 th, td { border-bottom: 1px solid #2a3b34; padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
 .banner { background: #3a2a10; color: #f3e2b8; padding: 0.4rem 0.75rem; font-size: 0.8rem; }
-@media (max-width: 720px) {
-  .grid-2 { grid-template-columns: 1fr !important; }
+.filter-grid { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.intent-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.source-card, .evidence-card, .review-card { border: 1px solid #2a3b34; background: #16201c; padding: 0.75rem; margin-bottom: 0.6rem; }
+@media (max-width: 420px) {
+  .filter-grid, .intent-grid { grid-template-columns: 1fr; }
+  main { padding-left: 0.75rem; padding-right: 0.75rem; }
 }

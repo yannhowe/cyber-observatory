@@ -1,6 +1,7 @@
 import { FilterBar } from "@/components/FilterBar";
 import { InteractiveHeat, Sankey } from "@/components/InteractiveCharts";
 import { drillHref, parseFilters, toQuery } from "@/lib/filters";
+import { facetOptions } from "@/lib/facets";
 import { groupMembers } from "@/lib/members";
 import { scopedIds } from "@/lib/query";
 import { publicQuery } from "@/lib/db";
@@ -9,6 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Defence({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const filters = parseFilters(await searchParams);
+  const options = await facetOptions();
   const mode = filters.evidenceMode.length ? filters.evidenceMode : ["observed"];
   const ids = await scopedIds({ ...filters, evidenceMode: mode });
   const safeIds = ids.length ? ids : ["00000000-0000-0000-0000-000000000000"];
@@ -31,7 +33,7 @@ export default async function Defence({ searchParams }: { searchParams: Promise<
     <div>
       <h1 className="text-2xl mb-2">Defence</h1>
       <p className="text-sm mb-3">Documented observations are the default. Add evidenceMode=inferred to include the inferred overlay. Mappings show curated relevance, not a measured prevention rate.</p>
-      <FilterBar filters={filters} action="/defence" />
+      <FilterBar filters={filters} action="/defence" options={options} />
       <InteractiveHeat
         title="ATT&CK heatmap"
         marks={[...grouped.entries()].map(([key, value]) => ({

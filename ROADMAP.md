@@ -11,45 +11,37 @@ All six phases start pending. Complete them in order. Introduce essential safety
 | 5 Analytics | Eleven chart types and exports reconciled |
 | 6 Operations | Reports, recovery and release readiness evidence |
 
-## Implementation plan • 25 December 2026
+## Status • 25 December 2026 product-contract pass
 
-1. Foundation: Compose PostgreSQL, migrations and rollback, roles, public projections, local owner auth, CI, bootstrap and verify.
-2. Collection: 13-market registry, offline RSS/Atom/JSON/HTML fixtures, safe parsers, leases and dedupe.
-3. Intelligence: stub extraction, spend reservation, Harbourline publication, correction and cost tests.
-4. Website: five journeys, URL filters, search, methodology, About, owner console, Playwright at 360px and desktop.
-5. Analytics: eleven visualisations on the shared scope, list equivalents, CSV and PNG/SVG exports.
-6. Operations: report snapshot, RSS, translation invalidation, restore drill, readiness gaps. Production stays disabled.
+The public site and owner console were revised against PRD.md. This is still a local fixture build. The project is not done.
 
-## Status • 25 December 2026 acceptance closure
-
-Local fixture work continued after the first demo. Charts now carry member IDs and open the matching incident table. The owner console can approve sources and discoveries, review evidence, correct, merge, edit reports and write the audit log. Translation cache withdraws stale rows. Fixture reports cover daily, weekly, monthly, quarterly, country and campaign types.
+Changed surfaces: homepage journey order and search, full facet filter bar, chart types without printed record UUIDs, readable incident pages with locale fallback, owner review cards bound to listed records, catalog ingestion across the 13-market registry, and production hiding of demo rows.
 
 ### Commands actually run
 
 | Command | Result |
 |---|---|
-| `./scripts/bootstrap.sh` | pass, earlier in the session |
-| `node scripts/migrate.mjs up` | pass, applied 005–007 |
-| `node scripts/seed-acceptance.mjs` | pass |
-| `node scripts/reports.mjs` | pass, 18 reports |
-| `./scripts/verify.sh` | pass, twice |
+| `node scripts/migrate.mjs up` | pass, applied 008 |
+| `PYTHONPATH=worker SENA_WORKER_ONCE=1 worker/.venv/bin/python -m sena_worker.main` | pass |
+| `npm run build --prefix apps/web` | pass after restoring the ATT&CK heatmap export |
+| `node --test --test-concurrency=1 tests/*.test.mjs` | pass, 17 tests |
+| `PYTHONPATH=worker worker/.venv/bin/python -m pytest worker/tests -q` | pass, 12 tests |
 | `node tests/journeys.mjs` | pass |
-| `node tests/quality.mjs` | pass, including pixel-diff and axe |
-| `./scripts/scan.sh` | pass for secrets, npm audit and pip-audit; Trivy ran and reported image findings |
-| `./scripts/restore-drill.sh` | pass, 16 incident rows, 0 orphans |
-| Owner login and discovery approval | pass, admin 200 and action 303 |
-| Hosted CI, live fetch, production deploy, rolling release | not run |
+| `node tests/quality.mjs` | pass, pixel-diff and axe on the main journeys |
+| `docker pull postgres:16-alpine` | image already current locally |
+| Trivy rescan of `postgres:16-alpine` | ran; findings remain |
+| Hosted CI, live fetch, production deploy | not run |
 
-### Open gates
+### Remaining gates
 
 - Live source health and terms for the 13 markets
 - Official taxonomy file import
-- Encrypted offsite backup that would cost money
-- Hosted CI on a published repo
+- Encrypted offsite backup
+- Hosted CI
 - Production rolling release
 - Owner-approved first release
-- Container image findings on `postgres:16-alpine` remain unresolved
+- `postgres:16-alpine` still reports HIGH findings and one CRITICAL in image layers after the rescan. No newer patched local image was available.
 
 ## Next task
 
-Owner review of live sources, official taxonomy files, image findings, backup cost and the first production release. Do not enable paid services from this ledger.
+Continue closing remaining product-contract gaps on the public site and owner console, then re-run `./scripts/verify.sh`. Do not enable paid services or publish production.

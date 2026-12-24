@@ -180,6 +180,15 @@ test("reports expose snapshot member ids", async () => {
   assert.match(html, new RegExp(member.rows[0].incident_id));
 });
 
+test("production mode hides demo rows from public views", async () => {
+  await withClient(pub, async (client) => {
+    await client.query("SET sena.allow_demo = 'off'");
+    const rows = await client.query("SELECT count(*)::int AS n FROM public_incidents");
+    assert.equal(rows.rows[0].n, 0);
+    await client.query("SET sena.allow_demo = 'on'");
+  });
+});
+
 test("anonymous read paths hide pending counts and notes", async () => {
   const paths = ["/", "/incidents", "/landscape", "/defence", "/vulnerabilities", "/threats", "/reports", "/rss.xml", "/api/export?from=2026-03-01&to=2026-04-01", "/methodology"];
   for (const path of paths) {

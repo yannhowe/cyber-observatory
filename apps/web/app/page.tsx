@@ -6,14 +6,31 @@ export const dynamic = "force-dynamic";
 export default async function Home({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
   const q = typeof params.q === "string" ? params.q.trim().slice(0, 80) : "";
-  const latest = await publicQuery<{ slug: string; summary: string; disclosed_on: string }>(
-    `SELECT slug, summary, disclosed_on::text FROM public_incidents ORDER BY disclosed_on DESC LIMIT 8`,
+  const latest = await publicQuery<{ slug: string; title: string; disclosed_on: string; status: string }>(
+    `SELECT i.slug, COALESCE(o.name, i.slug) AS title, i.disclosed_on::text, i.status
+     FROM public_incidents i
+     LEFT JOIN incident_organisations io ON io.incident_id = i.id
+     LEFT JOIN public_organisations o ON o.id = io.organisation_id
+     WHERE i.status = 'confirmed'
+     ORDER BY i.disclosed_on DESC, i.slug LIMIT 8`,
+  );
+  const reports = await publicQuery<{ title: string; kind: string; period_start: string }>(
+    `SELECT title, kind, period_start::text FROM reports WHERE status IN ('published','corrected') ORDER BY period_start DESC LIMIT 5`,
+  );
+  const coverage = await publicQuery<{ market: string; state: string }>(
+    `SELECT market, state FROM backfill_windows WHERE month = '2026-03-01' ORDER BY market`,
   );
   const hits = q
     ? await publicQuery<{ kind: string; label: string; href: string }>(
         `SELECT 'incident' AS kind, slug AS label, '/incidents/' || slug AS href FROM public_incidents WHERE summary ILIKE $1 OR slug ILIKE $1
          UNION ALL
          SELECT 'organisation', name, '/profiles/organisation/' || slug FROM public_organisations WHERE name ILIKE $1
+         UNION ALL
+         SELECT 'organisation', alias, '/profiles/organisation/' || o.slug
+           FROM organisation_aliases a JOIN public_organisations o ON o.id = a.organisation_id
+           WHERE a.alias ILIKE $1
+         UNION ALL
+         SELECT 'actor', name, '/threats?expand=' || slug FROM public_entities WHERE kind = 'actor' AND name ILIKE $1
          UNION ALL
          SELECT 'cve', cve_id, '/vulnerabilities?cve=' || cve_id FROM public_vulnerabilities WHERE cve_id ILIKE $1
          LIMIT 20`,
@@ -24,29 +41,43 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   return (
     <div>
       <h1 className="text-2xl mb-2">SENA Cyber Observatory</h1>
-      <p className="mb-4 text-sm">Search organisations, incidents, actors and CVEs across SG, MY, TH, ID, PH, VN, TW, HK, KR, JP, AU, NZ and KH.</p>
-      <form className="mb-5" action="/" method="get">
-        <label className="text-sm">Search
-          <input className="ml-2 bg-panel border border-line px-2 py-1 w-64 max-w-full" name="q" defaultValue={q} />
-        </label>
-        <button className="ml-2 border border-amber px-3 py-1" type="submit">Search</button>
-      </form>
-      {q && (
-        <section className="mb-5">
-          <h2 className="text-lg">Results</h2>
-          {hits.length === 0 ? <p>No public records match.</p> : <ul>{hits.map((hit) => <li key={hit.href}><Link href={hit.href}>{hit.kind}: {hit.label}</Link></li>)}</ul>}
-        </section>
-      )}
-      <section className="grid gap-3 mb-6" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
+      <p className="mb-4 text-sm">Public disclosure record for SG, MY, TH, ID, PH, VN, TW, HK, KR, JP, AU, NZ and KH. Counts are disclosures, not attack rates.</p>
+      <section className="intent-grid mb-6" aria-label="Reader journeys">
         <Link className="border border-line bg-panel p-3" href="/landscape">Compare markets</Link>
         <Link className="border border-line bg-panel p-3" href="/incidents">Investigate a breach</Link>
         <Link className="border border-line bg-panel p-3" href="/defence">Understand attacks and defences</Link>
         <Link className="border border-line bg-panel p-3" href="/vulnerabilities">Prioritise vulnerabilities</Link>
         <Link className="border border-line bg-panel p-3" href="/threats">Explore campaigns</Link>
       </section>
-      <section>
+      <form className="mb-5" action="/" method="get">
+        <label className="text-sm">Search organisations, incidents, actors and CVEs
+          <input className="mt-1 block bg-panel border border-line px-2 py-1 w-full max-w-md" name="q" defaultValue={q} />
+        </label>
+        <button className="mt-2 border border-amber px-3 py-1" type="submit">Search</button>
+      </form>
+      {q && (
+        <section className="mb-5">
+          <h2 className="text-lg">Results</h2>
+          {hits.length === 0 ? <p>No public records match.</p> : <ul>{hits.map((hit) => <li key={hit.href + hit.label}><Link href={hit.href}>{hit.kind}: {hit.label}</Link></li>)}</ul>}
+        </section>
+      )}
+      <section className="mb-5">
         <h2 className="text-lg mb-2">Latest verified developments</h2>
-        <ul>{latest.map((row) => <li key={row.slug}><Link href={`/incidents/${row.slug}`}>{row.disclosed_on} · {row.summary}</Link></li>)}</ul>
+        {latest.length === 0 ? <p>No confirmed disclosures in the public record.</p> : (
+          <ul>{latest.map((row) => <li key={row.slug}><Link href={`/incidents/${row.slug}`}>{row.disclosed_on} · {row.title}</Link></li>)}</ul>
+        )}
+      </section>
+      <section className="mb-5">
+        <h2 className="text-lg mb-2">Reports</h2>
+        <ul>{reports.map((row) => <li key={row.title}><Link href="/reports">{row.period_start} · {row.title}</Link></li>)}</ul>
+      </section>
+      <section className="mb-5">
+        <h2 className="text-lg mb-2">Coverage</h2>
+        <ul className="text-sm">{coverage.map((row) => <li key={row.market}>{row.market}: {row.state}</li>)}</ul>
+      </section>
+      <section>
+        <h2 className="text-lg mb-2">Methodology</h2>
+        <p className="text-sm"><Link href="/methodology">Read counting rules, known-vector share, coverage gaps and the correction route.</Link></p>
       </section>
     </div>
   );

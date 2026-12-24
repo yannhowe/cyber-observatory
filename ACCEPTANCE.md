@@ -43,7 +43,7 @@ First public release requires the five journeys, all 13 markets with verified so
 
 Also passed locally: pixel-diff against `tests/visual/baselines/`, axe serious/critical check on landscape, canonical link, Japanese fallback, secret scan, npm audit, pip-audit.
 
-Container scan ran with Trivy against `postgres:16-alpine` and reported findings, including HIGH and one CRITICAL in the image layers. That scan is not a clean bill of health.
+Container scan ran again with Trivy against the current local `postgres:16-alpine` image (`sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93`). The rescan still reported HIGH findings and one CRITICAL in image layers. No newer patched image was available locally, so the findings remain unresolved.
 
 Still open: live source health and terms for 13 markets; official taxonomy file import; encrypted offsite backup; hosted CI; production rolling release; owner-approved first release.
 

@@ -39,37 +39,54 @@ def source_id(conn, feed_url: str):
     return source
 
 
+FIXTURE_BY_FEED = {
+    "https://news.example.org/sg/atom.xml": ("atom", "harbourline-en.atom.xml"),
+    "https://news.example.org/my/rss.xml": ("rss", "harbourline-ms.rss.xml"),
+    "https://cert.example.org/my/feed.json": ("json", "my-cert.json"),
+    "https://news.example.org/th/atom.xml": ("atom", "th-note.atom.xml"),
+    "https://news.example.org/kh/atom.xml": ("atom", "kh-note.atom.xml"),
+    "https://news.example.org/id/rss.xml": ("html", "id-page.html"),
+}
+
+
+def ingest_registry(conn) -> None:
+    with conn.cursor() as cur:
+        cur.execute("SELECT id, feed_url, method FROM sources ORDER BY feed_url")
+        rows = cur.fetchall()
+    for source_id_value, feed_url, method in rows:
+        mapped = FIXTURE_BY_FEED.get(feed_url)
+        if not mapped:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "UPDATE sources SET health = 'fixture-gap', notes = 'No offline fixture for this registry source' WHERE id = %s",
+                    (source_id_value,),
+                )
+            conn.commit()
+            continue
+        ingest_fixture_file(conn, source_id_value, mapped[0] or method, FIXTURES / mapped[1])
+
+
 def run_fixtures() -> None:
     collector = connect("collector")
     reviewer = connect("reviewer")
+    ingest_registry(collector)
     for feed, method, filename in MANIFEST:
         sid = source_id(collector, feed)
         ingest_fixture_file(collector, sid, method, FIXTURES / filename)
     publish_harbourline(reviewer)
     from .pipeline import restore_harbourline_documented
     restore_harbourline_documented(reviewer)
-    seed_market_incidents(reviewer)
+    publish_catalog(reviewer)
     collector.close()
     reviewer.close()
 
 
-def seed_market_incidents(conn) -> None:
-    markets = {
-        "TH": ("lotus-wharf-2026", "Lotus Wharf", "th"),
-        "ID": ("garuda-mart-2026", "Garuda Mart", "id"),
-        "PH": ("pearl-ferry-2026", "Pearl Ferry", "fil"),
-        "VN": ("mekong-post-2026", "Mekong Post", "vi"),
-        "TW": ("formosa-grid-2026", "Formosa Grid", "zh-Hant"),
-        "HK": ("victoria-desk-2026", "Victoria Desk", "zh-Hant"),
-        "KR": ("han-river-2026", "Han River Retail", "ko"),
-        "JP": ("kanda-books-2026", "Kanda Books", "ja"),
-        "AU": ("southern-cross-2026", "Southern Cross Foods", "en"),
-        "NZ": ("kiwi-rail-desk-2026", "Kiwi Rail Desk", "en"),
-        "KH": ("tonle-mart-2026", "Tonle Mart", "km"),
-        "SG": ("orchid-logistics-2026", "Orchid Logistics", "en"),
-    }
+def publish_catalog(conn) -> None:
+    from .catalog import MARKET_INCIDENTS
+
     with conn.cursor() as cur:
-        for market, (slug, name, language) in markets.items():
+        for item in MARKET_INCIDENTS:
+            market, slug, name, language = item["market"], item["slug"], item["org"], item["language"]
             cur.execute("SELECT id FROM incidents WHERE slug = %s", (slug,))
             if cur.fetchone():
                 continue
@@ -99,13 +116,11 @@ def seed_market_incidents(conn) -> None:
                 "INSERT INTO incident_organisations (incident_id, organisation_id) VALUES (%s,%s) ON CONFLICT DO NOTHING",
                 (incident_id, org_id),
             )
-            mode = "unknown" if slug.startswith("orchid") else "observed"
-            value = "unknown" if mode == "unknown" else "T1190"
             cur.execute(
                 "INSERT INTO assertions (incident_id, predicate, value_text, mode) VALUES (%s,'initial_access',%s,%s)",
-                (incident_id, value, mode),
+                (incident_id, item["access"], item["mode"]),
             )
-            url = f"https://news.example.org/{market.lower()}/{slug}"
+            url = item["url"]
             cur.execute("SELECT id FROM sources WHERE feed_url LIKE %s LIMIT 1", (f"%/{market.lower()}/%",))
             source = cur.fetchone()
             if source:
