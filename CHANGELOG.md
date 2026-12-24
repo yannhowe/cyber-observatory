@@ -54,5 +54,11 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Paged the vulnerabilities list and kept missing scores listed.
 - Taxonomy import now reads `.cache/taxonomy` when the cached file is present.
 
+## 25 December 2026 • PostgreSQL image pin
+
+- Pinned Compose to the current official `postgres:16-alpine` digest.
+- Scanned other current official PostgreSQL images. None cleared HIGH and CRITICAL findings.
+- `./scripts/scan.sh` now exits 1 when HIGH or CRITICAL findings remain.
+
 
 

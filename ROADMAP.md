@@ -11,26 +11,20 @@ All six phases start pending. Complete them in order. Introduce essential safety
 | 5 Analytics | Eleven chart types and exports reconciled |
 | 6 Operations | Reports, recovery and release readiness evidence |
 
-## Status • 25 December 2026 public vulnerability scores
+## Status • 25 December 2026 PostgreSQL image scan
 
-The project is not done. This pass copied official CVSS vectors, CVSS scores and CISA KEV dates onto vulnerability rows, paged the public list, and made taxonomy import read the local cache.
+The project is not done. Current official PostgreSQL images were scanned. None cleared HIGH and CRITICAL findings. Compose now pins the current `postgres:16-alpine` digest, and the failed scan is recorded.
 
 ### Commands actually run
 
 | Command | Result |
 |---|---|
-| `node scripts/migrate.mjs up` | pass. Applied `009_public_vulnerability_demo` |
-| `worker/.venv/bin/python scripts/import-taxonomy.py` | pass, from the local cache. 1867 official rows received CVSS and EPSS |
-| `npm run build --prefix apps/web` | pass |
-| `./scripts/verify.sh` | fail once on vulnerabilities screenshot size, then pass after baseline refresh. 21 node tests, 12 worker tests |
+| `docker pull` of current official `postgres` 16, 16-alpine, 16-bookworm, 17, 17-alpine, 18 and 18-alpine | pass |
+| Trivy scan of those images | findings remain on every image |
+| `docker compose up -d --force-recreate db` | pass. Container uses the pinned digest. Incident count 16 |
+| `./scripts/scan.sh` | fail. 33 HIGH or CRITICAL findings on the pinned image |
+| `./scripts/verify.sh` | fail at the container scan. 21 node tests, 12 worker tests, journeys and quality checks passed before that |
 | Live news or CERT verification, hosted CI, production deploy | not run |
-
-### Public counts
-
-- 1868 public vulnerability rows
-- 1867 global advisories
-- 1 demo fixture row
-- 0 regional incident links
 
 ### Remaining gates
 
@@ -40,7 +34,7 @@ The project is not done. This pass copied official CVSS vectors, CVSS scores and
 - Hosted CI
 - Production rolling release
 - Owner-approved first release
-- `postgres:16-alpine` Trivy findings remain unresolved
+- PostgreSQL image HIGH and CRITICAL findings, including `CVE-2025-68121`
 
 ## Next task
 

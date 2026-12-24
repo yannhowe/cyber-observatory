@@ -35,7 +35,7 @@ Evidence commands below were run on the local fixture demo at `http://127.0.0.1:
 | Hosted CI | Open | `.github/workflows/ci.yml` was not executed on a hosted runner in this environment. |
 | Production rolling release | Open | Production deploy stays disabled until owner approval. |
 | Owner-approved first release | Open | Yann Howe Kwan has not approved a first public release. |
-| `postgres:16-alpine` container findings | Open | `./scripts/scan.sh` inside `./scripts/verify.sh` rescanned digest `sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93`. Alpine packages reported 3 HIGH findings. `usr/local/bin/gosu` reported 1 CRITICAL finding, `CVE-2025-68121`. |
+| PostgreSQL container findings | Open | `./scripts/scan.sh` failed on the pinned image `postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93`. 33 HIGH or CRITICAL findings remain. The scan exit was not hidden. |
 | Full project completion | Open | Progressive coverage, live verification, remaining taxonomy gaps and owner release gates are unfinished. |
 
 ## Official releases pinned on 25 December 2026
@@ -66,6 +66,56 @@ Fixture frameworks `attack-fixture-2026.1` and `d3fend-fixture-2026.1` remain la
 | Regional incident links | 0 |
 | Rows rendered on one page | 25 |
 
+## Container scan • 25 December 2026
+
+Current official images were pulled and scanned with Trivy 0.58.1. None was free of HIGH or CRITICAL findings.
+
+| Image | Digest | Scan totals |
+|---|---|---|
+| `postgres:16-alpine` | `sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93` | Alpine: 3 HIGH. gosu: 29 HIGH, 1 CRITICAL |
+| `postgres:17-alpine` | current pull on 25 December 2026 | Same Alpine and gosu totals as 16-alpine |
+| `postgres:18-alpine` | current pull on 25 December 2026 | Same Alpine and gosu totals as 16-alpine |
+| `postgres:16` | `sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084` | Debian packages: 85 HIGH, 1 CRITICAL. gosu: 29 HIGH, 1 CRITICAL |
+| `postgres:16-bookworm` | `sha256:13549a9e842d6c688c77087e518976f54fa998fb961eeb642e9f86ff0af27caa` | 102 HIGH, 3 CRITICAL, plus gosu findings |
+
+Compose now pins `postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93`. The database container was recreated on that digest. Incident count stayed 16.
+
+Remaining findings on the pinned image:
+
+| Severity | CVE | Package |
+|---|---|---|
+| HIGH | CVE-2026-124747 | busybox, busybox-binsh, ssl_client |
+| CRITICAL | CVE-2025-68121 | gosu stdlib |
+| HIGH | CVE-2025-61726 | gosu stdlib |
+| HIGH | CVE-2025-61729 | gosu stdlib |
+| HIGH | CVE-2026-111943 | gosu stdlib |
+| HIGH | CVE-2026-25679 | gosu stdlib |
+| HIGH | CVE-2026-27145 | gosu stdlib |
+| HIGH | CVE-2026-32280 | gosu stdlib |
+| HIGH | CVE-2026-32281 | gosu stdlib |
+| HIGH | CVE-2026-32283 | gosu stdlib |
+| HIGH | CVE-2026-33811 | gosu stdlib |
+| HIGH | CVE-2026-33814 | gosu stdlib |
+| HIGH | CVE-2026-33818 | gosu stdlib |
+| HIGH | CVE-2026-39820 | gosu stdlib |
+| HIGH | CVE-2026-39821 | gosu stdlib |
+| HIGH | CVE-2026-39822 | gosu stdlib |
+| HIGH | CVE-2026-39836 | gosu stdlib |
+| HIGH | CVE-2026-42499 | gosu stdlib |
+| HIGH | CVE-2026-42504 | gosu stdlib |
+| HIGH | CVE-2026-56853 | gosu stdlib |
+| HIGH | CVE-2026-56858 | gosu stdlib |
+| HIGH | CVE-2026-56859 | gosu stdlib |
+| HIGH | CVE-2026-56860 | gosu stdlib |
+| HIGH | CVE-2026-56862 | gosu stdlib |
+| HIGH | CVE-2026-78667 | gosu stdlib |
+| HIGH | CVE-2026-78669 | gosu stdlib |
+| HIGH | CVE-2026-97031 | gosu stdlib |
+| HIGH | CVE-2026-97044 | gosu stdlib |
+| HIGH | CVE-2026-97048 | gosu stdlib |
+| HIGH | CVE-2026-97049 | gosu stdlib |
+| HIGH | CVE-2026-97053 | gosu stdlib |
+
 ## Verify result
 
-`./scripts/verify.sh` passed on 25 December 2026 after official CVSS and KEV dates were copied onto vulnerability rows. The first run failed because the vulnerabilities screenshots changed size; the vulnerabilities baselines were refreshed and the rerun passed. Node tests: 21 passed. Worker tests: 12 passed. Journeys, quality checks, secret scan, npm audit and pip-audit passed. Health stayed `{"ok":true,"publicIncidents":14,"demo":true}`.
+`./scripts/verify.sh` failed on 25 December 2026 because `./scripts/scan.sh` exited 1. Node tests: 21 passed. Worker tests: 12 passed. Journeys and quality checks passed. Secret scan, npm audit and pip-audit passed. The container scan reported 33 remaining HIGH or CRITICAL findings on the pinned digest. Health stayed `{"ok":true,"publicIncidents":14,"demo":true}`.
