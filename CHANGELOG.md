@@ -47,5 +47,12 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Kept fixture ATT&CK and D3FEND subsets labelled fixture. Curated T1566 mappings stayed separate. No official equivalences were invented.
 - Recorded CIS Controls and CVSS application as gaps in `taxonomy/pins.json` and `READINESS.md`.
 
+## 25 December 2026 • Public vulnerability scores
+
+- Copied NVD CVSS vectors and scores, CISA KEV dates and EPSS scores onto 1867 official vulnerability rows.
+- Kept `CVE-2026-0001` labelled demo. Official rows were not linked to regional incidents.
+- Paged the vulnerabilities list and kept missing scores listed.
+- Taxonomy import now reads `.cache/taxonomy` when the cached file is present.
+
 
 

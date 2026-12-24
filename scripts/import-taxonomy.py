@@ -16,8 +16,9 @@ import os
 import re
 import urllib.request
 import zipfile
-from datetime import date
+from datetime import date, datetime
 from xml.etree import ElementTree as ET
+from zoneinfo import ZoneInfo
 
 import psycopg
 
@@ -37,6 +38,10 @@ NVD_META = "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{year}.meta"
 NVD_FEED = "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{year}.json.gz"
 
 
+def local_today() -> str:
+    return datetime.now(ZoneInfo("Asia/Singapore")).date().isoformat()
+
+
 def fetch(name: str, url: str) -> tuple[bytes, str]:
     os.makedirs(CACHE, exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
@@ -46,6 +51,19 @@ def fetch(name: str, url: str) -> tuple[bytes, str]:
     with open(os.path.join(CACHE, name), "wb") as handle:
         handle.write(payload)
     return payload, final_url
+
+
+def load(name: str, url: str) -> tuple[bytes, str, str]:
+    """Use the local cache when present so bootstrap can run offline."""
+    path = os.path.join(CACHE, name)
+    if os.path.isfile(path) and os.path.getsize(path) > 0:
+        with open(path, "rb") as handle:
+            return handle.read(), url, "cache"
+    try:
+        payload, final_url = fetch(name, url)
+        return payload, final_url, "network"
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError(f"fetch failed and cache missing for {name}: {exc}") from exc
 
 
 def sha256(payload: bytes) -> str:
@@ -62,7 +80,7 @@ def upsert_framework(cur, framework_id: str, scheme: str, release: str, terms: s
               usage_terms = EXCLUDED.usage_terms,
               pinned_at = EXCLUDED.pinned_at
         """,
-        (framework_id, scheme, release, terms, date.today().isoformat()),
+        (framework_id, scheme, release, terms, local_today()),
     )
 
 
@@ -380,13 +398,29 @@ def import_kev(cur, payload: bytes) -> dict:
             False,
             "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
         ))
+        if cve == "CVE-2026-0001":
+            continue
+        cwes = item.get("cwes") or []
         cur.execute(
             """
-            UPDATE vulnerabilities
-            SET kev_date = COALESCE(kev_date, %s)
-            WHERE cve_id = %s
+            INSERT INTO vulnerabilities (cve_id, cwe, vendor, product, advisory_url, kev_date, is_demo)
+            VALUES (%s, %s, %s, %s, %s, %s, false)
+            ON CONFLICT (cve_id) DO UPDATE SET
+              cwe = COALESCE(EXCLUDED.cwe, vulnerabilities.cwe),
+              vendor = COALESCE(EXCLUDED.vendor, vulnerabilities.vendor),
+              product = COALESCE(EXCLUDED.product, vulnerabilities.product),
+              advisory_url = EXCLUDED.advisory_url,
+              kev_date = EXCLUDED.kev_date
+            WHERE vulnerabilities.is_demo = false
             """,
-            (item.get("dateAdded"), cve),
+            (
+                cve,
+                cwes[0] if cwes else None,
+                item.get("vendorProject"),
+                item.get("product"),
+                f"https://nvd.nist.gov/vuln/detail/{cve}",
+                item.get("dateAdded"),
+            ),
         )
     upsert_terms(cur, rows)
     return {
@@ -399,7 +433,7 @@ def import_kev(cur, payload: bytes) -> dict:
 
 def import_epss(cur, payload: bytes, source: str) -> dict:
     text = gzip.decompress(payload).decode("utf-8", errors="replace")
-    score_date = date.today().isoformat()
+    score_date = local_today()
     model_version = None
     for line in text.splitlines():
         if line.startswith("#") and "score_date:" in line:
@@ -449,6 +483,54 @@ def english_description(cve: dict) -> str:
     return cve.get("id") or "CVE"
 
 
+def cvss_from_nvd(cve: dict) -> tuple[str, str, float] | None:
+    metrics = cve.get("metrics") or {}
+    for key in ("cvssMetricV40", "cvssMetricV31", "cvssMetricV30", "cvssMetricV2"):
+        rows = metrics.get(key) or []
+        if not rows:
+            continue
+        data = rows[0].get("cvssData") or {}
+        version = data.get("version")
+        vector = data.get("vectorString")
+        score = data.get("baseScore")
+        if version and vector and score is not None:
+            return str(version), str(vector), float(score)
+    return None
+
+
+def apply_nvd_scores(cur, payload: bytes) -> int:
+    data = json.loads(gzip.decompress(payload))
+    updated = 0
+    for item in data.get("vulnerabilities") or []:
+        cve = item.get("cve") or {}
+        cve_id = cve.get("id")
+        parsed = cvss_from_nvd(cve)
+        if not cve_id or not parsed:
+            continue
+        version, vector, score = parsed
+        cur.execute(
+            """
+            UPDATE vulnerabilities
+            SET cvss_version = %s, cvss_vector = %s, cvss_score = %s,
+                advisory_url = COALESCE(advisory_url, %s)
+            WHERE cve_id = %s AND is_demo = false
+            """,
+            (version, vector, score, f"https://nvd.nist.gov/vuln/detail/{cve_id}", cve_id),
+        )
+        if cur.rowcount:
+            as_of = (cve.get("lastModified") or local_today())[:10]
+            cur.execute(
+                """
+                INSERT INTO score_history (cve_id, kind, as_of, score, vector)
+                VALUES (%s, 'cvss', %s, %s, %s)
+                ON CONFLICT (cve_id, kind, as_of) DO UPDATE SET score = EXCLUDED.score, vector = EXCLUDED.vector
+                """,
+                (cve_id, as_of, score, vector),
+            )
+            updated += 1
+    return updated
+
+
 def import_nvd_year(cur, payload: bytes, year: int, framework_id: str) -> int:
     data = json.loads(gzip.decompress(payload))
     rows = []
@@ -472,28 +554,30 @@ def import_nvd_year(cur, payload: bytes, year: int, framework_id: str) -> int:
 
 def main() -> None:
     pins = {
-        "imported_on": date.today().isoformat(),
+        "imported_on": local_today(),
         "releases": {},
         "gaps": [],
         "notes": [
             "Fixture frameworks attack-fixture-2026.1 and d3fend-fixture-2026.1 stay labelled fixture.",
             "No ATT&CK, D3FEND, CSF, CIS, CWE or KEV equivalences were invented.",
             "NIST informative references and D3FEND ATT&CK class references were not imported as mappings.",
-            "KEV and NVD identifiers were stored as terms. They were not added as public vulnerability rows or regional incidents.",
-            "EPSS scores were not applied to fictional demo CVE identifiers.",
+            "CISA KEV entries were copied onto non-demo vulnerability rows. They were not linked to regional incidents.",
+            "NVD CVSS vectors and scores were copied onto those vulnerability rows when the pinned feed contained them.",
+            "EPSS scores were stored for non-demo vulnerability rows and were not applied to the fictional demo CVE.",
+            "Taxonomy import reads the local cache when the cached file is present.",
             "D3FEND 1.6.0 marks deprecated ontology classes that have no d3fend-id. Those classes were not imported as D3FEND techniques.",
         ],
     }
     conn = psycopg.connect(os.environ.get("DATABASE_URL", "postgresql://sena_migrator:local-migrator@127.0.0.1:5432/sena"))
     with conn.cursor() as cur:
         try:
-            index_payload, index_url = fetch("attack-index.json", ATTACK_INDEX)
+            index_payload, index_url, index_from = load("attack-index.json", ATTACK_INDEX)
             version, attack_url = attack_url_from_index(index_payload)
-            payload, final_url = fetch("enterprise-attack.json", attack_url)
+            payload, final_url, loaded_from = load("enterprise-attack.json", attack_url)
             result = import_attack(cur, payload)
             if result["release"] != version:
                 raise RuntimeError(f"ATT&CK file version {result['release']} does not match index {version}")
-            result.update({"sha256": sha256(payload), "source": final_url, "index": index_url})
+            result.update({"sha256": sha256(payload), "source": final_url, "index": index_url, "loaded_from": loaded_from, "index_loaded_from": index_from})
             pins["releases"]["attack"] = result
             conn.commit()
             print("attack", result["release"], result["terms"])
@@ -509,9 +593,9 @@ def main() -> None:
             ("kev", KEV_URL, lambda cur, payload, _url: import_kev(cur, payload)),
         ):
             try:
-                payload, final_url = fetch(name, url)
+                payload, final_url, loaded_from = load(name, url)
                 result = importer(cur, payload, final_url)
-                result.update({"sha256": sha256(payload), "source": final_url})
+                result.update({"sha256": sha256(payload), "source": final_url, "loaded_from": loaded_from})
                 pins["releases"][name] = result
                 conn.commit()
                 print(name, result.get("release"), result.get("terms"))
@@ -521,15 +605,21 @@ def main() -> None:
                 print(name, "GAP", exc)
 
         try:
-            release_payload, _ = fetch("veris-release.json", VERIS_RELEASES)
+            release_payload, _, release_from = load("veris-release.json", VERIS_RELEASES)
             release_info = json.loads(release_payload)
             tag = release_info.get("tag_name")
             if not tag:
                 raise RuntimeError("VERIS latest release has no tag")
             veris_url = f"https://raw.githubusercontent.com/vz-risk/veris/{tag}/verisc-enum.json"
-            payload, final_url = fetch("veris-enum.json", veris_url)
+            payload, final_url, loaded_from = load("veris-enum.json", veris_url)
             result = import_veris(cur, payload, tag)
-            result.update({"sha256": sha256(payload), "source": final_url, "published_at": release_info.get("published_at")})
+            result.update({
+                "sha256": sha256(payload),
+                "source": final_url,
+                "published_at": release_info.get("published_at"),
+                "loaded_from": loaded_from,
+                "release_loaded_from": release_from,
+            })
             pins["releases"]["veris"] = result
             conn.commit()
             print("veris", tag, result["terms"])
@@ -538,21 +628,10 @@ def main() -> None:
             pins["gaps"].append({"scheme": "VERIS", "reason": str(exc)[:300], "source": VERIS_RELEASES})
             print("veris GAP", exc)
 
-        try:
-            payload, final_url = fetch("epss.csv.gz", EPSS_URL)
-            result = import_epss(cur, payload, final_url)
-            result.update({"sha256": sha256(payload), "source": final_url})
-            pins["releases"]["epss"] = result
-            conn.commit()
-            print("epss", result["release"], result["scores_matched"])
-        except Exception as exc:  # noqa: BLE001
-            conn.rollback()
-            pins["gaps"].append({"scheme": "FIRST EPSS", "reason": str(exc)[:300], "source": EPSS_URL})
-            print("epss GAP", exc)
-
         nvd_years = []
         nvd_terms = 0
         nvd_rejected = 0
+        cvss_copied = 0
         try:
             framework_id = "nvd-cve-feeds"
             upsert_framework(
@@ -560,18 +639,19 @@ def main() -> None:
                 framework_id,
                 "NVD CVE",
                 "yearly-feeds",
-                "NVD CVE JSON 2.0 yearly feeds. Identifiers only. CVSS vectors were not copied onto public vulnerability rows.",
+                "NVD CVE JSON 2.0 yearly feeds. CVSS vectors are copied onto matching non-demo vulnerability rows.",
             )
-            for year in range(2002, date.today().year + 1):
-                meta_payload, meta_url = fetch(f"nvd-{year}.meta", NVD_META.format(year=year))
+            for year in range(2002, datetime.now(ZoneInfo("Asia/Singapore")).year + 1):
+                meta_payload, meta_url, _ = load(f"nvd-{year}.meta", NVD_META.format(year=year))
                 meta_text = meta_payload.decode("utf-8", errors="replace")
                 meta = dict(line.split(":", 1) for line in meta_text.splitlines() if ":" in line)
-                payload, final_url = fetch(f"nvd-{year}.json.gz", NVD_FEED.format(year=year))
+                payload, final_url, loaded_from = load(f"nvd-{year}.json.gz", NVD_FEED.format(year=year))
                 digest = sha256(gzip.decompress(payload))
                 expected = (meta.get("sha256") or "").strip().lower()
                 if expected and digest != expected:
                     raise RuntimeError(f"NVD {year} sha256 mismatch")
                 count = import_nvd_year(cur, payload, year, framework_id)
+                cvss_copied += apply_nvd_scores(cur, payload)
                 nvd_terms += count
                 nvd_years.append({
                     "year": year,
@@ -580,6 +660,7 @@ def main() -> None:
                     "lastModifiedDate": meta.get("lastModifiedDate"),
                     "source": final_url,
                     "meta": meta_url,
+                    "loaded_from": loaded_from,
                 })
                 conn.commit()
                 print("nvd", year, count)
@@ -590,6 +671,7 @@ def main() -> None:
                 "release": "yearly-feeds",
                 "terms": nvd_terms,
                 "rejected": nvd_rejected,
+                "cvss_rows_updated": cvss_copied,
                 "years": nvd_years,
             }
         except Exception as exc:  # noqa: BLE001
@@ -602,16 +684,31 @@ def main() -> None:
             })
             print("nvd GAP", exc)
 
+        try:
+            payload, final_url, loaded_from = load("epss.csv.gz", EPSS_URL)
+            result = import_epss(cur, payload, final_url)
+            result.update({"sha256": sha256(payload), "source": final_url, "loaded_from": loaded_from})
+            pins["releases"]["epss"] = result
+            conn.commit()
+            print("epss", result["release"], result["scores_matched"])
+        except Exception as exc:  # noqa: BLE001
+            conn.rollback()
+            pins["gaps"].append({"scheme": "FIRST EPSS", "reason": str(exc)[:300], "source": EPSS_URL})
+            print("epss GAP", exc)
+
         pins["gaps"].append({
             "scheme": "CIS Controls",
             "reason": "No official machine-readable CIS Controls file was available without a form, login or credentials. The fixture taxonomy was not relabelled as CIS.",
             "source": "https://www.cisecurity.org/controls",
         })
-        pins["gaps"].append({
-            "scheme": "CVSS",
-            "reason": "CVSS scores are published inside NVD CVE records. This import stored CVE identifiers and rejected status, and did not copy CVSS vectors onto public vulnerability rows.",
-            "source": "https://nvd.nist.gov/vuln/data-feeds",
-        })
+        cur.execute("SELECT count(*) FROM vulnerabilities WHERE is_demo = false AND cvss_score IS NOT NULL")
+        scored = cur.fetchone()[0]
+        if scored == 0:
+            pins["gaps"].append({
+                "scheme": "CVSS",
+                "reason": "No official CVSS score was copied onto a public vulnerability row in this import.",
+                "source": "https://nvd.nist.gov/vuln/data-feeds",
+            })
 
     os.makedirs(os.path.dirname(PIN_PATH), exist_ok=True)
     with open(PIN_PATH, "w", encoding="utf-8") as handle:

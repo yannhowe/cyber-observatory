@@ -9,7 +9,9 @@
       "deprecated": 161,
       "sha256": "3c1241303e9bac247574e1754c37cb0c21358b322fa95e6475c454c279b0a577",
       "source": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.2.json",
-      "index": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/index.json"
+      "index": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/index.json",
+      "loaded_from": "cache",
+      "index_loaded_from": "cache"
     },
     "d3fend": {
       "framework_id": "d3fend-1.6.0",
@@ -20,14 +22,16 @@
       "attack_id_references_seen": 1557,
       "equivalences_imported": 0,
       "sha256": "e1546d432c6aa64d45b62dd9e9484b0774ae84de7ff3605ff9dd4e20278957bf",
-      "source": "https://d3fend.mitre.org/ontologies/d3fend.json"
+      "source": "https://d3fend.mitre.org/ontologies/d3fend.json",
+      "loaded_from": "cache"
     },
     "nist": {
       "framework_id": "nist-csf-2.0",
       "release": "2.0",
       "terms": 225,
       "sha256": "18926ed744c17ecb56fcf7464a0b309a193e53400dba28fad7406f58b3963e80",
-      "source": "https://csrc.nist.gov/extensions/nudp/services/json/csf/download?olirids=all"
+      "source": "https://csrc.nist.gov/extensions/nudp/services/json/csf/download?olirids=all",
+      "loaded_from": "cache"
     },
     "cwe": {
       "framework_id": "cwe-5.1",
@@ -36,7 +40,8 @@
       "terms": 985,
       "deprecated": 28,
       "sha256": "e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56",
-      "source": "https://cwe.mitre.org/data/xml/cwec_latest.xml.zip"
+      "source": "https://cwe.mitre.org/data/xml/cwec_latest.xml.zip",
+      "loaded_from": "cache"
     },
     "kev": {
       "framework_id": "cisa-kev-2026.12.23",
@@ -44,7 +49,8 @@
       "released": "2026-12-23T17:48:01.4745Z",
       "terms": 1867,
       "sha256": "a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b",
-      "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "loaded_from": "cache"
     },
     "veris": {
       "framework_id": "veris-v1.4.0",
@@ -52,21 +58,16 @@
       "terms": 2150,
       "sha256": "622424d39e4f52d3852c85c78bad4e921bb078a3d035379b0b9f73940a677af6",
       "source": "https://raw.githubusercontent.com/vz-risk/veris/v1.4.0/verisc-enum.json",
-      "published_at": "2025-11-26T14:41:31Z"
-    },
-    "epss": {
-      "framework_id": "first-epss-2026-12-24",
-      "release": "2026-12-24",
-      "model_version": "v2026.06.15",
-      "scores_matched": 1,
-      "source": "https://epss.empiricalsecurity.com/epss_scores-2026-12-24.csv.gz",
-      "sha256": "957f3fdb6d82e35e935eda48c0e3d78b2bd61b3a47103ce78f3c8097374e7e2a"
+      "published_at": "2025-11-26T14:41:31Z",
+      "loaded_from": "cache",
+      "release_loaded_from": "cache"
     },
     "nvd": {
       "framework_id": "nvd-cve-feeds",
       "release": "yearly-feeds",
       "terms": 453550,
       "rejected": 19578,
+      "cvss_rows_updated": 1867,
       "years": [
         {
           "year": 2002,
@@ -74,7 +75,8 @@
           "sha256": "d7bb6863c179cc05f52639ffd008caa533bec69753800ceb7577a3a05f39bb3b",
           "lastModifiedDate": "2026-11-12T03:02:59-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2002.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2002.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2002.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2003,
@@ -82,7 +84,8 @@
           "sha256": "e702d92623ee4dc1f1a134942dbbd28349c83fe1edf7c730ba8229a8a2de9037",
           "lastModifiedDate": "2026-12-18T03:06:57-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2003.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2003.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2003.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2004,
@@ -90,7 +93,8 @@
           "sha256": "7843942c0a5e7135fd485bac364aac430615c9af26431ae6fbe1428209f8eda8",
           "lastModifiedDate": "2026-11-25T03:03:53-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2004.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2004.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2004.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2005,
@@ -98,7 +102,8 @@
           "sha256": "ef0783fd2178dfe857a9c8c7df4dcee5eb1400bdfab01b5fa329f69365a47b6d",
           "lastModifiedDate": "2026-10-21T03:05:25-04:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2005.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2005.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2005.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2006,
@@ -106,7 +111,8 @@
           "sha256": "be69198f81abe1055a16ecd66b90caf2a9773dcda5a8bc9a7d4ee215225fd671",
           "lastModifiedDate": "2026-12-10T03:08:25-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2006.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2006.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2006.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2007,
@@ -114,7 +120,8 @@
           "sha256": "bc27fa84f376dd1077606d2d1dc67a74e06307792daecff0a1d4fa8c7cb98661",
           "lastModifiedDate": "2026-11-07T03:03:41-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2007.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2007.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2007.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2008,
@@ -122,7 +129,8 @@
           "sha256": "ac5bfae53405159317866e9233afabbe7f45d32156aceba5212e9a33593c7d28",
           "lastModifiedDate": "2026-12-10T03:08:15-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2008.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2008.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2008.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2009,
@@ -130,7 +138,8 @@
           "sha256": "bdce87fbc0946c9ae4158904713a8c99c8730756ca09dfecbce0c83687f505be",
           "lastModifiedDate": "2026-12-01T03:07:21-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2009.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2009.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2009.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2010,
@@ -138,7 +147,8 @@
           "sha256": "38da76d8e031e1585e3b6370a39333930b4d817872fd7e452a405eba54723142",
           "lastModifiedDate": "2026-12-10T03:08:07-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2010.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2010.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2010.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2011,
@@ -146,7 +156,8 @@
           "sha256": "6080dd29340585ff3998526b369aae7233a1c614ac9c17c81c1edf831412e39e",
           "lastModifiedDate": "2026-12-10T03:07:57-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2011.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2011.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2011.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2012,
@@ -154,7 +165,8 @@
           "sha256": "e78c841b6e5e36b955436afbbe92292ca9d18f362c6e5a2ec1e88eb0290c08bd",
           "lastModifiedDate": "2026-12-18T03:06:23-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2012.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2012.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2012.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2013,
@@ -162,7 +174,8 @@
           "sha256": "0daa5338c37cfc38f28a78527ad24e7eb6df56dff0923a048fe0c07d9a8d856f",
           "lastModifiedDate": "2026-12-10T03:07:19-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2013.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2013.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2013.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2014,
@@ -170,7 +183,8 @@
           "sha256": "22e532fd6cf4e3ae4b0b171565b3d340367eab95098e1d58aa3259c1f930807c",
           "lastModifiedDate": "2026-12-01T03:07:15-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2014.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2014.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2014.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2015,
@@ -178,7 +192,8 @@
           "sha256": "d55f483141c6b53288b20f23115ba25f88a12028d13fd42f35434f3a36ba05c7",
           "lastModifiedDate": "2026-12-10T03:07:01-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2015.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2015.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2015.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2016,
@@ -186,7 +201,8 @@
           "sha256": "8b50573d1dc3484f1bde5cefdf9a7d2b99477d11472e95afd0e071e4ecffddeb",
           "lastModifiedDate": "2026-12-19T03:05:31-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2016.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2016.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2016.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2017,
@@ -194,7 +210,8 @@
           "sha256": "7cf5273a4e6c07739032d5cae8efc2c507e74f94a05ff9a4da4c58dc430dc840",
           "lastModifiedDate": "2026-12-23T03:05:55-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2017.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2017.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2017.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2018,
@@ -202,7 +219,8 @@
           "sha256": "9ae30070f47b3e56044ebdbd9edae47a93781c5e720fe7f7a325b1a69c3e8345",
           "lastModifiedDate": "2026-12-23T03:05:35-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2018.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2018.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2018.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2019,
@@ -210,7 +228,8 @@
           "sha256": "d417f2a19fdf90e7493b133425b695a87088a45ea2cb7bd6ef735e28143d18b9",
           "lastModifiedDate": "2026-12-23T03:05:18-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2019.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2019.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2019.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2020,
@@ -218,7 +237,8 @@
           "sha256": "9171c590e999fd023ba333e384bd3c23d0ccdd17c00ce7afc4d35e1306872f29",
           "lastModifiedDate": "2026-12-23T03:04:58-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2020.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2020.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2020.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2021,
@@ -226,7 +246,8 @@
           "sha256": "7a1a25000429c242b6d0ceb530a33c94b9125d1fb9b8b590987aa15e21e99962",
           "lastModifiedDate": "2026-12-24T03:03:36-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2021.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2021.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2021.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2022,
@@ -234,7 +255,8 @@
           "sha256": "4ef563a3aedf7672d79b6c867608c96645a01b75df2c6232a4c23c8d8dde1439",
           "lastModifiedDate": "2026-12-24T03:03:10-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2022.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2022.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2022.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2023,
@@ -242,7 +264,8 @@
           "sha256": "be79ab93bd8f135ccdf72bdcfaf28023735064d7483295efde1448ec0e54de46",
           "lastModifiedDate": "2026-12-24T03:02:40-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2023.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2023.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2023.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2024,
@@ -250,7 +273,8 @@
           "sha256": "9a3d4882b10aec100705c214815b97bf82521b46f7e1045ad4348330b1c308fe",
           "lastModifiedDate": "2026-12-23T03:02:42-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2024.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2024.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2024.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2025,
@@ -258,7 +282,8 @@
           "sha256": "1bf077b61b960374a654ab6340f4e8cbcdfdd4289cdfdbedf797b71c8241c420",
           "lastModifiedDate": "2026-12-24T03:02:02-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2025.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2025.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2025.meta",
+          "loaded_from": "cache"
         },
         {
           "year": 2026,
@@ -266,9 +291,19 @@
           "sha256": "809c203ed95492e5ad335a7e97e01f646b0b5948491d6567a2138071acb82238",
           "lastModifiedDate": "2026-12-24T03:00:50-05:00",
           "source": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2026.json.gz",
-          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2026.meta"
+          "meta": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2026.meta",
+          "loaded_from": "cache"
         }
       ]
+    },
+    "epss": {
+      "framework_id": "first-epss-2026-12-24",
+      "release": "2026-12-24",
+      "model_version": "v2026.06.15",
+      "scores_matched": 1867,
+      "source": "https://epss.cyentia.com/epss_scores-current.csv.gz",
+      "sha256": "957f3fdb6d82e35e935eda48c0e3d78b2bd61b3a47103ce78f3c8097374e7e2a",
+      "loaded_from": "cache"
     }
   },
   "gaps": [
@@ -276,19 +311,16 @@
       "scheme": "CIS Controls",
       "reason": "No official machine-readable CIS Controls file was available without a form, login or credentials. The fixture taxonomy was not relabelled as CIS.",
       "source": "https://www.cisecurity.org/controls"
-    },
-    {
-      "scheme": "CVSS",
-      "reason": "CVSS scores are published inside NVD CVE records. This import stored CVE identifiers and rejected status, and did not copy CVSS vectors onto public vulnerability rows.",
-      "source": "https://nvd.nist.gov/vuln/data-feeds"
     }
   ],
   "notes": [
     "Fixture frameworks attack-fixture-2026.1 and d3fend-fixture-2026.1 stay labelled fixture.",
     "No ATT&CK, D3FEND, CSF, CIS, CWE or KEV equivalences were invented.",
     "NIST informative references and D3FEND ATT&CK class references were not imported as mappings.",
-    "KEV and NVD identifiers were stored as terms. They were not added as public vulnerability rows or regional incidents.",
-    "EPSS scores were not applied to fictional demo CVE identifiers.",
+    "CISA KEV entries were copied onto non-demo vulnerability rows. They were not linked to regional incidents.",
+    "NVD CVSS vectors and scores were copied onto those vulnerability rows when the pinned feed contained them.",
+    "EPSS scores were stored for non-demo vulnerability rows and were not applied to the fictional demo CVE.",
+    "Taxonomy import reads the local cache when the cached file is present.",
     "D3FEND 1.6.0 marks deprecated ontology classes that have no d3fend-id. Those classes were not imported as D3FEND techniques."
   ]
 }

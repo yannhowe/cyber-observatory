@@ -23,7 +23,7 @@ First public release requires the five journeys, all 13 markets with verified so
 
 ## Local evidence • 25 December 2026
 
-`./scripts/verify.sh` passed after the official taxonomy import. Compared IDs as well as counts where the scenario names records. The dated readiness matrix is `READINESS.md`.
+`./scripts/verify.sh` passed after official CVSS and KEV dates were copied onto vulnerability rows. Compared IDs as well as counts where the scenario names records. The dated readiness matrix is `READINESS.md`.
 
 Homepage coverage is a summary of fixture months, unavailable archives and gaps, with a link to the methodology matrix. March 2026 starts on Sunday under Monday-first weekday headers.
 
@@ -33,7 +33,7 @@ Homepage coverage is a summary of fixture months, unavailable archives and gaps,
 | Separate SG incident with unknown access | Pass. Confirmed SG+MY scope is 2 regional, SG 2, MY 1, known share 50% |
 | Correct documented vector to inferred only | Pass. Documented share 0, inferred overlay shows T1566 inferred, correction text visible, stale translation withdrawn |
 | Claim becomes confirmed | Pass. `delta-claim-2026` keeps the same ID and disclosure date |
-| Global KEV without local evidence | Pass. `CVE-2026-0001` present, zero regional incident links |
+| Global KEV without local evidence | Pass. `CVE-2026-0001` present, zero regional incident links. Official KEV rows also have zero regional incident links |
 | One technique, three defensive categories | Pass. Three T1566 mappings, distinct incident count checked, no prevention claim |
 | Archive batch repeated and worker interrupted | Pass. Window resumes to the same count and issues no live alert |
 | Malicious feed, malformed XML, unsafe redirect, fabricated citation | Pass through worker and parser tests. No private fetch or unsupported publication |

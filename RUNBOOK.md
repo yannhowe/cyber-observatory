@@ -35,7 +35,7 @@ Official taxonomy import, without credentials:
 worker/.venv/bin/python scripts/import-taxonomy.py
 ```
 
-The pin file is `taxonomy/pins.json`. A failed download is recorded there as a gap. Fixture frameworks stay labelled fixture.
+The pin file is `taxonomy/pins.json`. If `.cache/taxonomy` already holds a file, import reads that cache and can run offline. A failed download with no cache is recorded as a gap. The importer does not record a release that did not load. Fixture frameworks stay labelled fixture.
 
 Worker replay of offline fixtures:
 

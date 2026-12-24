@@ -11,34 +11,30 @@ All six phases start pending. Complete them in order. Introduce essential safety
 | 5 Analytics | Eleven chart types and exports reconciled |
 | 6 Operations | Reports, recovery and release readiness evidence |
 
-## Status • 25 December 2026 official taxonomy pin
+## Status • 25 December 2026 public vulnerability scores
 
-The project is not done. This pass imported credential-free official taxonomy releases, kept the fixture taxonomy labelled fixture, and wrote `READINESS.md`.
+The project is not done. This pass copied official CVSS vectors, CVSS scores and CISA KEV dates onto vulnerability rows, paged the public list, and made taxonomy import read the local cache.
 
 ### Commands actually run
 
 | Command | Result |
 |---|---|
-| `worker/.venv/bin/python scripts/import-taxonomy.py` | pass. Pins written to `taxonomy/pins.json` |
+| `node scripts/migrate.mjs up` | pass. Applied `009_public_vulnerability_demo` |
+| `worker/.venv/bin/python scripts/import-taxonomy.py` | pass, from the local cache. 1867 official rows received CVSS and EPSS |
 | `npm run build --prefix apps/web` | pass |
-| `./scripts/verify.sh` | pass. 19 node tests, 12 worker tests, journeys, quality, dependency scans |
+| `./scripts/verify.sh` | fail once on vulnerabilities screenshot size, then pass after baseline refresh. 21 node tests, 12 worker tests |
 | Live news or CERT verification, hosted CI, production deploy | not run |
 
-### Imported releases
+### Public counts
 
-- MITRE ATT&CK Enterprise 20.2
-- MITRE D3FEND 1.6.0
-- VERIS v1.4.0
-- NIST CSF 2.0
-- CWE 5.1
-- CISA KEV catalog 2026.12.23
-- NVD CVE yearly feeds 2002–2026
-- FIRST EPSS score date 2026-12-24
+- 1868 public vulnerability rows
+- 1867 global advisories
+- 1 demo fixture row
+- 0 regional incident links
 
 ### Remaining gates
 
 - CIS Controls official file, still unavailable without a form or login
-- CVSS vectors not copied onto public vulnerability rows
 - Live source health and terms for the 13 markets
 - Encrypted offsite backup
 - Hosted CI

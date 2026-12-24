@@ -6,8 +6,23 @@ export async function facetOptions() {
   const eventTypes = await publicQuery<{ value: string }>(`SELECT DISTINCT unnest(event_types) AS value FROM public_incidents ORDER BY 1`);
   const vectors = await publicQuery<{ value: string }>(`SELECT DISTINCT value_text AS value FROM public_assertions WHERE predicate = 'initial_access' AND value_text IS NOT NULL ORDER BY 1`);
   const actors = await publicQuery<{ value: string }>(`SELECT slug AS value FROM public_entities WHERE kind = 'actor' ORDER BY 1`);
-  const products = await publicQuery<{ value: string }>(`SELECT DISTINCT product AS value FROM public_vulnerabilities WHERE product IS NOT NULL ORDER BY 1`);
-  const cves = await publicQuery<{ value: string }>(`SELECT cve_id AS value FROM public_vulnerabilities ORDER BY 1`);
+  const products = await publicQuery<{ value: string }>(
+    `SELECT DISTINCT v.product AS value
+     FROM public_vulnerabilities v
+     WHERE v.product IS NOT NULL
+       AND (
+         v.is_demo
+         OR EXISTS (SELECT 1 FROM public_incident_cves c WHERE c.cve_id = v.cve_id)
+       )
+     ORDER BY 1`,
+  );
+  const cves = await publicQuery<{ value: string }>(
+    `SELECT v.cve_id AS value
+     FROM public_vulnerabilities v
+     WHERE v.is_demo
+        OR EXISTS (SELECT 1 FROM public_incident_cves c WHERE c.cve_id = v.cve_id)
+     ORDER BY 1`,
+  );
   const techniques = await publicQuery<{ value: string }>(
     `SELECT DISTINCT external_id AS value FROM terms
      WHERE framework_id LIKE 'attack-fixture%'

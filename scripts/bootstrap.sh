@@ -40,7 +40,9 @@ fi
 
 node scripts/migrate.mjs up
 node scripts/seed.mjs
-worker/.venv/bin/python scripts/import-taxonomy.py
+if ! worker/.venv/bin/python scripts/import-taxonomy.py; then
+  echo "Taxonomy import did not finish. The fixture demo continues without claiming a new import." >&2
+fi
 PYTHONPATH=worker SENA_WORKER_ONCE=1 worker/.venv/bin/python -m sena_worker.main
 node scripts/seed-acceptance.mjs
 node scripts/reports.mjs

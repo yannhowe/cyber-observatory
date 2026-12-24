@@ -6,7 +6,7 @@ Import and pin official releases and usage terms. Preserve identifiers, canonica
 
 ## Local pin • 25 December 2026
 
-`worker/.venv/bin/python scripts/import-taxonomy.py` imported credential-free official files and wrote `taxonomy/pins.json`. Fixture frameworks `attack-fixture-2026.1` and `d3fend-fixture-2026.1` remain labelled fixture. Curated T1566 category mappings stay `curated-fixture`. CIS Controls had no official machine-readable file without a form or login, so that scheme stays a recorded gap. CVSS vectors were not copied from NVD onto public vulnerability rows. Live news and CERT endpoints were not checked.
+`worker/.venv/bin/python scripts/import-taxonomy.py` imported credential-free official files and wrote `taxonomy/pins.json`. Fixture frameworks `attack-fixture-2026.1` and `d3fend-fixture-2026.1` remain labelled fixture. Curated T1566 category mappings stay `curated-fixture`. CIS Controls had no official machine-readable file without a form or login, so that scheme stays a recorded gap. NVD CVSS vectors and scores, and CISA KEV dates, were copied onto non-demo vulnerability rows. Those rows were not linked to regional incidents. Live news and CERT endpoints were not checked.
 
 | Scheme | Use |
 |---|---|
