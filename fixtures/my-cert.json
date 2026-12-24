@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "title": "Makluman CERT rekaan",
+      "url": "https://cert.example.org/my/advisory-1",
+      "language": "ms",
+      "published": "2026-03-11",
+      "summary": "Nasihat rekaan untuk latihan tempatan."
+    }
+  ]
+}

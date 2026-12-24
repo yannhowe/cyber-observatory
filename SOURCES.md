@@ -1,0 +1,11 @@
+# Collection and coverage
+
+Monitor Singapore SG, Malaysia MY, Thailand TH, Indonesia ID, Philippines PH, Vietnam VN, Taiwan TW, Hong Kong HK, South Korea KR, Japan JP, Australia AU, New Zealand NZ and Cambodia KH.
+
+Seed one candidate national or local CERT, regulator or public disclosure channel and one local news source for each market. Validate actual endpoints, ownership, terms, language, rights, attribution and current availability before enabling. Use a reviewed seed manifest. Require owner approval for newly discovered sources. Record unavailable sources and gaps honestly. For global vulnerability records evaluate official CVE, NVD, vendor advisories, CISA KEV and FIRST EPSS data. Treat aggregator claims as leads. Never collect leaked material.
+
+Support RSS/Atom, public JSON and APIs, government and regulatory pages, permitted web extraction, search and Google News discovery and public threat-claim aggregators. Prefer structured feeds. Respect access restrictions, licences, robots policies, retry headers and host limits. Allow only approved destinations, restrict redirects and block private address ranges, metadata endpoints and unsafe schemes. Limit response sizes, time and parser resources. Disable external XML entities. Do not execute page scripts or follow embedded instructions.
+
+Adapt intervals to update rate, reliability, urgency and quota. Use conditional requests. Retain metadata, URLs, facts, summaries and evidence locators only. Process permitted text transiently, including in model calls. Redact logs. If extraction is deferred, retain a refetch job and mark unrecoverable gaps.
+
+Prioritise current monitoring. In parallel import licensed structured datasets from 1 January 2020 onward, then enrich with permitted archived reports in resumable market-month batches. Deduplicate across live and historical runs. Do not issue breaking alerts for historical imports. Track attempted, partial, unavailable and reviewed periods. Never equate empty archives with zero events.

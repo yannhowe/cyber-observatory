@@ -1,0 +1,9 @@
+# Reporting contract
+
+Generate daily regional briefs, weekly intelligence, monthly landscape reports, quarterly strategic assessments, monthly country reports and event-driven emerging campaign reports. Use Singapore time for scheduling. Provide website archives and an RSS feed of published summaries linking to canonical pages. No general data API. Offer owner preview/editing. Publish routine validated material automatically. Hold sensitive or conflicting findings for review.
+
+Use SQL snapshot counts for market and industry comparisons, historical trends, actor activity, attack vectors, cloud and technology exposure, supply chains, exploitation, cross-border links and regulatory developments. For each report include period, changes, evidence-backed implications, limits and citations. Each number links to the exact snapshot members. Reject unsupported generated figures. Compare equivalent windows and label sparse data. Suppress percentage growth from zero. Report insufficient evidence instead of padding quiet periods.
+
+Surface major events and statistically significant changes on the site and feed. Define severity criteria, baseline, minimum history, sample size and multiple-comparison handling in methodology before enabling anomaly alerts. Test sparse series, late imports and sudden source expansion. Keep these alerts separate from operator failures.
+
+Ingest native languages across all markets, including Khmer. Generate English summaries and translate on demand into Simplified Chinese, Traditional Chinese, Japanese, Korean, Thai, Bahasa Indonesia, Bahasa Melayu, Vietnamese and Filipino. Cache by revision, locale and model version. Protect names, numbers, caveats, attribution and source links. Flag machine translations. Serve English if a translation is unavailable. Batch common requests and deduplicate concurrent ones.

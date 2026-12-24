@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Fixture wire</title>
+    <item>
+      <title>Syndicated copy of Harbourline notice</title>
+      <link>https://news.example.org/wire/harbourline-copy</link>
+      <pubDate>Thu, 12 Mar 2026 11:00:00 +0800</pubDate>
+      <description>Syndicated rewrite of the originating notice. Not independent confirmation.</description>
+    </item>
+  </channel>
+</rss>

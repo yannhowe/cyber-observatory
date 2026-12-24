@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Fixture Singapore desk</title>
+  <entry>
+    <title>Harbourline Retail confirms customer-portal incident</title>
+    <link href="https://news.example.org/sg/harbourline-en"/>
+    <updated>2026-03-12T09:00:00+08:00</updated>
+    <summary>Harbourline Retail said its Singapore and Malaysia shops were affected. This is fictional fixture text.</summary>
+  </entry>
+</feed>

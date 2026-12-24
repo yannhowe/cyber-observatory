@@ -1,0 +1,32 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: sena_migrator
+          POSTGRES_PASSWORD: local-migrator
+          POSTGRES_DB: sena
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sena_migrator -d sena"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: psql postgresql://sena_migrator:local-migrator@127.0.0.1:5432/sena -f db/init/01-roles.sql
+      - run: ./scripts/bootstrap.sh
+      - run: ./scripts/verify.sh

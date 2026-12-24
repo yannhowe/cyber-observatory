@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sena_migrator
+      POSTGRES_PASSWORD: local-migrator
+      POSTGRES_DB: sena
+    ports:
+      - "5432:5432"
+    volumes:
+      - sena_pg:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sena_migrator -d sena"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      SENA_ENV: demo
+      SENA_ALLOW_DEMO: "on"
+      DATABASE_PUBLIC_URL: postgresql://sena_public:local-public@db:5432/sena
+      DATABASE_REVIEWER_URL: postgresql://sena_reviewer:local-reviewer@db:5432/sena
+      SESSION_SECRET: local-compose-session-secret
+      OWNER_USERNAME: owner
+      OWNER_PASSWORD: local-owner-fixture
+      MODEL_PROVIDER: stub
+      LIVE_FETCH_ENABLED: "false"
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    environment:
+      SENA_ENV: demo
+      DATABASE_COLLECTOR_URL: postgresql://sena_collector:local-collector@db:5432/sena
+      DATABASE_REVIEWER_URL: postgresql://sena_reviewer:local-reviewer@db:5432/sena
+      DATABASE_REPORTING_URL: postgresql://sena_reporting:local-reporting@db:5432/sena
+      MODEL_PROVIDER: stub
+      MONTHLY_BUDGET_USD: "19"
+      LIVE_FETCH_ENABLED: "false"
+      GITHUB_ISSUES_ENABLED: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  sena_pg:

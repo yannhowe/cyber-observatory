@@ -1,0 +1,37 @@
+import type { ReactNode } from "react";
+import Link from "next/link";
+import "./globals.css";
+
+export const metadata = {
+  title: "SENA Cyber Observatory",
+  description: "Public record of disclosed cyber incidents across Southeast and East Asia, Australia and New Zealand.",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body className="min-h-screen">
+        <div className="banner" role="status">
+          Demo corpus: fictional organisations, example.org sources, and synthetic fixtures. Not a live threat feed.
+        </div>
+        <header className="border-b border-line px-4 py-3 flex flex-wrap gap-3 items-center justify-between">
+          <Link href="/" className="font-mono text-amber no-underline">SENA</Link>
+          <nav aria-label="Primary" className="flex flex-wrap gap-3 text-sm">
+            <Link href="/landscape">Landscape</Link>
+            <Link href="/incidents">Incidents</Link>
+            <Link href="/defence">Defence</Link>
+            <Link href="/vulnerabilities">Vulnerabilities</Link>
+            <Link href="/threats">Threats</Link>
+            <Link href="/methodology">Methodology</Link>
+            <Link href="/about">About</Link>
+            <Link href="/admin">Owner</Link>
+          </nav>
+        </header>
+        <main className="px-4 py-5 max-w-6xl mx-auto">{children}</main>
+        <footer className="px-4 py-6 text-xs text-mist/70 border-t border-line">
+          SENA Cyber Observatory · Built and maintained by Yann Howe Kwan · Counts are disclosures, not attack rates.
+        </footer>
+      </body>
+    </html>
+  );
+}

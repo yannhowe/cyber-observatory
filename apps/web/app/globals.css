@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body { background: #0e1412; color: #d5ddd8; }
+a { color: #e4c27a; }
+a:focus, button:focus, input:focus, select:focus { outline: 2px solid #d7a441; outline-offset: 2px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+th, td { border-bottom: 1px solid #2a3b34; padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+.banner { background: #3a2a10; color: #f3e2b8; padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+@media (max-width: 720px) {
+  .grid-2 { grid-template-columns: 1fr !important; }
+}

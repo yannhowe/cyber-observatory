@@ -1,0 +1,18 @@
+# Decision register
+
+- Use relational evidence edges in PostgreSQL for reproducible drill-down and bounded graphs. Reconsider a separate graph store only after profiling.
+- Use the same public query layer for charts, exports and reports to avoid divergent counts.
+- Public website and RSS summaries are the initial distribution channels. Filtered exports are user actions. No general API.
+- Use advisory data for defensive prioritisation. Separate inferred relationships from observed evidence.
+- All 13 markets enter together. Progressive backfill and source-health labels make gaps visible.
+- Initial production activation remains with Yann Howe Kwan. Autonomous development includes all six phases.
+
+## 25 December 2026
+
+- Local Compose PostgreSQL substitutes for Supabase. Native PostgreSQL remains a fallback only when Docker is unavailable.
+- Local HMAC owner session substitutes for Supabase Auth. Fixture credentials stay in `.env.example`.
+- Stub extractor is the default provider. Model output cannot publish or write to the database.
+- Candidate CERT and news endpoints stay `pending` until live ownership, terms and availability are verified.
+- Taxonomy uses a pinned local fixture subset. Official ATT&CK and D3FEND release import remains an open gate.
+- Anomaly alerts stay disabled until history, sample size and multiple-comparison gates are accepted.
+- This build does not provision paid resources or publish production.

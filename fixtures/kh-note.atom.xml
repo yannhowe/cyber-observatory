@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="km">
+  <title>កំណត់ត្រាសាកល្បង</title>
+  <entry>
+    <title>សេចក្តីជូនដំណឹងសាកល្បង</title>
+    <link href="https://news.example.org/kh/tonle-note"/>
+    <updated>2026-03-18T08:00:00+07:00</updated>
+    <summary>អត្ថបទសាកល្បងភាសាខ្មែរ</summary>
+  </entry>
+</feed>
