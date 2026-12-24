@@ -42,6 +42,41 @@ await client.query(`
 const review = await incidentId("review-queue-2026");
 await client.query(`INSERT INTO incident_markets (incident_id, market) VALUES ($1, 'SG') ON CONFLICT DO NOTHING`, [review]);
 
+async function ensureReviewEvidence(incidentId, supportTitle, contradictTitle) {
+  const source = await client.query(`SELECT id FROM sources WHERE feed_url = 'https://news.example.org/sg/atom.xml'`);
+  if (!source.rowCount) return;
+  for (const [title, stance, url] of [
+    [supportTitle, "support", `https://news.example.org/sg/${incidentId}-support`],
+    [contradictTitle, "contradict", `https://news.example.org/sg/${incidentId}-contradict`],
+  ]) {
+    const article = await client.query(
+      `INSERT INTO articles (source_id, canonical_url, original_url, title, original_language, published_at, content_hash, is_demo)
+       VALUES ($1,$2,$2,$3,'en','2026-03-20',$2,true)
+       ON CONFLICT (canonical_url, content_hash) DO UPDATE SET title = EXCLUDED.title
+       RETURNING id`,
+      [source.rows[0].id, url, title],
+    );
+    await client.query(`INSERT INTO incident_articles (incident_id, article_id) VALUES ($1,$2) ON CONFLICT DO NOTHING`, [incidentId, article.rows[0].id]);
+    const assertion = await client.query(
+      `INSERT INTO assertions (incident_id, predicate, value_text, mode)
+       SELECT $1, 'status_claim', $2, 'observed'
+       WHERE NOT EXISTS (SELECT 1 FROM assertions WHERE incident_id = $1 AND predicate = 'status_claim' AND valid_to IS NULL)
+       RETURNING id`,
+      [incidentId, stance === "support" ? "reported event" : "reported event"],
+    );
+    const assertionId = assertion.rows[0]?.id || (await client.query(`SELECT id FROM assertions WHERE incident_id = $1 AND predicate = 'status_claim' AND valid_to IS NULL`, [incidentId])).rows[0].id;
+    await client.query(
+      `INSERT INTO evidence (assertion_id, article_id, locator, stance, language)
+       SELECT $1, $2, 'fixture:review', $3, 'en'
+       WHERE NOT EXISTS (SELECT 1 FROM evidence WHERE assertion_id = $1 AND article_id = $2)`,
+      [assertionId, article.rows[0].id, stance],
+    );
+  }
+}
+
+await ensureReviewEvidence(review, "Fixture desk supports the reported event", "Fixture desk contradicts the reported event");
+await ensureReviewEvidence(claim, "Fixture allegation notice", "Fixture denial notice");
+
 await client.query(`
   INSERT INTO discovery_candidates (url, market, status, notes)
   SELECT 'https://news.example.org/sg/discovered-feed.xml', 'SG', 'pending', 'Fixture discovery awaiting owner approval'

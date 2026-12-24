@@ -30,16 +30,29 @@ export async function scopedIds(filters: Filters) {
   if (!ids.length) return ids;
 
   if (filters.sector.length || filters.organisation.length) {
-    const extra = await publicQuery<{ incident_id: string }>(
-      `SELECT DISTINCT io.incident_id
-       FROM incident_organisations io
-       JOIN public_organisations o ON o.id = io.organisation_id
-       WHERE io.incident_id = ANY($1::uuid[])
-         AND ($2::text[] IS NULL OR o.sector = ANY($2::text[]))
-         AND ($3::text[] IS NULL OR o.slug = ANY($3::text[]) OR o.name = ANY($3::text[]))`,
+    const extra = await publicQuery<{ id: string }>(
+      `SELECT i.id
+       FROM public_incidents i
+       WHERE i.id = ANY($1::uuid[])
+         AND ($3::text[] IS NULL OR EXISTS (
+           SELECT 1 FROM incident_organisations io
+           JOIN public_organisations o ON o.id = io.organisation_id
+           WHERE io.incident_id = i.id AND (o.slug = ANY($3::text[]) OR o.name = ANY($3::text[]))
+         ))
+         AND ($2::text[] IS NULL OR EXISTS (
+           SELECT 1 FROM incident_organisations io
+           JOIN public_organisations o ON o.id = io.organisation_id
+           WHERE io.incident_id = i.id AND o.sector = ANY($2::text[])
+         ) OR (
+           'unknown' = ANY($2::text[]) AND NOT EXISTS (
+             SELECT 1 FROM incident_organisations io
+             JOIN public_organisations o ON o.id = io.organisation_id
+             WHERE io.incident_id = i.id AND o.sector IS NOT NULL
+           )
+         ))`,
       [ids, arr(filters.sector), arr(filters.organisation)],
     );
-    ids = extra.map((r) => r.incident_id);
+    ids = extra.map((r) => r.id);
   }
   if (filters.technique.length && ids.length) {
     const extra = await publicQuery<{ incident_id: string }>(
@@ -86,6 +99,7 @@ export async function scopedIds(filters: Filters) {
     );
     ids = extra.map((r) => r.incident_id);
   }
+  if (filters.members.includes("__empty__")) return [];
   if (filters.members.length && ids.length) {
     const extra = await publicQuery<{ id: string }>(
       `SELECT id FROM public_incidents WHERE id = ANY($1::uuid[]) AND slug = ANY($2::text[])`,

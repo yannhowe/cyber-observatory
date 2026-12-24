@@ -1,7 +1,7 @@
 import { FilterBar } from "@/components/FilterBar";
 import { CalendarHeatmap, GeographicHeatmap, InteractiveBars, Treemap } from "@/components/InteractiveCharts";
 import { facetOptions } from "@/lib/facets";
-import { drillHref, parseFilters, toQuery } from "@/lib/filters";
+import { MARKETS, drillHref, parseFilters, toQuery } from "@/lib/filters";
 import { groupMembers } from "@/lib/members";
 import { incidentsFor, knownVectorShare, scopedIds } from "@/lib/query";
 import { publicQuery } from "@/lib/db";
@@ -28,9 +28,9 @@ export default async function Landscape({ searchParams }: { searchParams: Promis
   );
   const sectorRows = await publicQuery<{ key: string; slug: string; id: string }>(
     `SELECT COALESCE(o.sector, 'unknown') AS key, i.slug, i.id
-     FROM incident_organisations io
-     JOIN public_organisations o ON o.id = io.organisation_id
-     JOIN public_incidents i ON i.id = io.incident_id
+     FROM public_incidents i
+     LEFT JOIN incident_organisations io ON io.incident_id = i.id
+     LEFT JOIN public_organisations o ON o.id = io.organisation_id
      WHERE i.id = ANY($1::uuid[]) ORDER BY 1, i.slug`,
     [safeIds],
   );
@@ -42,6 +42,29 @@ export default async function Landscape({ searchParams }: { searchParams: Promis
   const days = groupMembers(dayRows);
   const markets = groupMembers(marketRows);
   const sectors = groupMembers(sectorRows);
+  const sectorTotal = [...sectors.values()].reduce((sum, value) => sum + value.ids.length, 0);
+  const calendarMarks = [];
+  for (let cursor = new Date(`${filters.from}T00:00:00Z`); cursor < new Date(`${filters.to}T00:00:00Z`); cursor.setUTCDate(cursor.getUTCDate() + 1)) {
+    const key = cursor.toISOString().slice(0, 10);
+    const value = days.get(key) || { ids: [], slugs: [] };
+    calendarMarks.push({
+      id: `cal-${key}`,
+      label: key,
+      value: value.ids.length,
+      members: value.ids,
+      href: drillHref(filters, value.slugs.length ? value.slugs : ["__empty__"]),
+    });
+  }
+  const marketMarks = MARKETS.map((code) => {
+    const value = markets.get(code) || { ids: [], slugs: [] };
+    return {
+      id: code,
+      label: code,
+      value: value.ids.length,
+      members: value.ids,
+      href: drillHref(filters, value.slugs, { market: code }),
+    };
+  });
   const qs = toQuery(filters);
   const previous = await publicQuery<{ n: string }>(
     `SELECT count(*)::text AS n FROM public_incidents
@@ -66,16 +89,8 @@ export default async function Landscape({ searchParams }: { searchParams: Promis
           id: key, label: key, value: value.ids.length, members: value.ids, href: drillHref(filters, value.slugs),
         }))}
       />
-      <GeographicHeatmap
-        marks={[...markets.entries()].map(([key, value]) => ({
-          id: key, label: key, value: value.ids.length, members: value.ids, href: drillHref(filters, value.slugs, { market: key }),
-        }))}
-      />
-      <CalendarHeatmap
-        marks={[...days.entries()].map(([key, value]) => ({
-          id: `cal-${key}`, label: key, value: value.ids.length, members: value.ids, href: drillHref(filters, value.slugs),
-        }))}
-      />
+      <GeographicHeatmap marks={marketMarks} />
+      <CalendarHeatmap marks={calendarMarks} />
       <InteractiveBars
         title="Country comparison"
         unit="incidents"
@@ -89,7 +104,14 @@ export default async function Landscape({ searchParams }: { searchParams: Promis
           id: key, label: key, value: value.ids.length, members: value.ids, href: drillHref(filters, value.slugs, { sector: key }),
         }))}
       />
-      <p className="text-sm">
+      <p className="text-sm mb-3">
+        Treemap membership sums to {sectorTotal} of {ids.length} scoped incidents.
+        {sectorTotal === ids.length
+          ? " Every scoped incident is in one sector bucket, including unknown where no published sector is recorded."
+          : " The treemap does not yet cover every scoped incident."}
+        {sectors.get("unknown") ? ` Unknown sector: ${sectors.get("unknown")?.slugs.join(", ")}.` : ""}
+      </p>
+      <p className="text-sm export-row">
         <a href={`/api/export?${qs}`}>Export filtered CSV</a>
         {" · "}
         <a href={`/api/export-chart?${qs}&format=svg`}>Export chart SVG</a>

@@ -67,11 +67,35 @@ export default async function Admin() {
             <p className="text-sm">{row.publication_state} · {row.status}</p>
             <p className="text-sm mt-1">{row.summary}</p>
             <h4 className="text-sm mt-2">Evidence differences</h4>
-            <ul className="text-sm">
-              {evidence.filter((item) => item.incident_id === row.id).map((item, index) => (
-                <li key={row.id + item.predicate + index}>{item.predicate}: {item.value_text} ({item.mode}){item.title ? ` · ${item.stance} · ${item.title}` : " · no linked source"}</li>
-              ))}
-            </ul>
+            <div className="grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
+              <div>
+                <p className="text-xs">Current claim</p>
+                <p className="text-sm">{row.status} · {row.summary}</p>
+                <ul className="text-sm">
+                  {evidence.filter((item) => item.incident_id === row.id).map((item, index) => (
+                    <li key={row.id + "claim" + index}>{item.predicate}: {item.value_text} ({item.mode})</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="text-xs">Supporting evidence</p>
+                <ul className="text-sm">
+                  {evidence.filter((item) => item.incident_id === row.id && item.stance === "support").map((item, index) => (
+                    <li key={row.id + "support" + index}>{item.title || "untitled source"} · {item.predicate}</li>
+                  ))}
+                  {evidence.filter((item) => item.incident_id === row.id && item.stance === "support").length === 0 && <li>No supporting source is linked.</li>}
+                </ul>
+              </div>
+              <div>
+                <p className="text-xs">Contradicting evidence</p>
+                <ul className="text-sm">
+                  {evidence.filter((item) => item.incident_id === row.id && item.stance === "contradict").map((item, index) => (
+                    <li key={row.id + "contra" + index}>{item.title || "untitled source"} · {item.predicate}</li>
+                  ))}
+                  {evidence.filter((item) => item.incident_id === row.id && item.stance === "contradict").length === 0 && <li>No contradicting source is linked.</li>}
+                </ul>
+              </div>
+            </div>
             {row.publication_state !== "published" && (
               <AdminForm action="approve">
                 <input type="hidden" name="slug" value={row.slug} />

@@ -79,22 +79,30 @@ export function InteractiveHeat({ title, marks }: { title: string; marks: Mark[]
 export function GeographicHeatmap({ marks }: { marks: Mark[] }) {
   const byId = Object.fromEntries(marks.map((mark) => [mark.label, mark]));
   const max = Math.max(1, ...marks.map((mark) => mark.value));
+  const order = ["JP", "KR", "TW", "HK", "PH", "VN", "TH", "KH", "MY", "SG", "ID", "AU", "NZ"];
   return (
     <figure className="border border-line bg-panel p-3 mb-4" data-chart="Geographic heatmap">
-      <figcaption className="text-sm mb-2">Geographic heatmap · disclosed incidents by market</figcaption>
-      <svg aria-label="Geographic heatmap" viewBox="0 0 340 310" className="w-full max-w-md h-72">
-        {Object.entries(GEO).map(([code, point]) => {
+      <figcaption className="text-sm mb-2">Geographic heatmap · disclosed incidents by market, including zero</figcaption>
+      <div className="grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(72px, 1fr))" }}>
+        {order.map((code) => {
           const mark = byId[code] || { id: code, label: code, value: 0, href: `/incidents?market=${code}`, members: [] };
           const intensity = mark.value / max;
           return (
-            <MarkLink key={code} mark={mark}>
-              <rect x={point.x} y={point.y} width="36" height="22" fill={`rgba(232,196,110,${0.25 + intensity * 0.7})`} stroke="#2a3b34" />
-              <text x={point.x + 4} y={point.y + 15} fill="#0e1412" fontSize="10">{code} {mark.value}</text>
-            </MarkLink>
+            <a
+              key={code}
+              href={mark.href}
+              data-member-ids={mark.members.join(",")}
+              className="border border-line p-2 text-sm text-center"
+              style={{ background: mark.value ? `rgba(232,196,110,${0.55 + intensity * 0.4})` : "#24302b", color: mark.value ? "#0e1412" : "#f4efe4" }}
+            >
+              <strong>{code}</strong>
+              <br />
+              {mark.value}
+            </a>
           );
         })}
-      </svg>
-      <ListEquivalent title="Geographic heatmap" marks={marks} />
+      </div>
+      <ListEquivalent title="Geographic heatmap" marks={order.map((code) => byId[code] || { id: code, label: code, value: 0, href: `/incidents?market=${code}`, members: [] })} />
     </figure>
   );
 }
@@ -106,7 +114,7 @@ export function CalendarHeatmap({ marks }: { marks: Mark[] }) {
       <figcaption className="text-sm mb-2">Calendar heatmap · disclosure day</figcaption>
       <div className="grid gap-1" style={{ gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}>
         {marks.map((mark) => (
-          <a key={mark.id} href={mark.href} data-member-ids={mark.members.join(",")} className="border border-line p-1 text-xs text-center" style={{ background: `rgba(232,196,110,${0.2 + (mark.value / max) * 0.75})`, color: "#0e1412" }}>
+          <a key={mark.id} href={mark.href} data-member-ids={mark.members.join(",")} className="border border-line p-1 text-xs text-center" style={{ background: mark.value ? `rgba(232,196,110,${0.55 + (mark.value / max) * 0.4})` : "#24302b", color: mark.value ? "#0e1412" : "#f4efe4" }}>
             {mark.label.slice(8)}<br />{mark.value}
           </a>
         ))}
@@ -149,7 +157,19 @@ export function Sankey({ links }: { links: { id: string; from: string; mid: stri
   return (
     <figure className="border border-line bg-panel p-3 mb-4" data-chart="Sankey">
       <figcaption className="text-sm mb-2">Sankey · vector to capability to category. Overlap is labelled. This is not a prevention rate.</figcaption>
-      <svg aria-label="Sankey" viewBox="0 0 680 240" className="w-full h-56">
+      <div className="grid gap-2 mb-3" aria-hidden="false">
+        {links.map((link) => (
+          <a key={link.id} href={link.href} className="border border-line p-2 text-sm block">
+            <span>{link.from}</span>
+            <span aria-hidden="true"> → </span>
+            <span>{link.mid}</span>
+            <span aria-hidden="true"> → </span>
+            <span>{link.to}</span>
+            <span className="block text-xs">{link.count} labelled relationships</span>
+          </a>
+        ))}
+      </div>
+      <svg aria-label="Sankey diagram" viewBox="0 0 680 240" className="w-full h-56 hidden md:block">
         {links.map((link) => {
           const y1 = yOf(froms, link.from);
           const y2 = yOf(mids, link.mid);

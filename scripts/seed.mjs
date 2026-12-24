@@ -121,7 +121,7 @@ await client.query(`
 for (const [code] of markets) {
   await client.query(
     `INSERT INTO backfill_windows (market, month, state, notes)
-     VALUES ($1, '2026-03-01', 'reviewed', 'Fixture month')
+     VALUES ($1, '2026-03-01', 'reviewed', 'Fixture month; not live-verified coverage')
      ON CONFLICT (market, month) DO NOTHING`,
     [code],
   );

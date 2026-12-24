@@ -25,3 +25,13 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Owner review acts on listed records and shows evidence before approval.
 - Fixture ingestion walks the source registry. Production mode hides demo rows.
 
+## 25 December 2026 • Exploration-contract fixes
+
+- Landscape treemap now includes unknown sector membership and states the scoped sum.
+- Geographic heatmap lists all 13 markets with readable codes and zero counts.
+- Calendar heatmap draws every day in the selected period.
+- Facet filters use checkboxes for touch and keyboard multi-select.
+- Owner review compares the current claim with supporting and contradicting evidence.
+- Homepage coverage labels fixture months and gaps honestly.
+
+
