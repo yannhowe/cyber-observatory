@@ -34,4 +34,12 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Owner review compares the current claim with supporting and contradicting evidence.
 - Homepage coverage labels fixture months and gaps honestly.
 
+## 25 December 2026 • Coverage and chart placement
+
+- Homepage coverage is a summary with a link to the methodology matrix.
+- Calendar heatmap shows weekday headers and pads the first day of each month.
+- Geographic heatmap places the 13 markets geographically with labels inside the marks.
+- Market and organisation facet lists are fully visible.
+
+
 

@@ -11,19 +11,16 @@ All six phases start pending. Complete them in order. Introduce essential safety
 | 5 Analytics | Eleven chart types and exports reconciled |
 | 6 Operations | Reports, recovery and release readiness evidence |
 
-## Status • 25 December 2026 exploration-contract fixes
+## Status • 25 December 2026 coverage and chart placement
 
-The project is not done. This pass fixed landscape reconciliation, readable market and calendar charts, touch facet selection, owner evidence comparison, honest fixture coverage labels, and the mobile search field.
-
-Treemap reconciliation for March 2026 SG+MY: denominator 3. Retail 1 (`harbourline-retail-2026`), services 1 (`orchid-logistics-2026`), unknown 1 (`delta-claim-2026`, no published sector). The page states that sum.
+The project is not done. This pass summarised homepage coverage, restored a geographic placement for the 13 markets, aligned the March 2026 calendar to weekday headers, and stopped facet lists from clipping.
 
 ### Commands actually run
 
 | Command | Result |
 |---|---|
-| `node scripts/seed-acceptance.mjs` | pass |
 | `npm run build --prefix apps/web` | pass |
-| `./scripts/verify.sh` | pass after the contrast fix |
+| `./scripts/verify.sh` | fail once on homepage `link-in-text-block`, then pass after link underlines |
 | Hosted CI, live fetch, production deploy | not run |
 
 ### Remaining gates
@@ -38,4 +35,4 @@ Treemap reconciliation for March 2026 SG+MY: denominator 3. Retail 1 (`harbourli
 
 ## Next task
 
-Continue product-contract fixes on the local fixture build and re-run `./scripts/verify.sh`. Do not enable paid services or publish production.
+Continue local product fixes and re-run `./scripts/verify.sh`. Do not enable paid services or publish production.

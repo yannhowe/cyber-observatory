@@ -20,8 +20,20 @@ export default async function Methodology() {
       <h2 className="text-lg mt-4">Sources per market</h2>
       <p className="text-sm">Public pages cannot read the private source registry, so this table is populated only when the reporting role is used by methodology jobs. Current public gap labels follow.</p>
       <ul>{sources.map((row) => <li key={row.market}>{row.market}: {row.n}</li>)}</ul>
-      <h2 className="text-lg mt-4">Coverage gaps</h2>
-      <ul>{gaps.map((row) => <li key={row.market + row.month}>{row.market} {row.month}: {row.state}</li>)}</ul>
+      <h2 className="text-lg mt-4" id="coverage">Coverage matrix</h2>
+      <p className="text-sm">Fixture months are local demo coverage, not verified live source health. Unavailable archives are gaps, not zeros.</p>
+      <table>
+        <thead><tr><th>Market</th><th>Month</th><th>Label</th></tr></thead>
+        <tbody>
+          {gaps.map((row) => (
+            <tr key={row.market + row.month}>
+              <td>{row.market}</td>
+              <td>{row.month.slice(0, 7)}</td>
+              <td>{row.state === "reviewed" ? "fixture month, not live-verified" : row.state}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <p className="mt-3">AI use: local stub extractor only. Corrections: owner console. Tiers: confirmed, corroborated, reported, claimed, disputed, retracted.</p>
     </div>
   );

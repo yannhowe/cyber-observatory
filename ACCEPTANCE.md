@@ -23,7 +23,9 @@ First public release requires the five journeys, all 13 markets with verified so
 
 ## Local evidence • 25 December 2026
 
-`./scripts/verify.sh` passed twice after the acceptance closure. Compared IDs as well as counts where the scenario names records.
+`./scripts/verify.sh` passed after the coverage, calendar, geographic placement and facet-list fixes. The first run of this pass failed axe `link-in-text-block` on the homepage; links in paragraphs were underlined and the rerun passed. Compared IDs as well as counts where the scenario names records.
+
+Homepage coverage is a summary of fixture months, unavailable archives and gaps, with a link to the methodology matrix. March 2026 starts on Sunday under Monday-first weekday headers.
 
 | Scenario | Local result |
 |---|---|

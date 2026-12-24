@@ -34,7 +34,7 @@ function FacetChecks({
     <fieldset className="text-xs border border-line p-2">
       <legend>{label}</legend>
       <input type="hidden" name={name} value={checked.join(",")} />
-      <div className="grid gap-1 max-h-32 overflow-auto">
+      <div className="grid gap-1">
         {values.map((item) => (
           <label key={item.value} className="flex gap-2 items-center">
             <input type="checkbox" checked={checked.includes(item.value)} onChange={() => toggle(item.value)} />

@@ -17,8 +17,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   const reports = await publicQuery<{ title: string; kind: string; period_start: string }>(
     `SELECT title, kind, period_start::text FROM reports WHERE status IN ('published','corrected') ORDER BY period_start DESC LIMIT 5`,
   );
-  const coverage = await publicQuery<{ market: string; month: string; state: string; notes: string | null }>(
-    `SELECT market, month::text, state, notes FROM backfill_windows ORDER BY market, month`,
+  const coverage = await publicQuery<{ fixture_months: string; unavailable: string; markets: string }>(
+    `SELECT
+       count(*) FILTER (WHERE notes ILIKE '%fixture%' OR state = 'reviewed')::text AS fixture_months,
+       count(*) FILTER (WHERE state = 'unavailable')::text AS unavailable,
+       count(DISTINCT market)::text AS markets
+     FROM backfill_windows`,
   );
   const hits = q
     ? await publicQuery<{ kind: string; label: string; href: string }>(
@@ -73,8 +77,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
       </section>
       <section className="mb-5">
         <h2 className="text-lg mb-2">Coverage</h2>
-        <p className="text-sm mb-2">Fixture months are local demo coverage. They are not verified live source health. An unavailable archive is a gap, not a zero.</p>
-        <ul className="text-sm">{coverage.map((row) => <li key={row.market + row.month}>{row.market} {row.month.slice(0, 7)}: {row.state === "reviewed" ? "fixture month, not live-verified" : row.state}{row.notes ? ` · ${row.notes}` : ""}</li>)}</ul>
+        <p className="text-sm">
+          {coverage[0]?.markets || 0} markets. {coverage[0]?.fixture_months || 0} fixture months, not live-verified.
+          {" "}{coverage[0]?.unavailable || 0} unavailable archive months. An unavailable archive is a gap, not a zero.
+          {" "}<Link href="/methodology#coverage">Open the methodology coverage matrix</Link>.
+        </p>
       </section>
       <section>
         <h2 className="text-lg mb-2">Methodology</h2>

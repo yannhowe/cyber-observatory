@@ -18,12 +18,16 @@ function MarkLink({ mark, children }: { mark: Mark; children: ReactNode }) {
   );
 }
 
-function ListEquivalent({ title, marks }: { title: string; marks: Mark[] }) {
+function ListEquivalent({ title, marks, zeros = true }: { title: string; marks: Mark[]; zeros?: boolean }) {
+  const rows = zeros ? marks : marks.filter((mark) => mark.value > 0);
   return (
     <ol className="text-xs mt-2" aria-label={`${title} list equivalent`}>
-      {marks.map((mark) => (
-        <li key={mark.id}><a href={mark.href}>{mark.label}: {mark.value} incidents. Open supporting records.</a></li>
+      {rows.map((mark) => (
+        <li key={mark.id}>
+          <a href={mark.href}>{mark.label}: {mark.value} incidents{mark.value ? ". Open supporting records." : "."}</a>
+        </li>
       ))}
+      {!zeros && marks.some((mark) => mark.value === 0) && <li>Days with zero disclosures are shown on the calendar and are omitted from this list.</li>}
     </ol>
   );
 }
@@ -76,6 +80,14 @@ export function InteractiveHeat({ title, marks }: { title: string; marks: Mark[]
   );
 }
 
+const GEO_AREAS: Record<string, string> = {
+  JP: "1 / 4", KR: "1 / 3",
+  TW: "2 / 3", HK: "2 / 4", PH: "2 / 5",
+  TH: "3 / 1", VN: "3 / 2", KH: "3 / 3",
+  MY: "4 / 1", SG: "4 / 2", ID: "4 / 3",
+  AU: "5 / 3", NZ: "5 / 5",
+};
+
 export function GeographicHeatmap({ marks }: { marks: Mark[] }) {
   const byId = Object.fromEntries(marks.map((mark) => [mark.label, mark]));
   const max = Math.max(1, ...marks.map((mark) => mark.value));
@@ -83,7 +95,7 @@ export function GeographicHeatmap({ marks }: { marks: Mark[] }) {
   return (
     <figure className="border border-line bg-panel p-3 mb-4" data-chart="Geographic heatmap">
       <figcaption className="text-sm mb-2">Geographic heatmap · disclosed incidents by market, including zero</figcaption>
-      <div className="grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(72px, 1fr))" }}>
+      <div className="geo-map">
         {order.map((code) => {
           const mark = byId[code] || { id: code, label: code, value: 0, href: `/incidents?market=${code}`, members: [] };
           const intensity = mark.value / max;
@@ -92,12 +104,11 @@ export function GeographicHeatmap({ marks }: { marks: Mark[] }) {
               key={code}
               href={mark.href}
               data-member-ids={mark.members.join(",")}
-              className="border border-line p-2 text-sm text-center"
-              style={{ background: mark.value ? `rgba(232,196,110,${0.55 + intensity * 0.4})` : "#24302b", color: mark.value ? "#0e1412" : "#f4efe4" }}
+              className="geo-mark"
+              style={{ gridArea: GEO_AREAS[code], background: mark.value ? `rgba(232,196,110,${0.55 + intensity * 0.4})` : "#24302b", color: mark.value ? "#0e1412" : "#f4efe4" }}
             >
               <strong>{code}</strong>
-              <br />
-              {mark.value}
+              <span>{mark.value}</span>
             </a>
           );
         })}
@@ -107,19 +118,38 @@ export function GeographicHeatmap({ marks }: { marks: Mark[] }) {
   );
 }
 
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+function mondayIndex(isoDate: string) {
+  const day = new Date(`${isoDate}T00:00:00Z`).getUTCDay();
+  return day === 0 ? 6 : day - 1;
+}
+
 export function CalendarHeatmap({ marks }: { marks: Mark[] }) {
   const max = Math.max(1, ...marks.map((mark) => mark.value));
+  const months = [...new Set(marks.map((mark) => mark.label.slice(0, 7)))];
   return (
     <figure className="border border-line bg-panel p-3 mb-4" data-chart="Calendar heatmap">
       <figcaption className="text-sm mb-2">Calendar heatmap · disclosure day</figcaption>
-      <div className="grid gap-1" style={{ gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}>
-        {marks.map((mark) => (
-          <a key={mark.id} href={mark.href} data-member-ids={mark.members.join(",")} className="border border-line p-1 text-xs text-center" style={{ background: mark.value ? `rgba(232,196,110,${0.55 + (mark.value / max) * 0.4})` : "#24302b", color: mark.value ? "#0e1412" : "#f4efe4" }}>
-            {mark.label.slice(8)}<br />{mark.value}
-          </a>
-        ))}
-      </div>
-      <ListEquivalent title="Calendar heatmap" marks={marks} />
+      {months.map((month) => {
+        const days = marks.filter((mark) => mark.label.startsWith(month));
+        const pad = days[0] ? mondayIndex(days[0].label) : 0;
+        return (
+          <div key={month} className="mb-3">
+            <p className="text-xs mb-1">{month}</p>
+            <div className="grid gap-1" style={{ gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}>
+              {WEEKDAYS.map((day) => <div key={day} className="text-xs text-center">{day}</div>)}
+              {Array.from({ length: pad }).map((_, index) => <div key={`pad-${month}-${index}`} />)}
+              {days.map((mark) => (
+                <a key={mark.id} href={mark.href} data-member-ids={mark.members.join(",")} className="border border-line p-1 text-xs text-center" style={{ background: mark.value ? `rgba(232,196,110,${0.55 + (mark.value / max) * 0.4})` : "#24302b", color: mark.value ? "#0e1412" : "#f4efe4" }}>
+                  {mark.label.slice(8)}<br />{mark.value}
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      <ListEquivalent title="Calendar heatmap" marks={marks} zeros={false} />
     </figure>
   );
 }
