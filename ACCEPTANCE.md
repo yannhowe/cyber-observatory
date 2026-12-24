@@ -23,7 +23,7 @@ First public release requires the five journeys, all 13 markets with verified so
 
 ## Local evidence • 25 December 2026
 
-`./scripts/verify.sh` passed after the coverage, calendar, geographic placement and facet-list fixes. The first run of this pass failed axe `link-in-text-block` on the homepage; links in paragraphs were underlined and the rerun passed. Compared IDs as well as counts where the scenario names records.
+`./scripts/verify.sh` passed after the official taxonomy import. Compared IDs as well as counts where the scenario names records. The dated readiness matrix is `READINESS.md`.
 
 Homepage coverage is a summary of fixture months, unavailable archives and gaps, with a link to the methodology matrix. March 2026 starts on Sunday under Monday-first weekday headers.
 
@@ -45,7 +45,9 @@ Homepage coverage is a summary of fixture months, unavailable archives and gaps,
 
 Also passed locally: pixel-diff against `tests/visual/baselines/`, axe serious/critical check on landscape, canonical link, Japanese fallback, secret scan, npm audit, pip-audit.
 
-Container scan ran again with Trivy against the current local `postgres:16-alpine` image (`sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93`). The rescan still reported HIGH findings and one CRITICAL in image layers. No newer patched image was available locally, so the findings remain unresolved.
+Container scan ran again with Trivy against the current local `postgres:16-alpine` image (`sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93`). Alpine packages reported 3 HIGH findings. `usr/local/bin/gosu` reported 1 CRITICAL finding, `CVE-2025-68121`. The findings remain unresolved.
 
-Still open: live source health and terms for 13 markets; official taxonomy file import; encrypted offsite backup; hosted CI; production rolling release; owner-approved first release.
+Official taxonomy import pinned ATT&CK 20.2, D3FEND 1.6.0, VERIS v1.4.0, NIST CSF 2.0, CWE 5.1, CISA KEV 2026.12.23, NVD yearly CVE feeds and EPSS score date 2026-12-24. Fixture taxonomy remains labelled fixture.
+
+Still open: CIS Controls official file; CVSS on public vulnerability rows; live source health and terms for 13 markets; encrypted offsite backup; hosted CI; production rolling release; owner-approved first release.
 

@@ -8,7 +8,11 @@ export async function facetOptions() {
   const actors = await publicQuery<{ value: string }>(`SELECT slug AS value FROM public_entities WHERE kind = 'actor' ORDER BY 1`);
   const products = await publicQuery<{ value: string }>(`SELECT DISTINCT product AS value FROM public_vulnerabilities WHERE product IS NOT NULL ORDER BY 1`);
   const cves = await publicQuery<{ value: string }>(`SELECT cve_id AS value FROM public_vulnerabilities ORDER BY 1`);
-  const techniques = await publicQuery<{ value: string }>(`SELECT external_id AS value FROM terms WHERE framework_id LIKE 'attack%' ORDER BY 1`);
+  const techniques = await publicQuery<{ value: string }>(
+    `SELECT DISTINCT external_id AS value FROM terms
+     WHERE framework_id LIKE 'attack-fixture%'
+     ORDER BY 1`,
+  );
   return {
     sectors: sectors.map((row) => row.value),
     organisations,

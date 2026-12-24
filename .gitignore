@@ -15,6 +15,7 @@ test-results/
 .DS_Store
 backups/
 tmp/
+.cache/
 tests/visual/current/
 apps/web/.next/
 apps/web/node_modules/

@@ -29,6 +29,14 @@ node scripts/migrate.mjs up
 node scripts/migrate.mjs down
 ```
 
+Official taxonomy import, without credentials:
+
+```bash
+worker/.venv/bin/python scripts/import-taxonomy.py
+```
+
+The pin file is `taxonomy/pins.json`. A failed download is recorded there as a gap. Fixture frameworks stay labelled fixture.
+
 Worker replay of offline fixtures:
 
 ```bash

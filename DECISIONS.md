@@ -14,5 +14,6 @@
 - Stub extractor is the default provider. Model output cannot publish or write to the database.
 - Candidate CERT and news endpoints stay `pending` until live ownership, terms and availability are verified.
 - Taxonomy uses a pinned local fixture subset. Official ATT&CK and D3FEND release import remains an open gate.
+- Official public taxonomy files are pinned in `taxonomy/pins.json`. Fixture frameworks stay labelled fixture. Cross-scheme equivalences are not invented. CIS Controls stays a gap until an official file is available without credentials.
 - Anomaly alerts stay disabled until history, sample size and multiple-comparison gates are accepted.
 - This build does not provision paid resources or publish production.

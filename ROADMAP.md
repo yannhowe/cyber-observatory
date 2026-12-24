@@ -11,22 +11,35 @@ All six phases start pending. Complete them in order. Introduce essential safety
 | 5 Analytics | Eleven chart types and exports reconciled |
 | 6 Operations | Reports, recovery and release readiness evidence |
 
-## Status • 25 December 2026 coverage and chart placement
+## Status • 25 December 2026 official taxonomy pin
 
-The project is not done. This pass summarised homepage coverage, restored a geographic placement for the 13 markets, aligned the March 2026 calendar to weekday headers, and stopped facet lists from clipping.
+The project is not done. This pass imported credential-free official taxonomy releases, kept the fixture taxonomy labelled fixture, and wrote `READINESS.md`.
 
 ### Commands actually run
 
 | Command | Result |
 |---|---|
+| `worker/.venv/bin/python scripts/import-taxonomy.py` | pass. Pins written to `taxonomy/pins.json` |
 | `npm run build --prefix apps/web` | pass |
-| `./scripts/verify.sh` | fail once on homepage `link-in-text-block`, then pass after link underlines |
-| Hosted CI, live fetch, production deploy | not run |
+| `./scripts/verify.sh` | pass. 19 node tests, 12 worker tests, journeys, quality, dependency scans |
+| Live news or CERT verification, hosted CI, production deploy | not run |
+
+### Imported releases
+
+- MITRE ATT&CK Enterprise 20.2
+- MITRE D3FEND 1.6.0
+- VERIS v1.4.0
+- NIST CSF 2.0
+- CWE 5.1
+- CISA KEV catalog 2026.12.23
+- NVD CVE yearly feeds 2002–2026
+- FIRST EPSS score date 2026-12-24
 
 ### Remaining gates
 
+- CIS Controls official file, still unavailable without a form or login
+- CVSS vectors not copied onto public vulnerability rows
 - Live source health and terms for the 13 markets
-- Official taxonomy file import
 - Encrypted offsite backup
 - Hosted CI
 - Production rolling release
@@ -35,4 +48,4 @@ The project is not done. This pass summarised homepage coverage, restored a geog
 
 ## Next task
 
-Continue local product fixes and re-run `./scripts/verify.sh`. Do not enable paid services or publish production.
+Keep the local demo on fixtures. Do not verify live news or CERT endpoints, enable paid services, or publish production until those gates are explicitly opened.

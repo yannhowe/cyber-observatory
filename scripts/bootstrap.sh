@@ -40,6 +40,7 @@ fi
 
 node scripts/migrate.mjs up
 node scripts/seed.mjs
+worker/.venv/bin/python scripts/import-taxonomy.py
 PYTHONPATH=worker SENA_WORKER_ONCE=1 worker/.venv/bin/python -m sena_worker.main
 node scripts/seed-acceptance.mjs
 node scripts/reports.mjs

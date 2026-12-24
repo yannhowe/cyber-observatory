@@ -41,5 +41,11 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Geographic heatmap places the 13 markets geographically with labels inside the marks.
 - Market and organisation facet lists are fully visible.
 
+## 25 December 2026 • Official taxonomy pin
+
+- Imported credential-free official releases for ATT&CK 20.2, D3FEND 1.6.0, VERIS v1.4.0, NIST CSF 2.0, CWE 5.1, CISA KEV 2026.12.23, NVD CVE yearly feeds and EPSS score date 2026-12-24.
+- Kept fixture ATT&CK and D3FEND subsets labelled fixture. Curated T1566 mappings stayed separate. No official equivalences were invented.
+- Recorded CIS Controls and CVSS application as gaps in `taxonomy/pins.json` and `READINESS.md`.
+
 
 

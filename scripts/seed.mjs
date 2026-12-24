@@ -73,9 +73,9 @@ for (const [market, publisher, domain, feed, method, language] of sources) {
 
 await client.query(`
   INSERT INTO frameworks (id, scheme, release, usage_terms, pinned_at) VALUES
-  ('attack-fixture-2026.1', 'MITRE ATT&CK', 'fixture-2026.1', 'Local fixture subset; official release import pending owner review', '2026-12-25'),
-  ('d3fend-fixture-2026.1', 'MITRE D3FEND', 'fixture-2026.1', 'Local fixture subset; official release import pending owner review', '2026-12-25')
-  ON CONFLICT (id) DO NOTHING
+  ('attack-fixture-2026.1', 'MITRE ATT&CK', 'fixture-2026.1', 'Local fixture subset. Official ATT&CK release is pinned separately.', '2026-12-25'),
+  ('d3fend-fixture-2026.1', 'MITRE D3FEND', 'fixture-2026.1', 'Local fixture subset. Official D3FEND release is pinned separately.', '2026-12-25')
+  ON CONFLICT (id) DO UPDATE SET usage_terms = EXCLUDED.usage_terms
 `);
 
 const terms = [
@@ -92,7 +92,9 @@ for (const term of terms) {
   );
 }
 
-const t1566 = await client.query(`SELECT id FROM terms WHERE external_id = 'T1566'`);
+const t1566 = await client.query(
+  `SELECT id FROM terms WHERE framework_id = 'attack-fixture-2026.1' AND external_id = 'T1566'`,
+);
 const categories = [
   ["email security", "Email security", "detection"],
   ["IAM", "Identity and access management", "prevention"],

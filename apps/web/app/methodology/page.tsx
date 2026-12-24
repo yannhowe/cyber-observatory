@@ -12,6 +12,13 @@ export default async function Methodology() {
   const gaps = await publicQuery<{ market: string; month: string; state: string }>(
     `SELECT market, month::text, state FROM backfill_windows ORDER BY market, month`,
   ).catch(() => []);
+  const frameworks = await publicQuery<{ scheme: string; release: string; pinned_at: string; terms: string }>(
+    `SELECT f.scheme, f.release, f.pinned_at::text, count(t.id)::text AS terms
+     FROM frameworks f
+     LEFT JOIN terms t ON t.framework_id = f.id
+     GROUP BY f.id, f.scheme, f.release, f.pinned_at
+     ORDER BY f.scheme, f.release`,
+  ).catch(() => []);
   return (
     <div>
       <h1 className="text-2xl mb-2">Methodology</h1>
@@ -30,6 +37,21 @@ export default async function Methodology() {
               <td>{row.market}</td>
               <td>{row.month.slice(0, 7)}</td>
               <td>{row.state === "reviewed" ? "fixture month, not live-verified" : row.state}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <h2 className="text-lg mt-4">Pinned taxonomy releases</h2>
+      <p className="text-sm">Official identifiers stay on their own release. Fixture subsets stay labelled fixture. Curated category mappings are separate from official schemes.</p>
+      <table>
+        <thead><tr><th>Scheme</th><th>Release</th><th>Pinned</th><th>Terms</th></tr></thead>
+        <tbody>
+          {frameworks.map((row) => (
+            <tr key={row.scheme + row.release}>
+              <td>{row.scheme}</td>
+              <td>{row.release.includes("fixture") ? `${row.release} (fixture)` : row.release}</td>
+              <td>{row.pinned_at.slice(0, 10)}</td>
+              <td>{row.terms}</td>
             </tr>
           ))}
         </tbody>

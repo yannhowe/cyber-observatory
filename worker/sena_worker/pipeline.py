@@ -10,6 +10,30 @@ from .parse import content_hash, parse_feed
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
 
 
+def lookup_term_id(cur, external_id: str):
+    """Prefer the pinned official ATT&CK term, then the labelled fixture term."""
+    cur.execute(
+        """
+        SELECT t.id
+        FROM terms t
+        JOIN frameworks f ON f.id = t.framework_id
+        WHERE t.external_id = %s
+        ORDER BY
+          CASE
+            WHEN t.framework_id LIKE 'attack-enterprise-%%' THEN 0
+            WHEN t.framework_id LIKE 'attack-fixture%%' THEN 1
+            ELSE 2
+          END,
+          f.pinned_at DESC,
+          t.framework_id DESC
+        LIMIT 1
+        """,
+        (external_id,),
+    )
+    row = cur.fetchone()
+    return row[0] if row else None
+
+
 def ingest_fixture_file(conn, source_id, method: str, path: Path) -> int:
     payload = path.read_bytes()
     items = parse_feed(method, payload)
@@ -157,15 +181,14 @@ def publish_harbourline(conn) -> str:
                     (incident_id, fact["initial_access"], fact["mode"]),
                 )
                 assertion_id = cur.fetchone()[0]
-                cur.execute("SELECT id FROM terms WHERE external_id = %s", (fact["initial_access"],))
-                term = cur.fetchone()
-                if term:
+                term_id = lookup_term_id(cur, fact["initial_access"])
+                if term_id:
                     cur.execute(
                         """
                         INSERT INTO incident_terms (incident_id, term_id, mode, assertion_id)
                         VALUES (%s,%s,%s,%s) ON CONFLICT DO NOTHING
                         """,
-                        (incident_id, term[0], fact["mode"], assertion_id),
+                        (incident_id, term_id, fact["mode"], assertion_id),
                     )
             else:
                 assertion_id = assertion[0]
@@ -238,12 +261,11 @@ def restore_harbourline_documented(conn) -> None:
             (incident_id,),
         )
         cur.execute("DELETE FROM incident_terms WHERE incident_id = %s", (incident_id,))
-        cur.execute("SELECT id FROM terms WHERE external_id = 'T1566'")
-        term = cur.fetchone()
-        if term:
+        term_id = lookup_term_id(cur, "T1566")
+        if term_id:
             cur.execute(
                 "INSERT INTO incident_terms (incident_id, term_id, mode, assertion_id) VALUES (%s,%s,'observed',%s)",
-                (incident_id, term[0], new_assertion),
+                (incident_id, term_id, new_assertion),
             )
         cur.execute("SELECT current_revision FROM incidents WHERE id = %s", (incident_id,))
         revision = cur.fetchone()[0]
@@ -276,8 +298,9 @@ def correct_harbourline_vector(conn) -> None:
         )
         assertion_id = cur.fetchone()[0]
         cur.execute("DELETE FROM incident_terms WHERE incident_id = %s", (incident_id,))
-        cur.execute("SELECT id FROM terms WHERE external_id = 'T1566'")
-        term_id = cur.fetchone()[0]
+        term_id = lookup_term_id(cur, "T1566")
+        if not term_id:
+            raise RuntimeError("T1566 term missing")
         cur.execute(
             "INSERT INTO incident_terms (incident_id, term_id, mode, assertion_id) VALUES (%s,%s,'inferred',%s)",
             (incident_id, term_id, assertion_id),
