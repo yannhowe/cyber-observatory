@@ -35,12 +35,15 @@ Worker replay of offline fixtures:
 PYTHONPATH=worker SENA_WORKER_ONCE=1 worker/.venv/bin/python -m sena_worker.main
 ```
 
-Report snapshot and isolated restore:
+Report generation and isolated restore:
 
 ```bash
-node scripts/report.mjs
+node scripts/reports.mjs
 ./scripts/restore-drill.sh
+./scripts/scan.sh
 ```
+
+`./scripts/verify.sh` runs serial acceptance tests, worker tests, Playwright journeys, pixel-diff visual regression, axe, secret scanning, dependency scanning and the local container scan.
 
 Demo: http://127.0.0.1:3000. Owner console uses `OWNER_USERNAME` and `OWNER_PASSWORD` from `.env.example`.
 

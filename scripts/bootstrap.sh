@@ -41,6 +41,8 @@ fi
 node scripts/migrate.mjs up
 node scripts/seed.mjs
 PYTHONPATH=worker SENA_WORKER_ONCE=1 worker/.venv/bin/python -m sena_worker.main
+node scripts/seed-acceptance.mjs
+node scripts/reports.mjs
 
 npm run build --prefix apps/web
 if [ -f /tmp/sena-web.pid ]; then

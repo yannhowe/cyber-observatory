@@ -3,13 +3,32 @@ import { publicQuery } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 export default async function Reports() {
-  const rows = await publicQuery<{ title: string; kind: string; status: string; period_start: string }>(
-    `SELECT title, kind, status, period_start::text FROM reports WHERE status IN ('published','corrected') ORDER BY period_start DESC`,
-  ).catch(() => []);
+  const rows = await publicQuery<{ id: string; title: string; kind: string; status: string; period_start: string; body: string }>(
+    `SELECT id, title, kind, status, period_start::text, body FROM reports WHERE status IN ('published','corrected') ORDER BY period_start DESC, title`,
+  );
+  const members = await publicQuery<{ report_id: string; slug: string; incident_id: string }>(
+    `SELECT r.id AS report_id, i.slug, i.id AS incident_id
+     FROM reports r
+     JOIN snapshots s ON s.report_id = r.id
+     JOIN snapshot_members m ON m.snapshot_id = s.id
+     JOIN public_incidents i ON i.id = m.incident_id
+     WHERE r.status IN ('published','corrected')`,
+  );
   return (
     <div>
       <h1 className="text-2xl mb-2">Reports</h1>
-      {rows.length === 0 ? <p>No published reports yet.</p> : <ul>{rows.map((row) => <li key={row.title}>{row.period_start} · {row.kind} · {row.title}</li>)}</ul>}
+      {rows.map((row) => (
+        <article key={row.id} className="border border-line p-3 mb-3">
+          <h2 className="text-lg">{row.title}</h2>
+          <p className="text-sm">{row.period_start} · {row.kind} · {row.status}</p>
+          <p>{row.body}</p>
+          <ul className="text-sm">
+            {members.filter((member) => member.report_id === row.id).map((member) => (
+              <li key={member.incident_id}><a href={`/incidents/${member.slug}`}>{member.slug}</a> · {member.incident_id}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
     </div>
   );
 }

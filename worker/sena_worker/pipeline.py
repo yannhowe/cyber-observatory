@@ -51,9 +51,16 @@ def ingest_fixture_file(conn, source_id, method: str, path: Path) -> int:
 def publish_harbourline(conn) -> str:
     """Create or refresh the canonical SG/MY fixture incident from ingested articles."""
     with conn.cursor() as cur:
-        cur.execute("SELECT id, canonical_url, title, original_language FROM articles WHERE canonical_url LIKE 'https://news.example.org/%harbourline%'")
+        cur.execute(
+            """
+            SELECT DISTINCT ON (canonical_url) id, canonical_url, title, original_language
+            FROM articles
+            WHERE canonical_url LIKE 'https://news.example.org/%harbourline%'
+            ORDER BY canonical_url, fetched_at
+            """
+        )
         articles = cur.fetchall()
-        if len({row[1] for row in articles}) < 3:
+        if len(articles) < 3:
             raise RuntimeError("harbourline fixtures incomplete")
         cur.execute("SELECT id FROM incidents WHERE slug = 'harbourline-retail-2026'")
         existing = cur.fetchone()
@@ -112,6 +119,13 @@ def publish_harbourline(conn) -> str:
         cur.execute(
             "INSERT INTO incident_organisations (incident_id, organisation_id) VALUES (%s,%s) ON CONFLICT DO NOTHING",
             (incident_id, org_id),
+        )
+        cur.execute(
+            """
+            DELETE FROM incident_articles
+            WHERE incident_id = %s AND article_id <> ALL(%s::uuid[])
+            """,
+            (incident_id, [row[0] for row in articles]),
         )
         for article_id, url, title, language in articles:
             cur.execute(
@@ -231,9 +245,16 @@ def restore_harbourline_documented(conn) -> None:
                 "INSERT INTO incident_terms (incident_id, term_id, mode, assertion_id) VALUES (%s,%s,'observed',%s)",
                 (incident_id, term[0], new_assertion),
             )
+        cur.execute("SELECT current_revision FROM incidents WHERE id = %s", (incident_id,))
+        revision = cur.fetchone()[0]
         cur.execute(
-            "UPDATE translations SET status = 'ready' WHERE incident_id = %s AND revision = 1",
-            (incident_id,),
+            """
+            INSERT INTO translations (incident_id, revision, locale, model_version, input_hash, body, status)
+            VALUES (%s, %s, 'zh-Hans', 'stub-1', 'harbourline-current', 'Harbourline Retail 区域事件（机器翻译）', 'ready')
+            ON CONFLICT (incident_id, revision, locale, model_version)
+            DO UPDATE SET status = 'ready', body = EXCLUDED.body
+            """,
+            (incident_id, revision),
         )
     conn.commit()
 

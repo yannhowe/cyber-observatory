@@ -86,6 +86,13 @@ export async function scopedIds(filters: Filters) {
     );
     ids = extra.map((r) => r.incident_id);
   }
+  if (filters.members.length && ids.length) {
+    const extra = await publicQuery<{ id: string }>(
+      `SELECT id FROM public_incidents WHERE id = ANY($1::uuid[]) AND slug = ANY($2::text[])`,
+      [ids, filters.members],
+    );
+    ids = extra.map((r) => r.id);
+  }
   return ids;
 }
 

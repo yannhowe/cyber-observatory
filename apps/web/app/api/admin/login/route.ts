@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { randomBytes } from "node:crypto";
 import { COOKIE, credentialsMatch, sessionValue } from "@/lib/auth";
 
 export async function POST(request: Request) {
@@ -10,5 +11,6 @@ export async function POST(request: Request) {
   }
   const response = NextResponse.redirect(new URL("/admin", request.url), 303);
   response.cookies.set(COOKIE, sessionValue(), { httpOnly: true, sameSite: "lax", path: "/", secure: false });
+  response.cookies.set("sena_csrf", randomBytes(16).toString("hex"), { httpOnly: false, sameSite: "lax", path: "/", secure: false });
   return response;
 }

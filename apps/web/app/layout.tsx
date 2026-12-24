@@ -3,8 +3,10 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata = {
+  metadataBase: new URL("https://example.org"),
   title: "SENA Cyber Observatory",
   description: "Public record of disclosed cyber incidents across Southeast and East Asia, Australia and New Zealand.",
+  alternates: { canonical: "/" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

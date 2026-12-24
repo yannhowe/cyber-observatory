@@ -1,4 +1,5 @@
 import { FilterBar } from "@/components/FilterBar";
+import { SortableTable } from "@/components/SortableTable";
 import { parseFilters, toQuery } from "@/lib/filters";
 import { incidentsFor, scopedIds } from "@/lib/query";
 
@@ -11,24 +12,12 @@ export default async function Incidents({ searchParams }: { searchParams: Promis
   return (
     <div>
       <h1 className="text-2xl mb-2">Incidents</h1>
-      <p className="text-sm mb-3">{rows.length} approved records. Scope preserved in the URL.</p>
+      <p className="text-sm mb-3">{rows.length} approved records. Scope preserved in the URL. Date basis: {filters.dateBasis}.</p>
       <FilterBar filters={filters} action="/incidents" />
       <p className="text-sm mb-2"><a href={`/api/export?${toQuery(filters)}`}>Export UTF-8 CSV</a></p>
-      {rows.length === 0 ? <p>No incidents in this scope.</p> : (
-        <table>
-          <thead><tr><th>Slug</th><th>Disclosed</th><th>Status</th><th>Summary</th></tr></thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.id}>
-                <td><a href={`/incidents/${row.slug}`}>{row.slug}</a></td>
-                <td>{row.disclosed_on}</td>
-                <td>{row.status}</td>
-                <td>{row.summary}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+      <div data-member-ids={rows.map((row) => row.id).join(",")} data-member-slugs={rows.map((row) => row.slug).join(",")}>
+        {rows.length === 0 ? <p>No incidents in this scope.</p> : <SortableTable rows={rows} />}
+      </div>
     </div>
   );
 }

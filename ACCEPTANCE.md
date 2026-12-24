@@ -23,7 +23,27 @@ First public release requires the five journeys, all 13 markets with verified so
 
 ## Local evidence • 25 December 2026
 
-Passed on synthetic fixtures: Harbourline SG/MY identity and three URLs; SG two / MY one with known share 50%; anonymous denial of pending records; CSV membership; migration rollback; fixture parser safety; budget block; restore row counts.
+`./scripts/verify.sh` passed twice after the acceptance closure. Compared IDs as well as counts where the scenario names records.
 
-Not passed or not run: live source health for 13 markets; official taxonomy import; pixel-diff visual regression; axe accessibility audit; hosted CI; container image scan; secret scan tooling; encrypted offsite backup; production rolling release; owner-approved first release.
+| Scenario | Local result |
+|---|---|
+| Two reports, one SG/MY incident, one syndicated copy | Pass. One Harbourline ID, markets MY and SG, three source URLs, one syndicated role |
+| Separate SG incident with unknown access | Pass. Confirmed SG+MY scope is 2 regional, SG 2, MY 1, known share 50% |
+| Correct documented vector to inferred only | Pass. Documented share 0, inferred overlay shows T1566 inferred, correction text visible, stale translation withdrawn |
+| Claim becomes confirmed | Pass. `delta-claim-2026` keeps the same ID and disclosure date |
+| Global KEV without local evidence | Pass. `CVE-2026-0001` present, zero regional incident links |
+| One technique, three defensive categories | Pass. Three T1566 mappings, distinct incident count checked, no prevention claim |
+| Archive batch repeated and worker interrupted | Pass. Window resumes to the same count and issues no live alert |
+| Malicious feed, malformed XML, unsafe redirect, fabricated citation | Pass through worker and parser tests. No private fetch or unsupported publication |
+| Anonymous pending reads | Pass across public pages, RSS, CSV and methodology |
+| Chart, CSV, drill-down and shared URL | Pass. Chart member IDs, drill-down slugs and CSV membership match the scoped query |
+| Provider outage and budget exhaustion | Pass. Pending review record stays unpublished; zero budget blocks reservation |
+| Restore | Pass. Isolated restore counts match and orphan market links are zero |
+| Rolling release failure | Not run. Production release remains owner-gated |
+
+Also passed locally: pixel-diff against `tests/visual/baselines/`, axe serious/critical check on landscape, canonical link, Japanese fallback, secret scan, npm audit, pip-audit.
+
+Container scan ran with Trivy against `postgres:16-alpine` and reported findings, including HIGH and one CRITICAL in the image layers. That scan is not a clean bill of health.
+
+Still open: live source health and terms for 13 markets; official taxonomy file import; encrypted offsite backup; hosted CI; production rolling release; owner-approved first release.
 

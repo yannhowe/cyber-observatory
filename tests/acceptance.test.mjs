@@ -36,9 +36,9 @@ test("harbourline is one regional incident across SG and MY with three source UR
 test("orchid logistics unknown access changes known-vector share", async () => {
   await withClient(migrator, async (admin) => {
     await admin.query(`
-      UPDATE assertions SET mode = 'observed', value_text = 'T1566', valid_to = NULL, status = 'active'
+      UPDATE assertions SET mode = 'observed', value_text = 'T1566'
       WHERE incident_id = (SELECT id FROM incidents WHERE slug = 'harbourline-retail-2026')
-        AND predicate = 'initial_access'
+        AND predicate = 'initial_access' AND valid_to IS NULL AND status = 'active'
     `);
   });
   await withClient(pub, async (client) => {

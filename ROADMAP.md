@@ -20,49 +20,36 @@ All six phases start pending. Complete them in order. Introduce essential safety
 5. Analytics: eleven visualisations on the shared scope, list equivalents, CSV and PNG/SVG exports.
 6. Operations: report snapshot, RSS, translation invalidation, restore drill, readiness gaps. Production stays disabled.
 
-## Status • 25 December 2026
+## Status • 25 December 2026 acceptance closure
 
-### Phase 1 — passed
-- `./scripts/bootstrap.sh` started Compose PostgreSQL, applied migrations and served `/api/health`.
-- `node scripts/migrate.mjs down` then `up` succeeded on an empty database.
-- Public role cannot read `incidents` or `reviewer_notes`. Anonymous `/admin` returns 307. Pending slug returns 404.
+Local fixture work continued after the first demo. Charts now carry member IDs and open the matching incident table. The owner console can approve sources and discoveries, review evidence, correct, merge, edit reports and write the audit log. Translation cache withdraws stale rows. Fixture reports cover daily, weekly, monthly, quarterly, country and campaign types.
 
-### Phase 2 — passed with live-source gaps
-- Offline RSS, Atom, JSON, HTML, Thai and Khmer fixtures parse. Duplicate fixture batch kept one Harbourline incident and three URLs.
-- All 13 markets have two pending candidate sources. Live endpoint verification was not performed.
-
-### Phase 3 — passed on fixtures
-- Harbourline published once for SG and MY. Syndicated copy is labelled and does not add independent evidence.
-- Correction test downgrades the vector to inferred and marks the translation stale, then restores the documented demo state.
-- Budget reservation blocks spend when the ceiling is zero. Fabricated citations are rejected.
-
-### Phase 4 — passed locally
-- Playwright opened the five journeys plus the Harbourline evidence page at 1280px and 360px. Filters survived refresh. Admin redirected when anonymous.
-- Visual screenshots were saved under `tests/visual/`. Pixel-diff regression against a previous baseline was not run.
-
-### Phase 5 — passed with presentation limits
-- Landscape, geography, calendar, country comparison, treemap, table, timeline, ATT&CK view, Sankey, scatter and graph/list views read the shared scope.
-- March 2026 SG+MY confirmed scope: 2 regional incidents, SG 2, MY 1, known-vector share 50% (1/2).
-- CSV, SVG and PNG exports returned 200. Chart marks are simplified SVG, not a full interactive charting library.
-
-### Phase 6 — local evidence only
-- `node scripts/report.mjs` wrote a March snapshot with 13 members.
-- `./scripts/restore-drill.sh` restored 14 incident rows with 0 orphan market links.
-- Anomaly alerts remain disabled. Official taxonomy import, live source health, hosted CI, encrypted offsite backup and production release remain open.
-
-## Commands actually run
+### Commands actually run
 
 | Command | Result |
 |---|---|
-| `docker compose up -d db` | pass |
-| `node scripts/migrate.mjs up` / `down` / `up` | pass |
-| `./scripts/bootstrap.sh` | pass |
-| `./scripts/verify.sh` | pass |
+| `./scripts/bootstrap.sh` | pass, earlier in the session |
+| `node scripts/migrate.mjs up` | pass, applied 005–007 |
+| `node scripts/seed-acceptance.mjs` | pass |
+| `node scripts/reports.mjs` | pass, 18 reports |
+| `./scripts/verify.sh` | pass, twice |
 | `node tests/journeys.mjs` | pass |
-| `node scripts/report.mjs` | pass |
-| `./scripts/restore-drill.sh` | pass |
-| Hosted CI, live fetch, production deploy | not run |
+| `node tests/quality.mjs` | pass, including pixel-diff and axe |
+| `./scripts/scan.sh` | pass for secrets, npm audit and pip-audit; Trivy ran and reported image findings |
+| `./scripts/restore-drill.sh` | pass, 16 incident rows, 0 orphans |
+| Owner login and discovery approval | pass, admin 200 and action 303 |
+| Hosted CI, live fetch, production deploy, rolling release | not run |
+
+### Open gates
+
+- Live source health and terms for the 13 markets
+- Official taxonomy file import
+- Encrypted offsite backup that would cost money
+- Hosted CI on a published repo
+- Production rolling release
+- Owner-approved first release
+- Container image findings on `postgres:16-alpine` remain unresolved
 
 ## Next task
 
-Owner review of live source terms, official taxonomy files, prices and the first production release. Do not enable paid services from this ledger.
+Owner review of live sources, official taxonomy files, image findings, backup cost and the first production release. Do not enable paid services from this ledger.

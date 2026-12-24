@@ -17,6 +17,7 @@ export type Filters = {
   cve: string[];
   technique: string[];
   granularity: string;
+  members: string[];
 };
 
 const KEYS = ["market","sector","organisation","eventType","vector","verification","evidenceMode","actor","cloud","product","cve","technique"] as const;
@@ -24,7 +25,7 @@ const KEYS = ["market","sector","organisation","eventType","vector","verificatio
 function list(value: string | string[] | undefined) {
   if (!value) return [];
   const raw = Array.isArray(value) ? value.join(",") : value;
-  return raw.split(",").map((part) => part.trim()).filter(Boolean).slice(0, 20);
+  return raw.split(",").map((part) => part.trim()).filter(Boolean).slice(0, 40);
 }
 
 export function parseFilters(params: Record<string, string | string[] | undefined>): Filters {
@@ -45,6 +46,7 @@ export function parseFilters(params: Record<string, string | string[] | undefine
     cve: list(params.cve),
     technique: list(params.technique),
     granularity: params.granularity === "day" ? "day" : "month",
+    members: list(params.member),
   };
 }
 
@@ -53,6 +55,7 @@ export function inactiveFilters(filters: Filters) {
   if (filters.sector.length) notes.push("Sector filters apply only where a published organisation sector is recorded.");
   if (filters.actor.length) notes.push("Actor filters include assessed links only; claims stay separate.");
   if (filters.cloud.length) notes.push("Cloud filters require an evidenced cloud assertion.");
+  if (filters.members.length) notes.push("Chart selection limits the table to the records behind that mark.");
   return notes;
 }
 
@@ -80,5 +83,14 @@ export function toQuery(filters: Filters) {
     const values = map[key === "market" ? "market" : key];
     if (values?.length) q.set(key, values.join(","));
   }
+  if (filters.members.length) q.set("member", filters.members.join(","));
   return q.toString();
+}
+
+export function drillHref(filters: Filters, members: string[], extra: Record<string, string> = {}) {
+  const next = { ...filters, members };
+  const query = toQuery(next);
+  const params = new URLSearchParams(query);
+  for (const [key, value] of Object.entries(extra)) params.set(key, value);
+  return `/incidents?${params.toString()}`;
 }

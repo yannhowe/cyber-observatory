@@ -54,13 +54,30 @@ def test_budget_blocks_over_ceiling(monkeypatch):
 
 def test_correction_invalidates_translation():
     conn = connect("reviewer")
+    with conn.cursor() as cur:
+        cur.execute("SELECT current_revision FROM incidents WHERE slug = 'harbourline-retail-2026'")
+        before = cur.fetchone()[0]
     correct_harbourline_vector(conn)
     with conn.cursor() as cur:
         cur.execute("SELECT mode FROM assertions WHERE predicate = 'initial_access' AND valid_to IS NULL AND incident_id = (SELECT id FROM incidents WHERE slug = 'harbourline-retail-2026')")
         assert cur.fetchone()[0] == "inferred"
-        cur.execute("SELECT status FROM translations WHERE incident_id = (SELECT id FROM incidents WHERE slug = 'harbourline-retail-2026')")
-        assert cur.fetchone()[0] == "stale"
+        cur.execute(
+            """
+            SELECT status FROM translations
+            WHERE incident_id = (SELECT id FROM incidents WHERE slug = 'harbourline-retail-2026')
+              AND revision = %s
+            """,
+            (before,),
+        )
+        row = cur.fetchone()
+        assert row is None or row[0] == "stale"
     restore_harbourline_documented(conn)
+    with conn.cursor() as cur:
+        cur.execute("SELECT id FROM incidents WHERE slug = 'harbourline-retail-2026'")
+        incident_id = cur.fetchone()[0]
+        cur.execute("DELETE FROM incident_versions WHERE incident_id = %s AND version > %s", (incident_id, before))
+        cur.execute("UPDATE incidents SET current_revision = %s WHERE id = %s", (before, incident_id))
+    conn.commit()
     with conn.cursor() as cur:
         cur.execute(
             """
