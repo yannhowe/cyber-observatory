@@ -52,6 +52,12 @@ export async function POST(request: Request) {
     );
     await reviewerQuery(`UPDATE translations SET status = 'stale' WHERE incident_id = $1 AND revision < $2`, [incident.id, nextRev]);
     await audit("correct", incident.id, reason, { revision: incident.current_revision }, { revision: nextRev, mode: "inferred" });
+  } else if (action === "reject-metadata") {
+    const id = String(form.get("id") || "");
+    const prior = await reviewerQuery(`SELECT id, review_state FROM metadata_queue WHERE id = $1`, [id]);
+    if (!prior[0]) return NextResponse.json({ error: "missing metadata" }, { status: 400 });
+    await reviewerQuery(`UPDATE metadata_queue SET review_state = 'rejected' WHERE id = $1`, [id]);
+    await audit("reject-metadata", id, reason, prior[0], { review_state: "rejected" });
   } else if (action === "approve-source") {
     const id = String(form.get("id") || "");
     await reviewerQuery(`UPDATE sources SET approval = 'approved' WHERE id = $1`, [id]);

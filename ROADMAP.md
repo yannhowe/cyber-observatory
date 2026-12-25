@@ -11,9 +11,9 @@ All six phases start pending. Complete them in order. Introduce essential safety
 | 5 Analytics | Eleven chart types and exports reconciled |
 | 6 Operations | Reports, recovery and release readiness evidence |
 
-## Status • 25 December 2026 metadata collection
+## Status • 25 December 2026 owner metadata review
 
-The project is not done. Metadata was collected from the ten approved healthy sources and stored in a non-public review queue. The public demo stayed fictional.
+The project is not done. Local build continues with the PostgreSQL container findings left open. The owner console now lists the private metadata queue. Collected rows stay unpublished.
 
 ### Commands actually run
 
@@ -22,7 +22,9 @@ The project is not done. Metadata was collected from the ten approved healthy so
 | `node scripts/migrate.mjs up` | pass. Applied `011_metadata_queue` |
 | `worker/.venv/bin/python scripts/collect-metadata.py` | pass. 310 metadata rows, no fetch failures |
 | Non-container verification: node tests, pytest, journeys, quality | pass. 23 node tests, 12 worker tests |
+| `npm run build --prefix apps/web` | pass. Owner console lists the private metadata queue |
 | Production deploy, paid services, public release of collected records | not run |
+| Container scan | left open. Local build is not blocked on it |
 
 ### Remaining gates
 
@@ -36,4 +38,4 @@ The project is not done. Metadata was collected from the ten approved healthy so
 
 ## Next task
 
-Keep collected metadata unpublished. Do not enable paid services or publish production until the remaining gates are explicitly opened.
+Continue local product work with the container findings recorded and unresolved. Keep collected metadata unpublished. Do not enable paid services or publish production.

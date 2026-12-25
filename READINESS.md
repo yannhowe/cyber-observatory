@@ -2,7 +2,7 @@
 
 Date: 25 December 2026 (Asia/Singapore).
 
-The project is not done. This matrix covers each `ACCEPTANCE.md` scenario and each remaining release gate. Public source health checks ran for the 13 markets. Collection stayed disabled. The repository was not published. Production was not deployed.
+The project is not done. This matrix covers each `ACCEPTANCE.md` scenario and each remaining release gate. Local build continues while the PostgreSQL container findings remain open. The repository was not published. Production was not deployed.
 
 Evidence commands below were run on the local fixture demo at `http://127.0.0.1:3000`.
 
@@ -35,7 +35,7 @@ Evidence commands below were run on the local fixture demo at `http://127.0.0.1:
 | Hosted CI | Open | `.github/workflows/ci.yml` was not executed on a hosted runner in this environment. |
 | Production rolling release | Open | Production deploy stays disabled until owner approval. |
 | Owner-approved first release | Open | Yann Howe Kwan has not approved a first public release. |
-| PostgreSQL container findings | Open | `./scripts/scan.sh` failed on the pinned image `postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93`. 33 HIGH or CRITICAL findings remain. The scan exit was not hidden. |
+| PostgreSQL container findings | Open. Local build continues. | `./scripts/scan.sh` failed on the pinned image `postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93`. 33 HIGH or CRITICAL findings remain. The scan exit was not hidden. Local product work is not blocked on a patched image. |
 | Full project completion | Open | Progressive coverage, live verification, remaining taxonomy gaps and owner release gates are unfinished. |
 
 ## Official releases pinned on 25 December 2026
@@ -157,6 +157,6 @@ Collected metadata only from the ten approved healthy sources. Stored in `metada
 
 ## Verify result
 
-Non-container verification passed after metadata collection. `./scripts/scan.sh` still exited 1 with 33 HIGH or CRITICAL findings on the pinned PostgreSQL image.
+Non-container verification passed after the owner console gained a private metadata review list. `./scripts/scan.sh` still exited 1 with 33 HIGH or CRITICAL findings on the pinned PostgreSQL image. Local build continues with those findings open.
 
 `./scripts/verify.sh` failed on 25 December 2026 because `./scripts/scan.sh` exited 1. Node tests: 21 passed. Worker tests: 12 passed. Journeys and quality checks passed. Secret scan, npm audit and pip-audit passed. The container scan reported 33 remaining HIGH or CRITICAL findings on the pinned digest. Health stayed `{"ok":true,"publicIncidents":14,"demo":true}`.

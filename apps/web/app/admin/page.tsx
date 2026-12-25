@@ -48,12 +48,20 @@ export default async function Admin() {
   const audit = await reviewerQuery<{ actor: string; action: string; subject: string; reason: string; created_at: string }>(
     `SELECT actor, action, subject, reason, created_at::text FROM audit_events ORDER BY created_at DESC LIMIT 20`,
   );
+  const queueCount = await reviewerQuery<{ n: string }>(`SELECT count(*)::text AS n FROM metadata_queue WHERE review_state = 'queued'`);
+  const queue = await reviewerQuery<{ id: string; publisher: string; title: string; canonical_url: string; language: string; published_at: string | null; source_role: string }>(
+    `SELECT q.id, s.publisher, q.title, q.canonical_url, q.language, q.published_at::text, q.source_role
+     FROM metadata_queue q JOIN sources s ON s.id = q.source_id
+     WHERE q.review_state = 'queued'
+     ORDER BY q.collected_at DESC, q.title
+     LIMIT 25`,
+  );
 
   return (
     <div>
       <h1 className="text-2xl mb-2">Owner console</h1>
       <nav className="text-sm mb-4 flex flex-wrap gap-3">
-        <a href="#review">Review</a><a href="#sources">Sources</a><a href="#costs">Costs</a>
+        <a href="#review">Review</a><a href="#metadata">Metadata</a><a href="#sources">Sources</a><a href="#costs">Costs</a>
         <a href="#health">Health</a><a href="#merges">Merges</a><a href="#taxonomy">Taxonomy</a>
         <a href="#reports">Reports</a><a href="#audit">Audit</a>
       </nav>
@@ -108,6 +116,23 @@ export default async function Admin() {
                 <p className="text-xs">Confirm claim {row.slug} without changing its ID</p>
               </AdminForm>
             )}
+          </article>
+        ))}
+      </section>
+
+      <section id="metadata">
+        <h2 className="text-lg mb-2">Collected metadata</h2>
+        <p className="text-sm mb-2">{queueCount[0]?.n || 0} queued rows. These stay off the public demo until a later publication decision.</p>
+        {queue.map((row) => (
+          <article key={row.id} className="review-card">
+            <p>{row.publisher} · {row.source_role} · {row.language}</p>
+            <p className="text-sm">{row.title}</p>
+            <p className="text-xs">{row.canonical_url}</p>
+            <p className="text-xs">{row.published_at || "published time unavailable"}</p>
+            <AdminForm action="reject-metadata">
+              <input type="hidden" name="id" value={row.id} />
+              <p className="text-xs">Reject this metadata row. It stays unpublished.</p>
+            </AdminForm>
           </article>
         ))}
       </section>
