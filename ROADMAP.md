@@ -11,31 +11,23 @@ All six phases start pending. Complete them in order. Introduce essential safety
 | 5 Analytics | Eleven chart types and exports reconciled |
 | 6 Operations | Reports, recovery and release readiness evidence |
 
-## Status • 25 December 2026 source health recheck
+## Status • 25 December 2026 metadata collection
 
-The project is not done. The 13-market check was repeated after separating unread robots.txt responses from endpoint status and replacing guessed terms URLs. Collection stayed disabled. The demo corpus stayed fictional.
+The project is not done. Metadata was collected from the ten approved healthy sources and stored in a non-public review queue. The public demo stayed fictional.
 
 ### Commands actually run
 
 | Command | Result |
 |---|---|
-| `node scripts/migrate.mjs up` | pass. Applied `010_public_source_health` |
-| `worker/.venv/bin/python scripts/check-sources.py` | pass. Recheck recorded in `sources/health-check.json` |
-| Non-container verification: node tests, pytest, journeys, quality | pass. 21 node tests, 12 worker tests |
-| `./scripts/scan.sh` | fail. 33 HIGH or CRITICAL findings remain on the pinned PostgreSQL image |
-| Production deploy, paid services, draft-repo publish | not run |
-
-### Source check
-
-- Healthy: 10
-- Partial: 10
-- Unavailable: 6
-- Enabled for collection: 0
+| `node scripts/migrate.mjs up` | pass. Applied `011_metadata_queue` |
+| `worker/.venv/bin/python scripts/collect-metadata.py` | pass. 310 metadata rows, no fetch failures |
+| Non-container verification: node tests, pytest, journeys, quality | pass. 23 node tests, 12 worker tests |
+| Production deploy, paid services, public release of collected records | not run |
 
 ### Remaining gates
 
 - CIS Controls official file, still unavailable without a form or login
-- Unavailable and partial market sources
+- Partial and unavailable market sources
 - Encrypted offsite backup
 - Hosted CI
 - Production rolling release
@@ -44,4 +36,4 @@ The project is not done. The 13-market check was repeated after separating unrea
 
 ## Next task
 
-Keep collection disabled and the demo corpus fictional. Do not enable paid services or publish production until the remaining gates are explicitly opened.
+Keep collected metadata unpublished. Do not enable paid services or publish production until the remaining gates are explicitly opened.

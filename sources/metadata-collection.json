@@ -1,0 +1,86 @@
+{
+  "collection": "metadata-only",
+  "published": false,
+  "sources": [
+    {
+      "publisher": "SingCERT",
+      "collected": 19,
+      "seen": 19,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "CNA",
+      "collected": 20,
+      "seen": 20,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "Malay Mail",
+      "collected": 40,
+      "seen": 40,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "ANTARA",
+      "collected": 20,
+      "seen": 20,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "TWCERT/CC",
+      "collected": 40,
+      "seen": 40,
+      "failure": null,
+      "http_status": 200,
+      "robots": "missing"
+    },
+    {
+      "publisher": "HKCERT",
+      "collected": 40,
+      "seen": 40,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "KrCERT/CC",
+      "collected": 25,
+      "seen": 25,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "AusCERT",
+      "collected": 26,
+      "seen": 26,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "RNZ",
+      "collected": 40,
+      "seen": 40,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "CamCERT",
+      "collected": 40,
+      "seen": 40,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    }
+  ]
+}

@@ -51,9 +51,11 @@ FIXTURE_BY_FEED = {
 
 def ingest_registry(conn) -> None:
     with conn.cursor() as cur:
-        cur.execute("SELECT id, feed_url, method FROM sources ORDER BY feed_url")
+        cur.execute("SELECT id, feed_url, method, is_demo FROM sources ORDER BY feed_url")
         rows = cur.fetchall()
-    for source_id_value, feed_url, method in rows:
+    for source_id_value, feed_url, method, is_demo in rows:
+        if not is_demo:
+            continue
         mapped = FIXTURE_BY_FEED.get(feed_url)
         if not mapped:
             with conn.cursor() as cur:

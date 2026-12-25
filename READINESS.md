@@ -138,8 +138,25 @@ Revised counts: 10 healthy, 10 partial, 6 unavailable.
 | NZ | NCSC unavailable, endpoint HTTP 403, homepage HTTP 403, robots HTTP 403 | RNZ healthy, endpoint HTTP 200, robots allowed |
 | KH | CamCERT healthy, endpoint HTTP 200, robots allowed | Khmer Times unavailable, endpoint HTTP 403, homepage HTTP 403, robots HTTP 403 |
 
+## Metadata collection • 25 December 2026
+
+Collected metadata only from the ten approved healthy sources. Stored in `metadata_queue`. Public role cannot read that table. No fetch failed.
+
+| Source | Metadata rows |
+|---|---|
+| SingCERT | 19 |
+| CNA | 20 |
+| Malay Mail | 40 |
+| ANTARA | 20 |
+| TWCERT/CC | 40 |
+| HKCERT | 40 |
+| KrCERT/CC | 25 |
+| AusCERT | 26 |
+| RNZ | 40 |
+| CamCERT | 40 |
+
 ## Verify result
 
-Non-container verification passed after this source recheck: 21 node tests, 12 worker tests, journeys and quality checks. `./scripts/scan.sh` still exited 1 with 33 HIGH or CRITICAL findings on the pinned PostgreSQL image.
+Non-container verification passed after metadata collection. `./scripts/scan.sh` still exited 1 with 33 HIGH or CRITICAL findings on the pinned PostgreSQL image.
 
 `./scripts/verify.sh` failed on 25 December 2026 because `./scripts/scan.sh` exited 1. Node tests: 21 passed. Worker tests: 12 passed. Journeys and quality checks passed. Secret scan, npm audit and pip-audit passed. The container scan reported 33 remaining HIGH or CRITICAL findings on the pinned digest. Health stayed `{"ok":true,"publicIncidents":14,"demo":true}`.

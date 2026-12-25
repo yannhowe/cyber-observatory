@@ -66,5 +66,10 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Recorded robots, HTTP status, terms notes and health in the source registry and `sources/health-check.json`.
 - Left collection disabled. Did not store article text or publish real incidents.
 
+## 25 December 2026 • Approved metadata collection
+
+- Collected metadata from the ten healthy sources Yann approved.
+- Stored the rows in non-public `metadata_queue`. The public demo stayed fictional.
+
 
 
