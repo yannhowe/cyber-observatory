@@ -60,5 +60,11 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Scanned other current official PostgreSQL images. None cleared HIGH and CRITICAL findings.
 - `./scripts/scan.sh` now exits 1 when HIGH or CRITICAL findings remain.
 
+## 25 December 2026 • Source health check
+
+- Checked one CERT or regulator candidate and one news candidate for each of the 13 markets.
+- Recorded robots, HTTP status, terms notes and health in the source registry and `sources/health-check.json`.
+- Left collection disabled. Did not store article text or publish real incidents.
+
 
 

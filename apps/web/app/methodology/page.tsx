@@ -12,6 +12,9 @@ export default async function Methodology() {
   const gaps = await publicQuery<{ market: string; month: string; state: string }>(
     `SELECT market, month::text, state FROM backfill_windows ORDER BY market, month`,
   ).catch(() => []);
+  const liveSources = await publicQuery<{ market: string; publisher: string; health: string; approval: string; language: string }>(
+    `SELECT market, publisher, health, approval, language FROM public_source_health ORDER BY market, publisher`,
+  ).catch(() => []);
   const frameworks = await publicQuery<{ scheme: string; release: string; pinned_at: string; terms: string }>(
     `SELECT f.scheme, f.release, f.pinned_at::text, count(t.id)::text AS terms
      FROM frameworks f
@@ -28,7 +31,21 @@ export default async function Methodology() {
       <p className="text-sm">Public pages cannot read the private source registry, so this table is populated only when the reporting role is used by methodology jobs. Current public gap labels follow.</p>
       <ul>{sources.map((row) => <li key={row.market}>{row.market}: {row.n}</li>)}</ul>
       <h2 className="text-lg mt-4" id="coverage">Coverage matrix</h2>
-      <p className="text-sm">Fixture months are local demo coverage, not verified live source health. Unavailable archives are gaps, not zeros.</p>
+      <p className="text-sm">Fixture months are local demo coverage. Live source checks do not turn unavailable sources into zero events. Collection from checked sources stays disabled.</p>
+      <table>
+        <thead><tr><th>Market</th><th>Publisher</th><th>Health</th><th>Approval</th><th>Language</th></tr></thead>
+        <tbody>
+          {liveSources.map((row) => (
+            <tr key={row.market + row.publisher}>
+              <td>{row.market}</td>
+              <td>{row.publisher}</td>
+              <td>{row.health}</td>
+              <td>{row.approval}</td>
+              <td>{row.language}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <table>
         <thead><tr><th>Market</th><th>Month</th><th>Label</th></tr></thead>
         <tbody>

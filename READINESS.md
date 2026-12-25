@@ -2,7 +2,7 @@
 
 Date: 25 December 2026 (Asia/Singapore).
 
-The project is not done. This matrix covers each `ACCEPTANCE.md` scenario and each remaining release gate. Live news and CERT endpoints were not verified. The repository was not published. Production was not deployed.
+The project is not done. This matrix covers each `ACCEPTANCE.md` scenario and each remaining release gate. Public source health checks ran for the 13 markets. Collection stayed disabled. The repository was not published. Production was not deployed.
 
 Evidence commands below were run on the local fixture demo at `http://127.0.0.1:3000`.
 
@@ -30,7 +30,7 @@ Evidence commands below were run on the local fixture demo at `http://127.0.0.1:
 | Official taxonomy import | Partially closed | `worker/.venv/bin/python scripts/import-taxonomy.py`. Pins are in `taxonomy/pins.json`. See the release table below. |
 | CIS Controls official file | Open | No official machine-readable CIS Controls file was available without a form, login or credentials. Fixture taxonomy was not relabelled as CIS. |
 | CVSS on public vulnerability rows | Closed locally | `worker/.venv/bin/python scripts/import-taxonomy.py` copied NVD CVSS vectors and scores onto 1867 non-demo KEV rows. The public page lists 1868 rows, including 1 demo fixture row, 25 at a time. |
-| Live source health and terms for 13 markets | Open | Not run. This pass did not verify live news or CERT endpoints. Candidate sources stay pending. |
+| Live source health and terms for 13 markets | Checked locally. Collection stays disabled. | `worker/.venv/bin/python scripts/check-sources.py`. Results are in `sources/health-check.json`. Unavailable and partial sources remain coverage gaps. |
 | Encrypted offsite backup | Open | No independent encrypted backup target is enabled. Local restore evidence does not close this gate. |
 | Hosted CI | Open | `.github/workflows/ci.yml` was not executed on a hosted runner in this environment. |
 | Production rolling release | Open | Production deploy stays disabled until owner approval. |
@@ -116,6 +116,28 @@ Remaining findings on the pinned image:
 | HIGH | CVE-2026-97049 | gosu stdlib |
 | HIGH | CVE-2026-97053 | gosu stdlib |
 
+## Source health • 25 December 2026
+
+Checked at 10:13 Asia/Singapore. No source was approved for collection. No article text was stored.
+
+| Market | CERT or regulator | News |
+|---|---|---|
+| SG | SingCERT healthy, HTTP 200, robots allowed | CNA partial, HTTP 200, robots allowed |
+| MY | MyCERT unavailable, robots HTTP 403 | Malay Mail partial, HTTP 200, robots allowed |
+| TH | ThaiCERT partial, HTTP 200, robots allowed | Bangkok Post unavailable, robots HTTP 451 |
+| ID | Id-SIRTII/CC unavailable, robots HTTP 403 | ANTARA partial, HTTP 200, robots allowed |
+| PH | CERT-PH unavailable, robots HTTP 403 | Inquirer partial, HTTP 200, robots allowed |
+| VN | VNCERT/CC partial, HTTP 200, robots allowed | VnExpress partial, HTTP 200, robots allowed |
+| TW | TWCERT/CC healthy, HTTP 200, robots missing | Focus Taiwan unavailable, HTTP 404 |
+| HK | HKCERT partial, HTTP 200, robots allowed | RTHK partial, HTTP 200, robots allowed |
+| KR | KrCERT/CC healthy, HTTP 200, robots allowed | Yonhap partial, HTTP 200, robots allowed |
+| JP | JPCERT/CC partial, HTTP 200, robots missing | NHK partial, HTTP 200, robots allowed |
+| AU | AusCERT healthy, HTTP 200, robots allowed | ABC News partial, HTTP 200, robots allowed |
+| NZ | NCSC unavailable, robots HTTP 403 | RNZ healthy, HTTP 200, robots allowed |
+| KH | CamCERT healthy, HTTP 200, robots allowed | Khmer Times unavailable, robots HTTP 403 |
+
 ## Verify result
+
+Non-container verification passed on 25 December 2026: 21 node tests, 12 worker tests, journeys and quality checks. `./scripts/scan.sh` still exited 1.
 
 `./scripts/verify.sh` failed on 25 December 2026 because `./scripts/scan.sh` exited 1. Node tests: 21 passed. Worker tests: 12 passed. Journeys and quality checks passed. Secret scan, npm audit and pip-audit passed. The container scan reported 33 remaining HIGH or CRITICAL findings on the pinned digest. Health stayed `{"ok":true,"publicIncidents":14,"demo":true}`.

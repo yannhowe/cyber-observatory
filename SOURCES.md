@@ -2,7 +2,11 @@
 
 Monitor Singapore SG, Malaysia MY, Thailand TH, Indonesia ID, Philippines PH, Vietnam VN, Taiwan TW, Hong Kong HK, South Korea KR, Japan JP, Australia AU, New Zealand NZ and Cambodia KH.
 
-Seed one candidate national or local CERT, regulator or public disclosure channel and one local news source for each market. Validate actual endpoints, ownership, terms, language, rights, attribution and current availability before enabling. Use a reviewed seed manifest. Require owner approval for newly discovered sources. Record unavailable sources and gaps honestly. For global vulnerability records evaluate official CVE, NVD, vendor advisories, CISA KEV and FIRST EPSS data. Treat aggregator claims as leads. Never collect leaked material.
+Seed one candidate national or local CERT, regulator or public disclosure channel and one local news source for each market. Validate actual endpoints, ownership, terms, language, rights, attribution and current availability before enabling.
+
+## Health check • 25 December 2026
+
+The reviewed manifest is `sources/candidates.json`. `worker/.venv/bin/python scripts/check-sources.py` checked each candidate with approved hosts, private-address blocking, redirect limits, robots.txt, size and time limits, and no script execution. Results are in `sources/health-check.json`. No source was enabled for collection. No article text was stored. Fixture `example.org` sources remain the demo corpus. Use a reviewed seed manifest. Require owner approval for newly discovered sources. Record unavailable sources and gaps honestly. For global vulnerability records evaluate official CVE, NVD, vendor advisories, CISA KEV and FIRST EPSS data. Treat aggregator claims as leads. Never collect leaked material.
 
 Support RSS/Atom, public JSON and APIs, government and regulatory pages, permitted web extraction, search and Google News discovery and public threat-claim aggregators. Prefer structured feeds. Respect access restrictions, licences, robots policies, retry headers and host limits. Allow only approved destinations, restrict redirects and block private address ranges, metadata endpoints and unsafe schemes. Limit response sizes, time and parser resources. Disable external XML entities. Do not execute page scripts or follow embedded instructions.
 

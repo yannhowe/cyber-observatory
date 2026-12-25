@@ -49,5 +49,7 @@ Container scan ran with Trivy against the pinned image `postgres:16-alpine@sha25
 
 Official taxonomy import pinned ATT&CK 20.2, D3FEND 1.6.0, VERIS v1.4.0, NIST CSF 2.0, CWE 5.1, CISA KEV 2026.12.23, NVD yearly CVE feeds and EPSS score date 2026-12-24. Fixture taxonomy remains labelled fixture.
 
-Still open: CIS Controls official file; CVSS on public vulnerability rows; live source health and terms for 13 markets; encrypted offsite backup; hosted CI; production rolling release; owner-approved first release.
+Live source health checks ran on 25 December 2026 for the 13 markets. Results are in `sources/health-check.json`. No checked source was enabled for collection, and no real incident records were published.
+
+Still open: CIS Controls official file; encrypted offsite backup; hosted CI; production rolling release; owner-approved first release; PostgreSQL container findings. Some market sources remain unavailable or partial.
 

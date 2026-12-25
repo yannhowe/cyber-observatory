@@ -11,25 +11,32 @@ All six phases start pending. Complete them in order. Introduce essential safety
 | 5 Analytics | Eleven chart types and exports reconciled |
 | 6 Operations | Reports, recovery and release readiness evidence |
 
-## Status • 25 December 2026 PostgreSQL image scan
+## Status • 25 December 2026 source health check
 
-The project is not done. Current official PostgreSQL images were scanned. None cleared HIGH and CRITICAL findings. Compose now pins the current `postgres:16-alpine` digest, and the failed scan is recorded.
+The project is not done. Public CERT and news candidates for the 13 markets were checked. Collection stayed disabled. The demo corpus stayed fictional.
 
 ### Commands actually run
 
 | Command | Result |
 |---|---|
-| `docker pull` of current official `postgres` 16, 16-alpine, 16-bookworm, 17, 17-alpine, 18 and 18-alpine | pass |
-| Trivy scan of those images | findings remain on every image |
-| `docker compose up -d --force-recreate db` | pass. Container uses the pinned digest. Incident count 16 |
-| `./scripts/scan.sh` | fail. 33 HIGH or CRITICAL findings on the pinned image |
-| `./scripts/verify.sh` | fail at the container scan. 21 node tests, 12 worker tests, journeys and quality checks passed before that |
-| Live news or CERT verification, hosted CI, production deploy | not run |
+| `node scripts/migrate.mjs up` | pass. Applied `010_public_source_health` |
+| `worker/.venv/bin/python scripts/check-sources.py` | pass. 26 candidates recorded in `sources/health-check.json` |
+| `npm run build --prefix apps/web` | pass |
+| Non-container verification: node tests, pytest, journeys, quality | pass. 21 node tests, 12 worker tests |
+| `./scripts/scan.sh` | fail. 33 HIGH or CRITICAL findings remain on the pinned PostgreSQL image |
+| Production deploy, paid services, draft-repo publish | not run |
+
+### Source check
+
+- Healthy: 6
+- Partial: 13
+- Unavailable: 7
+- Enabled for collection: 0
 
 ### Remaining gates
 
 - CIS Controls official file, still unavailable without a form or login
-- Live source health and terms for the 13 markets
+- Unavailable and partial market sources
 - Encrypted offsite backup
 - Hosted CI
 - Production rolling release
@@ -38,4 +45,4 @@ The project is not done. Current official PostgreSQL images were scanned. None c
 
 ## Next task
 
-Keep the local demo on fixtures. Do not verify live news or CERT endpoints, enable paid services, or publish production until those gates are explicitly opened.
+Keep collection disabled and the demo corpus fictional. Do not enable paid services or publish production until the remaining gates are explicitly opened.
