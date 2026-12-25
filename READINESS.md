@@ -118,26 +118,28 @@ Remaining findings on the pinned image:
 
 ## Source health • 25 December 2026
 
-Checked at 10:13 Asia/Singapore. No source was approved for collection. No article text was stored.
+Rechecked at 10:20 Asia/Singapore. No source was approved for collection. No article text was stored. A robots.txt 403 or 451 is recorded separately from the endpoint status. No robots disallow was bypassed.
+
+Revised counts: 10 healthy, 10 partial, 6 unavailable.
 
 | Market | CERT or regulator | News |
 |---|---|---|
-| SG | SingCERT healthy, HTTP 200, robots allowed | CNA partial, HTTP 200, robots allowed |
-| MY | MyCERT unavailable, robots HTTP 403 | Malay Mail partial, HTTP 200, robots allowed |
-| TH | ThaiCERT partial, HTTP 200, robots allowed | Bangkok Post unavailable, robots HTTP 451 |
-| ID | Id-SIRTII/CC unavailable, robots HTTP 403 | ANTARA partial, HTTP 200, robots allowed |
-| PH | CERT-PH unavailable, robots HTTP 403 | Inquirer partial, HTTP 200, robots allowed |
-| VN | VNCERT/CC partial, HTTP 200, robots allowed | VnExpress partial, HTTP 200, robots allowed |
-| TW | TWCERT/CC healthy, HTTP 200, robots missing | Focus Taiwan unavailable, HTTP 404 |
-| HK | HKCERT partial, HTTP 200, robots allowed | RTHK partial, HTTP 200, robots allowed |
-| KR | KrCERT/CC healthy, HTTP 200, robots allowed | Yonhap partial, HTTP 200, robots allowed |
-| JP | JPCERT/CC partial, HTTP 200, robots missing | NHK partial, HTTP 200, robots allowed |
-| AU | AusCERT healthy, HTTP 200, robots allowed | ABC News partial, HTTP 200, robots allowed |
-| NZ | NCSC unavailable, robots HTTP 403 | RNZ healthy, HTTP 200, robots allowed |
-| KH | CamCERT healthy, HTTP 200, robots allowed | Khmer Times unavailable, robots HTTP 403 |
+| SG | SingCERT healthy, endpoint HTTP 200, robots allowed | CNA healthy, endpoint HTTP 200, RSS terms readable |
+| MY | MyCERT unavailable, endpoint HTTP 403, homepage HTTP 403, robots HTTP 403 | Malay Mail healthy, endpoint HTTP 200, terms page readable |
+| TH | ThaiCERT partial, endpoint HTTP 200, terms page had no licence sentence | Bangkok Post unavailable, endpoint HTTP 451, homepage HTTP 451, robots HTTP 451 |
+| ID | Id-SIRTII/CC unavailable, endpoint HTTP 403, homepage HTTP 403, robots HTTP 403 | ANTARA healthy, endpoint HTTP 200, terms page readable |
+| PH | CERT-PH unavailable, endpoint HTTP 403, homepage HTTP 403, robots HTTP 403 | Inquirer partial, endpoint HTTP 200, terms page HTTP 403 |
+| VN | VNCERT/CC partial, endpoint HTTP 200, terms page had no licence sentence | VnExpress partial, endpoint HTTP 200, terms page had no licence sentence |
+| TW | TWCERT/CC healthy, endpoint HTTP 200, robots missing | Focus Taiwan partial, feed HTTP 200, homepage HTTP 200, no public terms page with a licence sentence |
+| HK | HKCERT healthy, endpoint HTTP 200, copyright page readable | RTHK partial, endpoint HTTP 200, terms page had no licence sentence |
+| KR | KrCERT/CC healthy, endpoint HTTP 200, robots allowed | Yonhap partial, endpoint HTTP 200, terms page had no licence sentence |
+| JP | JPCERT/CC partial, endpoint HTTP 200, terms page had no licence sentence | NHK partial, endpoint HTTP 200, terms page had no licence sentence |
+| AU | AusCERT healthy, endpoint HTTP 200, robots allowed | ABC News partial, endpoint HTTP 200, terms page HTTP 403 |
+| NZ | NCSC unavailable, endpoint HTTP 403, homepage HTTP 403, robots HTTP 403 | RNZ healthy, endpoint HTTP 200, robots allowed |
+| KH | CamCERT healthy, endpoint HTTP 200, robots allowed | Khmer Times unavailable, endpoint HTTP 403, homepage HTTP 403, robots HTTP 403 |
 
 ## Verify result
 
-Non-container verification passed on 25 December 2026: 21 node tests, 12 worker tests, journeys and quality checks. `./scripts/scan.sh` still exited 1.
+Non-container verification passed after this source recheck: 21 node tests, 12 worker tests, journeys and quality checks. `./scripts/scan.sh` still exited 1 with 33 HIGH or CRITICAL findings on the pinned PostgreSQL image.
 
 `./scripts/verify.sh` failed on 25 December 2026 because `./scripts/scan.sh` exited 1. Node tests: 21 passed. Worker tests: 12 passed. Journeys and quality checks passed. Secret scan, npm audit and pip-audit passed. The container scan reported 33 remaining HIGH or CRITICAL findings on the pinned digest. Health stayed `{"ok":true,"publicIncidents":14,"demo":true}`.

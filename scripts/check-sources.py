@@ -201,7 +201,7 @@ def terms_note(payload: bytes) -> tuple[str, bool]:
     text = re.sub(r"\s+", " ", text).strip()
     blocked = bool(DISALLOW_TERMS.search(text))
     snippet = ""
-    for marker in ("copyright", "licence", "license", "terms of use", "all rights reserved", "hak cipta"):
+    for marker in ("copyright", "licence", "license", "terms of use", "terms & conditions", "terms and conditions", "user agreement", "all rights reserved", "hak cipta", "ketentuan penggunaan"):
         index = text.lower().find(marker)
         if index >= 0:
             snippet = text[index:index + 180]
@@ -213,16 +213,24 @@ def terms_note(payload: bytes) -> tuple[str, bool]:
 
 def classify(candidate: dict, robots: dict, endpoint: dict, terms: dict, note: str, blocked: bool) -> tuple[str, str, str]:
     if robots.get("result") == "disallowed":
-        return "unavailable", "unavailable", "Robots policy disallows this path. Collection was not enabled."
-    if not robots.get("allowed"):
-        return "unavailable", "pending", "Robots policy could not be read, so the endpoint was not fetched and collection was not enabled."
+        return "unavailable", "unavailable", "Robots policy disallows this path. The endpoint was not fetched and collection was not enabled."
     if blocked:
-        return "unavailable", "unavailable", "Terms appear to disallow automated collection. Collection was not enabled."
+        return "partial", "pending", "Endpoint was checked, but terms appear to restrict collection or redistribution. Collection was not enabled."
+    if not endpoint.get("fetched"):
+        return "unavailable", "pending", "Endpoint was not fetched. Collection was not enabled."
     if not endpoint.get("ok"):
-        return "unavailable", "unavailable", endpoint.get("error") or "Endpoint unavailable."
-    licence_seen = note.lower().startswith(("copyright", "licence", "license", "terms of use", "all rights reserved", "hak cipta")) or "copyright" in note.lower()
-    if terms.get("ok") and licence_seen and robots.get("result") in {"allowed", "missing"}:
+        return "unavailable", "pending", endpoint.get("error") or "Endpoint unavailable."
+    licence_seen = terms.get("ok") and not note.startswith("Terms page fetched. No short licence") and any(
+        marker in note.lower()
+        for marker in ("copyright", "licence", "license", "terms of use", "terms & conditions", "terms and conditions", "user agreement", "all rights reserved", "hak cipta", "ketentuan penggunaan")
+    )
+    robots_clear = robots.get("result") in {"allowed", "missing"}
+    if terms.get("ok") and licence_seen and robots_clear:
         return "healthy", "pending", "Endpoint available and terms were readable. Collection stays disabled pending owner approval."
+    if not robots_clear:
+        return "partial", "pending", "Endpoint status was recorded separately. Robots.txt could not be read, so collection stays disabled."
+    if not terms.get("ok"):
+        return "partial", "pending", "Endpoint available, but no public terms page was readable. Collection stays disabled."
     return "partial", "pending", "Endpoint available, but terms or licence evidence is incomplete. Collection stays disabled."
 
 
@@ -235,17 +243,22 @@ def main() -> None:
         for candidate in manifest["candidates"]:
             hosts = set(candidate["hosts"])
             robots = robots_result(candidate["endpoint"], hosts)
-            endpoint = {"ok": False, "status": None, "error": "not fetched because robots disallowed the check", "payload": b"", "content_type": ""}
+            parsed = urlparse(candidate["endpoint"])
+            homepage_url = candidate.get("homepage_url") or f"{parsed.scheme}://{parsed.hostname}/"
+            homepage = {"ok": False, "status": None}
+            endpoint = {"ok": False, "fetched": False, "status": None, "error": "not fetched because robots disallowed the path", "payload": b"", "content_type": ""}
             terms = {"ok": False, "status": None, "payload": b""}
             note = "Terms page was not fetched."
             blocked = False
-            if robots.get("allowed"):
+            if robots.get("result") != "disallowed":
+                homepage = fetch(homepage_url, hosts)
                 endpoint = fetch(candidate["endpoint"], hosts)
+                endpoint["fetched"] = True
                 terms = fetch(candidate["terms_url"], hosts)
                 if terms.get("ok"):
                     note, blocked = terms_note(terms.get("payload", b""))
                 else:
-                    note = terms.get("error") or "Terms page unavailable."
+                    note = "No public terms page was readable. " + (terms.get("error") or "Terms page unavailable.")
             health, approval, reason = classify(candidate, robots, endpoint, terms, note, blocked)
             record = {
                 "market": candidate["market"],
@@ -260,7 +273,10 @@ def main() -> None:
                 "robots": robots.get("result"),
                 "robots_status": robots.get("status"),
                 "robots_error": robots.get("error"),
+                "homepage_url": homepage_url,
+                "homepage_status": homepage.get("status"),
                 "http_status": endpoint.get("status"),
+                "endpoint_fetched": bool(endpoint.get("fetched")),
                 "available": bool(endpoint.get("ok")),
                 "health": health,
                 "approval": approval,
