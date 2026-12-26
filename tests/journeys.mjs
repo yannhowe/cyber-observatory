@@ -27,7 +27,7 @@ for (const viewport of [
     const response = await page.goto(base + route, { waitUntil: "networkidle" });
     if (!response || response.status() >= 400) failures.push(`${viewport.name} ${route} status ${response?.status()}`);
     const banner = await page.locator(".banner").innerText();
-    if (!banner.includes("Demo corpus")) failures.push(`${viewport.name} ${route} missing demo banner`);
+    if (!banner.includes("real collected source titles")) failures.push(`${viewport.name} ${route} missing public data banner`);
     const file = path.join(out, `${viewport.name}-${name}.png`);
     await page.screenshot({ path: file, fullPage: true });
   }
@@ -42,7 +42,8 @@ for (const viewport of [
 const incident = await browser.newPage();
 await incident.goto(base + "/incidents/harbourline-retail-2026", { waitUntil: "networkidle" });
 const text = await incident.innerText("body");
-if (!text.includes("T1566") || !text.includes("example.org")) failures.push("incident evidence path missing");
+const evidenceHrefs = await incident.locator(".evidence-card a").evaluateAll((links) => links.map((link) => link.getAttribute("href") || ""));
+if (!text.includes("T1566") || !evidenceHrefs.some((href) => href.includes("example.org"))) failures.push("incident evidence path missing");
 await incident.close();
 await browser.close();
 

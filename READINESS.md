@@ -2,7 +2,7 @@
 
 Date: 25 December 2026 (Asia/Singapore).
 
-The project is not done. This matrix covers each `ACCEPTANCE.md` scenario and each remaining release gate. Local build continues while the PostgreSQL container findings remain open. The repository was not published. Production was not deployed.
+The project is not done. This matrix covers each `ACCEPTANCE.md` scenario and each remaining release gate. Local build continues while the PostgreSQL container findings remain open. The repository was not published. Production was not deployed. Public pages show the 310 collected source titles, URLs, sources, languages and published times. Full article text is not published. The hosted copy uses the one-time snapshot at `apps/web/data/observatory-snapshot.sql` and does not need a separate hosted database.
 
 Evidence commands below were run on the local fixture demo at `http://127.0.0.1:3000`.
 
@@ -30,7 +30,7 @@ Evidence commands below were run on the local fixture demo at `http://127.0.0.1:
 | Official taxonomy import | Partially closed | `worker/.venv/bin/python scripts/import-taxonomy.py`. Pins are in `taxonomy/pins.json`. See the release table below. |
 | CIS Controls official file | Open | No official machine-readable CIS Controls file was available without a form, login or credentials. Fixture taxonomy was not relabelled as CIS. |
 | CVSS on public vulnerability rows | Closed locally | `worker/.venv/bin/python scripts/import-taxonomy.py` copied NVD CVSS vectors and scores onto 1867 non-demo KEV rows. The public page lists 1868 rows, including 1 demo fixture row, 25 at a time. |
-| Live source health and terms for 13 markets | Checked locally. Collection stays disabled. | `worker/.venv/bin/python scripts/check-sources.py`. Results are in `sources/health-check.json`. Unavailable and partial sources remain coverage gaps. |
+| Live source health and terms for 13 markets | Checked locally. Metadata collected from the 10 approved healthy sources. | `worker/.venv/bin/python scripts/check-sources.py`. Results are in `sources/health-check.json`. Unavailable and partial sources remain coverage gaps. The 310 collected titles are public. |
 | Encrypted offsite backup | Open | No independent encrypted backup target is enabled. Local restore evidence does not close this gate. |
 | Hosted CI | Open | `.github/workflows/ci.yml` was not executed on a hosted runner in this environment. |
 | Production rolling release | Open | Production deploy stays disabled until owner approval. |

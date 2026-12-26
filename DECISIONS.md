@@ -18,3 +18,4 @@
 - Official public taxonomy files are pinned in `taxonomy/pins.json`. Fixture frameworks stay labelled fixture. Cross-scheme equivalences are not invented. CIS Controls stays a gap until an official file is available without credentials.
 - Anomaly alerts stay disabled until history, sample size and multiple-comparison gates are accepted.
 - This build does not provision paid resources or publish production.
+- Collected metadata may live in the repository as a one-time snapshot. The hosted copy reads `apps/web/data/observatory-snapshot.sql` and does not require a separate hosted database. The 310 collected titles stay public. Full article text is not published.

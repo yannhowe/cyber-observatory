@@ -122,7 +122,7 @@ export default async function Admin() {
 
       <section id="metadata">
         <h2 className="text-lg mb-2">Collected metadata</h2>
-        <p className="text-sm mb-2">{queueCount[0]?.n || 0} queued rows. These stay off the public demo until a later publication decision.</p>
+        <p className="text-sm mb-2">{queueCount[0]?.n || 0} queued rows. Titles, URLs, source, language and published time are public. Full article text is not stored.</p>
         {queue.map((row) => (
           <article key={row.id} className="review-card">
             <p>{row.publisher} · {row.source_role} · {row.language}</p>
@@ -131,7 +131,7 @@ export default async function Admin() {
             <p className="text-xs">{row.published_at || "published time unavailable"}</p>
             <AdminForm action="reject-metadata">
               <input type="hidden" name="id" value={row.id} />
-              <p className="text-xs">Reject this metadata row. It stays unpublished.</p>
+              <p className="text-xs">Reject this metadata row. It then leaves the public collected titles.</p>
             </AdminForm>
           </article>
         ))}

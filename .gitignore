@@ -19,3 +19,5 @@ tmp/
 tests/visual/current/
 apps/web/.next/
 apps/web/node_modules/
+apps/web/.pglite/
+.pglite/

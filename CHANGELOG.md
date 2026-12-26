@@ -69,7 +69,13 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 ## 25 December 2026 • Approved metadata collection
 
 - Collected metadata from the ten healthy sources Yann approved.
-- Stored the rows in non-public `metadata_queue`. The public demo stayed fictional.
+- Stored the rows in `metadata_queue`. Full article text was not stored.
+
+## 26 December 2026 • Public collected titles and repository snapshot
+
+- Made the 310 collected titles, URLs, sources, languages and published times public.
+- Added a one-time snapshot at `apps/web/data/observatory-snapshot.sql` for a hosted copy that does not need a separate hosted database.
+- Incident pages remain a fictional demo corpus.
 
 
 

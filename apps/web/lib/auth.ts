@@ -9,6 +9,7 @@ function sign(value: string) {
 }
 
 export function credentialsMatch(username: string, password: string) {
+  if (!config.sessionSecret || !config.ownerPassword) return false;
   const userOk = username.length === config.ownerUsername.length &&
     timingSafeEqual(Buffer.from(username), Buffer.from(config.ownerUsername));
   const passBuf = Buffer.from(password);
@@ -23,7 +24,7 @@ export function sessionValue() {
 }
 
 export function sessionValid(raw: string | undefined) {
-  if (!raw || !raw.includes(".")) return false;
+  if (!config.sessionSecret || !raw || !raw.includes(".")) return false;
   const idx = raw.lastIndexOf(".");
   const payload = raw.slice(0, idx);
   const sig = raw.slice(idx + 1);

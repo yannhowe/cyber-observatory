@@ -55,4 +55,6 @@ node scripts/reports.mjs
 
 Demo: http://127.0.0.1:3000. Owner console uses `OWNER_USERNAME` and `OWNER_PASSWORD` from `.env.example`.
 
+The hosted copy reads the one-time snapshot at `apps/web/data/observatory-snapshot.sql`. Set `SENA_USE_SNAPSHOT=1` to serve that snapshot without the local PostgreSQL database. The snapshot includes the fictional demo records and the 310 collected titles. It does not include full article text or the full taxonomy term table.
+
 Production deploy, encrypted offsite backup and live source enablement stay blocked until owner approval. CI is defined in `.github/workflows/ci.yml` and was not executed on a hosted runner in this environment.

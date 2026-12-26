@@ -1,6 +1,23 @@
 import Link from "next/link";
 import { publicQuery } from "@/lib/db";
 
+async function CollectedPreview() {
+  const rows = await publicQuery<{ title: string; canonical_url: string; publisher: string; published_at: string | null }>(
+    `SELECT title, canonical_url, publisher, published_at::text
+     FROM public_collected_metadata
+     ORDER BY published_at DESC NULLS LAST, title
+     LIMIT 8`,
+  );
+  if (rows.length === 0) return <p>No collected titles are public.</p>;
+  return (
+    <ul>
+      {rows.map((row) => (
+        <li key={row.canonical_url}><a href={row.canonical_url}>{row.title}</a> · {row.publisher} · {row.published_at ? row.published_at.slice(0, 10) : "published time unavailable"}</li>
+      ))}
+    </ul>
+  );
+}
+
 export const dynamic = "force-dynamic";
 
 export default async function Home({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -65,6 +82,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
           {hits.length === 0 ? <p>No public records match.</p> : <ul>{hits.map((hit) => <li key={hit.href + hit.label}><Link href={hit.href}>{hit.kind}: {hit.label}</Link></li>)}</ul>}
         </section>
       )}
+      <section className="mb-5">
+        <h2 className="text-lg mb-2">Collected source titles</h2>
+        <p className="text-sm mb-2">Real titles from the approved healthy sources. These are not verified incidents. <a href="/collected">See all collected titles</a>.</p>
+        <CollectedPreview />
+      </section>
       <section className="mb-5">
         <h2 className="text-lg mb-2">Latest verified developments</h2>
         {latest.length === 0 ? <p>No confirmed disclosures in the public record.</p> : (

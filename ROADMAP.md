@@ -13,7 +13,7 @@ All six phases start pending. Complete them in order. Introduce essential safety
 
 ## Status • 25 December 2026 owner metadata review
 
-The project is not done. Local build continues with the PostgreSQL container findings left open. The owner console now lists the private metadata queue. Collected rows stay unpublished.
+The project is not done. Local build continues with the PostgreSQL container findings left open. Public pages show the 310 collected titles. The hosted copy reads `apps/web/data/observatory-snapshot.sql` and does not use a separate hosted database.
 
 ### Commands actually run
 
@@ -38,4 +38,4 @@ The project is not done. Local build continues with the PostgreSQL container fin
 
 ## Next task
 
-Continue local product work with the container findings recorded and unresolved. Keep collected metadata unpublished. Do not enable paid services or publish production.
+Keep the container findings recorded and unresolved. Keep the 310 collected titles public and full article text unpublished. Do not enable paid services or publish production. Host the snapshot copy only when a repository publish can proceed without naming or publishing the draft Origin repo.

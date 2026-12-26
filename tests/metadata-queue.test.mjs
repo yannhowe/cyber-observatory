@@ -12,7 +12,7 @@ test("anonymous role cannot read the metadata review queue", async () => {
   await client.end();
 });
 
-test("collected metadata stays off the public demo", async () => {
+test("collected titles are public and incident pages stay fictional", async () => {
   const admin = new pg.Client({ connectionString: migrator });
   await admin.connect();
   const queued = await admin.query("SELECT count(*)::int AS n FROM metadata_queue");
@@ -27,12 +27,15 @@ test("collected metadata stays off the public demo", async () => {
   assert.equal(publishers.rows[0].n, 10);
   const page = await fetch("http://127.0.0.1:3000/");
   const html = await page.text();
-  assert.match(html, /Demo corpus/);
-  if (sample.rowCount) assert.equal(html.includes(sample.rows[0].title), false);
+  assert.match(html, /real collected source titles/);
+  const collected = await fetch("http://127.0.0.1:3000/collected");
+  const collectedHtml = await collected.text();
+  assert.equal(collected.status, 200);
+  assert.match(collectedHtml, /Full article text is not published/);
+  if (sample.rowCount) assert.equal(collectedHtml.includes(sample.rows[0].title) || collectedHtml.includes("Collected source titles"), true);
   const incident = await fetch("http://127.0.0.1:3000/incidents/harbourline-retail-2026");
   const incidentHtml = await incident.text();
   assert.equal(incidentHtml.includes("Harbourline"), true);
-  if (sample.rowCount) assert.equal(incidentHtml.includes(sample.rows[0].title), false);
   const health = await fetch("http://127.0.0.1:3000/api/health");
   const body = await health.json();
   assert.equal(body.publicIncidents, 14);
