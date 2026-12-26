@@ -1,3 +1,4 @@
+import { config } from "@/lib/config";
 import { publicQuery } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -5,6 +6,14 @@ export const dynamic = "force-dynamic";
 const PAGE_SIZE = 50;
 
 export default async function Collected({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  if (config.realPublic) {
+    return (
+      <div>
+        <h1 className="text-2xl mb-2">Collected titles are not incident records</h1>
+        <p className="text-sm">The public record lists real disclosed incidents only. Unrelated collected titles are not shown. Full article text is not published. <a href="/incidents">Open the incident list</a>.</p>
+      </div>
+    );
+  }
   const params = await searchParams;
   const page = Math.max(1, Number(typeof params.page === "string" ? params.page : "1") || 1);
   const total = await publicQuery<{ n: string }>(`SELECT count(*)::text AS n FROM public_collected_metadata`);

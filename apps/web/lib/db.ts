@@ -36,7 +36,13 @@ async function startSnapshot() {
     const snapshot = await readFile(path.join(process.cwd(), "data", "observatory-snapshot.sql"), "utf8");
     await db.exec(snapshot);
     await db.exec("SET search_path TO public");
-    await db.exec(config.env === "production" ? "SET sena.allow_demo = 'off'" : "SET sena.allow_demo = 'on'");
+    if (config.realPublic) {
+      const real = await readFile(path.join(process.cwd(), "data", "real-incidents.sql"), "utf8");
+      await db.exec(real);
+      await db.exec("SET sena.allow_demo = 'off'");
+    } else {
+      await db.exec(config.env === "production" ? "SET sena.allow_demo = 'off'" : "SET sena.allow_demo = 'on'");
+    }
     return db;
   } catch (error) {
     await db.close().catch(() => undefined);

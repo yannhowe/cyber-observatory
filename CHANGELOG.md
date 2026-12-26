@@ -77,5 +77,10 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Added a one-time snapshot at `apps/web/data/observatory-snapshot.sql` for a hosted copy that does not need a separate hosted database.
 - Incident pages remain a fictional demo corpus.
 
+## 27 December 2026 • Hosted real incidents
+
+- The hosted copy hides the fictional demo corpus and the unrelated collected titles.
+- It publishes 12 real incidents drawn from public RNZ, Malay Mail and TWCERT/CC reports. Summaries are short. Full article text is not stored.
+
 
 
