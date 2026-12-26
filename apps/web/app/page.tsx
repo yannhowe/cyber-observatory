@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { config } from "@/lib/config";
 import { publicQuery } from "@/lib/db";
 
 async function CollectedPreview() {
@@ -31,7 +32,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
      WHERE i.status = 'confirmed'
      ORDER BY i.disclosed_on DESC, i.slug LIMIT 8`,
   );
-  const reports = await publicQuery<{ title: string; kind: string; period_start: string }>(
+  const reports = config.realPublic ? [] : await publicQuery<{ title: string; kind: string; period_start: string }>(
     `SELECT title, kind, period_start::text FROM reports WHERE status IN ('published','corrected') ORDER BY period_start DESC LIMIT 5`,
   );
   const coverage = await publicQuery<{ fixture_months: string; unavailable: string; markets: string }>(
@@ -82,11 +83,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
           {hits.length === 0 ? <p>No public records match.</p> : <ul>{hits.map((hit) => <li key={hit.href + hit.label}><Link href={hit.href}>{hit.kind}: {hit.label}</Link></li>)}</ul>}
         </section>
       )}
+      {config.realPublic ? null : (
       <section className="mb-5">
         <h2 className="text-lg mb-2">Collected source titles</h2>
         <p className="text-sm mb-2">Real titles from the approved healthy sources. These are not verified incidents. <a href="/collected">See all collected titles</a>.</p>
         <CollectedPreview />
       </section>
+      )}
       <section className="mb-5">
         <h2 className="text-lg mb-2">Latest verified developments</h2>
         {latest.length === 0 ? <p>No confirmed disclosures in the public record.</p> : (
@@ -95,13 +98,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
       </section>
       <section className="mb-5">
         <h2 className="text-lg mb-2">Reports</h2>
-        <ul>{reports.map((row) => <li key={row.title}><Link href="/reports">{row.period_start} · {row.title}</Link></li>)}</ul>
+        {config.realPublic ? <p className="text-sm">No incident reports have been published from the real disclosures yet.</p> : <ul>{reports.map((row) => <li key={row.title}><Link href="/reports">{row.period_start} · {row.title}</Link></li>)}</ul>}
       </section>
       <section className="mb-5">
         <h2 className="text-lg mb-2">Coverage</h2>
         <p className="text-sm">
-          {coverage[0]?.markets || 0} markets. {coverage[0]?.fixture_months || 0} fixture months, not live-verified.
-          {" "}{coverage[0]?.unavailable || 0} unavailable archive months. An unavailable archive is a gap, not a zero.
+          {config.realPublic
+            ? "This hosted copy currently lists the real incidents that could be verified from public reports. Historical backfill is incomplete, and a missing market is a gap, not a zero."
+            : `${coverage[0]?.markets || 0} markets. ${coverage[0]?.fixture_months || 0} fixture months, not live-verified. ${coverage[0]?.unavailable || 0} unavailable archive months. An unavailable archive is a gap, not a zero.`}
           {" "}<Link href="/methodology#coverage">Open the methodology coverage matrix</Link>.
         </p>
       </section>

@@ -1,3 +1,4 @@
+import { config } from "@/lib/config";
 import { publicQuery } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +18,7 @@ export default async function Reports() {
   return (
     <div>
       <h1 className="text-2xl mb-2">Reports</h1>
-      {rows.map((row) => (
+      {config.realPublic ? <p>No incident reports have been published from the real disclosures yet. The earlier demo reports are not shown.</p> : rows.map((row) => (
         <article key={row.id} className="border border-line p-3 mb-3">
           <h2 className="text-lg">{row.title}</h2>
           <p className="text-sm">{row.period_start} · {row.kind} · {row.status}</p>

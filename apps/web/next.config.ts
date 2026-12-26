@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   serverExternalPackages: ["@electric-sql/pglite"],
   outputFileTracingIncludes: {
-    "/*": ["./data/observatory-snapshot.sql"],
+    "/*": ["./data/observatory-snapshot.sql", "./data/real-incidents.sql"],
   },
   async headers() {
     return [

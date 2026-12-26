@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 
 const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
 const hostedSnapshot = published || process.env.SENA_USE_SNAPSHOT === "1";
+const realPublic = published || process.env.SENA_REAL_INCIDENTS === "1";
 const secretCache = globalThis as unknown as { senaSessionSecret?: string };
 
 function sessionSecret() {
@@ -19,4 +20,5 @@ export const config = {
   sessionSecret: sessionSecret(),
   ownerUsername: process.env.OWNER_USERNAME || "owner",
   ownerPassword: process.env.OWNER_PASSWORD || (hostedSnapshot ? "" : "local-owner-fixture"),
+  realPublic,
 };
