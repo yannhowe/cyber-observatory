@@ -32,3 +32,4 @@
 
 - Coding and ingest agents may collect approved public metadata, review incidents into SQL, export static JSON, verify, and open a pull request. GitHub Actions deploys Pages after merge to `main`. GitHub Actions needs zero LLM API keys.
 - `AGENTS.md` and `NEXT.md` record the observatory stack, source-reuse holds, empty coding fields, Pages URL status, and the inherited Postgres 5432 CI clash. They do not change evidence standards, coverage, or release authority.
+- Yann switched `yannhowe/cyber-observatory` to public. Public reading stays without a login. Agents must not change repository visibility.

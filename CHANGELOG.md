@@ -108,6 +108,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 ## 27 December 2026 • Agent and next-work docs
 
 - Expanded `AGENTS.md` with ingest, schema, source-reuse, verification and static-observatory instructions for coding agents.
+- Recorded that `yannhowe/cyber-observatory` is public, public reading stays without a login, and an agent must not change repository visibility.
 - Added `NEXT.md` with the observatory merge order, source-reuse decisions, coding enrichment, validation runbook and optional polish.
 
 
