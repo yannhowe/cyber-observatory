@@ -112,6 +112,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Added `NEXT.md` with the observatory merge order, source-reuse decisions, coding enrichment, validation runbook and optional polish.
 - After the shell and globe merges, refreshed the current-state notes so they match `main` and the live Pages site.
 - Named open pull request #8 as the graph and charts step after pull request #3 closed.
+- After pull requests #8 and #5 merged, refreshed the current-state notes so they no longer treat those pull requests as waiting to merge.
 
 
 

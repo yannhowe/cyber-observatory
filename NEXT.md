@@ -2,17 +2,15 @@
 
 Prioritised remaining work for the static observatory and the reviewed regional corpus. Dates are 27 December 2026 unless noted. Agent rules are in `AGENTS.md`.
 
-`main` contains `apps/observatory`, the globe, and the map after [#2](https://github.com/yannhowe/cyber-observatory/pull/2) and [#6](https://github.com/yannhowe/cyber-observatory/pull/6) merged. GitHub Pages source is GitHub Actions. https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. Hosted `ci / verify` currently fails because the Actions Postgres service and `./scripts/bootstrap.sh` both bind port 5432.
+`main` contains `apps/observatory`, the globe, the map, the graph, and the charts after [#2](https://github.com/yannhowe/cyber-observatory/pull/2), [#6](https://github.com/yannhowe/cyber-observatory/pull/6), and [#8](https://github.com/yannhowe/cyber-observatory/pull/8) merged. [#5](https://github.com/yannhowe/cyber-observatory/pull/5) also merged: official feeds were health-checked, metadata was stored, and 44 reviewed incidents were published. GitHub Pages source is GitHub Actions. https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. Hosted `ci / verify` currently fails because the Actions Postgres service and `./scripts/bootstrap.sh` both bind port 5432.
 
-## 1. Merge the remaining graph and charts work and verify Pages
+## 1. Verify Pages after the graph, charts, and incident export
 
-[#8 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/8) is open against `main`. It replaces closed pull request #3. Do not merge from an agent session unless Yann asks.
-
-After that merge, confirm the Pages workflow deploys from `main`, then verify https://yannhowe.github.io/cyber-observatory/ at 1440, 768, and 390. The live site already serves the shell, globe, and map.
+Confirm the Pages workflow has deployed current `main`, then verify https://yannhowe.github.io/cyber-observatory/ at 1440, 768, and 390. The repository export on `main` has 44 incidents.
 
 ## 2. Resolve source reuse and expand PH, VN, and KH
 
-[#5 Add official regional feeds and reviewed public incidents](https://github.com/yannhowe/cyber-observatory/pull/5) is open against `main`. It health-checked official feeds, stored metadata only, and reviewed 44 public incidents. Markets still without a published incident on that branch: PH, VN, KH.
+Markets still without a published incident: PH, VN, KH.
 
 Yann still needs to decide reuse for:
 

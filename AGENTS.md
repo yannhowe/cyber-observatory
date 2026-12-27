@@ -10,12 +10,11 @@ Use migrations, typed contracts, deterministic tests and pinned dependencies. In
 
 These facts describe `main` and the open work as of 27 December 2026. Recheck them before acting.
 
-- `main` serves the Next.js app in `apps/web` and the static observatory in `apps/observatory`. The hosted web copy reads `apps/web/data/observatory-snapshot.sql` and `apps/web/data/real-incidents.sql`. It publishes 12 real incidents and hides the fictional demo corpus. Local fixture tests keep the demo.
-- [#2 Static Cyber Observatory shell for GitHub Pages](https://github.com/yannhowe/cyber-observatory/pull/2) and [#6 Living globe and map for the static observatory](https://github.com/yannhowe/cyber-observatory/pull/6) are merged. `main` includes the shell, globe, and map. [#8 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/8) is open against `main` and replaces closed pull request #3.
-- GitHub Pages source is GitHub Actions (`build_type: workflow`). https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200 after the shell and globe merges deployed from `main`.
+- `main` serves the Next.js app in `apps/web` and the static observatory in `apps/observatory`. The hosted web copy reads `apps/web/data/observatory-snapshot.sql` and `apps/web/data/real-incidents.sql`. It publishes 44 real incidents and hides the fictional demo corpus. Local fixture tests keep the demo.
+- [#2 Static Cyber Observatory shell for GitHub Pages](https://github.com/yannhowe/cyber-observatory/pull/2), [#6 Living globe and map for the static observatory](https://github.com/yannhowe/cyber-observatory/pull/6), [#8 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/8), and [#5 Add official regional feeds and reviewed public incidents](https://github.com/yannhowe/cyber-observatory/pull/5) are merged. `main` includes the shell, globe, map, graph, and charts, plus the 44-incident export.
+- GitHub Pages source is GitHub Actions (`build_type: workflow`). https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. The repository export on `main` has 44 incidents. Recheck the live `meta.json` after the latest `main` deploy.
 - `.github/workflows/pages.yml` is on `main`. Pull-request Pages builds compile with `GITHUB_PAGES=1`. Deploy runs only from `main`. Those builds need no LLM API keys.
-- `ci / verify` fails on `main` and on the remaining open branches. The Actions Postgres service binds host port 5432, then `./scripts/bootstrap.sh` starts Compose Postgres on the same port (`Bind for 0.0.0.0:5432 failed: port is already allocated`). Fixing that clash is listed in `NEXT.md`.
-- [#5 Add official regional feeds and reviewed public incidents](https://github.com/yannhowe/cyber-observatory/pull/5) is open against `main`. It is separate from the observatory work.
+- `ci / verify` fails on `main`. The Actions Postgres service binds host port 5432, then `./scripts/bootstrap.sh` starts Compose Postgres on the same port (`Bind for 0.0.0.0:5432 failed: port is already allocated`). Fixing that clash is listed in `NEXT.md`.
 - Prioritised remaining work is in `NEXT.md`.
 
 Do not change repository visibility. Do not republish any hosted copy unless Yann asks.
@@ -52,7 +51,7 @@ worker/.venv/bin/python scripts/check-sources.py
 worker/.venv/bin/python scripts/collect-metadata.py
 ```
 
-On current `main`, `scripts/collect-metadata.py` still limits collection to the ten sources approved on 25 December 2026. Pull request #5 expands the approved official feeds. Leave a source unavailable after 403 or 451. Leave it partial when terms are incomplete or restrict automated copying.
+On current `main`, `scripts/collect-metadata.py` uses the expanded approved official-feed list from the merged regional-feeds work. Follow `SOURCES.md` for which sources were healthy and collected. Leave a source unavailable after 403 or 451. Leave it partial when terms are incomplete or restrict automated copying.
 
 3. Normalise reviewed disclosures into the SQL schema in `DATA_MODEL.md` and `apps/web/data/real-incidents.sql`. Keep stable slugs, UTC or source-local disclosure dates, publication state, status, markets, organisations, short summaries, and cited article URLs. `apps/observatory/scripts/export-static-data.mjs` reads that SQL and writes the JSON files described in `apps/observatory/DATA_SCHEMA.md`: `incidents.json`, `markets.json`, `graph.json`, `timeline.json`, and `meta.json`.
 4. Validate. Until a dedicated `validate-data` script exists, run the checks that the current tree actually provides:
@@ -89,7 +88,7 @@ GitHub Actions for this loop needs checkout, Node, and the Pages deploy token th
 
 ### No fabricated coding
 
-- Leave `actors`, `cves`, `taxonomy`, and `severity` empty when the SQL row has no evidenced value. The current export tests assert that those fields stay empty on the 12 published incidents.
+- Leave `actors`, `cves`, `taxonomy`, and `severity` empty when the SQL row has no evidenced value. The current export tests assert that those fields stay empty on the 44 published incidents.
 - Add an actor only when a credible public source names one. Keep actor claims separate from assessed attribution.
 - Add a CVE only with regional evidence. A global KEV or NVD row is not a regional incident link.
 - Add an ATT&CK or other taxonomy term only from evidenced observation or a labelled inference. Never invent official equivalences.
@@ -130,7 +129,7 @@ Also verify the rendered UI at 1440, 768, and 390 CSS pixels. Check the default 
 
 ## Working on `apps/observatory`
 
-Start from current `main`. It contains `apps/observatory`, the Pages workflow, and the globe and map. Graph and chart work remains on open pull request #8.
+Start from current `main`. It contains `apps/observatory`, the Pages workflow, the globe, the map, the graph, and the charts.
 
 ```bash
 cd apps/observatory
