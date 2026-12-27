@@ -58,3 +58,4 @@
 - Visual regression baselines follow the Open Directory of Cyber Incidents UI from pull request #14 and use hosted `ubuntu-24.04` captures. They do not restore Cloud SE copy or fictional demo pages.
 - On 27 December 2026 Yann directed that the published Pages site is static, so PostgreSQL, Docker, Compose, and the container scan are not required for hosted `ci / verify` or the Pages build. Local `apps/web` still uses PostgreSQL for the owner console, worker collection, and the non-snapshot local server.
 - After pull request #18, hosted observatory tests include the JPAC region checks. `validate-data` does not require public incident or report codes, so the current JPAC export stays valid, and it still accepts those optional fields if pull request #16 lands.
+- The verified ticker and the event-type chip column wrap full incident and facet labels at 1440 and 390 CSS pixels. They do not clip those labels horizontally.

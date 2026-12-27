@@ -196,6 +196,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Stopped auto-writing corpus `from`/`to` bounds into the session, URL, and localStorage. Returning visitors with a stale `observatory-session` date window now load `observatory-session-v2` on the full 03 Jan 2024 – 27 Dec 2026 span.
 - Added a **Reset all filters** button on the main filter bar. It restores JPAC defaults, clears every facet, and updates localStorage and the URL.
 - Fixed the 2D map so the first load paints market fills and incident hotspots instead of waiting for a region toggle.
+- Wrapped verified-ticker names and event-type filter chips so full labels stay visible at 1440 and 390 CSS pixels, without horizontal clipping.
 
 
 

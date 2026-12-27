@@ -49,3 +49,15 @@ test("region=global is the only non-default region query value", () => {
   const fallback = new URLSearchParams("");
   assert.equal(fallback.get("region"), null);
 });
+
+test("ticker and event chips wrap labels instead of clipping them", () => {
+  const css = readFileSync(join(root, "../app/globals.css"), "utf8");
+  const ticker = readFileSync(join(root, "../components/shell/ActivityTicker.tsx"), "utf8");
+  const rail = readFileSync(join(root, "../components/shell/FilterRail.tsx"), "utf8");
+  assert.match(css, /\.ticker-item \{[\s\S]*white-space:\s*normal/);
+  assert.match(css, /\.ticker-lane \{[\s\S]*flex-wrap:\s*wrap/);
+  assert.match(css, /\.chip-row \.chip \{[\s\S]*white-space:\s*normal/);
+  assert.doesNotMatch(css, /ticker-scroll/);
+  assert.doesNotMatch(ticker, /concat\(items\)/);
+  assert.match(rail, /className="chip"/);
+});

@@ -26,4 +26,5 @@ Record notes repeat the organisation, markets, date, industry, event type, statu
 - Globe, map, overview counts, monthly stacked chart, incident list, location filter, and any Sankey that reads `scopedIncidents` follow the active region.
 - Globe, map, graph, and charts follow the same shell clock: `from`, `to`, `asOf`, and `playbackDate`. Empty `from`/`to` means the full exported date window.
 - Overview counts and charts use plain first-order counts of published incidents.
-- `prefers-reduced-motion` stops ticker travel and stage transitions. Playback remains available as a stepped control.
+- The verified ticker wraps recent incident names so the full label stays visible at desktop and mobile widths. Event-type chips in the filter column wrap the same way.
+- `prefers-reduced-motion` stops stage transitions. Playback remains available as a stepped control.
