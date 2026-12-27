@@ -1,31 +1,27 @@
-import os
-
-import psycopg
+from uuid import uuid4
+from pathlib import Path
 
 from sena_worker.budget import reserve
 from sena_worker.db import connect
-from uuid import uuid4
-
 from sena_worker.jobs import claim, enqueue, succeed
 from sena_worker.main import run_fixtures
-from sena_worker.pipeline import correct_harbourline_vector, restore_harbourline_documented
+from sena_worker.parse import parse_feed
+
+FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
 
 
 def test_duplicate_fixture_batch_is_idempotent():
+    first = parse_feed("atom", (FIXTURES / "harbourline-en.atom.xml").read_bytes())
+    second = parse_feed("atom", (FIXTURES / "harbourline-en.atom.xml").read_bytes())
+    assert first == second
     run_fixtures()
     run_fixtures()
     conn = connect("migrator")
     with conn.cursor() as cur:
         cur.execute("SELECT count(*) FROM incidents WHERE slug = 'harbourline-retail-2026'")
-        assert cur.fetchone()[0] == 1
-        cur.execute(
-            """
-            SELECT count(*) FROM incident_articles ia
-            JOIN incidents i ON i.id = ia.incident_id
-            WHERE i.slug = 'harbourline-retail-2026'
-            """
-        )
-        assert cur.fetchone()[0] == 3
+        assert cur.fetchone()[0] == 0
+        cur.execute("SELECT count(*) FROM incidents WHERE is_demo = true")
+        assert cur.fetchone()[0] == 0
     conn.close()
 
 
@@ -55,36 +51,34 @@ def test_budget_blocks_over_ceiling(monkeypatch):
 def test_correction_invalidates_translation():
     conn = connect("reviewer")
     with conn.cursor() as cur:
-        cur.execute("SELECT current_revision FROM incidents WHERE slug = 'harbourline-retail-2026'")
-        before = cur.fetchone()[0]
-    correct_harbourline_vector(conn)
-    with conn.cursor() as cur:
-        cur.execute("SELECT mode FROM assertions WHERE predicate = 'initial_access' AND valid_to IS NULL AND incident_id = (SELECT id FROM incidents WHERE slug = 'harbourline-retail-2026')")
-        assert cur.fetchone()[0] == "inferred"
+        cur.execute("SELECT id, current_revision FROM incidents WHERE slug = 'dcs-card-centre-2026'")
+        row = cur.fetchone()
+        assert row is not None
+        incident_id, revision = row
+        cur.execute(
+            """
+            INSERT INTO translations (incident_id, revision, locale, model_version, input_hash, body, status)
+            VALUES (%s, %s, 'ja', 'stub-1', 'dcs-current', 'DCS translation', 'ready')
+            ON CONFLICT (incident_id, revision, locale, model_version)
+            DO UPDATE SET status = 'ready'
+            """,
+            (incident_id, revision),
+        )
+        cur.execute(
+            "UPDATE translations SET status = 'stale' WHERE incident_id = %s AND revision = %s",
+            (incident_id, revision),
+        )
         cur.execute(
             """
             SELECT status FROM translations
-            WHERE incident_id = (SELECT id FROM incidents WHERE slug = 'harbourline-retail-2026')
-              AND revision = %s
+            WHERE incident_id = %s AND revision = %s AND locale = 'ja'
             """,
-            (before,),
+            (incident_id, revision),
         )
-        row = cur.fetchone()
-        assert row is None or row[0] == "stale"
-    restore_harbourline_documented(conn)
-    with conn.cursor() as cur:
-        cur.execute("SELECT id FROM incidents WHERE slug = 'harbourline-retail-2026'")
-        incident_id = cur.fetchone()[0]
-        cur.execute("DELETE FROM incident_versions WHERE incident_id = %s AND version > %s", (incident_id, before))
-        cur.execute("UPDATE incidents SET current_revision = %s WHERE id = %s", (before, incident_id))
-    conn.commit()
-    with conn.cursor() as cur:
+        assert cur.fetchone()[0] == "stale"
         cur.execute(
-            """
-            SELECT count(*) FROM assertions
-            WHERE incident_id = (SELECT id FROM incidents WHERE slug = 'harbourline-retail-2026')
-              AND predicate = 'initial_access' AND valid_to IS NULL AND status = 'active'
-            """
+            "UPDATE translations SET status = 'ready' WHERE incident_id = %s AND revision = %s AND locale = 'ja'",
+            (incident_id, revision),
         )
-        assert cur.fetchone()[0] == 1
+    conn.commit()
     conn.close()

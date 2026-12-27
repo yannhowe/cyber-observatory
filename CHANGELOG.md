@@ -135,6 +135,12 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Re-exported `apps/observatory/public/data` from the expanded SQL while keeping the `technicalDetails` export: 47 incidents on current `main`, 870 after the UMD slice. Cambodia remains at zero exported incidents for this window.
 - The published corpus stays real incidents only. When the hosted copy loads real incidents it deletes leftover demo snapshot rows. The Pages export rejects demo or fictional rows. A duplicate UMD workbook row for KT Skylife was kept once. One UMD row that the workbook itself marked as not a discrete event was left out.
 
+## 27 December 2026 • Demo corpus removed
+
+- Removed remaining fictional demo incidents, organisations, articles, fixture sources and `CVE-2026-0001` from the snapshot, local seed and bootstrap publication path.
+- Local bootstrap now loads the 870-incident `real-incidents.sql` corpus only. Worker replay no longer publishes Harbourline or other market fixture incidents.
+- CISA KEV, NVD and EPSS rows remain lookup metadata for CVEs linked to real incidents.
+
 ## 27 December 2026 • Observatory shadcn upgrade
 
 - Rebased onto `main` at `907fb31`, which already contains the globe, map, Sigma graph, ECharts analytics, the 44-incident export, and the agent docs.

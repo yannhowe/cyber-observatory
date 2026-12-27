@@ -1,6 +1,6 @@
 # SENA Cyber Observatory
 
-Personal independent portfolio observatory maintained by Yann Howe Kwan. Local demo uses fictional organisations, `example.org` links and a persistent demo banner.
+Personal independent portfolio observatory maintained by Yann Howe Kwan. Local and hosted copies list the 870 real disclosed incidents. Parser fixtures stay in worker tests and are not published.
 
 ## One bootstrap command
 

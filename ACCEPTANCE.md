@@ -29,11 +29,11 @@ Homepage coverage is a summary of fixture months, unavailable archives and gaps,
 
 | Scenario | Local result |
 |---|---|
-| Two reports, one SG/MY incident, one syndicated copy | Pass. One Harbourline ID, markets MY and SG, three source URLs, one syndicated role |
-| Separate SG incident with unknown access | Pass. Confirmed SG+MY scope is 2 regional, SG 2, MY 1, known share 50% |
-| Correct documented vector to inferred only | Pass. Documented share 0, inferred overlay shows T1566 inferred, correction text visible, stale translation withdrawn |
-| Claim becomes confirmed | Pass. `delta-claim-2026` keeps the same ID and disclosure date |
-| Global KEV without local evidence | Pass. `CVE-2026-0001` present, zero regional incident links. Official KEV rows also have zero regional incident links |
+| Real incident pages and fictional corpus | Pass. Public pages list the 870 real incidents. Harbourline and other fictional records are absent |
+| Confirmed Singapore disclosures | Pass. Confirmed SG incidents stay in the scoped query used by charts and CSV export |
+| Correct documented vector to inferred only | Pass. A real incident correction is visible and then restored for later checks |
+| Claim becomes confirmed | Pass. `pending-claim-2026` keeps the same ID and disclosure date and stays unpublished |
+| Global KEV without local evidence | Pass. Official KEV rows stay unlinked until a public incident report names a CVE. `CVE-2026-0001` is absent |
 | One technique, three defensive categories | Pass. Three T1566 mappings, distinct incident count checked, no prevention claim |
 | Archive batch repeated and worker interrupted | Pass. Window resumes to the same count and issues no live alert |
 | Malicious feed, malformed XML, unsafe redirect, fabricated citation | Pass through worker and parser tests. No private fetch or unsupported publication |

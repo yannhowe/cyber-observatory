@@ -6,13 +6,6 @@ export DATABASE_URL="${DATABASE_URL:-postgresql://sena_migrator:local-migrator@1
 node scripts/seed-acceptance.mjs
 node --test --test-concurrency=1 --test-timeout=30000 tests/*.test.mjs
 PYTHONPATH=worker worker/.venv/bin/python -m pytest worker/tests -q
-PYTHONPATH=worker worker/.venv/bin/python - <<'PY'
-from sena_worker.db import connect
-from sena_worker.pipeline import restore_harbourline_documented
-conn = connect("reviewer")
-restore_harbourline_documented(conn)
-conn.close()
-PY
 node scripts/seed-acceptance.mjs
 node tests/journeys.mjs
 node tests/quality.mjs

@@ -15,32 +15,26 @@ async function withClient(url, fn) {
   }
 }
 
-test("harbourline stays a fixture record and is hidden from the public incident view", async () => {
+test("fictional harbourline records are absent from the incident corpus", async () => {
   await withClient(migrator, async (admin) => {
-    const incidents = await admin.query("SELECT id FROM incidents WHERE slug = 'harbourline-retail-2026' AND is_demo = true");
-    assert.equal(incidents.rowCount, 1);
-    const id = incidents.rows[0].id;
-    const markets = await admin.query("SELECT market FROM incident_markets WHERE incident_id = $1 ORDER BY market", [id]);
-    assert.deepEqual(markets.rows.map((r) => r.market), ["MY", "SG"]);
+    const incidents = await admin.query("SELECT id FROM incidents WHERE slug = 'harbourline-retail-2026'");
+    assert.equal(incidents.rowCount, 0);
+    const demo = await admin.query("SELECT count(*)::int AS n FROM incidents WHERE is_demo = true");
+    assert.equal(demo.rows[0].n, 0);
   });
   await withClient(pub, async (client) => {
     await client.query("SET sena.allow_demo = 'off'");
     const incidents = await client.query("SELECT id FROM public_incidents WHERE slug = 'harbourline-retail-2026'");
     assert.equal(incidents.rowCount, 0);
+    const published = await client.query("SELECT count(*)::int AS n FROM public_incidents");
+    assert.equal(published.rows[0].n, 870);
   });
 });
 
-test("orchid logistics unknown access changes known-vector share", async () => {
-  await withClient(migrator, async (admin) => {
-    await admin.query(`
-      UPDATE assertions SET mode = 'observed', value_text = 'T1566'
-      WHERE incident_id = (SELECT id FROM incidents WHERE slug = 'harbourline-retail-2026')
-        AND predicate = 'initial_access' AND valid_to IS NULL AND status = 'active'
-    `);
-  });
+test("confirmed Singapore incidents keep a documented-vector share from real disclosures", async () => {
   await withClient(pub, async (client) => {
     const scoped = await client.query(
-      `SELECT id FROM scoped_incident_ids('2026-03-01','2026-04-01', ARRAY['SG','MY'], ARRAY['confirmed'], NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'disclosure')`,
+      `SELECT id FROM scoped_incident_ids('2024-01-01','2027-01-01', ARRAY['SG'], ARRAY['confirmed'], NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'disclosure')`,
     );
     const ids = scoped.rows.map((r) => r.id);
     const share = await client.query(
@@ -53,17 +47,18 @@ test("orchid logistics unknown access changes known-vector share", async () => {
        FROM public_incidents i WHERE i.id = ANY($1::uuid[])`,
       [ids],
     );
-    assert.equal(Number(share.rows[0].confirmed), 0);
+    assert.equal(Number(share.rows[0].confirmed) >= 1, true);
   });
 });
 
 test("csv export membership matches scoped query", async () => {
-  const response = await fetch("http://127.0.0.1:3000/api/export?from=2026-03-01&to=2026-04-01&market=SG,MY&verification=confirmed");
+  const response = await fetch("http://127.0.0.1:3000/api/export?from=2024-01-01&to=2027-01-01&market=SG&verification=confirmed");
   assert.equal(response.status, 200);
   const csv = await response.text();
   assert.equal(csv.includes("harbourline-retail-2026"), false);
   assert.equal(csv.includes("pending-hidden-2026"), false);
   assert.equal(csv.includes("private reviewer note"), false);
+  assert.equal(csv.includes("dcs-card-centre-2026") || csv.includes("changi-airport-2026"), true);
 });
 
 test("anonymous admin and pending paths deny private data", async () => {

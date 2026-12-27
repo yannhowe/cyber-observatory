@@ -24,7 +24,7 @@ test("pending incidents stay out of public projection", async () => {
   await admin.connect();
   await admin.query(`
     INSERT INTO incidents (slug, publication_state, status, disclosed_on, summary, is_demo)
-    VALUES ('pending-hidden-2026', 'pending', 'reported', '2026-03-01', 'Hidden pending record', true)
+    VALUES ('pending-hidden-2026', 'pending', 'reported', '2026-12-01', 'Hidden pending record', false)
     ON CONFLICT (slug) DO NOTHING
   `);
   await admin.query(`
