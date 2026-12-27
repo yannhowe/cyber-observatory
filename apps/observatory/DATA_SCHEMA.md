@@ -21,9 +21,9 @@ Array of incident records.
 | `summary` | string | Short public summary |
 | `sources` | `{title,url,publisher}[]` | Cited public reports |
 | `taxonomy` | `{type,id,label,mode}[]` | MITRE ATT&CK terms when evidenced. `mode` is `observed` or `inferred`. Empty until coded |
-| `actors` | string[] | Empty until a public source names an actor |
+| `actors` | string[] | Named actors from SQL assertions when a public source or the UMD workbook records them; otherwise empty |
 | `cves` | string[] | Empty until a public report names a CVE with regional evidence |
-| `geo` | `{market,lat,lon}[]` | Market centroids, not incident locations |
+| `geo` | `{market,lat,lon}[]` | Country or observatory-market centroids, not incident locations |
 | `status` | string | `confirmed` or `reported` |
 | `severityRationale` | string | Source rationale text |
 | `organisations` | `{id,name,sector}[]` | Linked organisations |
@@ -47,7 +47,7 @@ Array of incident records.
 
 ## `markets.json`
 
-Array covering the 13 observatory markets.
+Array covering the 13 observatory markets, followed by any additional country codes present on exported incidents.
 
 | Field | Type |
 |---|---|

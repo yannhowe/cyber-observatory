@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Export static observatory JSON from existing repo SQL.
- * Prefers real published incidents in apps/web/data/real-incidents.sql.
- * Does not invent actors, CVEs, taxonomy terms, or severity when those fields are empty.
+ * Reads only real published incidents in apps/web/data/real-incidents.sql.
+ * Rejects demo or fictional rows. Does not invent actors, CVEs, taxonomy terms, or severity.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -13,6 +13,8 @@ const repoRoot = join(scriptDir, "../../..");
 const outDir = join(scriptDir, "../public/data");
 const realIncidentsPath = join(repoRoot, "apps/web/data/real-incidents.sql");
 const snapshotPath = join(repoRoot, "apps/web/data/observatory-snapshot.sql");
+
+const OBSERVATORY_MARKETS = ["SG", "MY", "TH", "ID", "PH", "VN", "TW", "HK", "KR", "JP", "AU", "NZ", "KH"];
 
 const MARKET_GEO = {
   SG: { name: "Singapore", lat: 1.3521, lon: 103.8198 },
@@ -28,6 +30,22 @@ const MARKET_GEO = {
   AU: { name: "Australia", lat: -25.2744, lon: 133.7751 },
   NZ: { name: "New Zealand", lat: -40.9006, lon: 174.886 },
   KH: { name: "Cambodia", lat: 12.5657, lon: 104.991 },
+};
+
+const SMALL_TERRITORY_GEO = {
+  AD: { name: "Andorra", lat: 42.5462, lon: 1.6016 },
+  BB: { name: "Barbados", lat: 13.1939, lon: -59.5432 },
+  BH: { name: "Bahrain", lat: 26.0667, lon: 50.5577 },
+  CW: { name: "Curaçao", lat: 12.1696, lon: -68.99 },
+  GG: { name: "Guernsey", lat: 49.4657, lon: -2.5853 },
+  KY: { name: "Cayman Islands", lat: 19.3133, lon: -81.2546 },
+  LI: { name: "Liechtenstein", lat: 47.166, lon: 9.5554 },
+  MO: { name: "Macau", lat: 22.1987, lon: 113.5439 },
+  MT: { name: "Malta", lat: 35.9375, lon: 14.3754 },
+  MV: { name: "Maldives", lat: 3.2028, lon: 73.2207 },
+  PW: { name: "Palau", lat: 7.515, lon: 134.5825 },
+  SC: { name: "Seychelles", lat: -4.6796, lon: 55.492 },
+  TO: { name: "Tonga", lat: -21.1789, lon: -175.1982 },
 };
 
 const SOURCE_PUBLISHERS = {
@@ -123,6 +141,59 @@ function parseInsertRows(sql, table) {
     from = i;
   }
   return rows;
+}
+
+function ringCentroid(ring) {
+  let area = 0;
+  let x = 0;
+  let y = 0;
+  for (let i = 0; i < ring.length - 1; i += 1) {
+    const [x0, y0] = ring[i];
+    const [x1, y1] = ring[i + 1];
+    const cross = x0 * y1 - x1 * y0;
+    area += cross;
+    x += (x0 + x1) * cross;
+    y += (y0 + y1) * cross;
+  }
+  if (!area) return null;
+  area *= 0.5;
+  return { lon: x / (6 * area), lat: y / (6 * area), area };
+}
+
+function geometryCentroid(geometry) {
+  const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+  let lon = 0;
+  let lat = 0;
+  let area = 0;
+  for (const polygon of polygons) {
+    const outer = polygon[0];
+    if (!outer) continue;
+    const piece = ringCentroid(outer);
+    if (!piece) continue;
+    lon += piece.lon * piece.area;
+    lat += piece.lat * piece.area;
+    area += piece.area;
+  }
+  if (!area) return null;
+  return { lon: lon / area, lat: lat / area };
+}
+
+function loadCountryGeo() {
+  const geo = { ...SMALL_TERRITORY_GEO, ...MARKET_GEO };
+  const worldPath = join(scriptDir, "../components/spatial/geo/world-110m.json");
+  const world = JSON.parse(readFileSync(worldPath, "utf8"));
+  for (const feature of world.features ?? []) {
+    const code = String(feature.properties?.iso_a2 ?? "");
+    if (code.length !== 2 || geo[code]) continue;
+    const centroid = geometryCentroid(feature.geometry);
+    if (!centroid) continue;
+    geo[code] = {
+      name: String(feature.properties?.name ?? code),
+      lat: centroid.lat,
+      lon: centroid.lon,
+    };
+  }
+  return geo;
 }
 
 function publisherFromUrl(url) {
@@ -267,12 +338,20 @@ function loadRealCorpus() {
     sector: row[4],
     isDemo: row[5],
   }));
+  const sources = parseInsertRows(sql, "sources").map((row) => ({
+    id: row[0],
+    publisher: row[1],
+    domain: row[2],
+    feedUrl: row[3],
+    isDemo: row[10],
+  }));
   const articles = parseInsertRows(sql, "articles").map((row) => ({
     id: row[0],
     sourceId: row[1],
     canonicalUrl: row[2],
     title: row[4],
     publishedAt: row[6],
+    isDemo: row[13],
   }));
   const incidents = parseInsertRows(sql, "incidents").map((row) => ({
     id: row[0],
@@ -310,17 +389,38 @@ function loadRealCorpus() {
     locator: row[3],
     stance: row[4],
   }));
+  assertRealCorpus({ sources, organisations, articles, incidents });
   return {
     source: "apps/web/data/real-incidents.sql",
     organisations,
     articles,
-    incidents: incidents.filter((row) => row.isDemo === false),
+    incidents,
     markets,
     incidentOrgs,
     incidentArticles,
     assertions,
     evidence,
   };
+}
+
+function assertRealCorpus({ sources, organisations, articles, incidents }) {
+  const demoRows = [
+    ...sources.filter((row) => row.isDemo !== false).map((row) => `source:${row.id}`),
+    ...organisations.filter((row) => row.isDemo !== false).map((row) => `organisation:${row.slug}`),
+    ...articles.filter((row) => row.isDemo !== false).map((row) => `article:${row.id}`),
+    ...incidents.filter((row) => row.isDemo !== false).map((row) => `incident:${row.slug}`),
+  ];
+  if (demoRows.length) {
+    throw new Error(`real-incidents.sql contains demo rows: ${demoRows.slice(0, 8).join(", ")}`);
+  }
+  const fictional = [
+    ...articles.filter((row) => /example\.org/i.test(row.canonicalUrl)).map((row) => row.canonicalUrl),
+    ...incidents.filter((row) => /harbourline|fixture|example\.org/i.test(`${row.slug} ${row.summary}`)).map((row) => row.slug),
+    ...organisations.filter((row) => /harbourline|example\.org/i.test(`${row.slug} ${row.name}`)).map((row) => row.slug),
+  ];
+  if (fictional.length) {
+    throw new Error(`real-incidents.sql contains fictional demo identifiers: ${fictional.slice(0, 8).join(", ")}`);
+  }
 }
 
 function citationFor(row, assertion, article) {
@@ -375,6 +475,7 @@ function technicalDetailsFor(incidentAssertions, evidenceByAssertion, articleByI
 }
 
 function buildExport(corpus, catalog) {
+  const countryGeo = loadCountryGeo();
   const orgById = new Map(corpus.organisations.map((org) => [org.id, org]));
   const articleById = new Map(corpus.articles.map((article) => [article.id, article]));
   const assertionById = new Map(corpus.assertions.map((row) => [row.id, row]));
@@ -454,8 +555,8 @@ function buildExport(corpus, catalog) {
       cves,
       geo: marketCodes.map((market) => ({
         market,
-        lat: MARKET_GEO[market]?.lat ?? null,
-        lon: MARKET_GEO[market]?.lon ?? null,
+        lat: countryGeo[market]?.lat ?? null,
+        lon: countryGeo[market]?.lon ?? null,
       })),
       status: incident.status,
       severityRationale: incident.severityRationale,
@@ -465,7 +566,12 @@ function buildExport(corpus, catalog) {
     };
   });
 
-  const markets = Object.entries(MARKET_GEO).map(([code, meta]) => {
+  const extraMarketCodes = [
+    ...new Set(incidents.flatMap((incident) => incident.markets).filter((code) => !OBSERVATORY_MARKETS.includes(code))),
+  ].sort();
+  const marketCodes = [...OBSERVATORY_MARKETS, ...extraMarketCodes];
+  const markets = marketCodes.map((code) => {
+    const meta = countryGeo[code] ?? { name: code, lat: null, lon: null };
     const related = incidents.filter((incident) => incident.markets.includes(code));
     const severityBreakdown = emptySeverityBreakdown();
     for (const incident of related) {
@@ -669,8 +775,10 @@ function buildExport(corpus, catalog) {
       "technicalDetails is assembled only from evidenced assertions. Empty fields stay empty.",
       "MITRE ATT&CK terms are labelled observed or inferred and are never invented as official equivalences.",
       "Actor nodes appear in graph.json only when actor fields are populated.",
-      "geo coordinates are market centroids, not incident locations.",
+      "geo coordinates are country or observatory-market centroids, not incident locations.",
       "confidence is derived from the published status field: confirmed=high, reported=medium.",
+      "UMD Cyber Events Database rows keep cited source URLs and named actors when the workbook provides them.",
+      "The exported corpus contains only real published incidents. Demo rows are rejected rather than hidden by a toggle.",
     ],
   };
 

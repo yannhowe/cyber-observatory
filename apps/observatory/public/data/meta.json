@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-27T07:20:30.814Z",
+  "generatedAt": "2026-12-27T07:26:51.401Z",
   "basePath": "/cyber-observatory",
-  "marketCount": 13,
-  "incidentCount": 47,
+  "marketCount": 137,
+  "incidentCount": 870,
   "schemaVersion": "1.1.0",
   "source": "apps/web/data/real-incidents.sql",
   "notes": [
@@ -13,7 +13,9 @@
     "technicalDetails is assembled only from evidenced assertions. Empty fields stay empty.",
     "MITRE ATT&CK terms are labelled observed or inferred and are never invented as official equivalences.",
     "Actor nodes appear in graph.json only when actor fields are populated.",
-    "geo coordinates are market centroids, not incident locations.",
-    "confidence is derived from the published status field: confirmed=high, reported=medium."
+    "geo coordinates are country or observatory-market centroids, not incident locations.",
+    "confidence is derived from the published status field: confirmed=high, reported=medium.",
+    "UMD Cyber Events Database rows keep cited source URLs and named actors when the workbook provides them.",
+    "The exported corpus contains only real published incidents. Demo rows are rejected rather than hidden by a toggle."
   ]
 }

@@ -2,17 +2,2858 @@
   "granularity": "day",
   "buckets": [
     {
-      "date": "2025-07-18",
+      "date": "2024-01-03",
       "count": 1,
       "incidentIds": [
-        "unc3886-singapore-telcos-2025"
+        "umd-cross-switch-2024-01-03-cd7c90b4"
+      ]
+    },
+    {
+      "date": "2024-01-04",
+      "count": 1,
+      "incidentIds": [
+        "umd-tigo-business-2024-01-04-8dbdac9c"
+      ]
+    },
+    {
+      "date": "2024-01-05",
+      "count": 1,
+      "incidentIds": [
+        "umd-south-korean-construction-trade-organization-2024-01-05-eca507c1"
+      ]
+    },
+    {
+      "date": "2024-01-07",
+      "count": 1,
+      "incidentIds": [
+        "umd-foreign-ministry-2024-01-07-e0291d70"
+      ]
+    },
+    {
+      "date": "2024-01-08",
+      "count": 1,
+      "incidentIds": [
+        "umd-official-x-account-of-hyundai-mea-2024-01-08-5f02eead"
+      ]
+    },
+    {
+      "date": "2024-01-09",
+      "count": 1,
+      "incidentIds": [
+        "umd-saudi-ministry-of-foreign-affairs-mofa-gov-sa-2024-01-09-11420605"
+      ]
+    },
+    {
+      "date": "2024-01-10",
+      "count": 1,
+      "incidentIds": [
+        "umd-coingecko-s-x-formerly-twitter-account-2024-01-10-88f1b9a3"
+      ]
+    },
+    {
+      "date": "2024-01-12",
+      "count": 1,
+      "incidentIds": [
+        "umd-dki-jakarta-provincial-government-2024-01-12-2edeeace"
+      ]
+    },
+    {
+      "date": "2024-01-15",
+      "count": 7,
+      "incidentIds": [
+        "umd-multiple-organizations-in-bahrain-2024-01-15-c8739374",
+        "umd-shinwa-co-2024-01-15-eba12a46",
+        "umd-construction-and-machinery-companies-in-south-ko-2024-01-15-70qpyt7m",
+        "umd-south-korean-construction-trade-organization-2024-01-15-j0pyfuok",
+        "umd-ad-rem-2024-01-15-ce687629",
+        "umd-lithuanian-roads-association-2024-01-15-e64fed32",
+        "umd-compensa-vienna-insurance-group-2024-01-15-ff39adef"
+      ]
+    },
+    {
+      "date": "2024-01-17",
+      "count": 1,
+      "incidentIds": [
+        "umd-foxsemicon-integrated-technology-2024-01-17-d5a75f00"
+      ]
+    },
+    {
+      "date": "2024-01-19",
+      "count": 1,
+      "incidentIds": [
+        "umd-unknown-organizations-in-lebanon-2024-01-19-5d499fb7"
+      ]
+    },
+    {
+      "date": "2024-01-22",
+      "count": 13,
+      "incidentIds": [
+        "umd-trello-2024-01-22-b9a7924f",
+        "umd-stock-trading-platform-in-thailand-2024-01-22-02cf1b97",
+        "umd-unknown-organization-in-thailand-2024-01-22-3167a739",
+        "umd-unknown-healthcare-organization-in-thailand-2024-01-22-5bd6fce5",
+        "umd-department-of-older-persons-in-thailand-dop-go-t-2024-01-22-69fc98dd",
+        "umd-unknown-job-seeking-platform-in-thailand-2024-01-22-76315979",
+        "umd-officials-and-law-enforcement-personnel-in-thail-2024-01-22-795f514e",
+        "umd-chula-book-2024-01-22-7d3acd67",
+        "umd-thai-public-health-ministry-s-immunization-centr-2024-01-22-a7a8b318",
+        "umd-royal-thai-volunteers-2024-01-22-a9289b9c",
+        "umd-bangkok-industrial-gas-company-limited-2024-01-22-c2a14fd4",
+        "umd-basic-education-commission-obec-in-thailand-2024-01-22-c8d53d5a",
+        "umd-thailand-navy-officers-2024-01-22-de85c4d6"
+      ]
+    },
+    {
+      "date": "2024-01-27",
+      "count": 1,
+      "incidentIds": [
+        "umd-somesing-2024-01-27-ea157aa6"
+      ]
+    },
+    {
+      "date": "2024-01-31",
+      "count": 2,
+      "incidentIds": [
+        "umd-albania-s-institute-of-statistics-instat-2024-01-31-571780ff",
+        "umd-multiple-organizations-in-japan-2024-01-31-282c372d"
+      ]
+    },
+    {
+      "date": "2024-02-02",
+      "count": 2,
+      "incidentIds": [
+        "umd-municipality-of-korneuburg-2024-02-02-4cf923b2",
+        "umd-multiple-government-agencies-in-the-philippines-2024-02-02-22f03ba9"
+      ]
+    },
+    {
+      "date": "2024-02-05",
+      "count": 1,
+      "incidentIds": [
+        "umd-japanese-ministry-of-foreign-affairs-2024-02-05-fbea1c09"
+      ]
+    },
+    {
+      "date": "2024-02-07",
+      "count": 1,
+      "incidentIds": [
+        "umd-multiple-organizations-in-south-korea-2024-02-07-45111b16"
+      ]
+    },
+    {
+      "date": "2024-02-08",
+      "count": 1,
+      "incidentIds": [
+        "umd-playdapp-2024-02-08-16ec7e58"
+      ]
+    },
+    {
+      "date": "2024-02-14",
+      "count": 1,
+      "incidentIds": [
+        "umd-staff-member-of-the-south-korean-president-yoon--2024-02-14-769a426e"
+      ]
+    },
+    {
+      "date": "2024-02-23",
+      "count": 1,
+      "incidentIds": [
+        "umd-malawi-immigration-department-2024-02-23-72715634"
+      ]
+    },
+    {
+      "date": "2024-02-28",
+      "count": 1,
+      "incidentIds": [
+        "umd-organizations-in-japan-2024-02-28-40151c9c"
+      ]
+    },
+    {
+      "date": "2024-02-29",
+      "count": 1,
+      "incidentIds": [
+        "umd-chunghwa-telecom-2024-02-29-37950aa5"
+      ]
+    },
+    {
+      "date": "2024-03-01",
+      "count": 2,
+      "incidentIds": [
+        "umd-mr-green-gaming-2024-03-01-1ab65bae",
+        "umd-undisclosed-singapore-based-firm-2024-03-01-b9e6e416"
+      ]
+    },
+    {
+      "date": "2024-03-04",
+      "count": 1,
+      "incidentIds": [
+        "umd-two-south-korean-microchip-equipment-companies-2024-03-04-3c9bcb89"
+      ]
+    },
+    {
+      "date": "2024-03-07",
+      "count": 1,
+      "incidentIds": [
+        "umd-crypto-users-in-hong-kong-2024-03-07-2bc91ee8"
+      ]
+    },
+    {
+      "date": "2024-03-08",
+      "count": 1,
+      "incidentIds": [
+        "umd-lithuanian-government-institutions-2024-03-08-b3777649"
+      ]
+    },
+    {
+      "date": "2024-03-12",
+      "count": 1,
+      "incidentIds": [
+        "umd-acer-philippines-2024-03-12-f7be7ea7"
+      ]
+    },
+    {
+      "date": "2024-03-15",
+      "count": 2,
+      "incidentIds": [
+        "umd-fujitsu-2024-03-15-69c231ce",
+        "umd-government-of-palau-2024-03-15-7755a84c"
+      ]
+    },
+    {
+      "date": "2024-03-17",
+      "count": 1,
+      "incidentIds": [
+        "umd-mediaworks-2024-03-17-ab53aed9"
+      ]
+    },
+    {
+      "date": "2024-03-18",
+      "count": 1,
+      "incidentIds": [
+        "umd-south-china-athletic-association-2024-03-18-d3600535"
+      ]
+    },
+    {
+      "date": "2024-03-19",
+      "count": 1,
+      "incidentIds": [
+        "umd-the-pok-mon-company-2024-03-19-90092454"
+      ]
+    },
+    {
+      "date": "2024-03-25",
+      "count": 1,
+      "incidentIds": [
+        "umd-crypt-investors-in-hong-kong-2024-03-25-95146198"
+      ]
+    },
+    {
+      "date": "2024-03-26",
+      "count": 1,
+      "incidentIds": [
+        "umd-vndirect-securities-company-vndirect-2024-03-26-f47f4481"
+      ]
+    },
+    {
+      "date": "2024-03-30",
+      "count": 1,
+      "incidentIds": [
+        "umd-ixmetro-2024-03-30-45fa99a1"
+      ]
+    },
+    {
+      "date": "2024-03-31",
+      "count": 1,
+      "incidentIds": [
+        "umd-hoya-corporation-2024-03-31-42ec839d"
+      ]
+    },
+    {
+      "date": "2024-04-01",
+      "count": 1,
+      "incidentIds": [
+        "umd-medisecure-2024-04-01-ba035085"
+      ]
+    },
+    {
+      "date": "2024-04-02",
+      "count": 1,
+      "incidentIds": [
+        "umd-diabetes-wa-2024-04-02-ec5973b0"
+      ]
+    },
+    {
+      "date": "2024-04-04",
+      "count": 1,
+      "incidentIds": [
+        "umd-filipino-department-of-science-and-technology-2024-04-04-9c624335"
+      ]
+    },
+    {
+      "date": "2024-04-09",
+      "count": 1,
+      "incidentIds": [
+        "umd-shook-lin-bok-2024-04-09-30cc1fb2"
+      ]
+    },
+    {
+      "date": "2024-04-17",
+      "count": 2,
+      "incidentIds": [
+        "umd-grodno-azot-2024-04-17-3dc44a30",
+        "umd-mobile-guardian-2024-04-17-eae85447"
+      ]
+    },
+    {
+      "date": "2024-04-18",
+      "count": 1,
+      "incidentIds": [
+        "umd-union-hospital-2024-04-18-dc6d946b"
+      ]
+    },
+    {
+      "date": "2024-04-20",
+      "count": 1,
+      "incidentIds": [
+        "umd-chivo-2024-04-20-2b538339"
+      ]
+    },
+    {
+      "date": "2024-05-01",
+      "count": 1,
+      "incidentIds": [
+        "umd-firstmac-limited-2024-05-01-b3c4fec8"
+      ]
+    },
+    {
+      "date": "2024-05-11",
+      "count": 1,
+      "incidentIds": [
+        "umd-sumo-2024-05-11-c9a2190f"
+      ]
+    },
+    {
+      "date": "2024-05-18",
+      "count": 1,
+      "incidentIds": [
+        "umd-cooler-master-2024-05-18-43a9ff02"
+      ]
+    },
+    {
+      "date": "2024-05-31",
+      "count": 1,
+      "incidentIds": [
+        "umd-dmm-bitcoin-2024-05-31-23a8c0e9"
+      ]
+    },
+    {
+      "date": "2024-06-03",
+      "count": 1,
+      "incidentIds": [
+        "umd-nidec-corporation-2024-06-03-936bd7e6"
+      ]
+    },
+    {
+      "date": "2024-06-04",
+      "count": 2,
+      "incidentIds": [
+        "umd-northern-minerals-2024-06-04-0658f00e",
+        "umd-victorian-freight-specialists-2024-06-04-bad05ac7"
+      ]
+    },
+    {
+      "date": "2024-06-05",
+      "count": 2,
+      "incidentIds": [
+        "umd-tech-in-asia-2024-06-05-c7166f94",
+        "umd-vietnam-post-2024-06-05-8f23c11e"
+      ]
+    },
+    {
+      "date": "2024-06-09",
+      "count": 1,
+      "incidentIds": [
+        "umd-absolute-telecom-2024-06-09-874c1d87"
+      ]
+    },
+    {
+      "date": "2024-06-10",
+      "count": 1,
+      "incidentIds": [
+        "umd-niconico-2024-06-10-ff276e52"
+      ]
+    },
+    {
+      "date": "2024-06-14",
+      "count": 2,
+      "incidentIds": [
+        "umd-ezynetic-pte-ltd-2024-06-14-2xazl64t",
+        "umd-1-899-victims-in-singapore-2024-06-14-ae2ce8d7"
+      ]
+    },
+    {
+      "date": "2024-06-15",
+      "count": 1,
+      "incidentIds": [
+        "umd-singapore-telecommunications-2024-06-15-db18b824"
+      ]
+    },
+    {
+      "date": "2024-06-16",
+      "count": 1,
+      "incidentIds": [
+        "umd-maxicare-2024-06-16-266f6eb5"
+      ]
+    },
+    {
+      "date": "2024-06-21",
+      "count": 1,
+      "incidentIds": [
+        "umd-japan-aerospace-exploration-agency-jaxa-2024-06-21-b9a9ab1e"
+      ]
+    },
+    {
+      "date": "2024-06-23",
+      "count": 1,
+      "incidentIds": [
+        "umd-jollibee-group-2024-06-23-a14accc5"
+      ]
+    },
+    {
+      "date": "2024-06-24",
+      "count": 1,
+      "incidentIds": [
+        "umd-indonesia-s-temporary-national-data-center-2024-06-24-0b9d1d34"
+      ]
+    },
+    {
+      "date": "2024-06-26",
+      "count": 1,
+      "incidentIds": [
+        "umd-ticketek-entertainment-group-2024-06-26-f1604c3d"
+      ]
+    },
+    {
+      "date": "2024-06-27",
+      "count": 1,
+      "incidentIds": [
+        "umd-university-hospital-centre-in-zagreb-a-k-a-kbc-z-2024-06-27-84282e0d"
+      ]
+    },
+    {
+      "date": "2024-06-28",
+      "count": 1,
+      "incidentIds": [
+        "umd-kadokawa-2024-06-28-f1a9f25d"
+      ]
+    },
+    {
+      "date": "2024-07-05",
+      "count": 1,
+      "incidentIds": [
+        "umd-elite-fitness-2024-07-05-7e3392b3"
+      ]
+    },
+    {
+      "date": "2024-07-11",
+      "count": 1,
+      "incidentIds": [
+        "umd-at-least-five-macau-government-websites-2024-07-11-92eaaa23"
+      ]
+    },
+    {
+      "date": "2024-07-15",
+      "count": 2,
+      "incidentIds": [
+        "umd-undisclosed-commodity-firm-in-singapore-2024-07-15-dgmrt2ke",
+        "umd-taiwanese-government-affiliated-research-institu-2024-07-15-72j8kgls"
+      ]
+    },
+    {
+      "date": "2024-07-22",
+      "count": 1,
+      "incidentIds": [
+        "umd-split-st-jerome-airport-2024-07-22-ia8nrq76"
+      ]
+    },
+    {
+      "date": "2024-08-04",
+      "count": 1,
+      "incidentIds": [
+        "umd-mobile-guardian-2024-08-04-a001tbax"
+      ]
+    },
+    {
+      "date": "2024-08-08",
+      "count": 1,
+      "incidentIds": [
+        "umd-evolution-mining-2024-08-08-31gcm925"
+      ]
+    },
+    {
+      "date": "2024-08-12",
+      "count": 1,
+      "incidentIds": [
+        "umd-undisclosed-south-korean-defense-contractor-2024-08-12-dmfklhxt"
+      ]
+    },
+    {
+      "date": "2024-08-27",
+      "count": 1,
+      "incidentIds": [
+        "umd-western-sydney-university-2024-08-27-97ad9da6"
+      ]
+    },
+    {
+      "date": "2024-08-30",
+      "count": 1,
+      "incidentIds": [
+        "umd-australian-cancer-research-foundation-2024-08-30-f2c42e91"
+      ]
+    },
+    {
+      "date": "2024-09-02",
+      "count": 1,
+      "incidentIds": [
+        "umd-individuals-in-south-korea-2024-09-02-177afd9e"
+      ]
+    },
+    {
+      "date": "2024-09-11",
+      "count": 1,
+      "incidentIds": [
+        "umd-indodax-2024-09-11-ef933626"
+      ]
+    },
+    {
+      "date": "2024-09-20",
+      "count": 2,
+      "incidentIds": [
+        "umd-dozens-of-austrian-websites-2024-09-20-0259f722",
+        "umd-bingx-2024-09-20-f689d3b6"
+      ]
+    },
+    {
+      "date": "2024-09-24",
+      "count": 2,
+      "incidentIds": [
+        "umd-globe-pharmaceuticals-2024-09-24-bdec4b9c",
+        "umd-duopharma-biotech-2024-09-24-2b6106d4"
+      ]
+    },
+    {
+      "date": "2024-09-25",
+      "count": 1,
+      "incidentIds": [
+        "umd-kuwait-s-health-ministry-2024-09-25-2e1eed76"
+      ]
+    },
+    {
+      "date": "2024-09-26",
+      "count": 1,
+      "incidentIds": [
+        "umd-14-water-facilities-in-southern-lebanon-and-beir-2024-09-26-a05b194a"
+      ]
+    },
+    {
+      "date": "2024-09-28",
+      "count": 1,
+      "incidentIds": [
+        "umd-rafic-hariri-international-airport-2024-09-28-c3f92570"
+      ]
+    },
+    {
+      "date": "2024-09-30",
+      "count": 1,
+      "incidentIds": [
+        "umd-barbados-revenue-authority-2024-09-30-e4a88020"
+      ]
+    },
+    {
+      "date": "2024-10-03",
+      "count": 1,
+      "incidentIds": [
+        "umd-bloom-hearing-specialists-2024-10-03-2d4528e7"
+      ]
+    },
+    {
+      "date": "2024-10-07",
+      "count": 1,
+      "incidentIds": [
+        "umd-casio-2024-10-07-1b84bb24"
+      ]
+    },
+    {
+      "date": "2024-10-12",
+      "count": 1,
+      "incidentIds": [
+        "umd-game-freak-2024-10-12-0590066f"
+      ]
+    },
+    {
+      "date": "2024-10-14",
+      "count": 1,
+      "incidentIds": [
+        "umd-japanese-logistics-and-shipbuilding-firms-and-ot-2024-10-14-6472c91a"
+      ]
+    },
+    {
+      "date": "2024-10-15",
+      "count": 1,
+      "incidentIds": [
+        "umd-japan-s-ruling-liberal-democratic-party-ldp-2024-10-15-e259aaf4"
+      ]
+    },
+    {
+      "date": "2024-10-16",
+      "count": 1,
+      "incidentIds": [
+        "umd-radiant-capital-2024-10-16-de1ad5de"
+      ]
+    },
+    {
+      "date": "2024-10-18",
+      "count": 1,
+      "incidentIds": [
+        "umd-cyprus-critical-infrastructure-and-government-we-2024-10-18-16ceedc1"
+      ]
+    },
+    {
+      "date": "2024-10-30",
+      "count": 1,
+      "incidentIds": [
+        "umd-interbank-2024-10-30-a9d4cb96"
+      ]
+    },
+    {
+      "date": "2024-11-08",
+      "count": 1,
+      "incidentIds": [
+        "umd-government-websites-and-private-companies-in-sou-2024-11-08-62bdd09c"
+      ]
+    },
+    {
+      "date": "2024-11-15",
+      "count": 1,
+      "incidentIds": [
+        "umd-kumamoto-prefecture-violence-prevention-movement-2024-11-15-5wkotwa3"
+      ]
+    },
+    {
+      "date": "2024-11-18",
+      "count": 1,
+      "incidentIds": [
+        "umd-defense-sector-organization-in-turkey-2024-11-18-y17vvq3h"
+      ]
+    },
+    {
+      "date": "2024-11-20",
+      "count": 1,
+      "incidentIds": [
+        "umd-central-group-2024-11-20-w5litt72"
+      ]
+    },
+    {
+      "date": "2024-11-28",
+      "count": 1,
+      "incidentIds": [
+        "umd-bank-of-uganda-2024-11-28-dvb0h3z7"
+      ]
+    },
+    {
+      "date": "2024-11-30",
+      "count": 1,
+      "incidentIds": [
+        "umd-port-of-rijeka-2024-11-30-ee6itduk"
+      ]
+    },
+    {
+      "date": "2024-12-02",
+      "count": 1,
+      "incidentIds": [
+        "umd-multiple-e-commerce-platforms-2024-12-02-otptbacq"
+      ]
+    },
+    {
+      "date": "2024-12-09",
+      "count": 1,
+      "incidentIds": [
+        "umd-peruvian-university-of-applied-sciences-2024-12-09-qxgul27t"
+      ]
+    },
+    {
+      "date": "2024-12-11",
+      "count": 2,
+      "incidentIds": [
+        "umd-individuals-in-south-korea-2024-12-11-ugrc8nwb",
+        "umd-telecom-namibia-2024-12-11-sbfr0lek"
+      ]
+    },
+    {
+      "date": "2024-12-13",
+      "count": 1,
+      "incidentIds": [
+        "umd-thai-government-officials-2024-12-13-vlpu4irc"
+      ]
+    },
+    {
+      "date": "2024-12-19",
+      "count": 1,
+      "incidentIds": [
+        "umd-undisclosed-malaysian-educational-institution-2024-12-19-1wkbvp8b"
+      ]
+    },
+    {
+      "date": "2024-12-26",
+      "count": 1,
+      "incidentIds": [
+        "umd-japan-airlines-2024-12-26-jj9saus5"
+      ]
+    },
+    {
+      "date": "2024-12-31",
+      "count": 1,
+      "incidentIds": [
+        "umd-fondo-genesis-metlife-2024-12-31-w4y6g21d"
+      ]
+    },
+    {
+      "date": "2025-01-02",
+      "count": 6,
+      "incidentIds": [
+        "umd-vallianz-holdings-2025-01-02-r8gz6ti0",
+        "umd-industrial-technology-basic-research-and-knowled-2025-01-02-9yd2ujdm",
+        "umd-albatron-technology-co-ltd-2025-01-02-gr0wx8b6",
+        "umd-taiwan-international-shipbuilding-corporation-2025-01-02-nedqm6a8",
+        "umd-taiwan-s-ministry-of-justice-2025-01-02-q8nwslkq",
+        "umd-first-international-computer-inc-2025-01-02-vuwai45x"
+      ]
+    },
+    {
+      "date": "2025-01-03",
+      "count": 1,
+      "incidentIds": [
+        "umd-formosa-plastics-2025-01-03-ngo7on8d"
+      ]
+    },
+    {
+      "date": "2025-01-06",
+      "count": 4,
+      "incidentIds": [
+        "umd-t1-esports-2025-01-06-tdl1uin9",
+        "umd-chipson-electronics-2025-01-06-d2f4p5l0",
+        "umd-alchip-2025-01-06-jlvewvdc",
+        "umd-qingyun-technology-2025-01-06-x57zlof2"
+      ]
+    },
+    {
+      "date": "2025-01-09",
+      "count": 2,
+      "incidentIds": [
+        "umd-organizations-businesses-and-individuals-in-japa-2025-01-09-ca9c4a86",
+        "umd-nikki-universal-co-ltd-2025-01-09-kjyc9wwf"
+      ]
+    },
+    {
+      "date": "2025-01-10",
+      "count": 1,
+      "incidentIds": [
+        "umd-slovakian-geodesy-cartography-and-cadastre-offic-2025-01-10-a0b1f9c1"
+      ]
+    },
+    {
+      "date": "2025-01-12",
+      "count": 5,
+      "incidentIds": [
+        "umd-ntt-docomo-2025-01-12-4a095e44",
+        "umd-mizuho-bank-2025-01-12-69ad71bc",
+        "umd-resona-bank-2025-01-12-7dec98c4",
+        "umd-mitsubishi-ufj-financial-group-mufg-bank-2025-01-12-a2isa1k0",
+        "umd-japan-weather-association-2025-01-12-c66r18hz"
+      ]
+    },
+    {
+      "date": "2025-01-14",
+      "count": 1,
+      "incidentIds": [
+        "umd-government-bodies-in-kazakhstan-2025-01-14-ca34b26f"
+      ]
+    },
+    {
+      "date": "2025-01-16",
+      "count": 1,
+      "incidentIds": [
+        "umd-bell-graham-2025-01-16-z9y4x1q7"
+      ]
+    },
+    {
+      "date": "2025-01-22",
+      "count": 1,
+      "incidentIds": [
+        "umd-ipany-vpn-software-developed-by-a-south-korean-c-2025-01-22-ab649d32"
+      ]
+    },
+    {
+      "date": "2025-01-24",
+      "count": 1,
+      "incidentIds": [
+        "umd-hospital-el-cruce-2025-01-24-5b570ec6"
+      ]
+    },
+    {
+      "date": "2025-01-27",
+      "count": 1,
+      "incidentIds": [
+        "umd-phemex-2025-01-27-c5b86467"
+      ]
+    },
+    {
+      "date": "2025-02-05",
+      "count": 3,
+      "incidentIds": [
+        "umd-muswellbrook-shire-council-2025-02-05-c2f7a9d4",
+        "umd-embassies-lawyers-government-backed-banks-and-th-2025-02-05-3b69698d",
+        "umd-embassies-lawyers-government-backed-banks-and-th-2025-02-05-3b69698d-2"
+      ]
+    },
+    {
+      "date": "2025-02-06",
+      "count": 1,
+      "incidentIds": [
+        "umd-ya-moon-2025-02-06-a14b7c8d"
+      ]
+    },
+    {
+      "date": "2025-02-12",
+      "count": 3,
+      "incidentIds": [
+        "umd-multiple-organizations-in-south-korea-2025-02-12-f7a9c3d2",
+        "umd-asus-2025-02-12-2d9414a9",
+        "umd-unimicron-technology-corporation-2025-02-12-b2f7e4c1"
+      ]
+    },
+    {
+      "date": "2025-02-13",
+      "count": 2,
+      "incidentIds": [
+        "umd-undisclosed-online-casino-operator-2025-02-13-a3d7b1e4",
+        "umd-multiple-south-korean-government-and-business-en-2025-02-13-d4b9c2f1"
+      ]
+    },
+    {
+      "date": "2025-02-14",
+      "count": 1,
+      "incidentIds": [
+        "umd-philippine-charity-sweepstakes-office-pcso-2025-02-14-d6a2b9e4"
+      ]
+    },
+    {
+      "date": "2025-02-18",
+      "count": 1,
+      "incidentIds": [
+        "umd-organizations-in-myanmar-2025-02-18-b3f7a1d9"
+      ]
+    },
+    {
+      "date": "2025-02-19",
+      "count": 1,
+      "incidentIds": [
+        "umd-genea-2025-02-19-05b6cf00"
+      ]
+    },
+    {
+      "date": "2025-02-21",
+      "count": 1,
+      "incidentIds": [
+        "umd-supreme-administrative-court-of-bulgaria-2025-02-21-9477e194"
+      ]
+    },
+    {
+      "date": "2025-02-23",
+      "count": 1,
+      "incidentIds": [
+        "umd-philippine-army-navy-2025-02-23-3bd19b7a"
+      ]
+    },
+    {
+      "date": "2025-02-24",
+      "count": 1,
+      "incidentIds": [
+        "umd-infini-infini-earn-2025-02-24-a9b4c3d2"
+      ]
+    },
+    {
+      "date": "2025-02-26",
+      "count": 2,
+      "incidentIds": [
+        "umd-pound-road-medical-centre-2025-02-26-d9f8a7e3",
+        "umd-comercializadora-s-e-per-2025-02-26-f7e1a3d6"
+      ]
+    },
+    {
+      "date": "2025-02-27",
+      "count": 3,
+      "incidentIds": [
+        "umd-gs-shop-2025-02-27-f933d35b",
+        "umd-undisclosed-riyadh-based-real-estate-and-constru-2025-02-27-c1f8a7d3",
+        "umd-royal-thai-police-2025-02-27-c4d8e7b2"
+      ]
+    },
+    {
+      "date": "2025-03-03",
+      "count": 2,
+      "incidentIds": [
+        "umd-ministry-of-health-and-human-services-palau-2025-03-03-9e8d5f3a",
+        "umd-hometeamns-2025-03-03-f5a1d3c7"
+      ]
+    },
+    {
+      "date": "2025-03-04",
+      "count": 1,
+      "incidentIds": [
+        "umd-utsunomiya-central-clinic-2025-03-04-d4b1e7c8"
+      ]
+    },
+    {
+      "date": "2025-03-07",
+      "count": 1,
+      "incidentIds": [
+        "umd-ntt-communications-corporation-2025-03-07-d1c2b3a4"
+      ]
+    },
+    {
+      "date": "2025-03-11",
+      "count": 1,
+      "incidentIds": [
+        "umd-incruit-2025-03-11-z5c1v8m3"
+      ]
+    },
+    {
+      "date": "2025-03-13",
+      "count": 1,
+      "incidentIds": [
+        "umd-brydens-lawyers-2025-03-13-9ca5f7b3"
+      ]
+    },
+    {
+      "date": "2025-03-18",
+      "count": 1,
+      "incidentIds": [
+        "umd-wemix-wemade-2025-03-18-e6f7a8b9"
+      ]
+    },
+    {
+      "date": "2025-03-19",
+      "count": 2,
+      "incidentIds": [
+        "umd-bank-indonesia-2025-03-19-a1c3e5b7",
+        "umd-james-pascoe-group-2025-03-19-e1c7a9b3"
+      ]
+    },
+    {
+      "date": "2025-03-26",
+      "count": 3,
+      "incidentIds": [
+        "umd-troy-hunt-have-i-been-pwned-mailing-list-2025-03-26-c9e1a7b3",
+        "umd-nsw-online-registry-department-of-communities-an-2025-03-26-d4e6f8a1",
+        "umd-square-enix-2025-03-26-a1d2f3b4"
+      ]
+    },
+    {
+      "date": "2025-03-27",
+      "count": 3,
+      "incidentIds": [
+        "umd-university-of-notre-dame-australia-2025-03-27-a9f3b7c2",
+        "umd-undisclosed-fashion-firm-hong-kong-2025-03-27-b1y0c3a9",
+        "umd-health-new-zealand-te-whatu-ora-central-region-2025-03-27-8fa3c1d2"
+      ]
+    },
+    {
+      "date": "2025-03-30",
+      "count": 1,
+      "incidentIds": [
+        "umd-undisclosed-australian-school-2025-03-30-f3b1d9c7"
+      ]
+    },
+    {
+      "date": "2025-03-31",
+      "count": 1,
+      "incidentIds": [
+        "umd-imaginex-management-company-limited-2025-03-31-d5a1c7e9"
+      ]
+    },
+    {
+      "date": "2025-04-04",
+      "count": 5,
+      "incidentIds": [
+        "umd-australiansuper-2025-04-04-a7b3c9d4",
+        "umd-australian-retirement-trust-2025-04-04-b6c4d2e1",
+        "umd-rest-super-2025-04-04-c5d7e9f2",
+        "umd-insignia-financial-2025-04-04-d4e6f8g3",
+        "umd-hostplus-2025-04-04-e3f5g7h9"
+      ]
+    },
+    {
+      "date": "2025-04-05",
+      "count": 1,
+      "incidentIds": [
+        "umd-mackay-memorial-hospital-2025-04-05-f3b7d2a9"
+      ]
+    },
+    {
+      "date": "2025-04-07",
+      "count": 1,
+      "incidentIds": [
+        "umd-toppan-next-tech-2025-04-07-a08e6649"
+      ]
+    },
+    {
+      "date": "2025-04-08",
+      "count": 3,
+      "incidentIds": [
+        "umd-finnish-election-information-portal-vaalit-fi-2025-04-08-h7i8j9k1",
+        "umd-finnish-polling-place-portal-nestyspaikat-fi-2025-04-08-i8j9k1l2",
+        "umd-op-group-2025-04-08-x232c3d4"
+      ]
+    },
+    {
+      "date": "2025-04-10",
+      "count": 2,
+      "incidentIds": [
+        "umd-tempo-media-group-2025-04-10-9d4f7a2b",
+        "umd-caisse-nationale-de-s-curit-sociale-cnss-2025-04-10-9c4f8e2a"
+      ]
+    },
+    {
+      "date": "2025-04-12",
+      "count": 3,
+      "incidentIds": [
+        "umd-pro-medicus-2025-04-12-6e54d3b8",
+        "umd-sk-group-sk-inc-2025-04-12-a7c3d9e2",
+        "umd-at-least-one-individual-in-singapore-2025-04-12-3b6e54d9"
+      ]
+    },
+    {
+      "date": "2025-04-14",
+      "count": 1,
+      "incidentIds": [
+        "umd-democratic-party-of-korea-2025-04-14-h2j5k8m1"
+      ]
+    },
+    {
+      "date": "2025-04-15",
+      "count": 1,
+      "incidentIds": [
+        "umd-cmc-corporation-2025-04-15-g4h7j9k2"
+      ]
+    },
+    {
+      "date": "2025-04-19",
+      "count": 1,
+      "incidentIds": [
+        "umd-individual-retail-investors-using-japanese-onlin-2025-04-19-q8f4c2a9"
+      ]
+    },
+    {
+      "date": "2025-04-22",
+      "count": 1,
+      "incidentIds": [
+        "umd-sk-telecom-2025-04-22-c7e2b9a4"
+      ]
+    },
+    {
+      "date": "2025-04-24",
+      "count": 6,
+      "incidentIds": [
+        "umd-undisclosed-south-korean-company-3-2025-04-24-a6c3f8b1",
+        "umd-undisclosed-south-korean-company-4-2025-04-24-b5d8f1a3",
+        "umd-undisclosed-south-korean-company-5-2025-04-24-c4e6a2b8",
+        "umd-undisclosed-south-korean-company-6-2025-04-24-d9f2b5e1",
+        "umd-undisclosed-south-korean-company-1-2025-04-24-e3b7c9d2",
+        "umd-undisclosed-south-korean-company-2-2025-04-24-f2a9d4e7"
+      ]
+    },
+    {
+      "date": "2025-04-28",
+      "count": 2,
+      "incidentIds": [
+        "umd-hitachi-vantara-2025-04-28-c8d4e2f7",
+        "umd-kintetsu-world-express-2025-04-28-h3j5k7l2"
+      ]
+    },
+    {
+      "date": "2025-04-29",
+      "count": 1,
+      "incidentIds": [
+        "umd-joannenova-com-au-jo-nova-blog-2025-04-29-g4m7d2n9"
+      ]
+    },
+    {
+      "date": "2025-05-01",
+      "count": 1,
+      "incidentIds": [
+        "umd-r-c-manubhai-2025-05-01-k7t2v9c4"
+      ]
+    },
+    {
+      "date": "2025-05-02",
+      "count": 1,
+      "incidentIds": [
+        "umd-albamon-2025-05-02-k3r8m1x7"
+      ]
+    },
+    {
+      "date": "2025-05-05",
+      "count": 2,
+      "incidentIds": [
+        "umd-local-media-outlets-in-azerbaijan-2025-05-05-b8n2r6k4",
+        "umd-peruvian-government-portal-2025-05-05-q7k3m1x9"
+      ]
+    },
+    {
+      "date": "2025-05-08",
+      "count": 2,
+      "incidentIds": [
+        "umd-undisclosed-japan-government-agencies-2025-05-08-k7p3v9x1",
+        "umd-undisclosed-taiwan-government-agencies-2025-05-08-b4r7v2c9"
+      ]
+    },
+    {
+      "date": "2025-05-12",
+      "count": 2,
+      "incidentIds": [
+        "umd-kaikatsu-frontier-inc-2025-05-12-e27b5a14",
+        "umd-rtcg-portal-2025-05-12-2548a0f3"
+      ]
+    },
+    {
+      "date": "2025-05-13",
+      "count": 1,
+      "incidentIds": [
+        "umd-cctv-pelintas-city-of-pematangsiantar-2025-05-13-b7c2m9p4"
+      ]
+    },
+    {
+      "date": "2025-05-14",
+      "count": 1,
+      "incidentIds": [
+        "umd-kurdish-forces-2025-05-14-p7m2q9v4"
+      ]
+    },
+    {
+      "date": "2025-05-19",
+      "count": 1,
+      "incidentIds": [
+        "umd-kuala-lumpur-city-hall-2025-05-19-k6t2c9v4"
+      ]
+    },
+    {
+      "date": "2025-05-22",
+      "count": 1,
+      "incidentIds": [
+        "umd-undisclosed-tajikistan-government-agencies-2025-05-22-q2t7m1x9"
+      ]
+    },
+    {
+      "date": "2025-05-26",
+      "count": 1,
+      "incidentIds": [
+        "umd-tiffany-co-2025-05-26-g2n8k5v1"
+      ]
+    },
+    {
+      "date": "2025-05-28",
+      "count": 2,
+      "incidentIds": [
+        "umd-legal-practice-board-of-western-australia-2025-05-28-t6c1r8v3",
+        "umd-multiple-thai-bank-atms-2025-05-28-qe4f1a2c"
+      ]
+    },
+    {
+      "date": "2025-05-29",
+      "count": 1,
+      "incidentIds": [
+        "umd-income-insurance-2025-05-29-a7c3e9f1"
+      ]
+    },
+    {
+      "date": "2025-06-02",
+      "count": 2,
+      "incidentIds": [
+        "umd-3p-corporation-pty-ltd-2025-06-02-d7c1e8f4",
+        "umd-saifuddin-nasution-ismail-whatsapp-account-2025-06-02-e2b7c9a4"
+      ]
+    },
+    {
+      "date": "2025-06-04",
+      "count": 2,
+      "incidentIds": [
+        "umd-american-hospital-dubai-2025-06-04-c9a3f8e1",
+        "umd-bitopro-exchange-2025-06-04-b24e5a79"
+      ]
+    },
+    {
+      "date": "2025-06-06",
+      "count": 1,
+      "incidentIds": [
+        "umd-national-council-of-notaries-of-morocco-tawtik-m-2025-06-06-f3a9b7e1"
+      ]
+    },
+    {
+      "date": "2025-06-10",
+      "count": 1,
+      "incidentIds": [
+        "umd-multiple-thai-government-and-news-websites-2025-06-10-7d3e4a1b"
+      ]
+    },
+    {
+      "date": "2025-06-12",
+      "count": 1,
+      "incidentIds": [
+        "umd-yes24-2025-06-12-46f3a2b9"
+      ]
+    },
+    {
+      "date": "2025-06-16",
+      "count": 1,
+      "incidentIds": [
+        "umd-ocuco-inc-2025-06-16-f4b2c8d7"
+      ]
+    },
+    {
+      "date": "2025-06-18",
+      "count": 1,
+      "incidentIds": [
+        "umd-nobitex-cryptocurrency-exchange-2025-06-18-n3x8v5t1"
+      ]
+    },
+    {
+      "date": "2025-06-20",
+      "count": 1,
+      "incidentIds": [
+        "umd-ministry-of-health-tonga-2025-06-20-7f4d3a9c"
+      ]
+    },
+    {
+      "date": "2025-06-21",
+      "count": 1,
+      "incidentIds": [
+        "umd-coinmarketcap-2025-06-21-6d9a4e1b"
+      ]
+    },
+    {
+      "date": "2025-06-23",
+      "count": 4,
+      "incidentIds": [
+        "umd-municipality-of-tirana-city-of-tirana-2025-06-23-a9c4d1e3",
+        "umd-defense-and-critical-infrastructure-entities-in--2025-06-23-f6c1d8e4",
+        "umd-defense-and-critical-infrastructure-entities-in--2025-06-23-e5b8c3d7",
+        "umd-vice-ministry-of-economy-paraguay-et-al-2025-06-23-c4f5a1d9"
+      ]
+    },
+    {
+      "date": "2025-06-25",
+      "count": 2,
+      "incidentIds": [
+        "umd-kurdish-government-and-media-institutions-2025-06-25-e5d3f2b1",
+        "umd-saudi-games-2024-registration-platform-2025-06-25-b1d3a97c"
+      ]
+    },
+    {
+      "date": "2025-06-26",
+      "count": 1,
+      "incidentIds": [
+        "umd-belize-high-court-registry-2025-06-26-c6f9a2e1"
+      ]
+    },
+    {
+      "date": "2025-07-01",
+      "count": 1,
+      "incidentIds": [
+        "umd-qantas-2025-07-01-a4g9r2m1"
+      ]
+    },
+    {
+      "date": "2025-07-04",
+      "count": 1,
+      "incidentIds": [
+        "umd-louis-vuitton-korea-2025-07-04-a3r1t8m6"
+      ]
+    },
+    {
+      "date": "2025-07-08",
+      "count": 1,
+      "incidentIds": [
+        "umd-ezynetic-it-vendor-to-moneylenders-credit-bureau-2025-07-08-m8r9n2t3"
+      ]
+    },
+    {
+      "date": "2025-07-17",
+      "count": 2,
+      "incidentIds": [
+        "umd-united-australia-party-and-trumpet-of-patriots-2025-07-17-a9t2m6r8",
+        "umd-bigone-2025-07-17-p5t2q9r8"
+      ]
+    },
+    {
+      "date": "2025-07-18",
+      "count": 2,
+      "incidentIds": [
+        "unc3886-singapore-telcos-2025",
+        "umd-seoul-guarantee-insurance-sgi-2025-07-18-m4r8n2a7"
+      ]
+    },
+    {
+      "date": "2025-07-29",
+      "count": 2,
+      "incidentIds": [
+        "umd-compumedics-limited-2025-07-29-m8t4r9a2",
+        "umd-nippon-steel-subsidiary-japan-2025-07-29-m2r7a1t9"
+      ]
+    },
+    {
+      "date": "2025-07-30",
+      "count": 1,
+      "incidentIds": [
+        "umd-sabo-global-fashion-label-2025-07-30-v4r8m2a7"
+      ]
+    },
+    {
+      "date": "2025-07-31",
+      "count": 2,
+      "incidentIds": [
+        "umd-singapore-traffic-enforcement-dataset-of-offende-2025-07-31-k9a1t5r2",
+        "umd-thailand-ministry-of-labour-2025-07-31-n8a4r2t9"
+      ]
+    },
+    {
+      "date": "2025-08-01",
+      "count": 1,
+      "incidentIds": [
+        "umd-cycle-carriage-singapore-2025-08-01-a4p9x7d2"
+      ]
+    },
+    {
+      "date": "2025-08-11",
+      "count": 2,
+      "incidentIds": [
+        "umd-university-of-western-australia-2025-08-11-u9v5l2d8",
+        "umd-yes24-2025-08-11-m3x9a7q1"
+      ]
+    },
+    {
+      "date": "2025-08-13",
+      "count": 1,
+      "incidentIds": [
+        "umd-scotch-college-melbourne-2025-08-13-s3c0t1h2"
+      ]
+    },
+    {
+      "date": "2025-08-19",
+      "count": 1,
+      "incidentIds": [
+        "umd-tpg-telecom-iinet-2025-08-19-f3k8n1p7"
+      ]
+    },
+    {
+      "date": "2025-08-21",
+      "count": 1,
+      "incidentIds": [
+        "umd-welcome-financial-group-2025-08-21-m2k9f7a3"
+      ]
+    },
+    {
+      "date": "2025-08-23",
+      "count": 1,
+      "incidentIds": [
+        "umd-several-iranian-ships-fanava-linked-network-2025-08-23-i4r7a2n9"
+      ]
+    },
+    {
+      "date": "2025-08-25",
+      "count": 1,
+      "incidentIds": [
+        "umd-xserver-sv13279-server-2025-08-25-x7s3v9e1"
+      ]
+    },
+    {
+      "date": "2025-08-26",
+      "count": 1,
+      "incidentIds": [
+        "umd-nissan-creative-box-inc-design-studio-2025-08-26-d7f3k2m9"
+      ]
+    },
+    {
+      "date": "2025-08-29",
+      "count": 1,
+      "incidentIds": [
+        "umd-multiple-diplomatic-and-international-organizati-2025-08-29-h1j2k3l4"
+      ]
+    },
+    {
+      "date": "2025-09-02",
+      "count": 3,
+      "incidentIds": [
+        "umd-indonesian-national-police-mobile-brigade-corps-2025-09-02-9b7d6ff7",
+        "umd-lotte-card-2025-09-02-o25v255l",
+        "umd-kazmunaigas-2025-09-02-7a6b5c4d"
+      ]
+    },
+    {
+      "date": "2025-09-03",
+      "count": 1,
+      "incidentIds": [
+        "umd-farm-cia-moniz-silva-2025-09-03-b9e2a5d4"
+      ]
+    },
+    {
+      "date": "2025-09-08",
+      "count": 1,
+      "incidentIds": [
+        "umd-university-of-southeastern-philippines-2025-09-08-f6c98147"
+      ]
+    },
+    {
+      "date": "2025-09-10",
+      "count": 1,
+      "incidentIds": [
+        "umd-independent-film-makers-2025-09-10-d1f9b3c4"
+      ]
+    },
+    {
+      "date": "2025-09-11",
+      "count": 1,
+      "incidentIds": [
+        "umd-unnamed-philippines-based-military-company-2025-09-11-9203ab58"
+      ]
+    },
+    {
+      "date": "2025-09-12",
+      "count": 1,
+      "incidentIds": [
+        "umd-national-credit-information-center-cic-state-ban-2025-09-12-eca750b9"
+      ]
+    },
+    {
+      "date": "2025-09-15",
+      "count": 1,
+      "incidentIds": [
+        "umd-national-credit-information-center-cic-2025-09-15-a9d3f7b1"
+      ]
+    },
+    {
+      "date": "2025-09-17",
+      "count": 1,
+      "incidentIds": [
+        "umd-the-property-business-australia-2025-09-17-9ae1d0f5"
+      ]
+    },
+    {
+      "date": "2025-09-23",
+      "count": 1,
+      "incidentIds": [
+        "umd-circle-k-hong-kong-alimentation-couche-tard-2025-09-23-c1d2e3f4"
+      ]
+    },
+    {
+      "date": "2025-09-24",
+      "count": 2,
+      "incidentIds": [
+        "umd-multiple-japanese-targets-msps-cloud-partners-2025-09-24-u1n2c3j4",
+        "umd-singapore-cloud-hosting-providers-2025-09-24-t1n2c3s4"
+      ]
+    },
+    {
+      "date": "2025-09-25",
+      "count": 1,
+      "incidentIds": [
+        "umd-cancer-patient-in-charity-livestream-2025-09-25-r9f3t8b2"
+      ]
+    },
+    {
+      "date": "2025-09-29",
+      "count": 1,
+      "incidentIds": [
+        "umd-asahi-group-japan-operations-2025-09-29-a2b3c4d5"
+      ]
+    },
+    {
+      "date": "2025-09-30",
+      "count": 1,
+      "incidentIds": [
+        "umd-friendlies-society-dispensary-2025-09-30-q8r5d2m9"
+      ]
+    },
+    {
+      "date": "2025-10-01",
+      "count": 1,
+      "incidentIds": [
+        "umd-bnb-chain-2025-10-01-55c4e2ac"
+      ]
+    },
+    {
+      "date": "2025-10-02",
+      "count": 1,
+      "incidentIds": [
+        "umd-legal-practice-board-of-western-australia-2025-10-02-0ebbb0cf"
+      ]
+    },
+    {
+      "date": "2025-10-03",
+      "count": 1,
+      "incidentIds": [
+        "umd-general-directorate-of-taxes-and-domains-2025-10-03-581cdc8a"
+      ]
+    },
+    {
+      "date": "2025-10-05",
+      "count": 1,
+      "incidentIds": [
+        "umd-indonesian-national-police-2025-10-05-3193354c"
+      ]
+    },
+    {
+      "date": "2025-10-07",
+      "count": 1,
+      "incidentIds": [
+        "umd-western-sydney-university-2025-10-07-3e57a1b2"
+      ]
+    },
+    {
+      "date": "2025-10-09",
+      "count": 7,
+      "incidentIds": [
+        "umd-kantsu-co-ltd-2025-10-09-b71f4a6c",
+        "umd-an-giang-central-general-hospital-2025-10-09-a1n9g2i5",
+        "umd-duc-giang-general-hospital-2025-10-09-d9u7c3g1",
+        "umd-hong-ngoc-general-hospital-2025-10-09-h0n1g9n2",
+        "umd-hcmc-heart-hospital-2025-10-09-h3c4m7c6",
+        "umd-hue-central-hospital-on-demand-and-international-2025-10-09-h3u5e7c2",
+        "umd-university-of-medicine-and-pharmacy-hcmc-hospita-2025-10-09-u5m2p4h8"
+      ]
+    },
+    {
+      "date": "2025-10-10",
+      "count": 10,
+      "incidentIds": [
+        "umd-bureau-of-the-treasury-btr-2025-10-10-0a6d1b3f",
+        "umd-bureau-of-customs-boc-2025-10-10-1be7406a",
+        "umd-zamboanga-del-norte-2025-10-10-3c7abf21",
+        "umd-the-department-of-the-interior-and-local-governm-2025-10-10-5e0d2a8c",
+        "umd-zamboanga-sibugay-2025-10-10-7b2e1d9f",
+        "umd-department-of-foreign-affairs-dfa-2025-10-10-84cda1f6",
+        "umd-department-of-budget-and-management-dbm-2025-10-10-9d4b6f1a",
+        "umd-zamboanga-del-sur-2025-10-10-a1f4c8e6",
+        "umd-department-of-the-interior-and-local-government--2025-10-10-abcdef12",
+        "umd-department-of-public-works-and-highways-dpwh-2025-10-10-f2e8c0a7"
+      ]
+    },
+    {
+      "date": "2025-10-13",
+      "count": 1,
+      "incidentIds": [
+        "umd-banco-hipotecario-del-uruguay-2025-10-13-55aa66bb"
+      ]
+    },
+    {
+      "date": "2025-10-14",
+      "count": 2,
+      "incidentIds": [
+        "umd-ansell-limited-2025-10-14-t7o2c3d4",
+        "umd-vietnam-airlines-2025-10-14-c3d4e5f6"
+      ]
+    },
+    {
+      "date": "2025-10-19",
+      "count": 1,
+      "incidentIds": [
+        "umd-naxtel-az-smart-offers-birmarket-elit-optimal-tw-2025-10-19-d83e7b14"
+      ]
+    },
+    {
+      "date": "2025-10-20",
+      "count": 2,
+      "incidentIds": [
+        "umd-muji-2025-10-20-55aa33cc",
+        "umd-askul-2025-10-20-99e87f66"
+      ]
+    },
+    {
+      "date": "2025-10-21",
+      "count": 1,
+      "incidentIds": [
+        "umd-kt-corp-2025-10-21-a7v1c8g3"
+      ]
+    },
+    {
+      "date": "2025-10-23",
+      "count": 1,
+      "incidentIds": [
+        "umd-origin-energy-2025-10-23-m7p1x9v3"
+      ]
+    },
+    {
+      "date": "2025-10-28",
+      "count": 1,
+      "incidentIds": [
+        "umd-m-tiba-carepay-kenya-2025-10-28-d4f1a9c2"
+      ]
+    },
+    {
+      "date": "2025-10-30",
+      "count": 1,
+      "incidentIds": [
+        "umd-undisclosed-hungarian-diplomatic-entities-2025-10-30-f1d3b7e9"
+      ]
+    },
+    {
+      "date": "2025-10-31",
+      "count": 2,
+      "incidentIds": [
+        "umd-at-least-one-hungarian-diplomat-2025-10-31-3e6d8cfd",
+        "umd-at-least-one-belgian-diplomat-2025-10-31-95a8562d"
+      ]
+    },
+    {
+      "date": "2025-11-03",
+      "count": 2,
+      "incidentIds": [
+        "umd-paterson-dowding-family-lawyers-2025-11-03-c0c0a9e1",
+        "umd-gen-digital-2025-11-03-a2c9e811"
+      ]
+    },
+    {
+      "date": "2025-11-04",
+      "count": 1,
+      "incidentIds": [
+        "umd-nikkei-2025-11-04-3903b330"
+      ]
+    },
+    {
+      "date": "2025-11-10",
+      "count": 1,
+      "incidentIds": [
+        "umd-kakaotalk-account-of-a-south-korea-based-counsel-2025-11-10-00f706c5"
+      ]
+    },
+    {
+      "date": "2025-11-11",
+      "count": 1,
+      "incidentIds": [
+        "umd-oscars-group-2025-11-11-2f105a33"
+      ]
+    },
+    {
+      "date": "2025-11-13",
+      "count": 1,
+      "incidentIds": [
+        "umd-somalia-e-visa-platform-2025-11-13-a3c8e19d"
+      ]
+    },
+    {
+      "date": "2025-11-14",
+      "count": 1,
+      "incidentIds": [
+        "umd-millicom-tigo-2025-11-14-h3n8c2f9"
+      ]
+    },
+    {
+      "date": "2025-11-17",
+      "count": 3,
+      "incidentIds": [
+        "umd-government-of-kenya-2025-11-17-a3f9c0d7",
+        "umd-undisclosed-kyrgyzstan-organization-2025-11-17-f3c7a9b1",
+        "umd-undisclosed-uzbekistan-organization-2025-11-17-c4e0f7a9"
+      ]
+    },
+    {
+      "date": "2025-11-20",
+      "count": 1,
+      "incidentIds": [
+        "umd-llplanning-inc-2025-11-20-fa41c9e7"
+      ]
+    },
+    {
+      "date": "2025-11-21",
+      "count": 2,
+      "incidentIds": [
+        "umd-coupang-2025-11-21-c7e1g9a3",
+        "umd-lg-energy-solution-2025-11-21-p4d8k2m9"
+      ]
+    },
+    {
+      "date": "2025-11-23",
+      "count": 1,
+      "incidentIds": [
+        "umd-department-of-the-interior-and-local-government--2025-11-23-n4f7k2p9"
+      ]
+    },
+    {
+      "date": "2025-11-25",
+      "count": 1,
+      "incidentIds": [
+        "umd-undisclosed-korean-financial-institutions-2025-11-25-c7f1a4d9"
+      ]
+    },
+    {
+      "date": "2025-11-27",
+      "count": 1,
+      "incidentIds": [
+        "umd-upbit-2025-11-27-af39c1e7"
+      ]
+    },
+    {
+      "date": "2025-12-01",
+      "count": 1,
+      "incidentIds": [
+        "umd-the-araneta-group-of-companies-2025-12-01-p6k9a2m4"
+      ]
+    },
+    {
+      "date": "2025-12-12",
+      "count": 1,
+      "incidentIds": [
+        "umd-barnet-2025-12-12-9c4d7a2e"
+      ]
+    },
+    {
+      "date": "2025-12-17",
+      "count": 2,
+      "incidentIds": [
+        "umd-yokosuka-gakuin-school-corporation-2025-12-17-f2c8a9e4",
+        "umd-dainichiseika-color-chemicals-mfg-vietnam-subsid-2025-12-17-f6aff0b5"
+      ]
+    },
+    {
+      "date": "2025-12-18",
+      "count": 1,
+      "incidentIds": [
+        "umd-the-university-of-sydney-2025-12-18-3f9a1c0d"
+      ]
+    },
+    {
+      "date": "2025-12-19",
+      "count": 3,
+      "incidentIds": [
+        "umd-club-atletico-river-plate-2025-12-19-e1b94754",
+        "umd-undisclosed-ghana-financial-institution-2025-12-19-e8b1d6c4",
+        "umd-at-least-one-iraqi-organization-2025-12-19-2a6c9f0d"
+      ]
+    },
+    {
+      "date": "2025-12-22",
+      "count": 1,
+      "incidentIds": [
+        "umd-spotify-2025-12-22-c91e4b7a"
+      ]
+    },
+    {
+      "date": "2025-12-26",
+      "count": 1,
+      "incidentIds": [
+        "umd-asiana-airlines-2025-12-26-c1e8f91d"
+      ]
+    },
+    {
+      "date": "2025-12-29",
+      "count": 2,
+      "incidentIds": [
+        "umd-undisclosed-myanmar-government-organization-2025-12-29-a7f3c9e4",
+        "umd-undisclosed-thailand-government-organization-2025-12-29-c4e91a7d"
+      ]
+    },
+    {
+      "date": "2025-12-31",
+      "count": 1,
+      "incidentIds": [
+        "umd-managemyhealth-2025-12-31-b193ac5e"
+      ]
+    },
+    {
+      "date": "2026-01-01",
+      "count": 1,
+      "incidentIds": [
+        "umd-at-least-one-pt-taspen-customer-2026-01-01-81ddb0ae"
+      ]
+    },
+    {
+      "date": "2026-01-02",
+      "count": 1,
+      "incidentIds": [
+        "umd-tokyo-fm-broadcasting-co-ltd-2026-01-02-2d6b9a0f"
+      ]
+    },
+    {
+      "date": "2026-01-05",
+      "count": 1,
+      "incidentIds": [
+        "umd-netstar-australia-2026-01-05-e967fac2"
+      ]
+    },
+    {
+      "date": "2026-01-06",
+      "count": 3,
+      "incidentIds": [
+        "umd-urbanx-io-2026-01-06-8f3a1c9e",
+        "umd-australian-nbn-2026-01-06-e1f4a28a",
+        "umd-final-fantasy-14-s-european-or-asian-servers-2026-01-06-9c5b7f6b"
+      ]
+    },
+    {
+      "date": "2026-01-07",
+      "count": 3,
+      "incidentIds": [
+        "umd-ciberc-2026-01-07-1e7b3a5c",
+        "umd-sekisui-house-2026-01-07-65da2552",
+        "umd-intecro-robotics-2026-01-07-0b4f8635"
+      ]
+    },
+    {
+      "date": "2026-01-09",
+      "count": 1,
+      "incidentIds": [
+        "umd-prosura-2026-01-09-d2d07f25"
+      ]
+    },
+    {
+      "date": "2026-01-12",
+      "count": 7,
+      "incidentIds": [
+        "umd-nissan-motor-corporation-nissan-motor-co-ltd-2026-01-12-e9486557",
+        "umd-canopy-healthcare-2026-01-12-9f1c7b3a",
+        "umd-undisclosed-taiwanese-healthcare-organization-1-2026-01-12-8irg9bhm",
+        "umd-undisclosed-taiwanese-healthcare-organization-3-2026-01-12-esecg3sg",
+        "umd-undisclosed-taiwanese-healthcare-organization-4-2026-01-12-vi3waj63",
+        "umd-undisclosed-taiwanese-healthcare-organization-2-2026-01-12-xut7cngz",
+        "umd-undisclosed-taiwanese-healthcare-organization-5-2026-01-12-ymzn2e6b"
+      ]
+    },
+    {
+      "date": "2026-01-13",
+      "count": 1,
+      "incidentIds": [
+        "umd-armenian-government-2026-01-13-3g6c9f0d"
+      ]
+    },
+    {
+      "date": "2026-01-14",
+      "count": 3,
+      "incidentIds": [
+        "umd-victorian-government-schools-2026-01-14-3a8d1f0c",
+        "umd-colombian-justice-minister-andres-idarraga-2026-01-14-d3f9c0d7",
+        "umd-kyowon-group-2026-01-14-9c0e6a2f"
+      ]
+    },
+    {
+      "date": "2026-01-17",
+      "count": 1,
+      "incidentIds": [
+        "umd-venezuelan-power-grid-2026-01-17-9c7e2a1d"
+      ]
+    },
+    {
+      "date": "2026-01-22",
+      "count": 1,
+      "incidentIds": [
+        "umd-at-least-one-jordanian-activist-2026-01-22-b7d09e3c"
+      ]
+    },
+    {
+      "date": "2026-01-26",
+      "count": 1,
+      "incidentIds": [
+        "umd-enviro-hub-holdings-ltd-2026-01-26-n3g7k2p1"
+      ]
+    },
+    {
+      "date": "2026-01-30",
+      "count": 1,
+      "incidentIds": [
+        "umd-ttareungyi-seoul-public-bike-sharing-service-2026-01-30-t4r9p6k1"
+      ]
+    },
+    {
+      "date": "2026-02-02",
+      "count": 1,
+      "incidentIds": [
+        "umd-nationstates-2026-02-02-c4f8b670"
+      ]
+    },
+    {
+      "date": "2026-02-04",
+      "count": 1,
+      "incidentIds": [
+        "umd-iranian-air-missile-defense-systems-2026-02-04-c4f8b1d0"
+      ]
+    },
+    {
+      "date": "2026-02-05",
+      "count": 1,
+      "incidentIds": [
+        "umd-spain-s-ministry-of-science-ministerio-de-cienci-2026-02-05-3f9b1c0d"
+      ]
+    },
+    {
+      "date": "2026-02-06",
+      "count": 1,
+      "incidentIds": [
+        "umd-network-devices-in-at-least-one-norwegian-organi-2026-02-06-5d1e7c00"
+      ]
+    },
+    {
+      "date": "2026-02-07",
+      "count": 19,
+      "incidentIds": [
+        "umd-australian-treasury-department-2026-02-07-c3e8b1d0",
+        "umd-an-undisclosed-bolivian-mining-company-2026-02-07-ebzxpwfi",
+        "umd-an-undisclosed-critical-infrastructure-company-i-2026-02-07-9e0b7c1a",
+        "umd-an-undisclosed-critical-infrastructure-company-i-2026-02-07-2a6c9f0d",
+        "umd-an-undisclosed-critical-infrastructure-company-i-2026-02-07-b3d9f0c6",
+        "umd-at-least-one-undisclosed-government-entity-in-gr-2026-02-07-2a6c9f0d",
+        "umd-undisclosed-indonesian-airline-2026-02-07-eec4p1sl",
+        "umd-undisclosed-mongolian-law-enforcement-entity-2026-02-07-0f9e2a6b",
+        "umd-at-least-one-malaysian-government-department-2026-02-07-f143gd3y",
+        "umd-an-undisclosed-critical-infrastructure-company-i-2026-02-07-6f2a9d3c",
+        "umd-an-undisclosed-critical-infrastructure-company-i-2026-02-07-8a6d1f0c",
+        "umd-an-undisclosed-critical-infrastructure-company-i-2026-02-07-c3e8b1d0",
+        "umd-at-least-one-undisclosed-government-entity-in-po-2026-02-07-6f2a9d3c",
+        "umd-at-least-one-undisclosed-government-entity-in-po-2026-02-07-8a6d1f0c",
+        "umd-at-least-one-undisclosed-government-entity-in-se-2026-02-07-c3e8b1d0",
+        "umd-thai-government-department-economic-and-internat-2026-02-07-6b1d3e8f",
+        "umd-at-least-one-government-agency-in-taiwan-2026-02-07-6dkt2y0g",
+        "umd-venezolana-de-industria-tecnol-gica-2026-02-07-0f9e2a6b",
+        "umd-an-undisclosed-critical-infrastructure-company-i-2026-02-07-0f9e2a6b"
+      ]
+    },
+    {
+      "date": "2026-02-10",
+      "count": 5,
+      "incidentIds": [
+        "umd-gyrovague-com-blog-2026-02-10-14a9f3c5",
+        "umd-starhub-2026-02-10-hvcmcc8z",
+        "umd-singtel-2026-02-10-mjogbd1t",
+        "umd-m1-2026-02-10-odqx6of5",
+        "umd-simba-telecom-2026-02-10-ytp8b1d0"
+      ]
+    },
+    {
+      "date": "2026-02-12",
+      "count": 1,
+      "incidentIds": [
+        "umd-langley-twigg-law-2026-02-12-wccx8hod"
+      ]
+    },
+    {
+      "date": "2026-02-13",
+      "count": 1,
+      "incidentIds": [
+        "umd-nippon-medical-school-musashi-kosugi-hospital-2026-02-13-7a1c9e0b"
+      ]
+    },
+    {
+      "date": "2026-02-17",
+      "count": 1,
+      "incidentIds": [
+        "umd-washington-hotel-chain-fujita-kanko-2026-02-17-6b3d2c58"
+      ]
+    },
+    {
+      "date": "2026-02-18",
+      "count": 2,
+      "incidentIds": [
+        "umd-advantest-corporation-2026-02-18-o1ilmlwd",
+        "umd-boniface-mwangi-kenyan-activist-2026-02-18-pw5ojc2n"
+      ]
+    },
+    {
+      "date": "2026-02-19",
+      "count": 1,
+      "incidentIds": [
+        "umd-local-entities-in-the-cayman-islands-malicious-p-2026-02-19-1a6c9f1d"
+      ]
+    },
+    {
+      "date": "2026-02-20",
+      "count": 2,
+      "incidentIds": [
+        "umd-youx-2026-02-20-xgrg9fkj",
+        "umd-greenland-websites-multiple-during-danish-greenl-2026-02-20-6b3f3e8f"
+      ]
+    },
+    {
+      "date": "2026-02-22",
+      "count": 1,
+      "incidentIds": [
+        "umd-grand-hotel-taipei-2026-02-22-r7m4q9c2"
+      ]
+    },
+    {
+      "date": "2026-02-23",
+      "count": 1,
+      "incidentIds": [
+        "umd-air-cote-d-ivoire-2026-02-23-z4m8q2v7"
+      ]
+    },
+    {
+      "date": "2026-02-24",
+      "count": 1,
+      "incidentIds": [
+        "umd-medimap-2026-02-24-n4k8q2v7"
+      ]
+    },
+    {
+      "date": "2026-02-27",
+      "count": 3,
+      "incidentIds": [
+        "umd-lg-uplus-2026-02-27-b7k2m9x4",
+        "umd-mexico-city-civil-registry-2026-02-27-p4x9k2m7",
+        "umd-mexico-tax-authority-2026-02-27-x2q9c7m1"
+      ]
+    },
+    {
+      "date": "2026-03-02",
+      "count": 1,
+      "incidentIds": [
+        "umd-national-tax-service-korea-2026-03-02-m2q7x4k1"
+      ]
+    },
+    {
+      "date": "2026-03-03",
+      "count": 2,
+      "incidentIds": [
+        "umd-at-least-one-undisclosed-organization-in-banglad-2026-03-03-6b1ghe8f",
+        "umd-at-least-one-undisclosed-pakistani-organization-2026-03-03-1f0ft57a"
+      ]
+    },
+    {
+      "date": "2026-03-05",
+      "count": 1,
+      "incidentIds": [
+        "umd-ten-official-syrian-government-accounts-on-the-s-2026-03-05-y1g42d84"
+      ]
+    },
+    {
+      "date": "2026-03-09",
+      "count": 1,
+      "incidentIds": [
+        "umd-jbs-brasil-2026-03-09-0a1b2c3d"
+      ]
+    },
+    {
+      "date": "2026-03-10",
+      "count": 1,
+      "incidentIds": [
+        "umd-undisclosed-qatari-organization-2026-03-10-9efg7b2a"
+      ]
+    },
+    {
+      "date": "2026-03-16",
+      "count": 1,
+      "incidentIds": [
+        "umd-at-least-one-kakaotalk-user-2026-03-16-6b2e8a34"
+      ]
+    },
+    {
+      "date": "2026-03-17",
+      "count": 1,
+      "incidentIds": [
+        "umd-sweden-s-bankid-2026-03-17-c47rb1d0"
+      ]
+    },
+    {
+      "date": "2026-03-23",
+      "count": 2,
+      "incidentIds": [
+        "umd-fairfield-city-council-2026-03-23-f4k8q1m7",
+        "umd-trio-tech-subsidiary-2026-03-23-ui4d2a7b"
+      ]
+    },
+    {
+      "date": "2026-03-24",
+      "count": 1,
+      "incidentIds": [
+        "umd-mazda-motor-corporation-2026-03-24-0d3b6e54"
+      ]
+    },
+    {
+      "date": "2026-03-26",
+      "count": 1,
+      "incidentIds": [
+        "umd-intracare-2026-03-26-x4p9k2v7"
+      ]
+    },
+    {
+      "date": "2026-03-27",
+      "count": 1,
+      "incidentIds": [
+        "umd-hosokawa-micron-corporation-2026-03-27-f1m7q4x0"
+      ]
+    },
+    {
+      "date": "2026-03-29",
+      "count": 1,
+      "incidentIds": [
+        "umd-shwapno-2026-03-29-k8f3m1p6"
+      ]
+    },
+    {
+      "date": "2026-03-30",
+      "count": 1,
+      "incidentIds": [
+        "umd-eholo-health-2026-03-30-q7e4m1n8"
+      ]
+    },
+    {
+      "date": "2026-03-31",
+      "count": 1,
+      "incidentIds": [
+        "umd-european-commission-2026-03-31-p4x7m2k9"
+      ]
+    },
+    {
+      "date": "2026-04-02",
+      "count": 1,
+      "incidentIds": [
+        "umd-omi-kenshi-co-ltd-2026-04-02-y2q8c5v1"
+      ]
+    },
+    {
+      "date": "2026-04-04",
+      "count": 1,
+      "incidentIds": [
+        "umd-hong-kong-hospital-authority-kowloon-east-cluste-2026-04-04-j5m1v8q4"
+      ]
+    },
+    {
+      "date": "2026-04-07",
+      "count": 1,
+      "incidentIds": [
+        "umd-undisclosed-australian-organization-2026-04-07-k8p3m0x6"
+      ]
+    },
+    {
+      "date": "2026-04-08",
+      "count": 1,
+      "incidentIds": [
+        "umd-sterling-bank-plc-2026-04-08-j8v4m1p6"
+      ]
+    },
+    {
+      "date": "2026-04-09",
+      "count": 1,
+      "incidentIds": [
+        "umd-jordan-civil-aviation-commission-2026-04-09-d1v9x5c2"
+      ]
+    },
+    {
+      "date": "2026-04-10",
+      "count": 3,
+      "incidentIds": [
+        "umd-shine-aviation-2026-04-10-h6m3p0t7",
+        "umd-equity-life-indonesia-2026-04-10-2j7qv9k4",
+        "umd-coral-bay-nickel-corporation-2026-04-10-d7v4x1c8"
+      ]
+    },
+    {
+      "date": "2026-04-13",
+      "count": 2,
+      "incidentIds": [
+        "umd-rx-management-2026-04-13-c9t6m3p0",
+        "umd-at-least-one-compromised-iranian-device-2026-04-13-p2v8q5n1"
+      ]
+    },
+    {
+      "date": "2026-04-14",
+      "count": 1,
+      "incidentIds": [
+        "umd-ebr-systems-2026-04-14-x3n9t6q2"
+      ]
+    },
+    {
+      "date": "2026-04-15",
+      "count": 1,
+      "incidentIds": [
+        "umd-nigeria-s-corporate-affairs-commission-cac-2026-04-15-l0p6x3v8"
+      ]
+    },
+    {
+      "date": "2026-04-16",
+      "count": 1,
+      "incidentIds": [
+        "umd-morocco-s-office-of-vocational-training-and-empl-2026-04-16-g9x4p1t7"
+      ]
+    },
+    {
+      "date": "2026-04-17",
+      "count": 3,
+      "incidentIds": [
+        "umd-fusion-superplex-2026-04-17-t8c5m2v9",
+        "umd-tein-2026-04-17-r3c0v6q9",
+        "umd-south-korean-ministry-of-foreign-affairs-2026-04-17-o9x5v2p8"
+      ]
+    },
+    {
+      "date": "2026-04-20",
+      "count": 1,
+      "incidentIds": [
+        "umd-matsuyama-municipal-housing-management-center-2026-04-20-k9p6m3x0"
+      ]
+    },
+    {
+      "date": "2026-04-22",
+      "count": 2,
+      "incidentIds": [
+        "umd-nordenta-2026-04-22-n1k6w9q4",
+        "umd-awa-bank-2026-04-22-o6x3v9p5"
+      ]
+    },
+    {
+      "date": "2026-04-23",
+      "count": 3,
+      "incidentIds": [
+        "umd-yau-yat-chuen-garden-city-club-2026-04-23-l6r2n8w5",
+        "umd-undisclosed-mongolian-government-entity-2026-04-23-i9t5p2m7",
+        "umd-remita-payment-services-ltd-2026-04-23-g2q7x5c0"
+      ]
+    },
+    {
+      "date": "2026-04-24",
+      "count": 2,
+      "incidentIds": [
+        "umd-duo-info-2026-04-24-u6p9r2m5",
+        "umd-pricon-microelectronics-inc-2026-04-24-i8t5p2m9"
+      ]
+    },
+    {
+      "date": "2026-04-26",
+      "count": 1,
+      "incidentIds": [
+        "umd-council-of-engineers-thailand-2026-04-26-c8t5m2p7"
+      ]
+    },
+    {
+      "date": "2026-04-28",
+      "count": 2,
+      "incidentIds": [
+        "umd-gelatissimo-2026-04-28-o3v0x9p6",
+        "umd-individual-filipino-pensioner-2026-04-28-f7m2q5c8"
+      ]
+    },
+    {
+      "date": "2026-04-29",
+      "count": 2,
+      "incidentIds": [
+        "umd-cuban-embassy-in-washington-d-c-2026-04-29-r4n8c1v6",
+        "umd-asian-football-confederation-2026-04-29-oyvy2lj8"
+      ]
+    },
+    {
+      "date": "2026-04-30",
+      "count": 5,
+      "incidentIds": [
+        "umd-medica-publishing-co-ltd-2026-04-30-e9p6t3m0",
+        "umd-murata-manufacturing-co-ltd-2026-04-30-g1x7p4t0",
+        "umd-undisclosed-mexican-bank-2-2026-04-30-e2p9t5m0",
+        "umd-undisclosed-mexican-bank-1-2026-04-30-u8v4n1q7",
+        "umd-siam-okamura-international-co-ltd-2026-04-30-u5v2n8q4"
+      ]
+    },
+    {
+      "date": "2026-05-01",
+      "count": 2,
+      "incidentIds": [
+        "umd-webhostingnz-com-2026-05-01-4mbbcgac",
+        "umd-hutt-city-council-2026-05-01-fzfa3wee"
+      ]
+    },
+    {
+      "date": "2026-05-04",
+      "count": 8,
+      "incidentIds": [
+        "umd-mediaworks-hungary-zrt-2026-05-04-fni2bdgr",
+        "umd-undisclosed-sri-lankan-government-entity-2026-05-04-k9p3w6x1",
+        "umd-undisclosed-myanmar-government-entity-2026-05-04-m2v6k8r1",
+        "umd-undisclosed-malaysian-government-entity-2026-05-04-z1r7p4x8",
+        "umd-undisclosed-pakistani-government-entity-2026-05-04-00r1ox2c",
+        "umd-undisclosed-polish-defense-sector-organization-2026-05-04-p5m8q2v9",
+        "umd-undisclosed-thai-government-entity-2026-05-04-q4n8v2z6",
+        "umd-undisclosed-taiwanese-government-entity-2026-05-04-r6x2n9q4"
+      ]
+    },
+    {
+      "date": "2026-05-05",
+      "count": 1,
+      "incidentIds": [
+        "umd-taiwan-high-speed-rail-corporation-2026-05-05-u7p9x2m4"
+      ]
+    },
+    {
+      "date": "2026-05-07",
+      "count": 1,
+      "incidentIds": [
+        "umd-east-inc-2026-05-07-e9q2p7x4"
+      ]
+    },
+    {
+      "date": "2026-05-08",
+      "count": 2,
+      "incidentIds": [
+        "umd-adelante-soluciones-financieras-2026-05-08-v3dfr3m2",
+        "umd-marutake-co-ltd-2026-05-08-m3v7x1q9"
+      ]
+    },
+    {
+      "date": "2026-05-12",
+      "count": 3,
+      "incidentIds": [
+        "umd-oriental-diamond-co-ltd-2026-05-12-o6r2x9m4",
+        "umd-spotify-2026-05-12-nwwi5pka",
+        "umd-direction-g-n-rale-de-la-comptabilit-publique-et-2026-05-12-r7x2q9m4"
+      ]
+    },
+    {
+      "date": "2026-05-15",
+      "count": 1,
+      "incidentIds": [
+        "umd-undisclosed-south-korean-electronics-manufacture-2026-05-15-hghjzu5x"
+      ]
+    },
+    {
+      "date": "2026-05-19",
+      "count": 1,
+      "incidentIds": [
+        "umd-generation-life-limited-2026-05-19-dphcy42n"
+      ]
+    },
+    {
+      "date": "2026-05-21",
+      "count": 1,
+      "incidentIds": [
+        "umd-presidential-office-of-the-republic-of-north-mac-2026-05-21-cwp6vfoj"
+      ]
+    },
+    {
+      "date": "2026-05-22",
+      "count": 2,
+      "incidentIds": [
+        "umd-undisclosed-vietnamese-ministry-level-agency-2-2026-05-22-k3t8n5wq",
+        "umd-undisclosed-vietnamese-ministry-level-agency-1-2026-05-22-v7m2qk9x"
+      ]
+    },
+    {
+      "date": "2026-05-26",
+      "count": 1,
+      "incidentIds": [
+        "umd-koa-glass-co-ltd-2026-05-26-k9m2q7v4"
       ]
     },
     {
       "date": "2026-05-27",
+      "count": 2,
+      "incidentIds": [
+        "manage-my-health-2025",
+        "umd-wamtechnik-sp-z-o-o-2026-05-27-0srjptf5"
+      ]
+    },
+    {
+      "date": "2026-05-29",
+      "count": 4,
+      "incidentIds": [
+        "umd-sistema-bancario-softbank-2026-05-29-5t7s1kdp",
+        "umd-parque-e-lico-toabr-2026-05-29-oejygr4n",
+        "umd-cl-nica-hospital-panamericano-2026-05-29-qj17p1p1",
+        "umd-caja-de-seguro-social-css-2026-05-29-x8q4m2v9"
+      ]
+    },
+    {
+      "date": "2026-05-31",
+      "count": 2,
+      "incidentIds": [
+        "umd-afghanistan-ministry-of-finance-2026-05-31-wky9k50t",
+        "umd-vallez-pty-ltd-ferve-tickets-2026-05-31-j7lckvna"
+      ]
+    },
+    {
+      "date": "2026-06-02",
+      "count": 3,
+      "incidentIds": [
+        "umd-camilla-australia-pty-ltd-2026-06-02-2zxmhpvh",
+        "umd-world-food-programme-2026-06-02-ovjesd7d",
+        "umd-eriell-group-2026-06-02-n6wfgjrp"
+      ]
+    },
+    {
+      "date": "2026-06-03",
       "count": 1,
       "incidentIds": [
-        "manage-my-health-2025"
+        "umd-tving-corporation-2026-06-03-d0ho810i"
+      ]
+    },
+    {
+      "date": "2026-06-04",
+      "count": 1,
+      "incidentIds": [
+        "umd-australian-centre-for-the-moving-image-2026-06-04-ss32xam3"
+      ]
+    },
+    {
+      "date": "2026-06-06",
+      "count": 1,
+      "incidentIds": [
+        "umd-strand-fitness-pty-ltd-north-shore-2026-06-06-cyfl3ddg"
+      ]
+    },
+    {
+      "date": "2026-06-09",
+      "count": 1,
+      "incidentIds": [
+        "umd-pt-tempo-inti-media-tbk-2026-06-09-2svdldad"
+      ]
+    },
+    {
+      "date": "2026-06-11",
+      "count": 3,
+      "incidentIds": [
+        "umd-reynella-east-college-2026-06-11-a801rfrm",
+        "umd-r-i-c-publications-pty-ltd-2026-06-11-beso87ci",
+        "umd-senate-of-the-philippines-2026-06-11-7pdvdbsw"
+      ]
+    },
+    {
+      "date": "2026-06-12",
+      "count": 1,
+      "incidentIds": [
+        "umd-undisclosed-uruguayan-advertising-agency-2026-06-12-217b727c"
+      ]
+    },
+    {
+      "date": "2026-06-13",
+      "count": 1,
+      "incidentIds": [
+        "umd-hospital-authority-2026-06-13-he7mcr9y"
+      ]
+    },
+    {
+      "date": "2026-06-14",
+      "count": 1,
+      "incidentIds": [
+        "umd-house-of-representatives-of-the-philippines-2026-06-14-vr7yg878"
+      ]
+    },
+    {
+      "date": "2026-06-15",
+      "count": 1,
+      "incidentIds": [
+        "umd-axcera-llc-2026-06-15-ha7lep8t"
+      ]
+    },
+    {
+      "date": "2026-06-17",
+      "count": 1,
+      "incidentIds": [
+        "umd-kee-wah-bakery-limited-2026-06-17-2hhcl5vr"
+      ]
+    },
+    {
+      "date": "2026-06-18",
+      "count": 2,
+      "incidentIds": [
+        "umd-mackay-sugar-limited-2026-06-18-fi3d7oc1",
+        "umd-global-schools-group-global-schools-foundation-2026-06-18-f9a611a8"
+      ]
+    },
+    {
+      "date": "2026-06-19",
+      "count": 1,
+      "incidentIds": [
+        "umd-scope-systems-pty-ltd-2026-06-19-qvtajzay"
+      ]
+    },
+    {
+      "date": "2026-06-20",
+      "count": 1,
+      "incidentIds": [
+        "umd-pt-bank-negara-indonesia-persero-tbk-2026-06-20-echr3swc"
+      ]
+    },
+    {
+      "date": "2026-06-21",
+      "count": 1,
+      "incidentIds": [
+        "umd-novo-nordisk-a-s-2026-06-21-zw5m4r8w"
+      ]
+    },
+    {
+      "date": "2026-06-24",
+      "count": 1,
+      "incidentIds": [
+        "umd-flughafen-wien-ag-2026-06-24-06uhvsv4"
+      ]
+    },
+    {
+      "date": "2026-06-25",
+      "count": 1,
+      "incidentIds": [
+        "umd-national-secretariat-for-protection-and-civil-de-2026-06-25-m7i1z399"
+      ]
+    },
+    {
+      "date": "2026-06-26",
+      "count": 3,
+      "incidentIds": [
+        "umd-undisclosed-australian-critical-infrastructure-o-2026-06-26-95m3j0br",
+        "umd-as-latvijas-valsts-me-i-2026-06-26-guee5gfy",
+        "umd-aya-bank-pcl-2026-06-26-wz4hxqnp"
+      ]
+    },
+    {
+      "date": "2026-06-29",
+      "count": 2,
+      "incidentIds": [
+        "umd-kddi-corporation-2026-06-29-c7lkem5l",
+        "umd-central-bank-of-libya-2026-06-29-vmnrfpx3"
+      ]
+    },
+    {
+      "date": "2026-06-30",
+      "count": 3,
+      "incidentIds": [
+        "umd-aflac-life-insurance-japan-ltd-2026-06-30-lo4busgl",
+        "umd-samaa-tv-2026-06-30-1p0mpoy7",
+        "umd-undisclosed-uruguayan-commercial-interiors-compa-2026-06-30-954767ae"
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "count": 1,
+      "incidentIds": [
+        "umd-pokka-pte-ltd-2026-07-02-bba83593"
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "count": 3,
+      "incidentIds": [
+        "umd-hellenic-food-authority-efet-2026-07-03-adaf35e6",
+        "umd-shun-hing-group-2026-07-03-ct8u0x3u",
+        "umd-singapore-land-authority-2026-07-03-a4f2c8d9"
+      ]
+    },
+    {
+      "date": "2026-07-06",
+      "count": 1,
+      "incidentIds": [
+        "umd-bandai-namco-filmworks-2026-07-06-9bd3e6a1"
+      ]
+    },
+    {
+      "date": "2026-07-07",
+      "count": 2,
+      "incidentIds": [
+        "umd-undisclosed-israeli-government-organization-s-2026-07-07-h6t2n9p4",
+        "umd-undisclosed-israeli-it-service-provider-s-2026-07-07-v3m8q1c7"
+      ]
+    },
+    {
+      "date": "2026-07-08",
+      "count": 1,
+      "incidentIds": [
+        "umd-accenture-plc-2026-07-08-4ffa3d4d"
+      ]
+    },
+    {
+      "date": "2026-07-09",
+      "count": 1,
+      "incidentIds": [
+        "umd-olpha-2026-07-09-e462b9c7"
+      ]
+    },
+    {
+      "date": "2026-07-10",
+      "count": 1,
+      "incidentIds": [
+        "umd-balochistan-police-2026-07-10-c8d10f7a"
+      ]
+    },
+    {
+      "date": "2026-07-14",
+      "count": 1,
+      "incidentIds": [
+        "umd-nihon-kotsu-co-ltd-2026-07-14-5998a90a"
+      ]
+    },
+    {
+      "date": "2026-07-15",
+      "count": 2,
+      "incidentIds": [
+        "umd-partnered-health-pty-ltd-2026-07-15-h4n9w2b7",
+        "umd-nayax-ltd-2026-07-15-r8v2k6m1"
+      ]
+    },
+    {
+      "date": "2026-07-16",
+      "count": 1,
+      "incidentIds": [
+        "umd-undisclosed-taiwan-based-subsidiary-of-a-multina-2026-07-16-a6d2f8c3"
+      ]
+    },
+    {
+      "date": "2026-07-17",
+      "count": 3,
+      "incidentIds": [
+        "umd-ecopetrol-s-a-2026-07-17-db793052",
+        "umd-nichirei-corporation-2026-07-17-76b6f3f0",
+        "umd-metro-mondego-s-a-2026-07-17-75cfe023"
+      ]
+    },
+    {
+      "date": "2026-07-18",
+      "count": 1,
+      "incidentIds": [
+        "umd-indonesian-ministry-of-home-affairs-legal-docume-2026-07-18-7a4d9c2e"
+      ]
+    },
+    {
+      "date": "2026-07-21",
+      "count": 3,
+      "incidentIds": [
+        "umd-go2-health-2026-07-21-c5e18a7f",
+        "umd-korea-national-diplomatic-academy-2026-07-21-h5t9p3w8",
+        "umd-undisclosed-operators-of-at-least-10-ukrainian-w-2026-07-21-d0c8a47e"
+      ]
+    },
+    {
+      "date": "2026-07-24",
+      "count": 1,
+      "incidentIds": [
+        "umd-lr-reed-2026-07-24-3b7f0d92"
+      ]
+    },
+    {
+      "date": "2026-07-26",
+      "count": 2,
+      "incidentIds": [
+        "umd-al-hayat-2026-07-26-84bd6422",
+        "umd-meccha-chameleon-development-team-2026-07-26-1c856908"
+      ]
+    },
+    {
+      "date": "2026-07-28",
+      "count": 3,
+      "incidentIds": [
+        "umd-origin-energy-limited-2026-07-28-b7e4d92c",
+        "umd-national-agency-for-cadastre-and-land-registrati-2026-07-28-e7073b70",
+        "umd-thailand-ministry-of-finance-2026-07-28-cd3721af"
+      ]
+    },
+    {
+      "date": "2026-07-29",
+      "count": 3,
+      "incidentIds": [
+        "umd-v-silicon-2026-07-29-fb335a08",
+        "umd-indonesian-army-tni-ad-2026-07-29-c3e7a590",
+        "umd-romanian-national-administration-of-penitentiari-2026-07-29-4c8e1a7d"
+      ]
+    },
+    {
+      "date": "2026-07-30",
+      "count": 7,
+      "incidentIds": [
+        "umd-undisclosed-south-korean-healthcare-website-owne-2026-07-30-1f64b0a9",
+        "umd-undisclosed-south-korean-small-website-owner-or--2026-07-30-4b7f1ad0",
+        "umd-undisclosed-south-korean-manufacturing-website-o-2026-07-30-965a3c14",
+        "umd-undisclosed-south-korean-organization-infected-t-2026-07-30-b05c7e41",
+        "umd-undisclosed-south-korean-news-website-owner-or-o-2026-07-30-c8a501d4",
+        "umd-undisclosed-south-korean-educational-website-own-2026-07-30-e2039b7c",
+        "umd-triple-a-2026-07-30-51e8c2d7"
+      ]
+    },
+    {
+      "date": "2026-07-31",
+      "count": 2,
+      "incidentIds": [
+        "umd-contact-group-2026-07-31-18a066fb",
+        "umd-love-bonito-2026-07-31-8f1c4d7a"
+      ]
+    },
+    {
+      "date": "2026-08-01",
+      "count": 3,
+      "incidentIds": [
+        "umd-go2-health-2026-08-01-conrbxge",
+        "umd-diater-laboratorio-de-diagn-stico-y-aplicaciones-2026-08-01-w72bpgxk",
+        "umd-balta-grubu-2026-08-01-30f4f14b"
+      ]
+    },
+    {
+      "date": "2026-08-03",
+      "count": 2,
+      "incidentIds": [
+        "umd-seoul-facilities-corporation-2026-08-03-15dlmesq",
+        "umd-office-of-justice-register-of-beneficial-owners--2026-08-03-r9F2wB7n"
+      ]
+    },
+    {
+      "date": "2026-08-05",
+      "count": 1,
+      "incidentIds": [
+        "umd-updoc-2026-08-05-oxc09140"
+      ]
+    },
+    {
+      "date": "2026-08-06",
+      "count": 1,
+      "incidentIds": [
+        "umd-department-of-land-transport-dlt-thailand-2026-08-06-nr0ic9ak"
+      ]
+    },
+    {
+      "date": "2026-08-07",
+      "count": 1,
+      "incidentIds": [
+        "umd-updoc-2026-08-07-p4N8sK2v"
+      ]
+    },
+    {
+      "date": "2026-08-09",
+      "count": 1,
+      "incidentIds": [
+        "umd-bonava-ab-2026-08-09-r6z1k8m3"
+      ]
+    },
+    {
+      "date": "2026-08-10",
+      "count": 2,
+      "incidentIds": [
+        "umd-chat-jur-dico-2026-08-10-31e0e3cd",
+        "umd-osmo-wallet-2026-08-10-ce01e040"
+      ]
+    },
+    {
+      "date": "2026-08-11",
+      "count": 2,
+      "incidentIds": [
+        "umd-quir-nsalud-2026-08-11-f9a5a06a",
+        "umd-states-of-guernsey-committee-for-education-sport-2026-08-11-3vnmsb1y"
+      ]
+    },
+    {
+      "date": "2026-08-14",
+      "count": 2,
+      "incidentIds": [
+        "umd-undisclosed-australian-gym-2026-08-14-k7M2qR9v",
+        "umd-at-least-one-undisclosed-taiwan-government-agenc-2026-08-14-uqu5qb9s"
+      ]
+    },
+    {
+      "date": "2026-08-15",
+      "count": 5,
+      "incidentIds": [
+        "umd-totvs-2026-08-15-9894786c",
+        "umd-lumenis-ltd-2026-08-15-n4z7q2m8",
+        "umd-sogang-university-2026-08-15-k7P2mN8q",
+        "umd-city-government-of-baguio-2026-08-15-t9e2pv15",
+        "umd-hyundai-motor-t-rkiye-otomotiv-a-2026-08-15-q7M2vR8k"
+      ]
+    },
+    {
+      "date": "2026-08-18",
+      "count": 1,
+      "incidentIds": [
+        "umd-uganda-electricity-transmission-company-limited--2026-08-18-eb32520f"
+      ]
+    },
+    {
+      "date": "2026-08-19",
+      "count": 2,
+      "incidentIds": [
+        "umd-ambition-dx-holdings-co-ltd-2026-08-19-47b94550",
+        "umd-maximum-rock-magazin-2026-08-19-s8q2m7v4"
+      ]
+    },
+    {
+      "date": "2026-08-21",
+      "count": 1,
+      "incidentIds": [
+        "umd-oz-hair-and-beauty-2026-08-21-g3P8sL1c"
+      ]
+    },
+    {
+      "date": "2026-08-24",
+      "count": 1,
+      "incidentIds": [
+        "umd-bdjobs-2026-08-24-cf115978"
+      ]
+    },
+    {
+      "date": "2026-08-26",
+      "count": 3,
+      "incidentIds": [
+        "umd-undisclosed-philippine-marine-engineering-and-sh-2026-08-26-5ziti46u",
+        "umd-maritime-industry-authority-marina-2026-08-26-ebe19176",
+        "umd-undisclosed-philippine-marine-engineering-and-sh-2026-08-26-qiwgesj8"
+      ]
+    },
+    {
+      "date": "2026-08-27",
+      "count": 2,
+      "incidentIds": [
+        "umd-republic-health-insurance-fund-of-serbia-rfzo-2026-08-27-2374694e",
+        "umd-fudbalski-savez-srbije-football-association-of-s-2026-08-27-f3a21cb7"
+      ]
+    },
+    {
+      "date": "2026-08-28",
+      "count": 1,
+      "incidentIds": [
+        "umd-sports-center-of-the-football-association-of-ser-2026-08-28-bbc46964"
+      ]
+    },
+    {
+      "date": "2026-08-31",
+      "count": 3,
+      "incidentIds": [
+        "umd-zenith-technology-corporation-limited-2026-08-31-ab550631",
+        "umd-hit-d-d-nova-gorica-2026-08-31-ups3yese",
+        "umd-taipei-city-police-department-2026-08-31-01d4357b"
+      ]
+    },
+    {
+      "date": "2026-09-03",
+      "count": 1,
+      "incidentIds": [
+        "umd-mathspace-2026-09-03-1333a868"
+      ]
+    },
+    {
+      "date": "2026-09-04",
+      "count": 3,
+      "incidentIds": [
+        "umd-dsewiki-2026-09-04-5e2e00c5",
+        "umd-undisclosed-south-korean-automotive-and-media-or-2026-09-04-8c4b0186",
+        "umd-blanco-etcheverry-2026-09-04-ac4c7ca8"
+      ]
+    },
+    {
+      "date": "2026-09-07",
+      "count": 2,
+      "incidentIds": [
+        "umd-healing-paper-2026-09-07-fe773339",
+        "umd-weverse-company-inc-weverse-2026-09-07-nefhag7y"
+      ]
+    },
+    {
+      "date": "2026-09-08",
+      "count": 1,
+      "incidentIds": [
+        "umd-undisclosed-philippine-nuclear-research-agency-2026-09-08-a1cmc3q5"
+      ]
+    },
+    {
+      "date": "2026-09-09",
+      "count": 1,
+      "incidentIds": [
+        "umd-zeabur-2026-09-09-d389520a"
       ]
     },
     {
@@ -23,15 +2864,363 @@
       ]
     },
     {
-      "date": "2026-10-26",
+      "date": "2026-09-11",
       "count": 1,
       "incidentIds": [
-        "dcs-card-centre-2026"
+        "umd-digital-agency-government-solution-service-gss-2026-09-11-mkzk7t9u"
+      ]
+    },
+    {
+      "date": "2026-09-12",
+      "count": 1,
+      "incidentIds": [
+        "umd-at-least-one-singapore-cryptocurrency-user-2026-09-12-p8w4n2x7"
+      ]
+    },
+    {
+      "date": "2026-09-14",
+      "count": 2,
+      "incidentIds": [
+        "umd-norwegian-parliament-stortinget-2026-09-14-s9v3k7m1",
+        "umd-undisclosed-russian-companies-2026-09-14-299b0165"
+      ]
+    },
+    {
+      "date": "2026-09-15",
+      "count": 4,
+      "incidentIds": [
+        "umd-st-james-anglican-school-2026-09-15-7a91d086",
+        "umd-undisclosed-czech-healthcare-organization-2026-09-15-q7m2v9k4",
+        "umd-freelom-net-s-r-o-2026-09-15-w3n8p1q6",
+        "umd-avelogic-2026-09-15-75aac8d3"
+      ]
+    },
+    {
+      "date": "2026-09-16",
+      "count": 4,
+      "incidentIds": [
+        "umd-nipigon-district-memorial-hospital-2026-09-16-f15b6e9e",
+        "umd-helpfeel-2026-09-16-1bf4b9d2",
+        "umd-vl-prosperity-2026-09-16-k2m8v4q1",
+        "umd-dolya-co-ltd-dolya-communication-system-2026-09-16-h6r1m8v4"
+      ]
+    },
+    {
+      "date": "2026-09-17",
+      "count": 3,
+      "incidentIds": [
+        "umd-canva-pty-ltd-2026-09-17-00ba7a05",
+        "umd-undisclosed-costa-rican-credit-bureau-2026-09-17-iblh0guj",
+        "umd-undisclosed-singapore-company-2026-09-17-ny41gvh1"
+      ]
+    },
+    {
+      "date": "2026-09-18",
+      "count": 1,
+      "incidentIds": [
+        "umd-institute-for-basic-science-heavy-ion-accelerato-2026-09-18-51ed89ea"
+      ]
+    },
+    {
+      "date": "2026-09-21",
+      "count": 1,
+      "incidentIds": [
+        "umd-manroc-developments-inc-2026-09-21-95f5d309"
+      ]
+    },
+    {
+      "date": "2026-09-22",
+      "count": 1,
+      "incidentIds": [
+        "umd-elsevier-2026-09-22-af79512e"
+      ]
+    },
+    {
+      "date": "2026-09-23",
+      "count": 1,
+      "incidentIds": [
+        "umd-proxyscrape-2026-09-23-a0c72aab"
+      ]
+    },
+    {
+      "date": "2026-09-24",
+      "count": 1,
+      "incidentIds": [
+        "umd-qbusoft-2026-09-24-c91a1f73"
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "count": 2,
+      "incidentIds": [
+        "umd-james-fallon-high-school-2026-09-25-d9f4dc67",
+        "umd-times-mobility-2026-09-25-0412b53e"
+      ]
+    },
+    {
+      "date": "2026-09-26",
+      "count": 2,
+      "incidentIds": [
+        "umd-ftapi-2026-09-26-57a3d006",
+        "umd-keio-corporation-2026-09-26-4e3bc2d0"
+      ]
+    },
+    {
+      "date": "2026-09-27",
+      "count": 1,
+      "incidentIds": [
+        "umd-tokyo-metro-2026-09-27-3a65160a"
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "count": 2,
+      "incidentIds": [
+        "umd-services-australia-medicare-statistics-reporting-2026-09-28-8d214d5e",
+        "umd-dodo-pizza-2026-09-28-9d7e4f3e"
+      ]
+    },
+    {
+      "date": "2026-10-01",
+      "count": 1,
+      "incidentIds": [
+        "umd-shinhan-bank-2026-10-01-ecd096ed"
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "count": 4,
+      "incidentIds": [
+        "umd-kb-kookmin-bank-2026-10-02-a3ffab5f",
+        "umd-hana-bank-2026-10-02-aefb6fb6",
+        "umd-bnk-busan-bank-2026-10-02-f601cf10",
+        "umd-department-of-information-and-communications-tec-2026-10-02-1f25e9f4"
+      ]
+    },
+    {
+      "date": "2026-10-03",
+      "count": 1,
+      "incidentIds": [
+        "umd-flink-2026-10-03-bb91d167"
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "count": 4,
+      "incidentIds": [
+        "umd-ofx-group-2026-10-04-61e43534",
+        "umd-nikkei-bp-2026-10-04-efeb5c5b",
+        "umd-hyundai-capital-2026-10-04-185e1ba0",
+        "umd-korea-electric-power-corp-kepco-2026-10-04-b377a952"
+      ]
+    },
+    {
+      "date": "2026-10-05",
+      "count": 7,
+      "incidentIds": [
+        "umd-daiwa-securities-2026-10-05-a592bbc9",
+        "umd-nikkei-2026-10-05-a6284b93",
+        "umd-gmo-research-ai-2026-10-05-ab8065c5",
+        "umd-monogatari-corp-2026-10-05-cc0a42b2",
+        "umd-booking-com-alleged-third-party-sms-exposure-2026-10-05-38997cd6",
+        "umd-samwumed-2026-10-05-158f2739",
+        "umd-guardrisk-2026-10-05-5cf16aa1"
+      ]
+    },
+    {
+      "date": "2026-10-07",
+      "count": 6,
+      "incidentIds": [
+        "umd-undisclosed-german-logistics-company-2026-10-07-71cb4711",
+        "umd-idc-frontier-2026-10-07-a9baca7f",
+        "umd-welcome-savings-bank-2026-10-07-50135d09",
+        "umd-sarang-church-2026-10-07-8fe7b8fc",
+        "umd-yoido-full-gospel-church-2026-10-07-a222d99d",
+        "umd-yegaram-savings-bank-2026-10-07-fbc8294d"
+      ]
+    },
+    {
+      "date": "2026-10-08",
+      "count": 2,
+      "incidentIds": [
+        "umd-st-andrew-s-hospital-2026-10-08-9a39cdfb",
+        "umd-nissui-logistics-corp-2026-10-08-247f5946"
+      ]
+    },
+    {
+      "date": "2026-10-09",
+      "count": 1,
+      "incidentIds": [
+        "umd-ibaraki-prefecture-2026-10-09-cbe8aa45"
+      ]
+    },
+    {
+      "date": "2026-10-11",
+      "count": 1,
+      "incidentIds": [
+        "umd-advantech-2026-10-11-9da9815a"
+      ]
+    },
+    {
+      "date": "2026-10-12",
+      "count": 3,
+      "incidentIds": [
+        "umd-icon-oncology-group-2026-10-12-7cc85cc6",
+        "umd-jr-east-2026-10-12-028a393d",
+        "umd-jr-kyushu-2026-10-12-b9000714"
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "count": 1,
+      "incidentIds": [
+        "umd-ampath-laboratories-2026-10-13-0209b04f"
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "count": 6,
+      "incidentIds": [
+        "umd-air-creebec-2026-10-14-c18f3a2b",
+        "umd-zpmc-2026-10-14-1163324e",
+        "umd-culines-2026-10-14-7445683e",
+        "umd-t-s-lines-2026-10-14-fb36edd7",
+        "umd-korean-federation-of-community-credit-cooperativ-2026-10-14-55d34408",
+        "umd-ocean-network-express-2026-10-14-abc41b0f"
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "count": 1,
+      "incidentIds": [
+        "umd-cura-ao-gaming-authority-2026-10-15-e15867f3"
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "count": 3,
+      "incidentIds": [
+        "umd-nikkei-inc-2026-10-16-c90cab2b",
+        "umd-tez-tour-2026-10-16-aab1241b",
+        "umd-atb-2026-10-16-12c1785e"
+      ]
+    },
+    {
+      "date": "2026-10-17",
+      "count": 2,
+      "incidentIds": [
+        "umd-napoleon-perdis-2026-10-17-5be8b82b",
+        "umd-nottingham-university-hospitals-nhs-trust-2026-10-17-51ae03a6"
+      ]
+    },
+    {
+      "date": "2026-10-18",
+      "count": 1,
+      "incidentIds": [
+        "umd-poole-group-2026-10-18-814bb8ae"
+      ]
+    },
+    {
+      "date": "2026-10-19",
+      "count": 3,
+      "incidentIds": [
+        "umd-japan-external-trade-organization-2026-10-19-2e789abe",
+        "umd-burger-king-japan-2026-10-19-59b43040",
+        "umd-square-enix-2026-10-19-b99561d5"
+      ]
+    },
+    {
+      "date": "2026-10-20",
+      "count": 5,
+      "incidentIds": [
+        "umd-loxone-2026-10-20-3a6694d7",
+        "umd-pensionskasse-stadt-z-rich-2026-10-20-772ef62f",
+        "umd-aomei-technology-2026-10-20-2753c45a",
+        "umd-coopecaja-2026-10-20-dc2b9bb6",
+        "umd-gmo-internet-2026-10-20-175f9251"
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "count": 1,
+      "incidentIds": [
+        "umd-la-poste-mobile-2026-10-21-2b08e46b"
+      ]
+    },
+    {
+      "date": "2026-10-22",
+      "count": 5,
+      "incidentIds": [
+        "umd-capcom-2026-10-22-5d4605bc",
+        "umd-digital-agency-japan-2026-10-22-fad143f7",
+        "umd-north-korean-state-internet-and-web-services-2026-10-22-943fd9d0",
+        "umd-yonsei-university-2026-10-22-d83f307c",
+        "umd-zeabur-2026-10-22-dac0d78b"
+      ]
+    },
+    {
+      "date": "2026-10-23",
+      "count": 3,
+      "incidentIds": [
+        "umd-program-consultores-s-a-pgm-2026-10-23-48077b70",
+        "umd-jets-limited-2026-10-23-87a45277",
+        "umd-good-smile-company-2026-10-23-5bf088e9"
+      ]
+    },
+    {
+      "date": "2026-10-24",
+      "count": 1,
+      "incidentIds": [
+        "umd-alliance-medinet-2026-10-24-08cfd474"
+      ]
+    },
+    {
+      "date": "2026-10-26",
+      "count": 3,
+      "incidentIds": [
+        "dcs-card-centre-2026",
+        "umd-ab-inbev-2026-10-26-46fd2426",
+        "umd-mirae-asset-life-insurance-2026-10-26-8d2e8752"
+      ]
+    },
+    {
+      "date": "2026-10-27",
+      "count": 1,
+      "incidentIds": [
+        "umd-moldova-electronic-governance-agency-2026-10-27-c4fa8735"
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "count": 4,
+      "incidentIds": [
+        "umd-ymirlink-2026-10-28-2e792205",
+        "umd-mirae-asset-global-investments-2026-10-28-794fe29a",
+        "umd-bithumb-2026-10-28-b36be2a3",
+        "umd-daishin-securities-2026-10-28-d95b7047"
+      ]
+    },
+    {
+      "date": "2026-10-29",
+      "count": 2,
+      "incidentIds": [
+        "umd-plala-s-course-2026-10-29-8ded62e9",
+        "umd-sony-network-communications-so-net-2026-10-29-cf2abf46"
+      ]
+    },
+    {
+      "date": "2026-10-30",
+      "count": 4,
+      "incidentIds": [
+        "umd-binance-2026-10-30-820a7464",
+        "umd-marvinpac-2026-10-30-3af1f0e3",
+        "umd-marvinpac-cz-s-r-o-2026-10-30-9d4a7f12",
+        "umd-ministry-of-foreign-affairs-of-japan-2026-10-30-7697ddb8"
       ]
     },
     {
       "date": "2026-11-01",
-      "count": 7,
+      "count": 8,
       "incidentIds": [
         "forest-and-bird-2026",
         "flight-centre-2026",
@@ -39,21 +3228,276 @@
         "allied-media-2026",
         "the-spinoff-2026",
         "nzme-2026",
-        "rnz-systems-2026"
+        "rnz-systems-2026",
+        "umd-federal-state-statistics-service-rosstat-2026-11-01-29c23391"
       ]
     },
     {
       "date": "2026-11-02",
+      "count": 4,
+      "incidentIds": [
+        "suntory-2026",
+        "umd-selver-2026-11-02-4d42df5d",
+        "umd-public-procurement-monitoring-office-ppmo-2026-11-02-e9a27c3c",
+        "umd-air-alert-povitryana-tryvoha-app-2026-11-02-1463801a"
+      ]
+    },
+    {
+      "date": "2026-11-03",
+      "count": 7,
+      "incidentIds": [
+        "umd-holcim-2026-11-03-wb6icc9c",
+        "umd-undisclosed-uk-school-group-2026-11-03-1a19edf1",
+        "umd-confetra-2026-11-03-a93d57ad",
+        "umd-azimut-benetti-group-2026-11-03-a9a0e913",
+        "umd-ministry-of-infrastructure-and-transport-public--2026-11-03-cf07f792",
+        "umd-moneysmart-2026-11-03-a093be43",
+        "umd-azoza-pty-ltd-formerly-europ-assistance-south-af-2026-11-03-zcbcguuq"
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "count": 4,
+      "incidentIds": [
+        "umd-nsw-health-2026-11-04-73deb82d",
+        "umd-le-centre-national-de-l-expertise-hospitali-re-c-2026-11-04-6d278b13",
+        "umd-level-infinite-proxima-beta-pte-limited-2026-11-04-mw3qs7hl",
+        "umd-bank-sinopac-2026-11-04-04a8165a"
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "count": 2,
+      "incidentIds": [
+        "umd-bristol-city-council-trading-with-schools-2026-11-05-15fe97c2",
+        "umd-signalplus-2026-11-05-351ea533"
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "count": 6,
+      "incidentIds": [
+        "umd-luzviminda-construction-and-development-corp-2026-11-06-1f64291d",
+        "umd-philippine-nurses-association-2026-11-06-6d5d5434",
+        "umd-alliance-graduate-school-2026-11-06-b339c3f0",
+        "umd-provincial-government-of-bataan-2026-11-06-bf3c50b1",
+        "umd-doctor-anywhere-2026-11-06-a05512bf",
+        "umd-m1-2026-11-06-d27ea6b9"
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "count": 2,
+      "incidentIds": [
+        "umd-mirae-asset-securities-2026-11-07-5a509ccb",
+        "umd-mirae-asset-securities-2026-11-07-eda5533f"
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "count": 13,
+      "incidentIds": [
+        "umd-undisclosed-french-slaughterhouse-2026-11-09-02035c1e",
+        "umd-brenner-basistunnel-bbt-se-2026-11-09-0c1eb660",
+        "umd-aioi-nissay-dowa-insurance-2026-11-09-0c2ff2da",
+        "umd-prestige-core-solution-2026-11-09-1f268896",
+        "umd-ntt-data-2026-11-09-5b4cb354",
+        "umd-arara-inc-2026-11-09-602e11e7",
+        "umd-mitsui-direct-general-insurance-2026-11-09-6091a2fe",
+        "umd-nitori-holdings-2026-11-09-73542058",
+        "umd-mitsui-sumitomo-insurance-2026-11-09-8090f279",
+        "umd-iris-plaza-2026-11-09-c7f18ad7",
+        "umd-mitsui-sumitomo-insurance-2026-11-09-e12ea431",
+        "umd-securities-and-exchange-commission-philippines-2026-11-09-0a48598b",
+        "umd-eztravel-2026-11-09-c253a379"
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "count": 5,
+      "incidentIds": [
+        "umd-edion-corporation-2026-11-10-oj8a3ktu",
+        "umd-undisclosed-kazakh-government-organization-2026-11-10-cb76576d",
+        "umd-undisclosed-romanian-government-organization-2026-11-10-9e3245a5",
+        "umd-sph-media-2026-11-10-b8d05188",
+        "umd-chainstack-2026-11-10-c880f39c"
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "count": 4,
+      "incidentIds": [
+        "umd-a-p-moller-maersk-2026-11-11-ff2b92f9",
+        "umd-bureau-of-internal-revenue-bir-2026-11-11-8a993de6",
+        "umd-office-of-the-vice-president-of-the-philippines-2026-11-11-fbc8846d",
+        "umd-dementia-singapore-2026-11-11-9438bacf"
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "count": 9,
+      "incidentIds": [
+        "umd-victorian-curriculum-and-assessment-authority-2026-11-12-7dd02791",
+        "umd-sunnybrook-health-sciences-centre-2026-11-12-kuhss5nc",
+        "umd-stadtwerke-achim-ag-2026-11-12-7c7a993d",
+        "umd-financial-security-institute-fsi-2026-11-12-dab97228",
+        "umd-department-of-the-interior-and-local-government--2026-11-12-233094e3",
+        "umd-department-of-labor-and-employment-dole-2026-11-12-4f10c90a",
+        "umd-department-of-transportation-philippines-2026-11-12-91bc7c47",
+        "umd-agency-for-integrated-care-aic-2026-11-12-4c05397c",
+        "umd-bureau-of-consular-affairs-ministry-of-foreign-a-2026-11-12-5c884fe5"
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "count": 2,
+      "incidentIds": [
+        "umd-bookeasy-2026-11-14-c7924282",
+        "umd-keisei-electric-railway-co-2026-11-14-c2a9889f"
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "count": 2,
+      "incidentIds": [
+        "umd-sega-fave-corporation-2026-11-15-246da969",
+        "umd-fullerton-health-2026-11-15-970329b7"
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "count": 4,
+      "incidentIds": [
+        "umd-landmark-group-2026-11-16-1982cfc7",
+        "umd-chow-sang-sang-2026-11-16-453ebd9d",
+        "umd-sogo-hong-kong-2026-11-16-e62e74a4",
+        "umd-ryohin-keikaku-muji-2026-11-16-38038e15"
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "count": 3,
+      "incidentIds": [
+        "umd-wellington-it-2026-11-18-b8e27c29",
+        "umd-osaki-electric-2026-11-18-47036f9e",
+        "umd-global-commercial-technology-co-ltd-2026-11-18-5hts3g3s"
+      ]
+    },
+    {
+      "date": "2026-11-19",
       "count": 1,
       "incidentIds": [
-        "suntory-2026"
+        "umd-rakuten-securities-2026-11-19-bdbd6a01"
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "count": 8,
+      "incidentIds": [
+        "umd-total-waste-solutions-tws-2026-11-20-51c80ca7",
+        "umd-ministry-of-home-affairs-india-2026-11-20-ba35bb10",
+        "umd-tribeau-2026-11-20-3f5cb6b6",
+        "umd-riken-2026-11-20-665dcc54",
+        "umd-sbc-medical-group-ltd-2026-11-20-b61e72fa",
+        "umd-plaid-inc-karte-2026-11-20-d6528570",
+        "umd-new-zealand-defence-force-2026-11-20-8qcyygia",
+        "umd-joyride-ph-2026-11-20-f0bfc181"
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "count": 1,
+      "incidentIds": [
+        "umd-jazz-pharmaceuticals-plc-2026-11-22-461ecfa7"
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "count": 2,
+      "incidentIds": [
+        "umd-l-t-technology-services-2026-11-23-67df74be",
+        "umd-samsung-securities-2026-11-23-94eb2402"
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "count": 5,
+      "incidentIds": [
+        "umd-tca-accountants-and-bookkeepers-2026-11-24-afbdf74a",
+        "umd-gleneagles-hospital-hong-kong-2026-11-24-1018677e",
+        "umd-tower-records-japan-2026-11-24-f949a18a",
+        "umd-korea-electric-power-corporation-kepco-2026-11-24-6b042df1",
+        "umd-korea-electric-power-corporation-kepco-2026-11-24-d7841fc9"
       ]
     },
     {
       "date": "2026-11-25",
+      "count": 4,
+      "incidentIds": [
+        "gmp-recruitment-2026",
+        "umd-fifa-2026-11-25-9fec3052",
+        "umd-dentsu-digital-inc-tonariwa-2026-11-25-3df7f74a",
+        "umd-mcdonald-s-japan-2026-11-25-dfe2aec5"
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "count": 4,
+      "incidentIds": [
+        "umd-air-botswana-2026-11-26-5faa334b",
+        "umd-danish-civil-registration-system-cpr-2026-11-26-e2595d48",
+        "umd-afc-co-ltd-2026-11-26-joamwxqa",
+        "umd-securities-and-exchange-commission-thailand-2026-11-26-fb403c2d"
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "count": 4,
+      "incidentIds": [
+        "umd-zozo-2026-11-27-a7afiaj2",
+        "umd-gmo-pepabo-inc-2026-11-27-zrgntkb4",
+        "umd-korea-scientists-and-engineers-mutual-aid-associ-2026-11-27-a12223ad",
+        "umd-megastar-financial-2026-11-27-b97753ec"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "count": 5,
+      "incidentIds": [
+        "umd-octopus-cards-limited-2026-11-28-604ff6c7",
+        "umd-construction-industry-council-cic-2026-11-28-7469a298",
+        "umd-korea-post-2026-11-28-2b6d0209",
+        "umd-colla-health-2026-11-28-2ed94402",
+        "umd-undisclosed-u-s-east-coast-local-government-2026-11-28-3ff2682d"
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "count": 1,
       "incidentIds": [
-        "gmp-recruitment-2026"
+        "umd-jera-co-inc-2026-11-29-1h93jwl1"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "count": 9,
+      "incidentIds": [
+        "umd-policia-d-andorra-2026-11-30-0af51792",
+        "umd-digital-and-information-agency-citizen-portal-2026-11-30-d469960e",
+        "umd-chu-de-bordeaux-2026-11-30-ad49369b",
+        "umd-assam-rifles-2026-11-30-7989c9f5",
+        "umd-gail-gas-2026-11-30-9880a5a6",
+        "umd-city-of-reykjav-k-2026-11-30-c456a033",
+        "umd-kt-skylife-2026-11-30-15a907d7",
+        "umd-wolters-kluwer-2026-11-30-1593b567",
+        "umd-c-mara-municipal-do-porto-2026-11-30-5dc72aab"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "count": 1,
+      "incidentIds": [
+        "umd-govern-d-andorra-portal-de-l-empleat-2026-12-02-3e363f36"
       ]
     },
     {
@@ -101,9 +3545,10 @@
     },
     {
       "date": "2026-12-11",
-      "count": 1,
+      "count": 2,
       "incidentIds": [
-        "petron-malaysia-fleet-2026"
+        "petron-malaysia-fleet-2026",
+        "umd-avant-2026-12-11-5fab9a6b"
       ]
     },
     {

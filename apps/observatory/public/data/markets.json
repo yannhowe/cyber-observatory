@@ -2,13 +2,13 @@
   {
     "code": "SG",
     "name": "Singapore",
-    "incidentCount": 8,
+    "incidentCount": 58,
     "severityBreakdown": {
       "critical": 1,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 7
+      "unspecified": 57
     },
     "lat": 1.3521,
     "lon": 103.8198
@@ -16,13 +16,13 @@
   {
     "code": "MY",
     "name": "Malaysia",
-    "incidentCount": 3,
+    "incidentCount": 10,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 3
+      "unspecified": 10
     },
     "lat": 4.2105,
     "lon": 101.9758
@@ -30,13 +30,13 @@
   {
     "code": "TH",
     "name": "Thailand",
-    "incidentCount": 1,
+    "incidentCount": 27,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 1
+      "unspecified": 27
     },
     "lat": 15.87,
     "lon": 100.9925
@@ -44,13 +44,13 @@
   {
     "code": "ID",
     "name": "Indonesia",
-    "incidentCount": 1,
+    "incidentCount": 16,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 1
+      "unspecified": 16
     },
     "lat": -0.7893,
     "lon": 113.9213
@@ -58,13 +58,13 @@
   {
     "code": "PH",
     "name": "Philippines",
-    "incidentCount": 0,
+    "incidentCount": 43,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 0
+      "unspecified": 43
     },
     "lat": 12.8797,
     "lon": 121.774
@@ -72,13 +72,13 @@
   {
     "code": "VN",
     "name": "Vietnam",
-    "incidentCount": 0,
+    "incidentCount": 15,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 0
+      "unspecified": 15
     },
     "lat": 14.0583,
     "lon": 108.2772
@@ -86,13 +86,13 @@
   {
     "code": "TW",
     "name": "Taiwan",
-    "incidentCount": 1,
+    "incidentCount": 38,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 1
+      "unspecified": 38
     },
     "lat": 23.6978,
     "lon": 120.9605
@@ -100,13 +100,13 @@
   {
     "code": "HK",
     "name": "Hong Kong",
-    "incidentCount": 2,
+    "incidentCount": 22,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 2
+      "unspecified": 22
     },
     "lat": 22.3193,
     "lon": 114.1694
@@ -114,13 +114,13 @@
   {
     "code": "KR",
     "name": "South Korea",
-    "incidentCount": 2,
+    "incidentCount": 95,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 2
+      "unspecified": 95
     },
     "lat": 35.9078,
     "lon": 127.7669
@@ -128,13 +128,13 @@
   {
     "code": "JP",
     "name": "Japan",
-    "incidentCount": 2,
+    "incidentCount": 126,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 2
+      "unspecified": 126
     },
     "lat": 36.2048,
     "lon": 138.2529
@@ -142,13 +142,13 @@
   {
     "code": "AU",
     "name": "Australia",
-    "incidentCount": 7,
+    "incidentCount": 100,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 7
+      "unspecified": 100
     },
     "lat": -25.2744,
     "lon": 133.7751
@@ -156,13 +156,13 @@
   {
     "code": "NZ",
     "name": "New Zealand",
-    "incidentCount": 24,
+    "incidentCount": 39,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 24
+      "unspecified": 39
     },
     "lat": -40.9006,
     "lon": 174.886
@@ -180,5 +180,1741 @@
     },
     "lat": 12.5657,
     "lon": 104.991
+  },
+  {
+    "code": "AD",
+    "name": "Andorra",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 42.5462,
+    "lon": 1.6016
+  },
+  {
+    "code": "AE",
+    "name": "United Arab Emirates",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 23.870226114843845,
+    "lon": 54.20768943075646
+  },
+  {
+    "code": "AF",
+    "name": "Afghanistan",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 33.85591310299222,
+    "lon": 66.08686027188811
+  },
+  {
+    "code": "AL",
+    "name": "Albania",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 41.14319656428656,
+    "lon": 20.031393651990207
+  },
+  {
+    "code": "AM",
+    "name": "Armenia",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 40.21689551106435,
+    "lon": 45.0001380322557
+  },
+  {
+    "code": "AO",
+    "name": "Angola",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": -12.245427104783593,
+    "lon": 17.470661580875323
+  },
+  {
+    "code": "AR",
+    "name": "Argentina",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": -35.44590059019146,
+    "lon": -65.17611143331476
+  },
+  {
+    "code": "AT",
+    "name": "Austria",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 47.61458015542064,
+    "lon": 14.075668593467693
+  },
+  {
+    "code": "AZ",
+    "name": "Azerbaijan",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 40.21925721941313,
+    "lon": 47.55349136954907
+  },
+  {
+    "code": "BB",
+    "name": "Barbados",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 13.1939,
+    "lon": -59.5432
+  },
+  {
+    "code": "BD",
+    "name": "Bangladesh",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 23.841288069799912,
+    "lon": 90.26856873013112
+  },
+  {
+    "code": "BE",
+    "name": "Belgium",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 50.655948198286424,
+    "lon": 4.57938221370163
+  },
+  {
+    "code": "BG",
+    "name": "Bulgaria",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 42.75225465452593,
+    "lon": 25.195517565130416
+  },
+  {
+    "code": "BH",
+    "name": "Bahrain",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 26.0667,
+    "lon": 50.5577
+  },
+  {
+    "code": "BO",
+    "name": "Bolivia",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": -16.72782404822883,
+    "lon": -64.6421050961456
+  },
+  {
+    "code": "BR",
+    "name": "Brazil",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": -10.807473353982434,
+    "lon": -53.053238414310286
+  },
+  {
+    "code": "BS",
+    "name": "The Bahamas",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 25.51690263483793,
+    "lon": -77.92876072040782
+  },
+  {
+    "code": "BW",
+    "name": "Botswana",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": -22.100207414481677,
+    "lon": 23.77387893024121
+  },
+  {
+    "code": "BY",
+    "name": "Belarus",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 53.50614714677046,
+    "lon": 27.98127116733159
+  },
+  {
+    "code": "BZ",
+    "name": "Belize",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 17.19727139708968,
+    "lon": -88.70348804011402
+  },
+  {
+    "code": "CA",
+    "name": "Canada",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 61.46917089427911,
+    "lon": -98.14213660777678
+  },
+  {
+    "code": "CD",
+    "name": "Democratic Republic of the Congo",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": -2.850255110179659,
+    "lon": 23.582708801058917
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 46.790566483228915,
+    "lon": 8.117379471490587
+  },
+  {
+    "code": "CI",
+    "name": "Ivory Coast",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 7.55339247524557,
+    "lon": -5.6114508011522695
+  },
+  {
+    "code": "CL",
+    "name": "Chile",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": -39.054718021661024,
+    "lon": -71.5217308772667
+  },
+  {
+    "code": "CN",
+    "name": "China",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 36.55443025373615,
+    "lon": 103.88316563083463
+  },
+  {
+    "code": "CO",
+    "name": "Colombia",
+    "incidentCount": 3,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 3
+    },
+    "lat": 3.9268244791386766,
+    "lon": -73.07686696813509
+  },
+  {
+    "code": "CR",
+    "name": "Costa Rica",
+    "incidentCount": 3,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 3
+    },
+    "lat": 9.966946099002897,
+    "lon": -84.17716205646661
+  },
+  {
+    "code": "CU",
+    "name": "Cuba",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 21.631873163540703,
+    "lon": -78.95998301742074
+  },
+  {
+    "code": "CW",
+    "name": "Curaçao",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 12.1696,
+    "lon": -68.99
+  },
+  {
+    "code": "CY",
+    "name": "Cyprus",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 34.905855273918995,
+    "lon": 33.03740610520824
+  },
+  {
+    "code": "CZ",
+    "name": "Czechia",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 49.77562291142717,
+    "lon": 15.335371055695791
+  },
+  {
+    "code": "DE",
+    "name": "Germany",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 51.13350215273311,
+    "lon": 10.289819956205278
+  },
+  {
+    "code": "DJ",
+    "name": "Djibouti",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 11.773506870117362,
+    "lon": 42.50007062224465
+  },
+  {
+    "code": "DK",
+    "name": "Denmark",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 56.06318761826837,
+    "lon": 9.877573728097472
+  },
+  {
+    "code": "EC",
+    "name": "Ecuador",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": -1.4541697517764436,
+    "lon": -78.3824200999502
+  },
+  {
+    "code": "EE",
+    "name": "Estonia",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 58.644879551577326,
+    "lon": 25.82578460619782
+  },
+  {
+    "code": "ES",
+    "name": "Spain",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 40.34828765389567,
+    "lon": -3.617249947357333
+  },
+  {
+    "code": "ET",
+    "name": "Ethiopia",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 8.654910525027221,
+    "lon": 39.5520720180915
+  },
+  {
+    "code": "FI",
+    "name": "Finland",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 64.5022584417687,
+    "lon": 26.21265356219132
+  },
+  {
+    "code": "FJ",
+    "name": "Fiji",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": -17.316484800373235,
+    "lon": 163.88981273976398
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 42.4568280112831,
+    "lon": -2.882293395526978
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 53.913806442114456,
+    "lon": -2.8539075495677615
+  },
+  {
+    "code": "GG",
+    "name": "Guernsey",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 49.4657,
+    "lon": -2.5853
+  },
+  {
+    "code": "GH",
+    "name": "Ghana",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 7.928239001582976,
+    "lon": -1.2357444193271403
+  },
+  {
+    "code": "GL",
+    "name": "Greenland",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 74.77076118256389,
+    "lon": -41.497579714266145
+  },
+  {
+    "code": "GR",
+    "name": "Greece",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 39.063990597512785,
+    "lon": 22.71806229905976
+  },
+  {
+    "code": "GT",
+    "name": "Guatemala",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 15.699837216483235,
+    "lon": -90.36901737621524
+  },
+  {
+    "code": "HR",
+    "name": "Croatia",
+    "incidentCount": 3,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 3
+    },
+    "lat": 45.01547163349908,
+    "lon": 16.566327105766973
+  },
+  {
+    "code": "HU",
+    "name": "Hungary",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 47.19942597852634,
+    "lon": 19.356293888797783
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "incidentCount": 3,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 3
+    },
+    "lat": 53.179193039148785,
+    "lon": -8.010765931099696
+  },
+  {
+    "code": "IL",
+    "name": "Israel",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 31.484869531995248,
+    "lon": 35.00498406876678
+  },
+  {
+    "code": "IN",
+    "name": "India",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 22.924855004083263,
+    "lon": 79.59386911087681
+  },
+  {
+    "code": "IQ",
+    "name": "Iraq",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 33.0385731260001,
+    "lon": 43.756363113313114
+  },
+  {
+    "code": "IR",
+    "name": "Iran",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 32.51813991167206,
+    "lon": 54.28585045915383
+  },
+  {
+    "code": "IS",
+    "name": "Iceland",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 65.0741545014677,
+    "lon": -18.758594643182438
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 42.75129137149488,
+    "lon": 12.143735790315734
+  },
+  {
+    "code": "JM",
+    "name": "Jamaica",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 18.13647131914601,
+    "lon": -77.32653281743872
+  },
+  {
+    "code": "JO",
+    "name": "Jordan",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 31.246426807153203,
+    "lon": 36.780986866954855
+  },
+  {
+    "code": "KE",
+    "name": "Kenya",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 0.5966216587913284,
+    "lon": 37.79072159666966
+  },
+  {
+    "code": "KG",
+    "name": "Kyrgyzstan",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 41.506837721423885,
+    "lon": 74.61930532206208
+  },
+  {
+    "code": "KP",
+    "name": "North Korea",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 40.14321774801975,
+    "lon": 127.16551175498158
+  },
+  {
+    "code": "KW",
+    "name": "Kuwait",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 29.30801063439532,
+    "lon": 47.59901939213316
+  },
+  {
+    "code": "KY",
+    "name": "Cayman Islands",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 19.3133,
+    "lon": -81.2546
+  },
+  {
+    "code": "KZ",
+    "name": "Kazakhstan",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 48.191808545230856,
+    "lon": 67.28500731204437
+  },
+  {
+    "code": "LB",
+    "name": "Lebanon",
+    "incidentCount": 3,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 3
+    },
+    "lat": 33.91104204691341,
+    "lon": 35.8708032515372
+  },
+  {
+    "code": "LI",
+    "name": "Liechtenstein",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 47.166,
+    "lon": 9.5554
+  },
+  {
+    "code": "LK",
+    "name": "Sri Lanka",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 7.697980800997339,
+    "lon": 80.66833476702486
+  },
+  {
+    "code": "LR",
+    "name": "Liberia",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 6.432793877830474,
+    "lon": -9.413062578581117
+  },
+  {
+    "code": "LT",
+    "name": "Lithuania",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 55.283648587645445,
+    "lon": 23.881537012780235
+  },
+  {
+    "code": "LU",
+    "name": "Luxembourg",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 49.763884238743415,
+    "lon": 5.963671426226801
+  },
+  {
+    "code": "LV",
+    "name": "Latvia",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 56.80668036206847,
+    "lon": 24.83504644566194
+  },
+  {
+    "code": "LY",
+    "name": "Libya",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 26.998563152714645,
+    "lon": 17.974414475695244
+  },
+  {
+    "code": "MA",
+    "name": "Morocco",
+    "incidentCount": 3,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 3
+    },
+    "lat": 29.88513725394627,
+    "lon": -8.41917829052948
+  },
+  {
+    "code": "MD",
+    "name": "Moldova",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 47.20513597038739,
+    "lon": 28.409417628905352
+  },
+  {
+    "code": "ME",
+    "name": "Montenegro",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 42.78901569106218,
+    "lon": 19.287111962739278
+  },
+  {
+    "code": "MK",
+    "name": "North Macedonia",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 41.605943792152004,
+    "lon": 21.697113547973803
+  },
+  {
+    "code": "MM",
+    "name": "Myanmar",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 21.014170565833567,
+    "lon": 96.5053176211349
+  },
+  {
+    "code": "MN",
+    "name": "Mongolia",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 46.82388203290325,
+    "lon": 102.94735873232415
+  },
+  {
+    "code": "MO",
+    "name": "Macau",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 22.1987,
+    "lon": 113.5439
+  },
+  {
+    "code": "MT",
+    "name": "Malta",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 35.9375,
+    "lon": 14.3754
+  },
+  {
+    "code": "MV",
+    "name": "Maldives",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 3.2028,
+    "lon": 73.2207
+  },
+  {
+    "code": "MW",
+    "name": "Malawi",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": -13.173033760370357,
+    "lon": 34.19406339415365
+  },
+  {
+    "code": "MX",
+    "name": "Mexico",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 23.935712450501818,
+    "lon": -102.57842387395083
+  },
+  {
+    "code": "NA",
+    "name": "Namibia",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": -22.09882234344149,
+    "lon": 17.156039538918375
+  },
+  {
+    "code": "NE",
+    "name": "Niger",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 17.346944301339196,
+    "lon": 9.324852575629189
+  },
+  {
+    "code": "NG",
+    "name": "Nigeria",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 9.548773378126432,
+    "lon": 7.99595867403868
+  },
+  {
+    "code": "NL",
+    "name": "Netherlands",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 52.299012231629725,
+    "lon": 5.51413764313358
+  },
+  {
+    "code": "NO",
+    "name": "Norway",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 69.15974256314388,
+    "lon": 15.471644607805274
+  },
+  {
+    "code": "NP",
+    "name": "Nepal",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 28.239037358397887,
+    "lon": 84.01248504508169
+  },
+  {
+    "code": "OM",
+    "name": "Oman",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 20.611386885769686,
+    "lon": 56.099474632647436
+  },
+  {
+    "code": "PA",
+    "name": "Panama",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 8.529067456788473,
+    "lon": -80.10926347815251
+  },
+  {
+    "code": "PE",
+    "name": "Peru",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": -9.191296097243844,
+    "lon": -74.39285780894394
+  },
+  {
+    "code": "PK",
+    "name": "Pakistan",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 29.97482870432881,
+    "lon": 69.41495395231675
+  },
+  {
+    "code": "PL",
+    "name": "Poland",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 52.14823237565243,
+    "lon": 19.311460948062432
+  },
+  {
+    "code": "PS",
+    "name": "Palestine",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 31.94072086888265,
+    "lon": 35.27379997944557
+  },
+  {
+    "code": "PT",
+    "name": "Portugal",
+    "incidentCount": 3,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 3
+    },
+    "lat": 39.63312911433714,
+    "lon": -8.056500707925187
+  },
+  {
+    "code": "PW",
+    "name": "Palau",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 7.515,
+    "lon": 134.5825
+  },
+  {
+    "code": "PY",
+    "name": "Paraguay",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": -23.247476238510778,
+    "lon": -58.38977767588634
+  },
+  {
+    "code": "QA",
+    "name": "Qatar",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 25.322787254903194,
+    "lon": 51.18259052287802
+  },
+  {
+    "code": "RO",
+    "name": "Romania",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 45.85682974687221,
+    "lon": 24.9418382665277
+  },
+  {
+    "code": "RS",
+    "name": "Republic of Serbia",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 44.23173288715111,
+    "lon": 20.81960999726943
+  },
+  {
+    "code": "RU",
+    "name": "Russia",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 61.96168458248604,
+    "lon": 96.80502001473859
+  },
+  {
+    "code": "SA",
+    "name": "Saudi Arabia",
+    "incidentCount": 3,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 3
+    },
+    "lat": 24.123441302463977,
+    "lon": 44.51609499356449
+  },
+  {
+    "code": "SC",
+    "name": "Seychelles",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": -4.6796,
+    "lon": 55.492
+  },
+  {
+    "code": "SE",
+    "name": "Sweden",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 62.812050456077685,
+    "lon": 16.598207788743316
+  },
+  {
+    "code": "SI",
+    "name": "Slovenia",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 46.124771203556016,
+    "lon": 14.938761984128927
+  },
+  {
+    "code": "SK",
+    "name": "Slovakia",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 48.7273495992789,
+    "lon": 19.508794249962627
+  },
+  {
+    "code": "SN",
+    "name": "Senegal",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 14.355069034438458,
+    "lon": -14.511871857189009
+  },
+  {
+    "code": "SO",
+    "name": "Somalia",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 4.749697876985947,
+    "lon": 45.723619028086716
+  },
+  {
+    "code": "SV",
+    "name": "El Salvador",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 13.724350463852,
+    "lon": -88.86920108534646
+  },
+  {
+    "code": "SY",
+    "name": "Syria",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 35.01188618891444,
+    "lon": 38.544303874340535
+  },
+  {
+    "code": "TJ",
+    "name": "Tajikistan",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 38.583076828746606,
+    "lon": 71.03377269510175
+  },
+  {
+    "code": "TM",
+    "name": "Turkmenistan",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 39.09085913436084,
+    "lon": 59.274267822706705
+  },
+  {
+    "code": "TO",
+    "name": "Tonga",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": -21.1789,
+    "lon": -175.1982
+  },
+  {
+    "code": "TR",
+    "name": "Turkey",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 39.068962635547344,
+    "lon": 35.11511158880929
+  },
+  {
+    "code": "UA",
+    "name": "Ukraine",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 49.14865023403524,
+    "lon": 31.23018067631146
+  },
+  {
+    "code": "UG",
+    "name": "Uganda",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 1.2975988324974348,
+    "lon": 32.358898810045474
+  },
+  {
+    "code": "US",
+    "name": "United States of America",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": 45.70489761993324,
+    "lon": -112.59809257024231
+  },
+  {
+    "code": "UY",
+    "name": "Uruguay",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": -32.78036155358209,
+    "lon": -56.00238258857249
+  },
+  {
+    "code": "UZ",
+    "name": "Uzbekistan",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 41.74860545065189,
+    "lon": 63.20194790298173
+  },
+  {
+    "code": "VE",
+    "name": "Venezuela",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 7.162312221560213,
+    "lon": -66.16467268344027
+  },
+  {
+    "code": "ZA",
+    "name": "South Africa",
+    "incidentCount": 4,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 4
+    },
+    "lat": -28.962429003072693,
+    "lon": 25.116152482461786
+  },
+  {
+    "code": "ZM",
+    "name": "Zambia",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": -13.395110405565669,
+    "lon": 27.72713428247602
   }
 ]
