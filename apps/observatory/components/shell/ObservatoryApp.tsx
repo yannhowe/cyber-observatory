@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Filter, Moon, Search, Sun } from "lucide-react";
 import { AnalyticsView } from "@/components/charts/AnalyticsView";
+import { DirectoryView } from "@/components/directory/DirectoryView";
 import { NetworkView } from "@/components/graph/NetworkView";
 import { GlobeView } from "@/components/spatial/GlobeView";
 import { MapView } from "@/components/spatial/MapView";
@@ -20,6 +21,7 @@ import { findIncident, incidentLookupToken, redirectsFromMeta } from "@/lib/code
 import { loadObservatoryData } from "@/lib/data";
 import { controlCategoryLabel, incidentControlCategories, UNCLASSIFIED_CONTROL } from "@/lib/controlCategories";
 import { applyFilters, dateBounds, EMPTY_FILTERS, uniqueSorted, withPlaybackClock } from "@/lib/filters";
+import { incidentsForActor, incidentsForOrganisation } from "@/lib/directory";
 import { incidentsForMarket } from "@/lib/market-list";
 import { incidentInScope, regionAllowsMarket, visibleIncidentMarkets, visibleMarkets } from "@/lib/region";
 import { formatDate } from "@/lib/format";
@@ -55,6 +57,7 @@ const VIEWS: { id: PresetView; label: string }[] = [
   { id: "brief", label: "Record" },
   { id: "explorer", label: "Incidents" },
   { id: "graph", label: "Graph" },
+  { id: "directory", label: "Directory" },
 ];
 
 function toggleValue(list: string[], value: string) {
@@ -97,6 +100,9 @@ function ObservatoryShell() {
   const [hydrated, setHydrated] = useState(false);
   const [selected, setSelected] = useState<Incident | null>(null);
   const [selectedMarket, setSelectedMarket] = useState<string | null>(null);
+  const [selectedGroup, setSelectedGroup] = useState<{ kind: "company" | "adversary"; key: string; name: string } | null>(
+    null,
+  );
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -218,6 +224,7 @@ function ObservatoryShell() {
   function resetAllFilters() {
     setSelected(null);
     setSelectedMarket(null);
+    setSelectedGroup(null);
     patchSession({
       filters: withPlaybackClock({ ...EMPTY_FILTERS }),
       incidentId: "",
@@ -227,12 +234,17 @@ function ObservatoryShell() {
 
   function selectIncident(incident: Incident | null) {
     setSelected(incident);
-    if (!incident) setSelectedMarket(null);
-    else setSelectedMarket((current) => (current && incident.markets.includes(current) ? current : null));
+    if (!incident) {
+      setSelectedMarket(null);
+      setSelectedGroup(null);
+    } else {
+      setSelectedMarket((current) => (current && incident.markets.includes(current) ? current : null));
+      setSelectedGroup(null);
+    }
     patchSession({ incidentId: incident ? incidentLookupToken(incident) : "" });
   }
 
-  function selectMarketIncident(incident: Incident) {
+  function selectListedIncident(incident: Incident) {
     setSelected(incident);
     patchSession({ incidentId: incidentLookupToken(incident) });
   }
@@ -240,10 +252,25 @@ function ObservatoryShell() {
   function selectMarket(code: string) {
     setSelected(null);
     setSelectedMarket(code);
+    setSelectedGroup(null);
     patchSession({ incidentId: "" });
   }
 
-  function backToMarket() {
+  function selectCompany(key: string, name: string) {
+    setSelected(null);
+    setSelectedMarket(null);
+    setSelectedGroup({ kind: "company", key, name });
+    patchSession({ incidentId: "" });
+  }
+
+  function selectAdversary(key: string, name: string) {
+    setSelected(null);
+    setSelectedMarket(null);
+    setSelectedGroup({ kind: "adversary", key, name });
+    patchSession({ incidentId: "" });
+  }
+
+  function backToList() {
     setSelected(null);
     patchSession({ incidentId: "" });
   }
@@ -251,6 +278,7 @@ function ObservatoryShell() {
   function closeDrawer() {
     setSelected(null);
     setSelectedMarket(null);
+    setSelectedGroup(null);
     patchSession({ incidentId: "" });
   }
 
@@ -351,6 +379,7 @@ function ObservatoryShell() {
               const keepMarket = !selectedMarket || regionAllowsMarket(selectedMarket, region);
               if (!keepIncident) setSelected(null);
               if (!keepMarket) setSelectedMarket(null);
+              if (!keepIncident) setSelectedGroup(null);
               setSession((current) => ({
                 ...current,
                 incidentId: keepIncident ? current.incidentId : "",
@@ -491,6 +520,16 @@ function ObservatoryShell() {
               </section>
             )}
 
+            {view === "directory" && (
+              <DirectoryView
+                incidents={incidents}
+                selectedIncidentId={selected?.id}
+                onSelectIncident={selectIncident}
+                onSelectCompany={selectCompany}
+                onSelectAdversary={selectAdversary}
+              />
+            )}
+
             {view === "explorer" && (
               <section className="panel">
                 <div className="panel-head">
@@ -570,7 +609,7 @@ function ObservatoryShell() {
         }}
       />
 
-      {(selected || selectedMarket) && (
+      {(selected || selectedMarket || selectedGroup) && (
         <DetailDrawer
           incident={selected}
           market={
@@ -586,12 +625,23 @@ function ObservatoryShell() {
               : null
           }
           marketIncidents={selectedMarket ? incidentsForMarket(incidents, selectedMarket) : []}
+          group={
+            selectedGroup
+              ? {
+                  title: selectedGroup.name,
+                  incidents:
+                    selectedGroup.kind === "company"
+                      ? incidentsForOrganisation(incidents, selectedGroup.key)
+                      : incidentsForActor(incidents, selectedGroup.key),
+                }
+              : null
+          }
           incidents={data.incidents}
           shareUrl={shareUrl}
           onClose={closeDrawer}
           onSelectPeer={selectIncident}
-          onSelectMarketIncident={selectMarketIncident}
-          onBackToMarket={backToMarket}
+          onSelectMarketIncident={selectListedIncident}
+          onBackToMarket={backToList}
         />
       )}
     </div>

@@ -2,6 +2,13 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Directory tab
+
+- Added a Directory top-level tab (`?view=directory`) with Incidents, Companies, Adversaries, and Source Reports. The tables follow the active JPAC or Global region, the From/Through date window, and the other global filters. Graph stays on the view nav.
+- Directory tables support in-tab search, column sort, and client-side CSV and JSON export. Incident and source-report rows open the incident flyout. Company and adversary rows open that group’s filtered incidents. Source-report URLs stay outbound links.
+- At 390 CSS pixels the Directory uses stacked cards. At 1440 the table stays inside a horizontally scrollable wrap so the page does not clip.
+- Rebased onto `main` at `7bc9796` after pull request #28. The flyout clipping fix, From/Through date window, Graph, Record, and the Flow card **Back to overview** control stay in place. The root README now lists Directory with the other shipped tabs.
+
 ## 27 December 2026 • Market flyout drawer width
 
 - Rebased onto `main` at `d4f89c3` after pull request #29. The From and Through date window, Flow card **Back to overview** control, **Showing X of Y incidents** note, existing Clear selection, and the updated root README stay in place.

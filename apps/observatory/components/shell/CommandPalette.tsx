@@ -47,6 +47,7 @@ export function CommandPalette({
           <CommandItem onSelect={() => onView("brief")}>Record</CommandItem>
           <CommandItem onSelect={() => onView("explorer")}>Incidents</CommandItem>
           <CommandItem onSelect={() => onView("graph")}>Graph</CommandItem>
+          <CommandItem onSelect={() => onView("directory")}>Directory</CommandItem>
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Actions">
