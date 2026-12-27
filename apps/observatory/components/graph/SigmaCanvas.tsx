@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Graph from "graphology";
 import Sigma from "sigma";
 import type { GraphData } from "@/lib/types";
+import { probeWebGLContext } from "@/lib/webgl";
 import { NODE_COLORS, degrees } from "./graphModel";
+import GraphCanvas2D from "./GraphCanvas2D";
 import { layoutGraph, lerp } from "./layout";
 
 type Props = {
@@ -67,24 +69,36 @@ export default function SigmaCanvas({ graph, selectedId, query, highlightIds, on
   const rendererRef = useRef<Sigma | null>(null);
   const graphRef = useRef<Graph | null>(null);
   const frameRef = useRef<number>(0);
+  const [engine, setEngine] = useState<"pending" | "sigma" | "canvas">("pending");
 
   useEffect(() => {
+    setEngine(probeWebGLContext() ? "sigma" : "canvas");
+  }, []);
+
+  useEffect(() => {
+    if (engine !== "sigma") return;
     const container = containerRef.current;
     if (!container) return;
     const model = new Graph({ multi: false, type: "undirected" });
-    const renderer = new Sigma(model, container, {
-      allowInvalidContainer: true,
-      renderEdgeLabels: false,
-      labelDensity: 0.35,
-      labelGridCellSize: 110,
-      labelRenderedSizeThreshold: 6,
-      zIndex: true,
-      defaultEdgeColor: token("--line-strong", "#3d5248"),
-      labelColor: { color: token("--ink", "#e7eee8") },
-      labelFont: "IBM Plex Sans, sans-serif",
-      defaultDrawNodeHover: drawNodeHover,
-      stagePadding: 36,
-    });
+    let renderer: Sigma;
+    try {
+      renderer = new Sigma(model, container, {
+        allowInvalidContainer: true,
+        renderEdgeLabels: false,
+        labelDensity: 0.35,
+        labelGridCellSize: 110,
+        labelRenderedSizeThreshold: 6,
+        zIndex: true,
+        defaultEdgeColor: token("--line-strong", "#3d5248"),
+        labelColor: { color: token("--ink", "#e7eee8") },
+        labelFont: "IBM Plex Sans, sans-serif",
+        defaultDrawNodeHover: drawNodeHover,
+        stagePadding: 36,
+      });
+    } catch {
+      setEngine("canvas");
+      return;
+    }
     renderer.on("clickNode", ({ node }) => onSelect(node));
     renderer.on("clickStage", () => onSelect(null));
     rendererRef.current = renderer;
@@ -95,7 +109,7 @@ export default function SigmaCanvas({ graph, selectedId, query, highlightIds, on
       rendererRef.current = null;
       graphRef.current = null;
     };
-  }, [onSelect]);
+  }, [engine, onSelect]);
 
   useEffect(() => {
     const renderer = rendererRef.current;
@@ -186,5 +200,17 @@ export default function SigmaCanvas({ graph, selectedId, query, highlightIds, on
     );
   }, [graph, selectedId]);
 
-  return <div ref={containerRef} className="graph-canvas" role="img" aria-label="Relationship graph" />;
+  if (engine === "canvas") {
+    return (
+      <GraphCanvas2D
+        graph={graph}
+        selectedId={selectedId}
+        query={query}
+        highlightIds={highlightIds}
+        onSelect={onSelect}
+      />
+    );
+  }
+
+  return <div ref={containerRef} className="graph-canvas" role="img" aria-label="Relationship graph" data-graph-engine={engine} />;
 }

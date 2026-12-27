@@ -128,6 +128,47 @@
   color: var(--ink-muted);
 }
 
+.spatial-webgl-fallback {
+  position: absolute;
+  inset: 0;
+  gap: 0.55rem;
+  padding: 1.2rem;
+  text-align: center;
+  background: var(--bg-sunken);
+  overflow: auto;
+}
+
+.spatial-webgl-fallback p {
+  margin: 0;
+  max-width: 28rem;
+}
+
+.svg-threat-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.svg-map-market,
+.svg-map-hotspot,
+.svg-map-incident {
+  cursor: pointer;
+}
+
+.svg-map-hover {
+  position: absolute;
+  left: 0.7rem;
+  top: 0.7rem;
+  z-index: 5;
+  margin: 0;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-raised) 92%, transparent);
+  color: var(--ink);
+  font-size: 0.74rem;
+  pointer-events: none;
+}
+
 .spatial-market-list {
   list-style: none;
   margin: 0;
