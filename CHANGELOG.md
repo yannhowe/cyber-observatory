@@ -250,6 +250,13 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Hover, keyboard focus, and touch or pointer-down pause the feed. The current headline stays tappable and opens that incident. `prefers-reduced-motion` stops automatic ticker motion and keeps the current item readable.
 - Long incident names wrap inside the ticker so labels stay unclipped at desktop and mobile widths. Event-type chip wrapping, public codes, control categories, and Sankey flows from `main` stay in place. Incident data and JPAC scope are unchanged.
 
+## 27 December 2026 • Observatory transitions
+
+- Rebased onto `main` at `bc48f8c` after pull request #19. Public codes, control categories, Sankey flows, the 943-incident corpus, unique victim organisations, reported affected individuals, the upward stepped Verified ticker, the manual Window through slider, and in-place globe/map `setData` stay in place. Play/Pause stays removed.
+- Added rolling overview counters, sliding pills on JPAC/Global and the preset views, copy and reset confirmation, search-clear dissolve, hydration shimmer, dropdown morph with spring checkmarks, evidence-link hover arrows, desktop KPI tilt, button press, and globe sonar on recent incidents with gentler multi-market arc pulses.
+- Date-window, filter, and region changes keep updating GlobeCanvas and MapCanvas in place. `prefers-reduced-motion` keeps those states instant. JPAC default, chip wrapping, Reset all filters, and the stepped ticker are unchanged.
+- Copy INC and save-view actions are not in the current UI, so those confirmations were not added. Gooey filter reveal and card-stack hover were left out to keep the directory uncluttered.
+
 
 
 

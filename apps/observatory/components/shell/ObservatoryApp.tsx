@@ -11,13 +11,18 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { HydrationSkeleton } from "@/components/motion/HydrationSkeleton";
+import { MotionProvider, useMotion } from "@/components/motion/MotionProvider";
+import { RollingNumber } from "@/components/motion/RollingNumber";
+import { SlidingPills } from "@/components/motion/SlidingPills";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { findIncident, incidentLookupToken, redirectsFromMeta } from "@/lib/codes";
 import { loadObservatoryData } from "@/lib/data";
 import { controlCategoryLabel, incidentControlCategories, UNCLASSIFIED_CONTROL } from "@/lib/controlCategories";
 import { applyFilters, dateBounds, EMPTY_FILTERS, uniqueSorted, withPlaybackClock } from "@/lib/filters";
 import { incidentInScope, regionAllowsMarket, visibleIncidentMarkets, visibleMarkets } from "@/lib/region";
 import { formatDate } from "@/lib/format";
-import { formatCount, reportedAffectedIndividuals, uniqueVictimOrganisations } from "@/lib/metrics";
+import { reportedAffectedIndividuals, uniqueVictimOrganisations } from "@/lib/metrics";
 import {
   defaultSession,
   readInitialSession,
@@ -76,6 +81,15 @@ function ControlCategoryChips({ categories }: { categories: string[] | undefined
 }
 
 export function ObservatoryApp() {
+  return (
+    <MotionProvider>
+      <ObservatoryShell />
+    </MotionProvider>
+  );
+}
+
+function ObservatoryShell() {
+  const { toast } = useMotion();
   const [data, setData] = useState<ObservatoryData | null>(null);
   const [error, setError] = useState("");
   const [session, setSession] = useState<SessionState>(defaultSession);
@@ -179,6 +193,7 @@ export function ObservatoryApp() {
       filters: withPlaybackClock({ ...EMPTY_FILTERS }),
       incidentId: "",
     });
+    toast("Filters reset");
   }
 
   function selectIncident(incident: Incident | null) {
@@ -212,11 +227,7 @@ export function ObservatoryApp() {
   }
 
   if (!data) {
-    return (
-      <main className="stage">
-        <p className="telemetry">Loading the incident directory…</p>
-      </main>
-    );
+    return <HydrationSkeleton />;
   }
 
   const viz = { data, filters, onSelect, timeMs, playing: false };
@@ -231,7 +242,7 @@ export function ObservatoryApp() {
         <div className="brand">
           <span className="reticle" aria-hidden="true" />
           <div>
-            <h1>Open Directory of Cyber Incidents</h1>
+            <h1 className="reveal-heading">Open Directory of Cyber Incidents</h1>
             <p>Public evidence-backed record</p>
           </div>
         </div>
@@ -271,6 +282,7 @@ export function ObservatoryApp() {
           onQuery={(query) => patchFilters({ query })}
           onToggle={(key, value) => patchFilters({ [key]: toggleValue(filters[key] ?? [], value) })}
           onClear={resetAllFilters}
+          resultCount={incidents.length}
         />
 
         <main className="stage">
@@ -309,16 +321,18 @@ export function ObservatoryApp() {
           />
 
           <Tabs className="view-tabs" value={view} onValueChange={(next) => patchSession({ view: next as PresetView })}>
-            <TabsList variant="line" aria-label="Preset views">
-              {VIEWS.map((item) => (
-                <TabsTrigger key={item.id} value={item.id}>
-                  {item.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
+            <SlidingPills activeKey={view} className="view-tabs-pills">
+              <TabsList variant="line" aria-label="Preset views">
+                {VIEWS.map((item) => (
+                  <TabsTrigger key={item.id} value={item.id}>
+                    {item.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </SlidingPills>
           </Tabs>
 
-          <div className="stage-body" key={`${view}-${filters.region}-${filters.sectors.join()}-${filters.markets.join()}`}>
+          <div className="stage-body" key={`${view}-${filters.region}-${filters.sectors.join()}-${filters.markets.join()}`} data-empty-results={incidents.length === 0 ? "true" : "false"}>
             {view === "map" && (
               <section className="observatory-focal">
                 <div className="focal-copy">
@@ -339,42 +353,46 @@ export function ObservatoryApp() {
             {view === "overview" && (
               <>
                 <p className="briefing">{directoryCopy}</p>
-                <div className="readout">
-                  <div>
-                    <strong>{incidents.length}</strong>
+                <div className="readout reveal-stagger">
+                  <TiltCard>
+                    <RollingNumber value={incidents.length} />
                     <span>real incidents</span>
-                  </div>
-                  <div>
-                    <strong>{uniqueOrgs}</strong>
+                  </TiltCard>
+                  <TiltCard>
+                    <RollingNumber value={uniqueOrgs} />
                     <span>unique victim organisations</span>
-                  </div>
-                  <div>
-                    <strong>{affected.reported ? formatCount(affected.sum) : "—"}</strong>
+                  </TiltCard>
+                  <TiltCard>
+                    {affected.reported ? (
+                      <RollingNumber value={affected.sum} grouped />
+                    ) : (
+                      <strong>—</strong>
+                    )}
                     <span>reported affected individuals</span>
                     <em>
                       reported on {affected.reported} of {affected.total} incidents
                     </em>
-                  </div>
-                  <div>
-                    <strong>{new Set(incidents.flatMap((incident) => visibleIncidentMarkets(incident.markets, filters))).size}</strong>
+                  </TiltCard>
+                  <TiltCard>
+                    <RollingNumber value={new Set(incidents.flatMap((incident) => visibleIncidentMarkets(incident.markets, filters))).size} />
                     <span>markets with incidents</span>
-                  </div>
-                  <div>
-                    <strong>{new Set(incidents.flatMap((incident) => incident.sectors)).size}</strong>
+                  </TiltCard>
+                  <TiltCard>
+                    <RollingNumber value={new Set(incidents.flatMap((incident) => incident.sectors)).size} />
                     <span>industries with incidents</span>
-                  </div>
-                  <div>
-                    <strong>{new Set(incidents.flatMap((incident) => incident.actors)).size}</strong>
+                  </TiltCard>
+                  <TiltCard>
+                    <RollingNumber value={new Set(incidents.flatMap((incident) => incident.actors)).size} />
                     <span>attributed actors</span>
-                  </div>
-                  <div>
-                    <strong>{new Set(incidents.flatMap((incident) => incident.taxonomy.map((term) => term.id))).size}</strong>
+                  </TiltCard>
+                  <TiltCard>
+                    <RollingNumber value={new Set(incidents.flatMap((incident) => incident.taxonomy.map((term) => term.id))).size} />
                     <span>ATT&amp;CK techniques</span>
-                  </div>
+                  </TiltCard>
                 </div>
                 <section className="panel">
                   <div className="panel-head">
-                    <h2>Published incidents</h2>
+                    <h2 className="reveal-heading">Published incidents</h2>
                     <p className="telemetry">{data.meta.incidentCount} records exported · {formatDate(filters.from || bounds.min)} – {formatDate(filters.to || bounds.max)}</p>
                   </div>
                   <AnalyticsView {...viz} />
@@ -416,11 +434,16 @@ export function ObservatoryApp() {
             {view === "explorer" && (
               <section className="panel">
                 <div className="panel-head">
-                  <h2>Incident explorer</h2>
+                  <h2 className="reveal-heading">Incident explorer</h2>
                   <Badge variant="secondary" className="telemetry">
-                    {incidents.length} records
+                    <RollingNumber value={incidents.length} compact /> records
                   </Badge>
                 </div>
+                {incidents.length === 0 && (
+                  <p className="muted empty-shake" style={{ padding: "0.9rem 1.1rem" }}>
+                    No incidents match the current filters.
+                  </p>
+                )}
                 <ScrollArea className="table-wrap">
                   <table className="incident-table">
                     <thead>

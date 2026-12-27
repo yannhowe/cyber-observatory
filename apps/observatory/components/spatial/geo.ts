@@ -183,6 +183,36 @@ export function globePoints(incidents: Incident[], markets: Market[]): GlobePoin
   );
 }
 
+export type GlobeRing = {
+  lat: number;
+  lng: number;
+  kind: "hotspot" | "recent";
+};
+
+export function recentIncidentRings(
+  incidents: Incident[],
+  markets: Market[],
+  timeMs: number,
+  windowDays = 60,
+  cap = 18,
+): GlobeRing[] {
+  const asOf = timeMs || Date.parse(`${incidents.map((incident) => incident.occurredAt).filter(Boolean).sort().at(-1) ?? ""}T00:00:00Z`);
+  if (!asOf) return [];
+  const cutoff = asOf - windowDays * 86_400_000;
+  const recent = incidents
+    .filter((incident) => {
+      const stamp = Date.parse(`${incident.occurredAt}T00:00:00Z`);
+      return Number.isFinite(stamp) && stamp >= cutoff && stamp <= asOf;
+    })
+    .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt) || a.id.localeCompare(b.id))
+    .slice(0, cap);
+  return globePoints(recent, markets).map((point) => ({
+    lat: point.lat,
+    lng: point.lon,
+    kind: "recent" as const,
+  }));
+}
+
 export function globeArcs(incidents: Incident[], markets: Market[]): GlobeArc[] {
   const arcs: GlobeArc[] = [];
   for (const incident of incidents) {

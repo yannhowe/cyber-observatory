@@ -29,4 +29,5 @@ Record notes repeat the organisation, markets, date, industry, event type, statu
 - Overview counts and charts use plain first-order counts of published incidents.
 - Event-type chips in the filter column wrap so full facet labels stay visible at 1440 and 390 CSS pixels.
 - The verified ticker shows one wrapped headline at a time. Long names stay fully visible at 1440 and 390 CSS pixels.
-- `prefers-reduced-motion` stops automatic ticker motion and stage transitions. The current ticker headline stays readable and tappable. The date window stays a manual slider.
+- Overview counts roll when filters or region change. JPAC/Global and the view tabs use a sliding pill. Copy shareable link and Reset all filters confirm with a short toast. Search clear dissolves the query instead of wiping it instantly.
+- `prefers-reduced-motion` stops automatic ticker motion, stage transitions, rolling counters, sliding pills, shimmer, globe sonar, toast springs, and confetti. The current ticker headline stays readable and tappable. Those states snap in place. The date window stays a manual slider.

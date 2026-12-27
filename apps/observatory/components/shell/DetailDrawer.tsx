@@ -91,7 +91,7 @@ function TechnicalBreakdown({ details }: { details: TechnicalDetails }) {
               <strong>{item.publisher || item.title}</strong>
               <p className="muted">{item.summary}</p>
               {item.url && (
-                <a href={item.url} target="_blank" rel="noreferrer">
+                <a className="evidence-link" href={item.url} target="_blank" rel="noreferrer">
                   {item.title} <ExternalLink size={12} aria-hidden="true" />
                 </a>
               )}
@@ -196,7 +196,7 @@ export function DetailDrawer({
                     {citation.predicate}: {citation.value}
                   </p>
                   {citation.url && (
-                    <a href={citation.url} target="_blank" rel="noreferrer">
+                    <a className="evidence-link" href={citation.url} target="_blank" rel="noreferrer">
                       {citation.publisher || citation.title} <ExternalLink size={12} aria-hidden="true" />
                     </a>
                   )}

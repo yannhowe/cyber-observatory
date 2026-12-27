@@ -7,11 +7,12 @@ import type { VizProps } from "@/lib/types";
 import { SpatialMarketList, SpatialToolbar } from "./SpatialChrome";
 import { latestIncident, useSpatialIncidents } from "./shell-bridge";
 import { useSpatialChrome } from "./useSpatialChrome";
+import { SpatialSkeleton } from "@/components/motion/HydrationSkeleton";
 import "./spatial.css";
 
 const GlobeCanvas = dynamic(() => import("./GlobeCanvas"), {
   ssr: false,
-  loading: () => <div className="spatial-fallback">Loading globe…</div>,
+  loading: () => <SpatialSkeleton label="Loading globe…" />,
 });
 
 export function GlobeView({ data, filters, onSelect, timeMs, playing }: VizProps) {
@@ -64,6 +65,7 @@ export function GlobeView({ data, filters, onSelect, timeMs, playing }: VizProps
           selectedMarket={focusMarket}
           focusNonce={chrome.focusNonce}
           region={filters.region}
+          timeMs={timeMs}
           onSelectIncident={(id) => {
             onSelect({ kind: "incident", id });
             chrome.bumpFocus();

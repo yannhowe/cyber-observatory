@@ -2,7 +2,8 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { ResetAction } from "@/components/motion/ResetAction";
+import { SearchField } from "@/components/motion/SearchField";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { CONTROL_CATEGORIES, UNCLASSIFIED_CONTROL, controlCategoryLabel } from "@/lib/controlCategories";
@@ -23,6 +24,7 @@ export function FilterRail({
   onQuery,
   onToggle,
   onClear,
+  resultCount,
 }: {
   open: boolean;
   filters: FilterState;
@@ -30,6 +32,7 @@ export function FilterRail({
   onQuery: (query: string) => void;
   onToggle: (key: "eventTypes" | "severities" | "controlCategories", value: string) => void;
   onClear: () => void;
+  resultCount: number;
 }) {
   const controlValues = [
     ...CONTROL_CATEGORIES.map((row) => row.id).filter((id) => facets.controlCategories.includes(id)),
@@ -42,10 +45,12 @@ export function FilterRail({
         <h2>More filters</h2>
         <label className="filter-group">
           <h3>Search</h3>
-          <Input
+          <SearchField
             value={filters.query}
-            onChange={(event) => onQuery(event.target.value)}
+            onChange={onQuery}
             placeholder="Name, market, source"
+            ariaLabel="Search incidents"
+            invalid={Boolean(filters.query.trim()) && resultCount === 0}
           />
         </label>
         <FacetGroup
@@ -69,9 +74,7 @@ export function FilterRail({
           selected={filters.severities}
           onToggle={(value) => onToggle("severities", value)}
         />
-        <Button type="button" variant="outline" className="mt-2" onClick={onClear}>
-          Reset all filters
-        </Button>
+        <ResetAction className="mt-2" onReset={onClear} />
       </ScrollArea>
     </aside>
   );

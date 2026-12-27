@@ -7,11 +7,12 @@ import type { VizProps } from "@/lib/types";
 import { SpatialMarketList, SpatialToolbar } from "./SpatialChrome";
 import { latestIncident, useSpatialIncidents } from "./shell-bridge";
 import { useSpatialChrome } from "./useSpatialChrome";
+import { SpatialSkeleton } from "@/components/motion/HydrationSkeleton";
 import "./spatial.css";
 
 const MapCanvas = dynamic(() => import("./MapCanvas"), {
   ssr: false,
-  loading: () => <div className="spatial-fallback">Loading map…</div>,
+  loading: () => <SpatialSkeleton label="Loading map…" />,
 });
 
 export function MapView({ data, filters, onSelect, timeMs, playing }: VizProps) {
