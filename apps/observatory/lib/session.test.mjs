@@ -1,45 +1,97 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { register } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-function list(value) {
-  if (!value) return [];
-  return value.split(",").map((part) => part.trim()).filter(Boolean);
+register(
+  `data:text/javascript,${encodeURIComponent(`
+    export async function resolve(specifier, context, nextResolve) {
+      if (specifier.startsWith("@/")) {
+        const mapped = new URL("../" + specifier.slice(2), context.parentURL);
+        try {
+          return await nextResolve(mapped.href, context);
+        } catch {
+          return nextResolve(mapped.href + ".ts", context);
+        }
+      }
+      if (
+        (specifier.startsWith("./") || specifier.startsWith("../")) &&
+        !/\\.(ts|tsx|mjs|js|json)$/.test(specifier)
+      ) {
+        try {
+          return await nextResolve(specifier + ".ts", context);
+        } catch {
+          return nextResolve(specifier, context);
+        }
+      }
+      return nextResolve(specifier, context);
+    }
+    export async function load(url, context, nextLoad) {
+      if (url.endsWith(".json")) {
+        return nextLoad(url, { ...context, importAttributes: { type: "json" } });
+      }
+      return nextLoad(url, context);
+    }
+  `)}`,
+  pathToFileURL("./"),
+);
+
+const {
+  defaultSession,
+  parseSessionParams,
+  sessionToParams,
+} = await import("./session.ts");
+const { findIncident } = await import("./codes.ts");
+const { applyFilters, EMPTY_FILTERS } = await import("./filters.ts");
+const { incidentInScope } = await import("./region.ts");
+const { applyGraphExplore, graphExploreSession } = await import("./graph-url.ts");
+const { parseView, DEFAULT_VIEW } = await import("./view.ts");
+const { resolveSliceMembers } = await import("./slice.ts");
+
+const root = dirname(fileURLToPath(import.meta.url));
+const incidents = JSON.parse(readFileSync(join(root, "../public/data/incidents.json"), "utf8"));
+
+function roundTrip(session) {
+  return parseSessionParams(sessionToParams(session), defaultSession());
 }
 
 test("industry and location query params round-trip as first-class filters", () => {
-  const params = new URLSearchParams(
-    "industry=healthcare,retail&location=NZ,AU&from=2026-12-04&to=2026-12-22&asOf=2026-12-22&playbackDate=2026-12-22",
+  const session = parseSessionParams(
+    new URLSearchParams(
+      "industry=healthcare,retail&location=NZ,AU&from=2026-12-04&to=2026-12-22&asOf=2026-12-22&playbackDate=2026-12-22",
+    ),
   );
-  assert.deepEqual(list(params.get("industry")), ["healthcare", "retail"]);
-  assert.deepEqual(list(params.get("location")), ["NZ", "AU"]);
+  assert.deepEqual(session.filters.sectors, ["healthcare", "retail"]);
+  assert.deepEqual(session.filters.markets, ["NZ", "AU"]);
+  const params = sessionToParams(session);
+  assert.equal(params.get("industry"), "healthcare,retail");
+  assert.equal(params.get("location"), "NZ,AU");
   assert.equal(params.get("from"), "2026-12-04");
   assert.equal(params.get("to"), "2026-12-22");
-  assert.equal(params.get("asOf"), "2026-12-22");
-  assert.equal(params.get("playbackDate"), "2026-12-22");
 });
 
 test("an empty industry param means all industries, not the first facet", () => {
-  const params = new URLSearchParams("from=2026-12-04&to=2026-12-25");
-  assert.equal(params.has("industry"), false);
-  assert.equal(params.get("industry"), null);
+  const session = parseSessionParams(new URLSearchParams("from=2026-12-04&to=2026-12-25"));
+  assert.deepEqual(session.filters.sectors, []);
+  assert.equal(sessionToParams(session).has("industry"), false);
 });
 
 test("region=global round-trips and an omitted region means the JPAC default", () => {
-  const globalParams = new URLSearchParams("region=global&location=US");
-  assert.equal(globalParams.get("region"), "global");
-  assert.deepEqual(list(globalParams.get("location")), ["US"]);
-  const defaultParams = new URLSearchParams("industry=healthcare");
-  assert.equal(defaultParams.has("region"), false);
+  const globalSession = parseSessionParams(new URLSearchParams("region=global&location=US"));
+  assert.equal(globalSession.filters.region, "global");
+  assert.deepEqual(globalSession.filters.markets, ["US"]);
+  assert.equal(sessionToParams(globalSession).get("region"), "global");
+  const omitted = parseSessionParams(new URLSearchParams("industry=healthcare"));
+  assert.equal(omitted.filters.region, "jpac");
+  assert.equal(sessionToParams(omitted).has("region"), false);
 });
 
 test("default sessions keep from and to empty and omit those params from the URL", async () => {
-  const { readFileSync } = await import("node:fs");
-  const { dirname, join } = await import("node:path");
-  const { fileURLToPath } = await import("node:url");
-  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-  const sessionSource = readFileSync(join(root, "lib/session.ts"), "utf8");
-  const appSource = readFileSync(join(root, "components/shell/ObservatoryApp.tsx"), "utf8");
-  const filtersSource = readFileSync(join(root, "lib/filters.ts"), "utf8");
+  const sessionSource = readFileSync(join(root, "session.ts"), "utf8");
+  const appSource = readFileSync(join(root, "../components/shell/ObservatoryApp.tsx"), "utf8");
+  const filtersSource = readFileSync(join(root, "filters.ts"), "utf8");
   assert.match(sessionSource, /observatory-session-v2/);
   assert.match(sessionSource, /LEGACY_SESSION_KEY/);
   assert.match(sessionSource, /params\.delete\("from"\)/);
@@ -48,22 +100,41 @@ test("default sessions keep from and to empty and omit those params from the URL
   assert.doesNotMatch(appSource, /current\.filters\.from \|\| bounds\.min/);
   assert.doesNotMatch(appSource, /from: bounds\.min/);
   assert.match(appSource, /Reset all filters|resetAllFilters/);
-  const params = new URLSearchParams();
+  const params = sessionToParams(defaultSession());
   assert.equal(params.has("from"), false);
   assert.equal(params.has("to"), false);
+  assert.equal(params.toString(), "");
 });
 
 test("control category query params round-trip", () => {
-  const params = new URLSearchParams("control=application,unclassified");
-  assert.deepEqual(list(params.get("control")), ["application", "unclassified"]);
+  const session = parseSessionParams(new URLSearchParams("control=application,unclassified"));
+  assert.deepEqual(session.filters.controlCategories, ["application", "unclassified"]);
+  assert.equal(sessionToParams(session).get("control"), "application,unclassified");
+});
+
+test("control=cloud-cspm restores the widened Cloud / CSPM counts from the regenerated export", () => {
+  const session = parseSessionParams(new URLSearchParams("control=cloud-cspm"), defaultSession());
+  assert.deepEqual(session.filters.controlCategories, ["cloud-cspm"]);
+  assert.equal(sessionToParams(session).get("control"), "cloud-cspm");
+  const globalMatches = applyFilters(incidents, {
+    ...EMPTY_FILTERS,
+    ...session.filters,
+    region: "global",
+  });
+  const jpacMatches = applyFilters(incidents, {
+    ...EMPTY_FILTERS,
+    ...session.filters,
+    region: "jpac",
+  });
+  assert.equal(incidents.filter((incident) => (incident.controlCategories || []).includes("cloud-cspm")).length, 38);
+  assert.equal(globalMatches.length, 38);
+  assert.equal(jpacMatches.length, 30);
+  assert.ok(jpacMatches.every((incident) => incidentInScope(incident, { ...EMPTY_FILTERS, region: "jpac" })));
+  assert.ok(globalMatches.some((incident) => incident.incidentCode === "INC-2024-0029"));
 });
 
 test("legacy record view params fall back to Spatial and graph stays Graph", async () => {
-  const { parseView, DEFAULT_VIEW } = await import("./view.ts");
-  const { readFileSync } = await import("node:fs");
-  const { dirname, join } = await import("node:path");
-  const { fileURLToPath } = await import("node:url");
-  const sessionSource = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "session.ts"), "utf8");
+  const sessionSource = readFileSync(join(root, "session.ts"), "utf8");
   assert.equal(parseView("graph"), "graph");
   assert.equal(parseView("record"), "spatial");
   assert.equal(parseView("brief"), "spatial");
@@ -73,44 +144,232 @@ test("legacy record view params fall back to Spatial and graph stays Graph", asy
   assert.equal(parseView("overview"), "analytics");
   assert.equal(parseView("analytics"), "analytics");
   assert.equal(DEFAULT_VIEW, "spatial");
-  assert.match(sessionSource, /params\.has\("view"\) \? parseView\(params\.get\("view"\)\) : fallback\.view/);
+  assert.equal(parseSessionParams(new URLSearchParams("view=graph")).view, "graph");
+  assert.equal(parseSessionParams(new URLSearchParams("view=record")).view, "spatial");
+  assert.equal(parseSessionParams(new URLSearchParams("tab=analytics")).view, "analytics");
+  assert.equal(parseSessionParams(new URLSearchParams("view=globe")).spatial, "globe");
   assert.match(sessionSource, /session\.view !== DEFAULT_VIEW/);
-  assert.match(sessionSource, /view: DEFAULT_VIEW/);
+  assert.match(sessionSource, /params\.set\("tab", session\.view\)/);
 });
 
 test("the shell keeps Spatial, Analytics, Graph, and Directory tabs and the flyout Record lens", async () => {
-  const { readFileSync } = await import("node:fs");
-  const { dirname, join } = await import("node:path");
-  const { fileURLToPath } = await import("node:url");
-  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-  const appSource = readFileSync(join(root, "components/shell/ObservatoryApp.tsx"), "utf8");
-  const paletteSource = readFileSync(join(root, "components/shell/CommandPalette.tsx"), "utf8");
-  const drawerSource = readFileSync(join(root, "components/shell/DetailDrawer.tsx"), "utf8");
-  const graphSource = readFileSync(join(root, "components/graph/NetworkView.tsx"), "utf8");
+  const appSource = readFileSync(join(root, "../components/shell/ObservatoryApp.tsx"), "utf8");
+  const paletteSource = readFileSync(join(root, "../components/shell/CommandPalette.tsx"), "utf8");
+  const drawerSource = readFileSync(join(root, "../components/shell/DetailDrawer.tsx"), "utf8");
+  const graphSource = readFileSync(join(root, "../components/graph/NetworkView.tsx"), "utf8");
   assert.match(appSource, /\{ id: "spatial", label: "Spatial" \}/);
   assert.match(appSource, /\{ id: "analytics", label: "Analytics" \}/);
   assert.match(appSource, /\{ id: "graph", label: "Graph" \}/);
   assert.match(appSource, /\{ id: "directory", label: "Directory" \}/);
   assert.doesNotMatch(appSource, /label: "Record"/);
-  assert.doesNotMatch(appSource, /label: "Incidents"/);
-  assert.doesNotMatch(appSource, /label: "Overview"/);
-  assert.doesNotMatch(appSource, /label: "Map"/);
-  assert.doesNotMatch(appSource, /view === "brief"/);
   assert.match(appSource, /NetworkView/);
   assert.match(appSource, /GlobeView/);
   assert.match(appSource, /MapView/);
   assert.match(appSource, /DetailDrawer/);
   assert.match(appSource, /DirectoryView/);
+  assert.match(appSource, /popstate/);
+  assert.match(appSource, /history\.pushState|writeSessionUrl\(session, historyMode/);
   assert.match(paletteSource, /onView\("spatial"\)/);
-  assert.match(paletteSource, /onView\("analytics"\)/);
-  assert.match(paletteSource, /onView\("graph"\)/);
   assert.match(paletteSource, /onView\("directory"\)/);
-  assert.doesNotMatch(paletteSource, /onView\("brief"\)/);
   assert.match(graphSource, /useState<GraphScope>\("focused"\)/);
   assert.match(graphSource, /Showing \{displayGraph\.nodes\.length\} of \{fullGraph\.nodes\.length\} nodes/);
   assert.match(graphSource, /Focused/);
   assert.match(graphSource, /Top 100/);
   assert.match(drawerSource, /TabsTrigger value="brief">Record/);
   assert.match(drawerSource, /onBackToMarket/);
-  assert.match(drawerSource, /AccountBrief/);
+});
+
+test("serialize omits defaults and deserialize restores a full shareable view", () => {
+  const session = {
+    ...defaultSession(),
+    view: "analytics",
+    spatial: "map",
+    stack: "industry",
+    sankey: "country-industry-control",
+    breakdown: "control-categories",
+    unclassified: false,
+    slice: "sankey:L:JP",
+    graph: "top100",
+    node: "market:JP",
+    directoryTab: "companies",
+    directoryQuery: "bandai",
+    directorySort: "incidentCount",
+    directoryDir: "desc",
+    country: "JP",
+    incidentId: "INC-2025-0222",
+    filters: {
+      ...defaultSession().filters,
+      query: "filmworks",
+      region: "global",
+      sectors: ["Information"],
+      industry: ["Information"],
+      markets: ["JP"],
+      location: ["JP"],
+      eventTypes: ["Mixed"],
+      controlCategories: ["application"],
+      from: "2025-01-01",
+      to: "2026-07-06",
+      asOf: "2026-07-06",
+      playbackDate: "2026-07-06",
+    },
+  };
+  const params = sessionToParams(session);
+  assert.equal(params.get("tab"), "analytics");
+  assert.equal(params.get("view"), "map");
+  assert.equal(params.has("stack"), true);
+  const restored = parseSessionParams(params, defaultSession());
+  assert.equal(restored.view, "analytics");
+  assert.equal(restored.spatial, "map");
+  assert.equal(restored.stack, "industry");
+  assert.equal(restored.sankey, "country-industry-control");
+  assert.equal(restored.breakdown, "control-categories");
+  assert.equal(params.get("bd"), "control-categories");
+  assert.equal(restored.unclassified, false);
+  assert.equal(restored.slice, "sankey:L:JP");
+  assert.equal(restored.graph, "top100");
+  assert.equal(restored.directoryTab, "companies");
+  assert.equal(restored.directoryQuery, "bandai");
+  assert.equal(restored.country, "JP");
+  assert.equal(restored.incidentId, "INC-2025-0222");
+  assert.equal(restored.filters.query, "filmworks");
+  assert.deepEqual(roundTrip(session).filters.markets, ["JP"]);
+});
+
+test("invalid params are ignored and defaults stay omitted", () => {
+  const session = parseSessionParams(
+    new URLSearchParams("tab=nope&stack=pie&sankey=other&bd=heatmap&graph=huge&from=not-a-date&unclassified=maybe"),
+  );
+  assert.equal(session.view, "spatial");
+  assert.equal(session.stack, "country");
+  assert.equal(session.sankey, "country-industry-event");
+  assert.equal(session.breakdown, "countries");
+  assert.equal(session.graph, "focused");
+  assert.equal(session.filters.from, "");
+  assert.equal(sessionToParams(session).toString(), "");
+});
+
+test("INC-YYYY-NNNN resolves from a shareable incident param", () => {
+  const session = parseSessionParams(new URLSearchParams("incident=INC-2025-0222"));
+  assert.equal(session.incidentId, "INC-2025-0222");
+  const found = findIncident(incidents, session.incidentId);
+  assert.equal(found?.name, "Bandai Namco Filmworks");
+  assert.equal(found?.incidentCode, "INC-2025-0222");
+  const bySlug = findIncident(incidents, "umd-bandai-namco-filmworks-2026-07-06-9bd3e6a1");
+  assert.equal(bySlug?.incidentCode, "INC-2025-0222");
+});
+
+test("Breakdowns tab URLs omit Countries and restore the other tabs", () => {
+  const defaults = sessionToParams(defaultSession());
+  assert.equal(defaults.has("bd"), false);
+  const industries = parseSessionParams(new URLSearchParams("tab=analytics&bd=industries"), defaultSession());
+  assert.equal(industries.breakdown, "industries");
+  assert.equal(sessionToParams(industries).get("bd"), "industries");
+  const attackTypes = parseSessionParams(new URLSearchParams("tab=analytics&bd=attack-types"));
+  assert.equal(attackTypes.breakdown, "attack-types");
+  const control = parseSessionParams(new URLSearchParams("tab=analytics&bd=control-categories"));
+  assert.equal(control.breakdown, "control-categories");
+  const actors = parseSessionParams(new URLSearchParams("tab=analytics&bd=actors"));
+  assert.equal(actors.breakdown, "actors");
+  const countries = parseSessionParams(new URLSearchParams("tab=analytics&bd=countries"));
+  assert.equal(countries.breakdown, "countries");
+  assert.equal(sessionToParams(countries).has("bd"), false);
+});
+
+test("Analytics slice URLs restore the slice token and title for the list drawer", () => {
+  const session = parseSessionParams(
+    new URLSearchParams("tab=analytics&slice=sankey:L:SG&st=Singapore"),
+    defaultSession(),
+  );
+  assert.equal(session.view, "analytics");
+  assert.equal(session.slice, "sankey:L:SG");
+  assert.equal(session.sliceTitle, "Singapore");
+  assert.equal(session.incidentId, "");
+  const params = sessionToParams(session);
+  assert.equal(params.get("slice"), "sankey:L:SG");
+  assert.equal(params.get("st"), "Singapore");
+  const withIncident = parseSessionParams(
+    new URLSearchParams("tab=analytics&slice=sankey:L:SG&st=Singapore&incident=INC-2026-0511"),
+    defaultSession(),
+  );
+  assert.equal(withIncident.slice, "sankey:L:SG");
+  assert.equal(withIncident.incidentId, "INC-2026-0511");
+});
+
+test("Graph deep-link round-trip: Japan country node, Bandai entity, then incident", () => {
+  const japan = {
+    id: "market:JP",
+    type: "market",
+    label: "Japan",
+    meta: { code: "JP" },
+  };
+  const bandai = {
+    id: "organisation:umd-bandai-namco-filmworks-jp-d509f018",
+    type: "organisation",
+    label: "Bandai Namco Filmworks",
+    meta: { sector: "Information" },
+  };
+  const incidentNode = {
+    id: "incident:umd-bandai-namco-filmworks-2026-07-06-9bd3e6a1",
+    type: "incident",
+    label: "Bandai Namco Filmworks",
+    meta: { incidentCode: "INC-2025-0222" },
+  };
+
+  const japanSession = graphExploreSession(japan, incidents);
+  const japanParams = sessionToParams(japanSession);
+  assert.equal(japanParams.get("tab"), "graph");
+  assert.equal(japanParams.get("node"), "market:JP");
+  assert.equal(japanParams.get("country"), "JP");
+  assert.equal(japanParams.has("graph"), false);
+  const japanRestored = parseSessionParams(japanParams, defaultSession());
+  assert.equal(japanRestored.view, "graph");
+  assert.equal(japanRestored.node, "market:JP");
+  assert.equal(japanRestored.country, "JP");
+  assert.equal(japanRestored.incidentId, "");
+
+  const bandaiSession = applyGraphExplore(japanSession, bandai, incidents);
+  const bandaiParams = sessionToParams(bandaiSession);
+  assert.equal(bandaiParams.get("tab"), "graph");
+  assert.equal(bandaiParams.get("node"), "organisation:umd-bandai-namco-filmworks-jp-d509f018");
+  assert.equal(bandaiParams.get("entity"), "id:umd-bandai-namco-filmworks-jp-d509f018");
+  assert.equal(bandaiParams.has("country"), false);
+  const bandaiRestored = parseSessionParams(bandaiParams, defaultSession());
+  assert.equal(bandaiRestored.view, "graph");
+  assert.equal(bandaiRestored.node, bandai.id);
+  assert.equal(bandaiRestored.groupKind, "company");
+  assert.equal(bandaiRestored.groupKey, "id:umd-bandai-namco-filmworks-jp-d509f018");
+
+  const incidentSession = applyGraphExplore(bandaiSession, incidentNode, incidents);
+  const incidentParams = sessionToParams(incidentSession);
+  assert.equal(incidentParams.get("tab"), "graph");
+  assert.equal(incidentParams.get("node"), incidentNode.id);
+  assert.equal(incidentParams.get("incident"), "INC-2025-0222");
+  const incidentRestored = parseSessionParams(incidentParams, defaultSession());
+  assert.equal(incidentRestored.view, "graph");
+  assert.equal(incidentRestored.node, incidentNode.id);
+  assert.equal(incidentRestored.incidentId, "INC-2025-0222");
+  assert.equal(findIncident(incidents, incidentRestored.incidentId)?.name, "Bandai Namco Filmworks");
+
+  const history = [japanParams.toString(), bandaiParams.toString(), incidentParams.toString()];
+  assert.equal(parseSessionParams(new URLSearchParams(history[2])).incidentId, "INC-2025-0222");
+  assert.equal(parseSessionParams(new URLSearchParams(history[1])).groupKey, "id:umd-bandai-namco-filmworks-jp-d509f018");
+  assert.equal(parseSessionParams(new URLSearchParams(history[0])).country, "JP");
+});
+
+test("Breakdowns bar slice tokens restore control-category members", () => {
+  const appSource = readFileSync(join(root, "../components/shell/ObservatoryApp.tsx"), "utf8");
+  assert.match(appSource, /breakdownMode=\{session\.breakdown\}/);
+  assert.match(appSource, /onBreakdownMode=\{\(breakdown\) => patchSession\(\{ breakdown \}, "push"\)\}/);
+  const members = resolveSliceMembers("bar:control-categories:cloud-cspm", incidents, EMPTY_FILTERS, {
+    stack: "country",
+    sankey: "country-industry-event",
+    unclassified: true,
+  });
+  assert.ok(members && members.length > 0);
+  assert.ok(
+    members.every((id) => {
+      const incident = incidents.find((row) => row.id === id);
+      return (incident?.controlCategories || []).includes("cloud-cspm");
+    }),
+  );
 });

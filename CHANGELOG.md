@@ -2,6 +2,17 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Shareable URL state for every observatory click
+
+- Rebased onto `main` at `8e39193` after pull request #35. Spatial, Analytics, Graph, Directory, From/Through, globe incident-count view, focused Graph, Flow **Back to overview**, Analytics slice flyout lists, the mobile drawer clip, the widened Cloud / CSPM labels, and the three-block Analytics layout with info tooltips stay in place.
+- The static shell now writes a shareable query string for the active tab, Spatial globe/map surface, filters, Analytics stack/Sankey/Breakdowns/slice, Graph scope and selected node, Directory table search/sort, and the open drawer.
+- Canonical tabs use `tab=analytics|graph|directory`. Spatial stays the omitted default. Legacy `?view=graph`, `?view=directory`, `?view=overview`, `?view=record`, and `?view=explorer` still open the matching tab. `view=globe` or `view=map` selects that Spatial surface.
+- Breakdowns tabs write `bd=industries|attack-types|control-categories|actors`. Countries stays omitted as the default.
+- Control-category filters write `control=cloud-cspm` and related ids. Restoring that URL uses the regenerated `incidents.json` labels, so Cloud / CSPM now matches 38 incidents globally and 30 in JPAC.
+- Graph clicks write `tab=graph`, `node=…`, and the matching drawer target: `country=JP`, `entity=…` for a victim organisation such as Bandai Namco Filmworks, `actor=…`, or `incident=INC-YYYY-NNNN`. Opening that URL restores Graph, focuses the node, and opens the same drawer. Browser Back walks incident → organisation → country because each click uses `pushState`.
+- An Analytics slice URL such as `tab=analytics&slice=sankey:L:SG` restores the brushed charts and the multi-incident slice list drawer. Opening a row from that list keeps `slice` so Back returns to the slice list.
+- Discrete navigation uses `pushState`. Typing and filter tweaks use `replaceState`. `popstate` restores the view from `window.location.search`. Defaults stay out of the URL. **Copy shareable link** copies that same query string.
+
 ## 27 December 2026 • Analytics Breakdowns and chart info
 
 - Rebased onto `main` at `a69a177` after pull request #34. Directory, focused Graph, globe incident-count view, From/Through, Flow card **Back to overview**, the mobile drawer clip, the Analytics slice-list drawer, and the widened Cloud / CSPM classification stay in place.

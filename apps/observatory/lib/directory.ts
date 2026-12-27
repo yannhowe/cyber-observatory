@@ -1,9 +1,8 @@
 import { controlCategoryLabel, incidentControlCategories } from "./controlCategories";
 import { organisationKey } from "./metrics";
-import type { Incident } from "./types";
+import type { DirectoryTab, Incident, SortDirection } from "./types";
 
-export type DirectoryTab = "incidents" | "companies" | "adversaries" | "reports";
-export type SortDirection = "asc" | "desc";
+export type { DirectoryTab, SortDirection };
 
 export const DIRECTORY_TABS: { id: DirectoryTab; label: string }[] = [
   { id: "incidents", label: "Incidents" },

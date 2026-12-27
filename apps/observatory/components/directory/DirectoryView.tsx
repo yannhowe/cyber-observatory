@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { DEFAULT_DIRECTORY_SORT } from "@/lib/session";
 import { ArrowDown, ArrowUp, Download } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -65,12 +66,7 @@ const REPORT_COLUMNS: Column[] = [
   { key: "url", label: "URL" },
 ];
 
-const DEFAULT_SORT: Record<DirectoryTab, { column: string; direction: SortDirection }> = {
-  incidents: { column: "date", direction: "desc" },
-  companies: { column: "name", direction: "asc" },
-  adversaries: { column: "name", direction: "asc" },
-  reports: { column: "date", direction: "desc" },
-};
+const DEFAULT_SORT = DEFAULT_DIRECTORY_SORT;
 
 function affectedLabel(value: number | null) {
   return value == null ? "—" : formatCount(value);
@@ -89,16 +85,32 @@ export function DirectoryView({
   onSelectIncident,
   onSelectCompany,
   onSelectAdversary,
+  tab: tabProp,
+  query: queryProp,
+  sort: sortProp,
+  onTabChange,
+  onQueryChange,
+  onSortChange,
 }: {
   incidents: Incident[];
   selectedIncidentId?: string;
   onSelectIncident: (incident: Incident) => void;
   onSelectCompany: (key: string, name: string) => void;
   onSelectAdversary: (key: string, name: string) => void;
+  tab?: DirectoryTab;
+  query?: string;
+  sort?: { column: string; direction: SortDirection };
+  onTabChange?: (tab: DirectoryTab) => void;
+  onQueryChange?: (query: string) => void;
+  onSortChange?: (sort: { column: string; direction: SortDirection }) => void;
 }) {
-  const [tab, setTab] = useState<DirectoryTab>("incidents");
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState(DEFAULT_SORT.incidents);
+  const [tabState, setTabState] = useState<DirectoryTab>("incidents");
+  const [queryState, setQueryState] = useState("");
+  const [sortState, setSortState] = useState(DEFAULT_SORT.incidents);
+  const tab = tabProp ?? tabState;
+  const query = queryProp ?? queryState;
+  const sort = sortProp ?? sortState;
+  const setQuery = onQueryChange ?? setQueryState;
 
   const columns =
     tab === "incidents"
@@ -123,16 +135,23 @@ export function DirectoryView({
   }, [incidents, query, sort.column, sort.direction, tab]);
 
   function changeTab(next: DirectoryTab) {
-    setTab(next);
-    setSort(DEFAULT_SORT[next]);
+    if (onTabChange) onTabChange(next);
+    else {
+      setTabState(next);
+      setSortState(DEFAULT_SORT[next]);
+    }
   }
 
   function toggleSort(column: string) {
-    setSort((current) =>
-      current.column === column
-        ? { column, direction: current.direction === "asc" ? "desc" : "asc" }
-        : { column, direction: column === "date" || column === "latestDate" || column === "incidentCount" ? "desc" : "asc" },
-    );
+    const next =
+      sort.column === column
+        ? { column, direction: (sort.direction === "asc" ? "desc" : "asc") as SortDirection }
+        : {
+            column,
+            direction: (column === "date" || column === "latestDate" || column === "incidentCount" ? "desc" : "asc") as SortDirection,
+          };
+    if (onSortChange) onSortChange(next);
+    else setSortState(next);
   }
 
   function exportRows(kind: "csv" | "json") {
