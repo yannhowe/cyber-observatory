@@ -25,11 +25,6 @@ export function readShellClock(filters: FilterState, timeMs: number, playing: bo
   };
 }
 
-export function latestIncident(incidents: Incident[], market?: string | null): Incident | null {
-  const pool = market ? incidents.filter((incident) => incident.markets.includes(market)) : incidents;
-  return [...pool].sort((a, b) => a.occurredAt.localeCompare(b.occurredAt) || a.id.localeCompare(b.id)).at(-1) ?? null;
-}
-
 export function useSpatialIncidents(
   data: ObservatoryData,
   filters: FilterState,

@@ -100,5 +100,3 @@ export function GlobeView({
     </section>
   );
 }
-
-export default GlobeView;

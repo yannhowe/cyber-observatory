@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { prefersCoarsePointer, prefersReducedMotion } from "@/lib/motion";
+import { prefersCoarsePointer } from "@/lib/motion";
 
 export function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -29,8 +29,4 @@ export function useFinePointer() {
   }, []);
 
   return fine;
-}
-
-export function readReducedMotion() {
-  return prefersReducedMotion();
 }
