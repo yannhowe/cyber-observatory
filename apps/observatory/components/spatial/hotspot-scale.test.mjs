@@ -40,7 +40,7 @@ test("hotspot radii grow gently as zoom increases", () => {
 test("halo pulse stays 3px to 5.5px beyond the core", () => {
   assert.equal(hotspotHaloPulseGap(0), HOTSPOT_HALO_PULSE_MIN);
   assert.equal(hotspotHaloPulseGap(1), HOTSPOT_HALO_PULSE_MAX);
-  assert.ok(HOTSPOT_HIT_RADIUS[1] >= 22);
+  assert.ok(HOTSPOT_HIT_RADIUS[1] >= 18);
 });
 
 test("halo radius keeps zoom as a top-level interpolate input", () => {

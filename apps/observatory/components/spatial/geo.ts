@@ -72,6 +72,32 @@ function geometryCentroid(geometry: Polygon | MultiPolygon): { lat: number; lon:
   return { lon: lon / area, lat: lat / area };
 }
 
+function geometryAbsArea(geometry: Polygon | MultiPolygon): number {
+  const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+  let area = 0;
+  for (const polygon of polygons) {
+    const outer = polygon[0];
+    if (!outer) continue;
+    const piece = ringCentroid(outer);
+    if (!piece) continue;
+    area += Math.abs(piece.area);
+  }
+  return area;
+}
+
+const MARKET_AREA: Record<string, number> = Object.fromEntries(
+  marketsCollection.features.flatMap((feature) => {
+    const code = String(feature.properties?.market ?? "");
+    const geometry = feature.geometry;
+    if (!code || (geometry.type !== "Polygon" && geometry.type !== "MultiPolygon")) return [];
+    return [[code, geometryAbsArea(geometry)]];
+  }),
+);
+
+function marketArea(code: string): number {
+  return MARKET_AREA[code] ?? Number.POSITIVE_INFINITY;
+}
+
 const FALLBACK_CENTROIDS: Record<string, { lat: number; lon: number }> = Object.fromEntries(
   marketsCollection.features.flatMap((feature) => {
     const code = String(feature.properties?.market ?? "");
@@ -202,7 +228,9 @@ export function hotspotCollection(incidents: Incident[], markets: Market[]): Fea
           type: "Point" as const,
           coordinates: [spot.lon, spot.lat],
         },
-      })),
+      }))
+      // Larger countries paint first so compact neighbours such as Singapore stay on top and tappable.
+      .sort((left, right) => marketArea(String(right.properties.market)) - marketArea(String(left.properties.market))),
   };
 }
 

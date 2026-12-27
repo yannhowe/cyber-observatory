@@ -6,7 +6,7 @@ export const HOTSPOT_MAX_RADIUS = [16, 18.5, 21, 24] as const;
 export const HOTSPOT_HALO_GAP = 4.5;
 export const HOTSPOT_HALO_PULSE_MIN = 3;
 export const HOTSPOT_HALO_PULSE_MAX = 5.5;
-export const HOTSPOT_HIT_RADIUS = [20, 22, 24, 26] as const;
+export const HOTSPOT_HIT_RADIUS = [16, 18, 20, 22] as const;
 export const SVG_HOTSPOT_ZOOM = 3.5;
 
 const COUNT_SQRT_MAX = Math.sqrt(HOTSPOT_COUNT_MAX);
