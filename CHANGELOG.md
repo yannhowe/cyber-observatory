@@ -2,6 +2,12 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Manual date window and in-place spatial updates
+
+- Removed the Play/Pause control and the unused playback interval from the Window through date scrubber. The manual date slider still writes `to`, `asOf`, and `playbackDate`.
+- Date-window changes no longer remount the observatory stage. Globe and map keep their camera. The 2D map updates market, incident, and hotspot GeoJSON sources with `setData`. The globe updates polygon, point, arc, and ring layers on the existing instance.
+- Rebased onto `main` at `5119524` after pull request #17. Permanent public codes, control categories, Sankey flows, the 943-incident corpus, event-type chip wrapping, and the verified ticker stay in place.
+
 ## 25 December 2026 • Local implementation
 
 - Added Compose PostgreSQL roles, migrations 001–004, public projections and rollback.

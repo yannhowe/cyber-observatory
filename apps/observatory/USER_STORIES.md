@@ -13,7 +13,7 @@ Wired UI:
 1. Open **Overview**. The page shows first-order counts, the monthly stacked chart of real incidents, and a Sankey flow of country, industry, event type, actor, and control category.
 2. Set **Region**, **Industry**, and **Location**. Region defaults to **JPAC**. **Global** reveals every exported market. Those values write to `region`, `industry`, and `location` query params and to localStorage. An omitted `region` param means JPAC.
 3. Use **Reset all filters** in the top filter bar. That restores JPAC, all industries, all JPAC locations, the full date window, and clears search and the other facets, including control category. Default date bounds stay out of the URL and out of `observatory-session-v2`.
-4. Use the shared time scrubber to move the window. Playback writes `to`, `asOf`, and `playbackDate` only after the user drags or plays, and passes `timeMs` and `playing` to the viz mounts. The default full window leaves `from` and `to` empty.
+4. Use the shared time scrubber to move the window. Dragging the slider writes `to`, `asOf`, and `playbackDate`, and passes `timeMs` to the viz mounts. The default full window leaves `from` and `to` empty. The globe and map keep their camera while the filtered incident layers update.
 5. Use **Control category** in More filters. Incidents with no stated vector or surface stay Unclassified. Facet counts and Sankey flows follow the active JPAC or Global region.
 6. Click a ticker item, map mark, or incident row. The evidence drawer opens and shows the permanent `INC-YYYY-NNNN` code. The **Evidence** tab shows control-category chips, cited `RPT-YYYY-NNNN` reports, and the technical breakdown when public reports recorded one. The **Record** tab repeats cited fields and related incidents in the same industry, with **Copy shareable link**. Search and the shareable URL accept the public incident code.
 7. Open **Record** from the view nav to stay on the selected incident without the drawer.
@@ -28,4 +28,4 @@ Record notes repeat the organisation, markets, date, industry, event type, statu
 - Globe, map, graph, and charts follow the same shell clock: `from`, `to`, `asOf`, and `playbackDate`. Empty `from`/`to` means the full exported date window.
 - Overview counts and charts use plain first-order counts of published incidents.
 - Event-type chips in the filter column wrap so full facet labels stay visible at 1440 and 390 CSS pixels.
-- `prefers-reduced-motion` stops ticker travel and stage transitions. Playback remains available as a stepped control.
+- `prefers-reduced-motion` stops ticker travel and stage transitions. The date window stays a manual slider.

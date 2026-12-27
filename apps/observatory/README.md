@@ -29,8 +29,8 @@ Spatial and analytical surfaces mount through:
 - `components/charts/AnalyticsView.tsx`
 
 Each mount receives `data`, `filters`, `onSelect`, `timeMs`, and `playing`.
-The shell writes one playback clock onto `filters.from`, `filters.to`, `filters.asOf`, and `filters.playbackDate`.
-`timeMs` is that playhead in UTC milliseconds. `playing` is true while the window is advancing.
+The shell writes the manual date window onto `filters.from`, `filters.to`, `filters.asOf`, and `filters.playbackDate`.
+`timeMs` is that window end in UTC milliseconds. `playing` stays false. Moving the slider updates globe and map layers in place and does not remount those views.
 Industry and Location stay first-class: `filters.sectors` / `filters.industry` and `filters.markets` / `filters.location`.
 Those values sync to `industry` and `location` query params and to localStorage.
 Region defaults to JPAC (`filters.region`). Global writes `region=global`. The JSON export still contains every market and incident.
@@ -38,6 +38,6 @@ Default `from`/`to` stay empty so the full corpus window stays open. **Reset all
 Event-type chips wrap full labels at 1440 and 390 CSS pixels.
 User stories are in `USER_STORIES.md`.
 
-The shell uses shadcn/ui with Radix primitives: Command for Cmd/Ctrl+K, Sheet for the evidence and incident-record drawer, combobox filters for Industry and Location, Tabs for views, and Slider for playback. Industry and Location still write `industry` and `location` query params and localStorage.
+The shell uses shadcn/ui with Radix primitives: Command for Cmd/Ctrl+K, Sheet for the evidence and incident-record drawer, combobox filters for Industry and Location, Tabs for views, and Slider for the date window. Industry and Location still write `industry` and `location` query params and localStorage.
 
 Overview charts use first-order counts of published incidents. The monthly stacked chart groups by country or industry, folds long-tail categories into Other, and follows the active filters. The flow chart is an ECharts Sankey with Country → Industry → Event Type, Actor → Industry → Country, and Country → Industry → Control Category. Sankey country nodes and the control-category filter follow the active JPAC or Global region. Control categories appear in the incident table, evidence drawer, and filter rail, and stay Unclassified when no vector or surface is recorded.
