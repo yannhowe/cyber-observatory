@@ -130,7 +130,6 @@ export function parseSessionParams(params: URLSearchParams, fallback = defaultSe
     markets: params.has("location") ? list(params.get("location")) : fallback.filters.markets,
     sectors: params.has("industry") ? list(params.get("industry")) : fallback.filters.sectors,
     eventTypes: params.has("event") ? list(params.get("event")) : fallback.filters.eventTypes,
-    severities: params.has("severity") ? list(params.get("severity")) : fallback.filters.severities,
     confidences: params.has("confidence") ? list(params.get("confidence")) : fallback.filters.confidences,
     from: params.has("from") ? dateValue(params.get("from"), "") : fallback.filters.from,
     to: params.has("to")
@@ -243,7 +242,6 @@ export function sessionToParams(session: SessionState) {
   if (session.filters.region === "global") params.set("region", "global");
   if (session.filters.sectors.length) params.set("industry", session.filters.sectors.join(","));
   if (session.filters.eventTypes.length) params.set("event", session.filters.eventTypes.join(","));
-  if (session.filters.severities.length) params.set("severity", session.filters.severities.join(","));
   if (session.filters.controlCategories?.length) {
     params.set("control", session.filters.controlCategories.join(","));
   }
@@ -292,10 +290,12 @@ function withoutStoredDateWindow(session: SessionState): SessionState {
 
 function coerceStoredSession(parsed: Partial<SessionState>): SessionState {
   const base = defaultSession();
+  const filters = { ...base.filters, ...(parsed.filters ?? {}) };
+  delete (filters as FilterState & { severities?: unknown }).severities;
   return {
     ...base,
     ...parsed,
-    filters: { ...base.filters, ...(parsed.filters ?? {}) },
+    filters,
     graphTypes: Array.isArray(parsed.graphTypes) ? parsed.graphTypes : base.graphTypes,
     breakdown: parsed.breakdown && BREAKDOWN_MODES.has(parsed.breakdown) ? parsed.breakdown : base.breakdown,
   };

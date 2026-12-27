@@ -7,7 +7,6 @@ export const EMPTY_FILTERS: FilterState = {
   markets: [],
   sectors: [],
   eventTypes: [],
-  severities: [],
   confidences: [],
   from: "",
   to: "",
@@ -55,10 +54,6 @@ export function matchesFilters(incident: Incident, filters: FilterState) {
     !incident.eventTypes.some((eventType) => filters.eventTypes.includes(eventType))
   ) {
     return false;
-  }
-  if (filters.severities.length) {
-    const severity = incident.severity || "unspecified";
-    if (!filters.severities.includes(severity)) return false;
   }
   if (filters.confidences.length && !filters.confidences.includes(incident.confidence || "unspecified")) {
     return false;

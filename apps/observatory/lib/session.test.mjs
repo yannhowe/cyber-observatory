@@ -110,6 +110,46 @@ test("default sessions keep from and to empty and omit those params from the URL
   assert.equal(params.toString(), "");
 });
 
+test("legacy severity query params are ignored and other filters still apply", () => {
+  const session = parseSessionParams(
+    new URLSearchParams("severity=critical,unspecified&location=SG&event=Mixed&control=cloud-cspm"),
+    defaultSession(),
+  );
+  assert.equal("severities" in session.filters, false);
+  assert.deepEqual(session.filters.markets, ["SG"]);
+  assert.deepEqual(session.filters.eventTypes, ["Mixed"]);
+  assert.deepEqual(session.filters.controlCategories, ["cloud-cspm"]);
+  const params = sessionToParams(session);
+  assert.equal(params.has("severity"), false);
+  assert.equal(params.get("location"), "SG");
+  assert.equal(params.get("event"), "Mixed");
+  assert.equal(params.get("control"), "cloud-cspm");
+  const unfiltered = applyFilters(incidents, { ...EMPTY_FILTERS, region: "global" });
+  const withLegacySeverity = applyFilters(incidents, {
+    ...EMPTY_FILTERS,
+    ...parseSessionParams(new URLSearchParams("severity=critical"), defaultSession()).filters,
+    region: "global",
+  });
+  assert.equal(withLegacySeverity.length, unfiltered.length);
+  const confidence = parseSessionParams(new URLSearchParams("confidence=high"), defaultSession());
+  assert.deepEqual(confidence.filters.confidences, ["high"]);
+  assert.equal(sessionToParams(confidence).get("confidence"), "high");
+});
+
+test("More filters keep search, control category, and event type without a Severity facet", () => {
+  const rail = readFileSync(join(root, "../components/shell/FilterRail.tsx"), "utf8");
+  const app = readFileSync(join(root, "../components/shell/ObservatoryApp.tsx"), "utf8");
+  const sessionSource = readFileSync(join(root, "session.ts"), "utf8");
+  const filtersSource = readFileSync(join(root, "filters.ts"), "utf8");
+  assert.match(rail, /title="Control category"/);
+  assert.match(rail, /title="Event type"/);
+  assert.match(rail, /Search incidents/);
+  assert.doesNotMatch(rail, /Severity|severities/);
+  assert.doesNotMatch(app, /severities/);
+  assert.doesNotMatch(sessionSource, /params\.(has|get|set)\("severity"\)/);
+  assert.doesNotMatch(filtersSource, /severities/);
+});
+
 test("control category query params round-trip", () => {
   const session = parseSessionParams(new URLSearchParams("control=application,unclassified"));
   assert.deepEqual(session.filters.controlCategories, ["application", "unclassified"]);
@@ -373,7 +413,7 @@ test("header brand home reset clears filters, drawers, drill-down, and URL param
   assert.deepEqual(busy.filters.markets, ["JP"]);
   assert.deepEqual(busy.filters.sectors, ["Information"]);
   assert.deepEqual(busy.filters.eventTypes, ["Mixed"]);
-  assert.deepEqual(busy.filters.severities, ["high"]);
+  assert.equal("severities" in busy.filters, false);
   assert.deepEqual(busy.filters.confidences, ["high"]);
   assert.deepEqual(busy.filters.controlCategories, ["cloud-cspm"]);
   assert.equal(busy.filters.from, "2025-01-01");
@@ -397,7 +437,7 @@ test("header brand home reset clears filters, drawers, drill-down, and URL param
   assert.deepEqual(home.filters.sectors, []);
   assert.deepEqual(home.filters.eventTypes, []);
   assert.deepEqual(home.filters.controlCategories, []);
-  assert.deepEqual(home.filters.severities, []);
+  assert.equal("severities" in home.filters, false);
   assert.deepEqual(home.filters.confidences, []);
   assert.equal(home.filters.from, "");
   assert.equal(home.filters.to, "");

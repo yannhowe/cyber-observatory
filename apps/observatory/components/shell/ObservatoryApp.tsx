@@ -246,7 +246,7 @@ function ObservatoryShell() {
 
   const facets = useMemo(() => {
     if (!data) {
-      return { markets: [], sectors: [], eventTypes: [], severities: [], controlCategories: [] };
+      return { markets: [], sectors: [], eventTypes: [], controlCategories: [] };
     }
     const scoped = data.incidents.filter((incident) =>
       incidentInScope(incident, { ...EMPTY_FILTERS, region: filters.region }),
@@ -256,7 +256,6 @@ function ObservatoryShell() {
       markets: visibleMarkets(data.markets, filters).map((market) => market.code),
       sectors: uniqueSorted(scoped.flatMap((incident) => incident.sectors)),
       eventTypes: uniqueSorted(scoped.flatMap((incident) => incident.eventTypes)),
-      severities: uniqueSorted(scoped.map((incident) => incident.severity || "unspecified")),
       controlCategories: [
         ...recorded,
         ...(scoped.some((incident) => !(incident.controlCategories ?? []).length)
