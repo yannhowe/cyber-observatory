@@ -1,0 +1,38 @@
+# Next work
+
+Prioritised remaining work for the static observatory and the reviewed regional corpus. Dates are 27 December 2026 unless noted. Agent rules are in `AGENTS.md`.
+
+`main` contains `apps/observatory`, the globe, the map, the graph, and the charts after [#2](https://github.com/yannhowe/cyber-observatory/pull/2), [#6](https://github.com/yannhowe/cyber-observatory/pull/6), and [#8](https://github.com/yannhowe/cyber-observatory/pull/8) merged. [#5](https://github.com/yannhowe/cyber-observatory/pull/5) also merged: official feeds were health-checked, metadata was stored, and 44 reviewed incidents were published. GitHub Pages source is GitHub Actions. https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. Hosted `ci / verify` currently fails because the Actions Postgres service and `./scripts/bootstrap.sh` both bind port 5432.
+
+## 1. Verify Pages after the graph, charts, and incident export
+
+Confirm the Pages workflow has deployed current `main`, then verify https://yannhowe.github.io/cyber-observatory/ at 1440, 768, and 390. The repository export on `main` has 44 incidents.
+
+## 2. Resolve source reuse and expand PH, VN, and KH
+
+Markets still without a published incident: PH, VN, KH.
+
+Yann still needs to decide reuse for:
+
+- TWCERT/CC
+- CNA
+- Malay Mail
+- RNZ
+- PDPC (terms restrict automated copying; the listing was not collected)
+
+After those decisions, expand permitted coverage for the Philippines, Vietnam, and Cambodia without bypassing 403 or 451 responses and without storing article text. CERT-PH and Khmer Times were unavailable on the last health check. VNCERT/CC stayed partial because terms were incomplete.
+
+## 3. Enrich verified actor, ATT&CK, CVE, and severity
+
+Published incidents on `main` leave actor, CVE, taxonomy, and severity-code fields empty unless a public report supports them. Fill those fields only from cited evidence. Actor nodes in the static graph appear only after actor fields are populated. Keep global vulnerability rows separate from regional incidents until a public report links them.
+
+## 4. Add a strict validate-data script and an ingest runbook
+
+`main` has collection scripts and `./scripts/verify.sh` for the SENA app. `apps/observatory` adds export tests. There is no dedicated validate-data script yet.
+
+Add a strict validator for the reviewed SQL and the exported JSON schema, then document a Codex-driven ingest runbook: health check, metadata collection, review into `real-incidents.sql`, export, validate, observatory tests, Pages build with `GITHUB_PAGES=1`, and a pull request. GitHub Actions should keep deploying Pages on merge with zero LLM API keys.
+
+## 5. Optional polish
+
+- Consider shadcn/ui (Radix) for drawers, selects, dialogs, and the command palette while keeping the observatory look.
+- Fix the inherited Postgres 5432 CI clash so `ci / verify` can run. The Actions service maps `5432:5432`, and bootstrap then fails with `port is already allocated`.

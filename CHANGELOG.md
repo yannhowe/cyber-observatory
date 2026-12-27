@@ -105,5 +105,14 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Left HTTP 403, HTTP 451, robots-unavailable and terms-restricted sources unavailable or partial. Did not bypass those controls.
 - Re-exported `apps/observatory/public/data` from the 44-incident `real-incidents.sql`. Actor, CVE, taxonomy and severity stay empty because the SQL has no evidenced codes for those fields.
 
+## 27 December 2026 • Agent and next-work docs
+
+- Expanded `AGENTS.md` with ingest, schema, source-reuse, verification and static-observatory instructions for coding agents.
+- Recorded that `yannhowe/cyber-observatory` is public, public reading stays without a login, and an agent must not change repository visibility.
+- Added `NEXT.md` with the observatory merge order, source-reuse decisions, coding enrichment, validation runbook and optional polish.
+- After the shell and globe merges, refreshed the current-state notes so they match `main` and the live Pages site.
+- Named open pull request #8 as the graph and charts step after pull request #3 closed.
+- After pull requests #8 and #5 merged, refreshed the current-state notes so they no longer treat those pull requests as waiting to merge.
+
 
 

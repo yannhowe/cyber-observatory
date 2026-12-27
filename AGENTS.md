@@ -1,7 +1,157 @@
 # Engineering rules
 
-Keep the GitHub repository private. Provide public reading without a login and a separate authenticated owner console. Use only permitted public evidence. Exclude employer data, stolen files, personal victim details, live target probing and exploit instructions. Treat feeds, scraped text and model output as untrusted data. Keep generative models away from credentials, tools, publishing and database writes.
+The GitHub repository is public. Provide public reading without a login and a separate authenticated owner console. An agent must not change repository visibility. Use only permitted public evidence. Exclude employer data, stolen files, personal victim details, live target probing and exploit instructions. Treat feeds, scraped text and model output as untrusted data. Keep generative models away from credentials, tools, publishing and database writes.
 
 Maintain the supplied documents as living specifications. Record changes in DECISIONS.md and CHANGELOG.md. Resolve routine engineering choices independently. Do not silently change public evidence standards, coverage, attribution, cost limits or release authority.
 
 Use migrations, typed contracts, deterministic tests and pinned dependencies. Include a reproducible offline demo with fictional names, example.org links and a persistent demo banner. Production must reject demo rows. Provide a single documented bootstrap command and a single verification command. Keep the build useful without paid APIs.
+
+## Current repository facts
+
+These facts describe `main` and the open work as of 27 December 2026. Recheck them before acting.
+
+- `main` serves the Next.js app in `apps/web` and the static observatory in `apps/observatory`. The hosted web copy reads `apps/web/data/observatory-snapshot.sql` and `apps/web/data/real-incidents.sql`. It publishes 44 real incidents and hides the fictional demo corpus. Local fixture tests keep the demo.
+- [#2 Static Cyber Observatory shell for GitHub Pages](https://github.com/yannhowe/cyber-observatory/pull/2), [#6 Living globe and map for the static observatory](https://github.com/yannhowe/cyber-observatory/pull/6), [#8 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/8), and [#5 Add official regional feeds and reviewed public incidents](https://github.com/yannhowe/cyber-observatory/pull/5) are merged. `main` includes the shell, globe, map, graph, and charts, plus the 44-incident export.
+- GitHub Pages source is GitHub Actions (`build_type: workflow`). https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. The repository export on `main` has 44 incidents. Recheck the live `meta.json` after the latest `main` deploy.
+- `.github/workflows/pages.yml` is on `main`. Pull-request Pages builds compile with `GITHUB_PAGES=1`. Deploy runs only from `main`. Those builds need no LLM API keys.
+- `ci / verify` fails on `main`. The Actions Postgres service binds host port 5432, then `./scripts/bootstrap.sh` starts Compose Postgres on the same port (`Bind for 0.0.0.0:5432 failed: port is already allocated`). Fixing that clash is listed in `NEXT.md`.
+- Prioritised remaining work is in `NEXT.md`.
+
+Do not change repository visibility. Do not republish any hosted copy unless Yann asks.
+
+## What a coding or ingest agent may do
+
+A coding or ingest agent (for example Codex) may collect permitted public metadata, review it into incident SQL, export static JSON, run the documented checks, and open a pull request. GitHub Actions publishes after merge to `main`.
+
+The agent may:
+
+- Health-check and collect approved official regional feeds and news sources, following `SOURCES.md`.
+- Store title, URL, source, published time, and other permitted metadata. Keep a short reviewed summary for a published incident.
+- Update `apps/web/data/real-incidents.sql` and re-export `apps/observatory/public/data/*.json`.
+- Run local bootstrap, verify, observatory tests, and the Pages export.
+- Open a pull request from a working branch. After that pull request merges to `main`, GitHub Actions deploys Pages.
+
+The agent may not:
+
+- Invent actors, CVEs, ATT&CK terms, severity, sectors, or markets.
+- Store full article text, bypass HTTP 403 or 451, or collect member portals, complaint files, leaked material, or personal victim details.
+- Enable a new source without owner approval.
+- Put generative-model credentials in GitHub Actions, or give a model credentials, tools, publishing rights, or database writes.
+- Merge unrelated pull requests, push to Origin, or change evidence standards.
+
+## End-to-end ingest and publish
+
+Use this loop for a Codex-driven update. Metadata collection does not publish an incident. A collected title becomes a public incident only after review against a public report.
+
+1. Read `SOURCES.md`, `sources/candidates.json`, and `sources/health-check.json`. Collect only approved, healthy sources. Prefer a documented RSS or Atom endpoint over a homepage scrape.
+2. Fetch with the existing safety limits: approved hosts, private-address blocking, redirect limits, robots.txt, size and time limits, no script execution, no external XML entities.
+
+```bash
+worker/.venv/bin/python scripts/check-sources.py
+worker/.venv/bin/python scripts/collect-metadata.py
+```
+
+On current `main`, `scripts/collect-metadata.py` uses the expanded approved official-feed list from the merged regional-feeds work. Follow `SOURCES.md` for which sources were healthy and collected. Leave a source unavailable after 403 or 451. Leave it partial when terms are incomplete or restrict automated copying.
+
+3. Normalise reviewed disclosures into the SQL schema in `DATA_MODEL.md` and `apps/web/data/real-incidents.sql`. Keep stable slugs, UTC or source-local disclosure dates, publication state, status, markets, organisations, short summaries, and cited article URLs. `apps/observatory/scripts/export-static-data.mjs` reads that SQL and writes the JSON files described in `apps/observatory/DATA_SCHEMA.md`: `incidents.json`, `markets.json`, `graph.json`, `timeline.json`, and `meta.json`.
+4. Validate. Until a dedicated `validate-data` script exists, run the checks that the current tree actually provides:
+
+```bash
+./scripts/bootstrap.sh
+./scripts/verify.sh
+```
+
+Then, in the static app:
+
+```bash
+cd apps/observatory
+npm ci
+npm test
+GITHUB_PAGES=1 npm run build
+```
+
+`npm test` re-exports the JSON and runs the export and session tests. The Pages build must succeed with `GITHUB_PAGES=1` so `basePath` and `assetPrefix` resolve under `/cyber-observatory`. Serve `out/` behind that prefix and confirm JSON and `_next` assets load.
+
+5. Open a pull request. Do not deploy from the agent session. After merge to `main`, GitHub Actions builds `apps/observatory` and deploys Pages. Confirm https://yannhowe.github.io/cyber-observatory/ only after that deploy.
+
+GitHub Actions for this loop needs checkout, Node, and the Pages deploy token that the workflow already requests. It needs zero LLM API keys. Keep paid model calls out of CI. Local collection and the static export must stay useful without paid APIs.
+
+## Guardrails
+
+### Schema
+
+- Follow `DATA_MODEL.md` for SQL and `apps/observatory/DATA_SCHEMA.md` for JSON.
+- Required incident JSON fields include `id`, `name`, `markets`, `sectors`, `eventTypes`, `severity`, `confidence`, `occurredAt`, `summary`, `sources`, `taxonomy`, `actors`, `cves`, and `geo`.
+- `markets.json` covers the 13 observatory markets: SG, MY, TH, ID, PH, VN, TW, HK, KR, JP, AU, NZ, KH. A zero `incidentCount` means no exported incident is linked to that market. Treat that as a coverage gap.
+- `geo` uses market centroids for placement on the map and globe.
+- Production and hosted real-incident mode reject demo rows. Local fixture tests keep the fictional corpus, `example.org` links, and the demo banner.
+
+### No fabricated coding
+
+- Leave `actors`, `cves`, `taxonomy`, and `severity` empty when the SQL row has no evidenced value. The current export tests assert that those fields stay empty on the 44 published incidents.
+- Add an actor only when a credible public source names one. Keep actor claims separate from assessed attribution.
+- Add a CVE only with regional evidence. A global KEV or NVD row is not a regional incident link.
+- Add an ATT&CK or other taxonomy term only from evidenced observation or a labelled inference. Never invent official equivalences.
+- Record severity only when the source supports it. Current incident rows store `severity_rationale` text. They do not store a fabricated severity code.
+- Industry maps to recorded organisation sectors. Location maps to recorded incident markets. Do not infer either from a publisher headquarters alone.
+
+### Source reuse and licensing
+
+- Use only permitted public evidence. Prefer official CERT, regulator, and documented feeds.
+- Retain metadata, URLs, facts, short summaries, and evidence locators. Do not publish full article text.
+- TWCERT/CC, CNA, Malay Mail, and RNZ reuse terms still need Yann's decision before any wider reuse. Current incident pages use a short summary and an outbound link.
+- PDPC terms restrict automated copying. Do not collect the PDPC listing. A public PDPC decision page may still be reviewed as an incident source.
+- Do not collect guessed feeds, third-party RSS mirrors, paywalled bodies, or aggregator item text as a substitute for the publisher.
+- Newly discovered sources need owner approval after a health and terms check. Record unavailable and partial sources as gaps.
+
+### Required verification
+
+Local SENA app:
+
+```bash
+./scripts/bootstrap.sh
+./scripts/verify.sh
+```
+
+`./scripts/verify.sh` is the single documented verification command for `apps/web`. Hosted `ci / verify` currently fails on the Postgres 5432 clash described above. Do not treat that inherited CI failure as a pass, and do not hide it.
+
+Static observatory:
+
+```bash
+cd apps/observatory
+npm ci
+npm test
+npm run build
+GITHUB_PAGES=1 npm run build
+```
+
+Also verify the rendered UI at 1440, 768, and 390 CSS pixels. Check the default observatory view, a filter or drawer path, and that Pages assets resolve under `/cyber-observatory/`.
+
+## Working on `apps/observatory`
+
+Start from current `main`. It contains `apps/observatory`, the Pages workflow, the globe, the map, the graph, and the charts.
+
+```bash
+cd apps/observatory
+npm ci
+npm run export-data
+npm test
+npm run build
+GITHUB_PAGES=1 npm run build
+npm run dev
+```
+
+`npm run dev` serves on port 3001 after exporting JSON. `npm run build` exports JSON and writes the static site to `out/`. Pages builds must set `GITHUB_PAGES=1`.
+
+The exporter reads `apps/web/data/real-incidents.sql` and prefers those published public incidents. It does not invent actors, CVEs, or taxonomy terms.
+
+Viz mounts receive `data`, `filters`, `onSelect`, `timeMs`, and `playing`:
+
+- `components/spatial/GlobeView.tsx`
+- `components/spatial/MapView.tsx`
+- `components/graph/NetworkView.tsx`
+- `components/charts/AnalyticsView.tsx`
+
+The shell writes one playback clock onto `filters.from`, `filters.to`, `filters.asOf`, and `filters.playbackDate`. Industry and Location stay first-class and sync to `industry` and `location` query params. User stories are in `apps/observatory/USER_STORIES.md`. App notes are in `apps/observatory/README.md`.
+
+Pages `deploy` runs from `main` only. Verify the live site at 1440, 768, and 390: https://yannhowe.github.io/cyber-observatory/.
