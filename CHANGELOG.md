@@ -2,6 +2,14 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Analytics Breakdowns and chart info
+
+- Rebased onto `main` at `a69a177` after pull request #34. Directory, focused Graph, globe incident-count view, From/Through, Flow card **Back to overview**, the mobile drawer clip, the Analytics slice-list drawer, and the widened Cloud / CSPM classification stay in place.
+- Removed the sparse MITRE ATT&CK techniques bar chart and the Industry × technique heatmap from Analytics. Only 10 of 943 published incidents carry ATT&CK tags, so those charts stayed nearly empty. Evidenced ATT&CK terms still appear in the evidence drawer.
+- Consolidated the remaining ranked bar charts into one **Breakdowns** card with Countries, Industries, Attack types, Control categories, and Attributed actors. Control categories use the current labels, including Cloud / CSPM for evidenced cloud platforms, containers, object storage, cloud databases, and SaaS tenants. Bar click still brushes the charts and opens the full incident list for that slice.
+- Each Analytics chart title now has a circular info control. Hover, keyboard focus, and tap show who the chart helps and what it shows, without clipping at the viewport edge.
+- Analytics now has three blocks: Monthly incidents, Flow, and Breakdowns.
+
 ## 27 December 2026 • Widen Cloud / CSPM classification
 
 - Cloud / CSPM now also matches evidenced containers and Kubernetes, object storage and buckets, named cloud databases and platforms, IaC terms, and cloud-hosted or SaaS tenant wording. Generic on-prem web apps, container-shipping language, and attacker use of cloud services for delivery or command-and-control stay outside the label.

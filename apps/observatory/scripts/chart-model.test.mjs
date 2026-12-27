@@ -150,6 +150,70 @@ test("overview analytics no longer publish velocity or sparkline widgets", () =>
   assert.match(shell, /scoped\.flatMap\(\(incident\) => incident\.controlCategories/);
 });
 
+test("analytics publishes three chart blocks and drops sparse ATT&CK charts", () => {
+  const analytics = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../components/charts/AnalyticsView.tsx"), "utf8");
+  const model = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../components/charts/chartModel.ts"), "utf8");
+  const info = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../components/charts/ChartInfo.tsx"), "utf8");
+  const incidents = read("incidents.json");
+  assert.equal(incidents.filter((incident) => (incident.taxonomy || []).length).length, 10);
+  assert.equal((analytics.match(/<article className="chart-block/g) || []).length, 3);
+  assert.match(analytics, /<h3>Monthly incidents<\/h3>/);
+  assert.match(analytics, /<h3>Flow<\/h3>/);
+  assert.match(analytics, /<h3>Breakdowns<\/h3>/);
+  assert.match(analytics, /chart-block-breakdowns/);
+  assert.doesNotMatch(analytics, /MITRE ATT&CK techniques/);
+  assert.doesNotMatch(analytics, /Industry × technique/);
+  assert.doesNotMatch(analytics, /sectorTechniqueHeatmap|hasTechniqueData|heatmapOption|type: "heatmap"/);
+  assert.doesNotMatch(model, /sectorTechniqueHeatmap|hasTechniqueData|HeatCell/);
+  assert.match(analytics, /<TabsTrigger key=\{tab\.id\} value=\{tab\.id\}>/);
+  assert.match(analytics, /label: "Countries"/);
+  assert.match(analytics, /label: "Industries"/);
+  assert.match(analytics, /label: "Attack types"/);
+  assert.match(analytics, /label: "Control categories"/);
+  assert.match(analytics, /label: "Attributed actors"/);
+  assert.match(analytics, /controlCategoryLabel\(mark\.key\)/);
+  assert.match(analytics, /UNCLASSIFIED_CONTROL/);
+  assert.match(analytics, /openMembers/);
+  assert.match(analytics, /if \(mark\) onSelect\(mark\.members, `\$\{title\} · \$\{mark\.label\}`\)/);
+  assert.match(analytics, /kind: "group"/);
+  assert.match(analytics, /incidentIds: members/);
+  assert.match(analytics, /<ChartInfo title="Monthly incidents"/);
+  assert.match(analytics, /<ChartInfo title="Flow"/);
+  assert.match(analytics, /<ChartInfo title="Breakdowns"/);
+  assert.match(analytics, /monthlyInfoCopy\(stackMode\)/);
+  assert.match(analytics, /flowInfoCopy\(sankeyMode\)/);
+  assert.match(analytics, /breakdownInfoCopy\(breakdownMode\)/);
+  assert.match(analytics, /Helps security leaders and analysts see when published incident volume spiked/);
+  assert.match(analytics, /Helps researchers and defenders trace how/);
+  assert.match(analytics, /Helps you quickly rank the top/);
+  assert.match(info, /aria-label=\{`About \$\{title\}`\}/);
+  assert.match(info, /TooltipContent/);
+  assert.match(info, /PopoverContent/);
+  assert.match(info, /collisionPadding=\{12\}/);
+  assert.match(info, /from "lucide-react"/);
+});
+
+test("control-category breakdowns rank labelled first-order counts including Unclassified", () => {
+  const incidents = read("incidents.json");
+  const totals = new Map();
+  for (const incident of incidents) {
+    const recorded = [...new Set((incident.controlCategories || []).map((value) => value.trim()).filter(Boolean))];
+    const keys = recorded.length ? recorded : ["unclassified"];
+    for (const key of keys) totals.set(key, (totals.get(key) ?? 0) + 1);
+  }
+  assert.ok((totals.get("application") ?? 0) > (totals.get("unclassified") ?? 0));
+  assert.ok((totals.get("unclassified") ?? 0) > 0);
+  assert.equal(totals.get("cloud-cspm"), 38);
+  assert.equal(
+    [...totals.values()].reduce((sum, value) => sum + value, 0) >= incidents.length,
+    true,
+  );
+  const labels = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../lib/controlCategories.ts"), "utf8");
+  const analytics = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../components/charts/AnalyticsView.tsx"), "utf8");
+  assert.match(labels, /label: "Cloud \/ CSPM"/);
+  assert.match(analytics, /controlCategoryLabel\(mark\.key\)/);
+});
+
 test("JPAC Sankey country nodes and control-category facets hide non-JPAC markets", () => {
   const jpac = JSON.parse(
     readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../lib/jpac-markets.json"), "utf8"),
