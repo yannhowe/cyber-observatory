@@ -37,6 +37,10 @@ export function talkingPoints(incident: Incident) {
   if (incident.technicalDetails?.initialAccess) {
     points.push(`Recorded initial access: ${incident.technicalDetails.initialAccess}.`);
   }
+  if (typeof incident.affectedIndividuals === "number" && incident.affectedIndividuals > 0) {
+    const note = incident.affectedIndividualsNote ? ` (${incident.affectedIndividualsNote})` : "";
+    points.push(`Reported affected individuals: ${incident.affectedIndividuals}${note}.`);
+  }
   if (sources.length) {
     points.push(`Cited public sources: ${sources.join(", ")}.`);
   }

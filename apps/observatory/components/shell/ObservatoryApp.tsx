@@ -17,6 +17,7 @@ import { controlCategoryLabel, incidentControlCategories, UNCLASSIFIED_CONTROL }
 import { applyFilters, dateBounds, EMPTY_FILTERS, uniqueSorted, withPlaybackClock } from "@/lib/filters";
 import { incidentInScope, regionAllowsMarket, visibleIncidentMarkets, visibleMarkets } from "@/lib/region";
 import { formatDate } from "@/lib/format";
+import { formatCount, reportedAffectedIndividuals, uniqueVictimOrganisations } from "@/lib/metrics";
 import {
   defaultSession,
   readInitialSession,
@@ -134,6 +135,8 @@ export function ObservatoryApp() {
   }, []);
 
   const incidents = useMemo(() => (data ? applyFilters(data.incidents, filters) : []), [data, filters]);
+  const uniqueOrgs = useMemo(() => uniqueVictimOrganisations(incidents), [incidents]);
+  const affected = useMemo(() => reportedAffectedIndividuals(incidents), [incidents]);
   const bounds = useMemo(() => (data ? dateBounds(data.incidents) : { min: "", max: "" }), [data]);
   const timeMs = dateToMs(filters.to || bounds.max);
 
@@ -340,6 +343,17 @@ export function ObservatoryApp() {
                   <div>
                     <strong>{incidents.length}</strong>
                     <span>real incidents</span>
+                  </div>
+                  <div>
+                    <strong>{uniqueOrgs}</strong>
+                    <span>unique victim organisations</span>
+                  </div>
+                  <div>
+                    <strong>{affected.reported ? formatCount(affected.sum) : "—"}</strong>
+                    <span>reported affected individuals</span>
+                    <em>
+                      reported on {affected.reported} of {affected.total} incidents
+                    </em>
                   </div>
                   <div>
                     <strong>{new Set(incidents.flatMap((incident) => visibleIncidentMarkets(incident.markets, filters))).size}</strong>

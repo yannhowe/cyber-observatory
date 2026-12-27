@@ -98,6 +98,8 @@ export type Incident = {
   citations: Citation[];
   technicalDetails: TechnicalDetails;
   controlCategories: string[];
+  affectedIndividuals: number | null;
+  affectedIndividualsNote: string;
 };
 
 export type Market = {

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { relatedIncidents, talkingPoints } from "@/lib/brief";
 import { formatDate } from "@/lib/format";
+import { formatCount } from "@/lib/metrics";
 import type { Incident } from "@/lib/types";
 
 export function AccountBrief({
@@ -31,6 +32,12 @@ export function AccountBrief({
       <p className="muted">
         {related.length} other recorded incidents share this industry
       </p>
+      {typeof incident.affectedIndividuals === "number" && incident.affectedIndividuals > 0 ? (
+        <p>
+          Reported affected individuals: {formatCount(incident.affectedIndividuals)}
+          {incident.affectedIndividualsNote ? ` (${incident.affectedIndividualsNote})` : ""}
+        </p>
+      ) : null}
       <ul className="talking-points">
         {points.map((point) => (
           <li key={point}>{point}</li>

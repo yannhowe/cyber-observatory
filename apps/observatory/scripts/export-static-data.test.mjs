@@ -78,3 +78,26 @@ test("export reads later assertion inserts and publishes evidenced technical fie
   );
   assert.ok(incidents.filter((incident) => incident.technicalDetails.postMortems.length > 0).length >= 8);
 });
+
+test("affectedIndividuals is populated only from explicit cited people counts", () => {
+  const incidents = read("incidents.json");
+  const dcs = incidents.find((incident) => incident.id === "dcs-card-centre-2026");
+  const fmg = incidents.find((incident) => incident.id === "fmg-2026");
+  const icecream = incidents.find((incident) => incident.id === "icecream-media-2026");
+  const taumata = incidents.find((incident) => incident.id === "taumata-arowai-2026");
+  const reported = incidents.filter((incident) => incident.affectedIndividuals != null);
+
+  assert.equal(dcs.affectedIndividuals, 22076);
+  assert.match(dcs.affectedIndividualsNote, /22,076 individuals/);
+  assert.equal(fmg.affectedIndividuals, null);
+  assert.equal(icecream.affectedIndividuals, null);
+  assert.equal(taumata.affectedIndividuals, null);
+  assert.ok(reported.length > 0);
+  assert.ok(
+    incidents.every(
+      (incident) =>
+        incident.affectedIndividuals == null ||
+        (Number.isInteger(incident.affectedIndividuals) && incident.affectedIndividuals > 0),
+    ),
+  );
+});
