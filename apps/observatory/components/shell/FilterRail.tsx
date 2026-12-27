@@ -84,6 +84,7 @@ function FacetGroup({
             size="sm"
             variant={selected.includes(value) ? "default" : "outline"}
             aria-pressed={selected.includes(value)}
+            className="chip"
             onClick={() => onToggle(value)}
           >
             {value}
