@@ -119,7 +119,7 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
     [stacked],
   );
   const sankey = useMemo(
-    () => sankeyGraph(windowedCountryPeer, sankeyMode, { includeUnclassified, topN: narrow ? 5 : 8 }),
+    () => sankeyGraph(windowedCountryPeer, sankeyMode, { includeUnclassified, topN: narrow ? 4 : 8 }),
     [includeUnclassified, narrow, sankeyMode, windowedCountryPeer],
   );
   const sankeyOption = useMemo<EChartsOption>(
@@ -291,7 +291,7 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
             <EChart
               option={sankeyOption}
               ariaLabel={`Sankey flow for ${sankeyMode}`}
-              height={narrow ? 280 : 480}
+              height={narrow ? 420 : sankeyMode === "actor-industry-country" ? 560 : 480}
               onEvents={{
                 click: (params) => {
                   const data = params.data as { members?: string[] } | undefined;
@@ -398,9 +398,14 @@ const SHORT_SANKEY_LABELS: Record<string, string> = {
 function displaySankeyLabel(name: string, mode: SankeyMode, narrow = false) {
   const raw = name.slice(2);
   const labelled = mode === "country-industry-control" && name.startsWith("R:") ? controlCategoryLabel(raw) : raw;
-  if (SHORT_SANKEY_LABELS[labelled] && narrow) return SHORT_SANKEY_LABELS[labelled];
-  if (narrow) return labelled.length > 16 ? `${labelled.slice(0, 15)}…` : labelled;
-  if (name.startsWith("L:") && labelled.length > 22) return `${labelled.slice(0, 21)}…`;
+  if (SHORT_SANKEY_LABELS[labelled] && (narrow || name.startsWith("M:") || name.startsWith("R:"))) {
+    return narrow ? SHORT_SANKEY_LABELS[labelled] : labelled;
+  }
+  if (narrow) return labelled.length > 12 ? `${labelled.slice(0, 11)}…` : labelled;
+  if (mode === "actor-industry-country" && name.startsWith("L:") && labelled.length > 14) {
+    return `${labelled.slice(0, 13)}…`;
+  }
+  if (name.startsWith("L:") && labelled.length > 18) return `${labelled.slice(0, 17)}…`;
   return labelled;
 }
 
@@ -422,20 +427,23 @@ function sankeyChartOption(graph: SankeyGraph, mode: SankeyMode, narrow: boolean
         emphasis: { focus: "adjacency" },
         nodeAlign: "justify",
         orient: "horizontal",
-        nodeGap: narrow ? 8 : 12,
-        nodeWidth: narrow ? 10 : 14,
-        left: narrow ? 10 : mode === "actor-industry-country" ? 156 : 72,
-        right: narrow ? 10 : 188,
-        top: 12,
-        bottom: 12,
+        nodeGap: narrow ? 14 : mode === "actor-industry-country" ? 18 : 12,
+        nodeWidth: narrow ? 8 : 14,
+        left: narrow ? 78 : mode === "actor-industry-country" ? 108 : 72,
+        right: narrow ? 78 : 188,
+        top: 16,
+        bottom: 16,
         draggable: false,
-        data: graph.nodes.map((node) => ({
+        data: graph.nodes.map((node, index) => ({
           name: node.name,
           displayLabel: displaySankeyLabel(node.name, mode, narrow),
           members: node.members,
+          itemStyle: { color: STACK_COLORS[index % STACK_COLORS.length] },
           label: {
-            show: !narrow,
+            show: true,
             position: node.name.startsWith("L:") ? "left" : "right",
+            width: narrow ? 68 : undefined,
+            overflow: "truncate",
           },
         })),
         links: graph.links.map((link) => ({
@@ -446,9 +454,9 @@ function sankeyChartOption(graph: SankeyGraph, mode: SankeyMode, narrow: boolean
         })),
         lineStyle: { color: "gradient", curveness: 0.5, opacity: 0.35 },
         label: {
-          show: !narrow,
+          show: true,
           color: token("--ink", "#e6eef3"),
-          fontSize: 11,
+          fontSize: narrow ? 9 : 11,
           formatter: (params: unknown) => {
             const item = params as { data?: { displayLabel?: string }; name?: string };
             return item.data?.displayLabel || displaySankeyLabel(item.name ?? "", mode, narrow);
@@ -485,13 +493,17 @@ function SankeyLegend({
             {graph.nodes
               .filter((node) => node.name.startsWith(column.prefix))
               .sort((a, b) => b.members.length - a.members.length || a.label.localeCompare(b.label))
-              .map((node) => (
-                <li key={node.name}>
-                  <button type="button" onClick={() => onSelect(node.members)}>
-                    {displaySankeyLabel(node.name, mode, true)}: {node.members.length}
-                  </button>
-                </li>
-              ))}
+              .map((node) => {
+                const colorIndex = graph.nodes.findIndex((item) => item.name === node.name);
+                return (
+                  <li key={node.name}>
+                    <button type="button" onClick={() => onSelect(node.members)}>
+                      <i style={{ background: STACK_COLORS[colorIndex % STACK_COLORS.length] }} />
+                      {displaySankeyLabel(node.name, mode, true)}: {node.members.length}
+                    </button>
+                  </li>
+                );
+              })}
           </ul>
         </div>
       ))}

@@ -95,6 +95,10 @@
 }
 
 .sankey-legend button {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
   border: 0;
   background: transparent;
   color: var(--accent);
@@ -102,6 +106,13 @@
   cursor: pointer;
   font-size: 0.72rem;
   text-align: left;
+}
+
+.sankey-legend i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 1px;
+  flex: 0 0 auto;
 }
 
 .chart-grid {
@@ -219,7 +230,11 @@
   }
 
   .sankey-legend {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sankey-legend button {
+    overflow-wrap: anywhere;
   }
 
   .kpi-card {
