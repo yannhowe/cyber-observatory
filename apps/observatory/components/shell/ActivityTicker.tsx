@@ -4,8 +4,9 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import type { Incident } from "@/lib/types";
 import { formatDate } from "@/lib/format";
 
-export const TICKER_HOLD_MS = 4500;
-export const TICKER_SLIDE_MS = 450;
+export const TICKER_INTERVAL_MS = 1000;
+export const TICKER_SLIDE_MS = 250;
+export const TICKER_HOLD_MS = TICKER_INTERVAL_MS - TICKER_SLIDE_MS;
 
 export function ActivityTicker({
   incidents,
@@ -88,7 +89,7 @@ export function ActivityTicker({
 
     const animation = lane.animate(
       [{ transform: "translateY(0)" }, { transform: `translateY(-${distance}px)` }],
-      { duration: TICKER_SLIDE_MS, easing: "ease", fill: "forwards" },
+      { duration: TICKER_SLIDE_MS, easing: "ease-out", fill: "forwards" },
     );
     if (paused) animation.pause();
 
@@ -137,6 +138,8 @@ export function ActivityTicker({
       className={`ticker${paused ? " is-paused" : ""}${reduceMotion ? " is-static" : ""}`}
       aria-label="Verified incident activity"
       data-hold-ms={TICKER_HOLD_MS}
+      data-interval-ms={TICKER_INTERVAL_MS}
+      data-slide-ms={TICKER_SLIDE_MS}
       data-paused={paused ? "true" : "false"}
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") setHovered(true);

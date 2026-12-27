@@ -27,7 +27,8 @@ test("market selection opens a list instead of the first filtered incident", () 
   const analytics = readFileSync(join(root, "../components/charts/AnalyticsView.tsx"), "utf8");
   const ticker = readFileSync(join(root, "../components/shell/ActivityTicker.tsx"), "utf8");
   assert.match(app, /selectMarket\(selection\.id\)/);
-  assert.match(ticker, /TICKER_HOLD_MS = 4500/);
+  assert.match(ticker, /TICKER_INTERVAL_MS = 1000/);
+  assert.match(ticker, /TICKER_SLIDE_MS = 250/);
   assert.match(app, /incidentLookupToken/);
   assert.match(app, /findIncident/);
   assert.match(app, /controlCategories/);

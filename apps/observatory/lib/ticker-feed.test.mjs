@@ -8,8 +8,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ticker = readFileSync(join(root, "components/shell/ActivityTicker.tsx"), "utf8");
 const css = readFileSync(join(root, "app/globals.css"), "utf8");
 
-test("verified ticker is an upward stepped feed with a 4.5s hold", () => {
-  assert.match(ticker, /TICKER_HOLD_MS = 4500/);
+test("verified ticker is an upward stepped feed with a 1s cadence", () => {
+  assert.match(ticker, /TICKER_INTERVAL_MS = 1000/);
+  assert.match(ticker, /TICKER_SLIDE_MS = 250/);
+  assert.match(ticker, /TICKER_HOLD_MS = TICKER_INTERVAL_MS - TICKER_SLIDE_MS/);
   assert.match(ticker, /incident\.incidentCode/);
   assert.match(ticker, /translateY\(-\$\{distance\}px\)/);
   assert.match(ticker, /prefers-reduced-motion: reduce/);
