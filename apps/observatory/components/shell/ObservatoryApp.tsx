@@ -20,6 +20,7 @@ import { findIncident, incidentLookupToken, redirectsFromMeta } from "@/lib/code
 import { loadObservatoryData } from "@/lib/data";
 import { controlCategoryLabel, incidentControlCategories, UNCLASSIFIED_CONTROL } from "@/lib/controlCategories";
 import { applyFilters, dateBounds, EMPTY_FILTERS, uniqueSorted, withPlaybackClock } from "@/lib/filters";
+import { incidentsForMarket } from "@/lib/market-list";
 import { incidentInScope, regionAllowsMarket, visibleIncidentMarkets, visibleMarkets } from "@/lib/region";
 import { formatDate } from "@/lib/format";
 import { reportedAffectedIndividuals, uniqueVictimOrganisations } from "@/lib/metrics";
@@ -95,6 +96,7 @@ function ObservatoryShell() {
   const [session, setSession] = useState<SessionState>(defaultSession);
   const [hydrated, setHydrated] = useState(false);
   const [selected, setSelected] = useState<Incident | null>(null);
+  const [selectedMarket, setSelectedMarket] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -189,6 +191,7 @@ function ObservatoryShell() {
 
   function resetAllFilters() {
     setSelected(null);
+    setSelectedMarket(null);
     patchSession({
       filters: withPlaybackClock({ ...EMPTY_FILTERS }),
       incidentId: "",
@@ -198,7 +201,31 @@ function ObservatoryShell() {
 
   function selectIncident(incident: Incident | null) {
     setSelected(incident);
+    if (!incident) setSelectedMarket(null);
+    else setSelectedMarket((current) => (current && incident.markets.includes(current) ? current : null));
     patchSession({ incidentId: incident ? incidentLookupToken(incident) : "" });
+  }
+
+  function selectMarketIncident(incident: Incident) {
+    setSelected(incident);
+    patchSession({ incidentId: incidentLookupToken(incident) });
+  }
+
+  function selectMarket(code: string) {
+    setSelected(null);
+    setSelectedMarket(code);
+    patchSession({ incidentId: "" });
+  }
+
+  function backToMarket() {
+    setSelected(null);
+    patchSession({ incidentId: "" });
+  }
+
+  function closeDrawer() {
+    setSelected(null);
+    setSelectedMarket(null);
+    patchSession({ incidentId: "" });
   }
 
   function onSelect(selection: VizSelection) {
@@ -208,9 +235,7 @@ function ObservatoryShell() {
       return;
     }
     if (selection.kind === "market") {
-      patchFilters({ markets: [selection.id] });
-      const match = applyFilters(data.incidents, { ...filters, markets: [selection.id] })[0] ?? null;
-      selectIncident(match);
+      selectMarket(selection.id);
       return;
     }
     const incidentId = selection.id.replace(/^incident:/, "");
@@ -297,7 +322,9 @@ function ObservatoryShell() {
             onRegion={(region: RegionScope) => {
               const location = filters.markets.filter((code) => regionAllowsMarket(code, region));
               const keepIncident = !selected || selected.markets.some((code) => regionAllowsMarket(code, region));
+              const keepMarket = !selectedMarket || regionAllowsMarket(selectedMarket, region);
               if (!keepIncident) setSelected(null);
+              if (!keepMarket) setSelectedMarket(null);
               setSession((current) => ({
                 ...current,
                 incidentId: keepIncident ? current.incidentId : "",
@@ -510,13 +537,28 @@ function ObservatoryShell() {
         }}
       />
 
-      {selected && (
+      {(selected || selectedMarket) && (
         <DetailDrawer
           incident={selected}
+          market={
+            selectedMarket
+              ? data.markets.find((market) => market.code === selectedMarket) ?? {
+                  code: selectedMarket,
+                  name: selectedMarket,
+                  incidentCount: 0,
+                  severityBreakdown: { critical: 0, high: 0, medium: 0, low: 0, unspecified: 0 },
+                  lat: 0,
+                  lon: 0,
+                }
+              : null
+          }
+          marketIncidents={selectedMarket ? incidentsForMarket(incidents, selectedMarket) : []}
           incidents={data.incidents}
           shareUrl={shareUrl}
-          onClose={() => selectIncident(null)}
+          onClose={closeDrawer}
           onSelectPeer={selectIncident}
+          onSelectMarketIncident={selectMarketIncident}
+          onBackToMarket={backToMarket}
         />
       )}
     </div>

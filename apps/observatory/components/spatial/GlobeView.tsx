@@ -5,7 +5,7 @@ import { useEffect, useMemo } from "react";
 import { visibleMarkets } from "@/lib/region";
 import type { VizProps } from "@/lib/types";
 import { SpatialMarketList, SpatialToolbar } from "./SpatialChrome";
-import { latestIncident, useSpatialIncidents } from "./shell-bridge";
+import { useSpatialIncidents } from "./shell-bridge";
 import { useSpatialChrome } from "./useSpatialChrome";
 import { SpatialSkeleton } from "@/components/motion/HydrationSkeleton";
 import "./spatial.css";
@@ -37,9 +37,7 @@ export function GlobeView({ data, filters, onSelect, timeMs, playing }: VizProps
   }, [chrome.bumpFocus, filters.region]);
 
   function openHotspot(code: string) {
-    const incident = latestIncident(incidents, code);
-    if (incident) onSelect({ kind: "incident", id: incident.id });
-    else onSelect({ kind: "market", id: code });
+    onSelect({ kind: "market", id: code });
     chrome.bumpFocus();
   }
 
