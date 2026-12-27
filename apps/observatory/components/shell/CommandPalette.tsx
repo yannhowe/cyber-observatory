@@ -42,10 +42,10 @@ export function CommandPalette({
       <CommandList>
         <CommandEmpty>No matching view or incident.</CommandEmpty>
         <CommandGroup heading="Views">
-          <CommandItem onSelect={() => onView("map")}>Observatory</CommandItem>
           <CommandItem onSelect={() => onView("overview")}>Overview</CommandItem>
-          <CommandItem onSelect={() => onView("brief")}>Account brief</CommandItem>
-          <CommandItem onSelect={() => onView("explorer")}>Explorer</CommandItem>
+          <CommandItem onSelect={() => onView("map")}>Map</CommandItem>
+          <CommandItem onSelect={() => onView("brief")}>Record</CommandItem>
+          <CommandItem onSelect={() => onView("explorer")}>Incidents</CommandItem>
           <CommandItem onSelect={() => onView("graph")}>Graph</CommandItem>
         </CommandGroup>
         <CommandSeparator />

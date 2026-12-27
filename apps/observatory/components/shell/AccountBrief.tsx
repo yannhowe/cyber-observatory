@@ -5,34 +5,30 @@ import { Link2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { peerIncidents, talkingPoints } from "@/lib/brief";
+import { relatedIncidents, talkingPoints } from "@/lib/brief";
 import { formatDate } from "@/lib/format";
-import type { Baseline, Incident, Persona } from "@/lib/types";
+import type { Incident } from "@/lib/types";
 
 export function AccountBrief({
   incident,
   incidents,
-  persona,
-  baseline,
   shareUrl,
   onSelectPeer,
 }: {
   incident: Incident;
   incidents: Incident[];
-  persona: Persona;
-  baseline: Baseline;
   shareUrl: string;
   onSelectPeer: (incident: Incident) => void;
 }) {
   const [copied, setCopied] = useState(false);
-  const peers = peerIncidents(incident, incidents, baseline);
-  const points = talkingPoints(incident, persona);
+  const related = relatedIncidents(incident, incidents);
+  const points = talkingPoints(incident);
 
   return (
-    <section className="brief-panel" aria-label="Account threat brief">
-      <h3>Account threat brief</h3>
+    <section className="brief-panel" aria-label="Incident record">
+      <h3>Incident record</h3>
       <p className="muted">
-        {baseline === "peer" ? "Peer industry baseline" : "Global baseline"} · {peers.length} comparable records
+        {related.length} other recorded incidents share this industry
       </p>
       <ul className="talking-points">
         {points.map((point) => (
@@ -40,10 +36,10 @@ export function AccountBrief({
         ))}
       </ul>
       <Separator className="my-3" />
-      <h3>Peer summary</h3>
-      {peers.length === 0 && <p className="muted">No peer records share this industry in the current window.</p>}
+      <h3>Related incidents</h3>
+      {related.length === 0 && <p className="muted">No other recorded incidents share this industry.</p>}
       <ul className="peer-list">
-        {peers.map((peer) => (
+        {related.map((peer) => (
           <li key={peer.id}>
             <Button type="button" variant="link" className="h-auto px-0" onClick={() => onSelectPeer(peer)}>
               {peer.name}

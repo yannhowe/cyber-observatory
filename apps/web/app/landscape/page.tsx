@@ -1,9 +1,11 @@
 import { FilterBar } from "@/components/FilterBar";
-import { CalendarHeatmap, GeographicHeatmap, InteractiveBars, Treemap } from "@/components/InteractiveCharts";
+import { GeographicHeatmap, InteractiveBars, Treemap } from "@/components/InteractiveCharts";
+import { StackedMonthlyChart } from "@/components/StackedMonthlyChart";
 import { facetOptions } from "@/lib/facets";
 import { MARKETS, drillHref, parseFilters, toQuery } from "@/lib/filters";
 import { groupMembers } from "@/lib/members";
-import { incidentsFor, knownVectorShare, scopedIds } from "@/lib/query";
+import { incidentsFor, scopedIds } from "@/lib/query";
+import { monthlyStacked, type StackIncident } from "@/lib/stacked";
 import { publicQuery } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -13,13 +15,7 @@ export default async function Landscape({ searchParams }: { searchParams: Promis
   const options = await facetOptions();
   const ids = await scopedIds(filters);
   const rows = await incidentsFor(ids);
-  const share = await knownVectorShare(ids);
   const safeIds = ids.length ? ids : ["00000000-0000-0000-0000-000000000000"];
-  const seriesRows = await publicQuery<{ key: string; slug: string; id: string }>(
-    `SELECT date_trunc($2, disclosed_on)::date::text AS key, slug, id
-     FROM public_incidents WHERE id = ANY($1::uuid[]) ORDER BY 1, slug`,
-    [safeIds, filters.granularity],
-  );
   const marketRows = await publicQuery<{ key: string; slug: string; id: string }>(
     `SELECT m.market AS key, i.slug, i.id
      FROM public_incident_markets m JOIN public_incidents i ON i.id = m.incident_id
@@ -34,27 +30,24 @@ export default async function Landscape({ searchParams }: { searchParams: Promis
      WHERE i.id = ANY($1::uuid[]) ORDER BY 1, i.slug`,
     [safeIds],
   );
-  const dayRows = await publicQuery<{ key: string; slug: string; id: string }>(
-    `SELECT disclosed_on::text AS key, slug, id FROM public_incidents WHERE id = ANY($1::uuid[]) ORDER BY 1, slug`,
-    [safeIds],
-  );
-  const series = groupMembers(seriesRows);
-  const days = groupMembers(dayRows);
   const markets = groupMembers(marketRows);
   const sectors = groupMembers(sectorRows);
   const sectorTotal = [...sectors.values()].reduce((sum, value) => sum + value.ids.length, 0);
-  const calendarMarks = [];
-  for (let cursor = new Date(`${filters.from}T00:00:00Z`); cursor < new Date(`${filters.to}T00:00:00Z`); cursor.setUTCDate(cursor.getUTCDate() + 1)) {
-    const key = cursor.toISOString().slice(0, 10);
-    const value = days.get(key) || { ids: [], slugs: [] };
-    calendarMarks.push({
-      id: `cal-${key}`,
-      label: key,
-      value: value.ids.length,
-      members: value.ids,
-      href: drillHref(filters, value.slugs.length ? value.slugs : ["__empty__"]),
-    });
+  const byId = new Map<string, StackIncident>(
+    rows.map((row) => [row.id, { id: row.id, slug: row.slug, month: row.disclosed_on.slice(0, 7), markets: [], sectors: [] }]),
+  );
+  for (const [market, value] of markets.entries()) {
+    for (const id of value.ids) byId.get(id)?.markets.push(market);
   }
+  for (const [sector, value] of sectors.entries()) {
+    for (const id of value.ids) {
+      if (sector !== "unknown") byId.get(id)?.sectors.push(sector);
+    }
+  }
+  const stackRows = [...byId.values()];
+  const countryStack = monthlyStacked(stackRows, "country", filters.from, filters.to);
+  const industryStack = monthlyStacked(stackRows, "industry", filters.from, filters.to);
+  const hrefFor = Object.fromEntries(rows.map((row) => [row.slug, drillHref(filters, [row.slug])]));
   const marketMarks = MARKETS.map((code) => {
     const value = markets.get(code) || { ids: [], slugs: [] };
     return {
@@ -66,11 +59,6 @@ export default async function Landscape({ searchParams }: { searchParams: Promis
     };
   });
   const qs = toQuery(filters);
-  const previous = await publicQuery<{ n: string }>(
-    `SELECT count(*)::text AS n FROM public_incidents
-     WHERE disclosed_on >= ($1::date - ($2::date - $1::date)) AND disclosed_on < $1::date`,
-    [filters.from, filters.to],
-  );
 
   return (
     <div>
@@ -78,19 +66,10 @@ export default async function Landscape({ searchParams }: { searchParams: Promis
       <p className="text-sm mb-3">
         Disclosure counts, not underlying attack rates. Denominator: {ids.length} distinct approved incidents.
         Date basis: {filters.dateBasis}. Counting method: one incident per selected market membership, once regionally.
-        Known-vector share: {share.share === null ? "unavailable" : `${Math.round(share.share * 100)}%`} ({share.documented}/{share.confirmed || 0}).
-        Equal previous window: {previous[0]?.n || 0} incidents. Updated from the current published revision.
       </p>
       <FilterBar filters={filters} action="/landscape" options={options} />
-      <InteractiveBars
-        title="Disclosure time series"
-        unit="incidents"
-        marks={[...series.entries()].map(([key, value]) => ({
-          id: key, label: key, value: value.ids.length, members: value.ids, href: drillHref(filters, value.slugs),
-        }))}
-      />
+      <StackedMonthlyChart country={countryStack} industry={industryStack} hrefFor={hrefFor} />
       <GeographicHeatmap marks={marketMarks} />
-      <CalendarHeatmap marks={calendarMarks} />
       <InteractiveBars
         title="Country comparison"
         unit="incidents"

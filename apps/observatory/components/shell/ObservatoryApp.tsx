@@ -23,11 +23,9 @@ import {
 } from "@/lib/session";
 import { addDays, clampDate, dateToMs } from "@/lib/time";
 import type {
-  Baseline,
   FilterState,
   Incident,
   ObservatoryData,
-  Persona,
   PresetView,
   SessionState,
   VizSelection,
@@ -41,10 +39,10 @@ import { GlobalFilters } from "./GlobalFilters";
 import { TimeScrubber } from "./TimeScrubber";
 
 const VIEWS: { id: PresetView; label: string }[] = [
-  { id: "map", label: "Observatory" },
   { id: "overview", label: "Overview" },
-  { id: "brief", label: "Account brief" },
-  { id: "explorer", label: "Explorer" },
+  { id: "map", label: "Map" },
+  { id: "brief", label: "Record" },
+  { id: "explorer", label: "Incidents" },
   { id: "graph", label: "Graph" },
 ];
 
@@ -146,14 +144,13 @@ export function ObservatoryApp() {
 
   const facets = useMemo(() => {
     if (!data) {
-      return { markets: [], sectors: [], eventTypes: [], severities: [], confidences: [] };
+      return { markets: [], sectors: [], eventTypes: [], severities: [] };
     }
     return {
       markets: data.markets.map((market) => market.code),
       sectors: uniqueSorted(data.incidents.flatMap((incident) => incident.sectors)),
       eventTypes: uniqueSorted(data.incidents.flatMap((incident) => incident.eventTypes)),
       severities: uniqueSorted(data.incidents.map((incident) => incident.severity || "unspecified")),
-      confidences: uniqueSorted(data.incidents.map((incident) => incident.confidence || "unspecified")),
     };
   }, [data]);
 
@@ -189,22 +186,10 @@ export function ObservatoryApp() {
     selectIncident(data.incidents.find((incident) => incident.id === incidentId) ?? null);
   }
 
-  function applyPersona(persona: Persona) {
-    if (persona === "cloud-se") {
-      patchSession({ persona, view: "map", baseline: "peer" });
-      return;
-    }
-    if (persona === "customer") {
-      patchSession({ persona, view: "overview", baseline: "global" });
-      return;
-    }
-    patchSession({ persona });
-  }
-
   if (error) {
     return (
       <main className="stage">
-        <h1>SENA Cyber Observatory</h1>
+        <h1>Open Directory of Cyber Incidents</h1>
         <p>{error}</p>
       </main>
     );
@@ -213,7 +198,7 @@ export function ObservatoryApp() {
   if (!data) {
     return (
       <main className="stage">
-        <p className="telemetry">Loading the observatory record…</p>
+        <p className="telemetry">Loading the incident directory…</p>
       </main>
     );
   }
@@ -221,12 +206,8 @@ export function ObservatoryApp() {
   const viz = { data, filters, onSelect, timeMs, playing };
   const shareUrl = typeof window === "undefined" ? "" : shareableUrl(session);
   const briefIncident = selected ?? incidents[0] ?? null;
-  const personaCopy =
-    session.persona === "cloud-se"
-      ? "Cloud SE briefing: peer incidents, cited talking points, and a shareable filtered link."
-      : session.persona === "customer"
-        ? "Customer exposure: published disclosures only. Counts are records, not attack rates."
-        : "Public disclosures across the observatory markets. Counts are published incidents, not attack rates.";
+  const directoryCopy =
+    "Public, evidence-backed directory of real cyber incidents. Counts are published records, not attack rates.";
 
   return (
     <div className={`shell${reduceMotion ? " reduce-motion" : ""}`}>
@@ -234,8 +215,8 @@ export function ObservatoryApp() {
         <div className="brand">
           <span className="reticle" aria-hidden="true" />
           <div>
-            <h1>SENA Cyber Observatory</h1>
-            <p>Verified public record</p>
+            <h1>Open Directory of Cyber Incidents</h1>
+            <p>Public evidence-backed record</p>
           </div>
         </div>
         <div className="mast-actions">
@@ -287,12 +268,8 @@ export function ObservatoryApp() {
             markets={data.markets}
             selectedIndustry={filters.sectors[0] ?? ""}
             selectedLocation={filters.markets[0] ?? ""}
-            persona={session.persona}
-            baseline={session.baseline}
             onIndustry={(value) => patchFilters({ sectors: value ? [value] : [], industry: value ? [value] : [] })}
             onLocation={(value) => patchFilters({ markets: value ? [value] : [], location: value ? [value] : [] })}
-            onPersona={applyPersona}
-            onBaseline={(baseline: Baseline) => patchSession({ baseline })}
           />
 
           <TimeScrubber
@@ -338,9 +315,9 @@ export function ObservatoryApp() {
             {view === "map" && (
               <section className="observatory-focal">
                 <div className="focal-copy">
-                  <p className="briefing">{personaCopy}</p>
+                  <p className="briefing">{directoryCopy}</p>
                   <p className="muted telemetry">
-                    {incidents.length} incidents · {session.baseline} baseline
+                    {incidents.length} incidents
                     {filters.sectors[0] ? ` · ${filters.sectors[0]}` : ""}
                     {filters.markets[0] ? ` · ${filters.markets[0]}` : ""}
                   </p>
@@ -354,27 +331,33 @@ export function ObservatoryApp() {
 
             {view === "overview" && (
               <>
-                <p className="briefing">{personaCopy}</p>
+                <p className="briefing">{directoryCopy}</p>
                 <div className="readout">
                   <div>
                     <strong>{incidents.length}</strong>
-                    <span>incidents in window</span>
+                    <span>real incidents</span>
                   </div>
                   <div>
                     <strong>{new Set(incidents.flatMap((incident) => incident.markets)).size}</strong>
-                    <span>locations with records</span>
+                    <span>markets with incidents</span>
                   </div>
                   <div>
-                    <strong>
-                      {formatDate(filters.from)} – {formatDate(filters.to)}
-                    </strong>
-                    <span>time window</span>
+                    <strong>{new Set(incidents.flatMap((incident) => incident.sectors)).size}</strong>
+                    <span>industries with incidents</span>
+                  </div>
+                  <div>
+                    <strong>{new Set(incidents.flatMap((incident) => incident.actors)).size}</strong>
+                    <span>attributed actors</span>
+                  </div>
+                  <div>
+                    <strong>{new Set(incidents.flatMap((incident) => incident.taxonomy.map((term) => term.id))).size}</strong>
+                    <span>ATT&amp;CK techniques</span>
                   </div>
                 </div>
                 <section className="panel">
                   <div className="panel-head">
-                    <h2>Disclosure velocity</h2>
-                    <p className="telemetry">{data.meta.incidentCount} records exported</p>
+                    <h2>Published incidents</h2>
+                    <p className="telemetry">{data.meta.incidentCount} records exported · {formatDate(filters.from)} – {formatDate(filters.to)}</p>
                   </div>
                   <AnalyticsView {...viz} />
                 </section>
@@ -385,14 +368,12 @@ export function ObservatoryApp() {
               <section className="panel brief-stage">
                 <div className="panel-head">
                   <h2>{briefIncident.name}</h2>
-                  <p>Account threat brief</p>
+                  <p>Incident record</p>
                 </div>
                 <div className="px-4 pb-4">
                   <AccountBrief
                     incident={briefIncident}
                     incidents={data.incidents}
-                    persona={session.persona}
-                    baseline={session.baseline}
                     shareUrl={shareUrl}
                     onSelectPeer={selectIncident}
                   />
@@ -489,8 +470,6 @@ export function ObservatoryApp() {
         <DetailDrawer
           incident={selected}
           incidents={data.incidents}
-          persona={session.persona}
-          baseline={session.baseline}
           shareUrl={shareUrl}
           onClose={() => selectIncident(null)}
           onSelectPeer={selectIncident}

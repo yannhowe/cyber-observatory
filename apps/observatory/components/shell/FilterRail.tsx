@@ -12,7 +12,6 @@ type Facets = {
   sectors: string[];
   eventTypes: string[];
   severities: string[];
-  confidences: string[];
 };
 
 export function FilterRail({
@@ -27,7 +26,7 @@ export function FilterRail({
   filters: FilterState;
   facets: Facets;
   onQuery: (query: string) => void;
-  onToggle: (key: "eventTypes" | "severities" | "confidences", value: string) => void;
+  onToggle: (key: "eventTypes" | "severities", value: string) => void;
   onClear: () => void;
 }) {
   return (
@@ -54,13 +53,6 @@ export function FilterRail({
           values={facets.severities}
           selected={filters.severities}
           onToggle={(value) => onToggle("severities", value)}
-        />
-        <Separator className="my-3" />
-        <FacetGroup
-          title="Confidence"
-          values={facets.confidences}
-          selected={filters.confidences}
-          onToggle={(value) => onToggle("confidences", value)}
         />
         <Button type="button" variant="outline" className="mt-2" onClick={onClear}>
           Clear filters
