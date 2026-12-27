@@ -2,6 +2,11 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Verified ticker 1-second cadence
+
+- Rebased onto `main` at `75c1924` after pull request #42. Search token matching, ingest runbook, header brand home reset, monthly stacked-bar tooltip totals, canonical event-type, sector, and actor vocabulary, taxonomy-normalize, and the 943-incident corpus stay in place.
+- The verified ticker now advances to the next headline every 1 second. Each step uses a 250ms upward transition, so the headline is readable for 750ms before the step. Hover, keyboard focus, pointer-down pause, and `prefers-reduced-motion` stay in place. Evidence standards, coverage, and the 943-incident corpus stay unchanged.
+
 ## 27 December 2026 • Observatory search matching
 
 - Rebased onto `main` at `d2ebbcb` after pull request #41. The incident ingest runbook, header brand home, monthly stacked-bar tooltip totals, canonical Title Case event-type labels, and the taxonomy-normalize export stay in place.
