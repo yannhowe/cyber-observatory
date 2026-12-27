@@ -146,6 +146,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Added Overview counts for unique victim organisations and reported affected individuals. Unique organisations use normalised organisation id, falling back to name. Affected individuals are summed only from incidents whose cited reports state a people count, with a caption of how many incidents in the current selection reported a figure.
 - Backfilled `affectedIndividuals` from stored summaries, impact notes, and official notices only where a people count was explicit. Record counts, account counts, mixed people-and-organisation notices, and unstated figures stay null.
 - The evidence drawer and incident record show the figure when present. `validate-data` requires `affectedIndividuals` to be null, omitted, or a positive integer.
+- Verified ticker names and event-type filter chips wrap so the full label stays visible at 1440 and 390.
 
 ## 27 December 2026 • Directory rebase onto the 946-incident corpus
 

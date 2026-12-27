@@ -426,7 +426,6 @@ kbd {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-
 .readout em {
   display: block;
   margin-top: 0.2rem;
@@ -434,6 +433,7 @@ kbd {
   font-size: 0.68rem;
   font-style: normal;
 }
+
 
 .table-wrap {
   overflow-x: auto;
