@@ -207,6 +207,14 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Re-exported the static corpus at 943 published incidents.
 - Added public-code and merge checks to `validate-data`.
 
+## 27 December 2026 • Control categories and Sankey flows
+
+- Exported evidenced `controlCategories` on each incident. Labels are Cloud / CSPM, Endpoint / EDR, Network, Application, Identity / IAM, and Third-Party / Supply Chain. Records with no stated vector or surface stay empty.
+- Added a Control category filter, table chips, and evidence-drawer chips. Empty records show Unclassified.
+- Added an ECharts Sankey on Overview for Country → Industry → Event Type, Actor → Industry → Country, and Country → Industry → Control Category. Counts stay first-order. Long-tail labels fold into Other. Active filters still apply.
+- Rebased onto the public-codes branch so the 943-incident export keeps both public codes and control categories.
+- Rebased onto `main` at `41f3fcf` after pull request #16 merged. Public codes and the 943-incident corpus stay on `main`. JPAC remains the default region, event-type chips keep wrapping full labels, and Sankey country nodes plus the control-category filter follow JPAC or Global scope. Hosted `ci / verify` stays static-only.
+
 ## 27 December 2026 • Observatory shadcn upgrade
 
 - Rebased onto `main` at `907fb31`, which already contains the globe, map, Sigma graph, ECharts analytics, the 44-incident export, and the agent docs.

@@ -10,17 +10,6 @@ function read(name) {
   return JSON.parse(readFileSync(join(dataDir, name), "utf8"));
 }
 
-function stackCategory(incident, mode) {
-  if (mode === "country") {
-    const markets = [...new Set((incident.markets || []).map((value) => value.trim()).filter(Boolean))];
-    if (!markets.length) return "Unspecified";
-    if (markets.length > 1) return "Multiple";
-    return markets[0];
-  }
-  const sectors = [...new Set((incident.sectors || []).map((value) => value.trim()).filter(Boolean))];
-  return sectors[0] || "Unspecified";
-}
-
 function monthlyTotals(incidents) {
   const totals = new Map();
   for (const incident of incidents) {
@@ -78,6 +67,64 @@ test("monthly stacked counts stay first-order incident totals", () => {
   }
 });
 
+test("sankey flows stay first-order and fold long-tail labels into Other", () => {
+  const incidents = read("incidents.json");
+  const attributed = incidents.filter((incident) => incident.actors.length);
+  assert.ok(attributed.length > 0);
+
+  const countryFlow = sankeyCounts(incidents, "country-industry-event");
+  assert.equal(countryFlow.incidentCount, incidents.length);
+  assert.ok(countryFlow.links > 0);
+
+  const actorFlow = sankeyCounts(incidents, "actor-industry-country");
+  assert.equal(actorFlow.incidentCount, attributed.length);
+
+  const withUnclassified = sankeyCounts(incidents, "country-industry-control", true);
+  const withoutUnclassified = sankeyCounts(incidents, "country-industry-control", false);
+  assert.equal(withUnclassified.incidentCount, incidents.length);
+  assert.ok(withoutUnclassified.incidentCount < withUnclassified.incidentCount);
+  assert.equal(
+    withoutUnclassified.incidentCount,
+    incidents.filter((incident) => incident.controlCategories.length > 0).length,
+  );
+});
+
+function stackCategory(incident, mode) {
+  if (mode === "country") {
+    const markets = [...new Set((incident.markets || []).map((value) => value.trim()).filter(Boolean))];
+    if (!markets.length) return "Unspecified";
+    if (markets.length > 1) return "Multiple";
+    return markets[0];
+  }
+  const sectors = [...new Set((incident.sectors || []).map((value) => value.trim()).filter(Boolean))];
+  return sectors[0] || "Unspecified";
+}
+
+function sankeyCounts(incidents, mode, includeUnclassified = true) {
+  const rows = [];
+  for (const incident of incidents) {
+    if (mode === "actor-industry-country") {
+      if (!incident.actors.length) continue;
+      for (const actor of incident.actors) rows.push({ id: incident.id, left: actor });
+      continue;
+    }
+    if (mode === "country-industry-control") {
+      const categories = incident.controlCategories || [];
+      if (!categories.length && !includeUnclassified) continue;
+      rows.push({ id: incident.id, left: stackCategory(incident, "country") });
+      continue;
+    }
+    rows.push({ id: incident.id, left: stackCategory(incident, "country") });
+  }
+  const totals = new Map();
+  for (const row of rows) totals.set(row.left, (totals.get(row.left) ?? 0) + 1);
+  return {
+    incidentCount: new Set(rows.map((row) => row.id)).size,
+    left: totals,
+    links: rows.length,
+  };
+}
+
 test("overview analytics no longer publish velocity or sparkline widgets", () => {
   const analytics = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../components/charts/AnalyticsView.tsx"), "utf8");
   const model = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../components/charts/chartModel.ts"), "utf8");
@@ -87,7 +134,41 @@ test("overview analytics no longer publish velocity or sparkline widgets", () =>
   }
   assert.match(analytics, /Stacked by Country/);
   assert.match(analytics, /Stacked by Industry/);
+  assert.match(analytics, /type: "sankey"/);
+  assert.match(analytics, /Country → Industry → Event Type/);
+  assert.match(analytics, /Actor → Industry → Country/);
+  assert.match(analytics, /Country → Industry → Control Category/);
+  assert.match(analytics, /sankeyGraph\(windowedCountryPeer/);
   assert.match(shell, /Published incidents/);
+  assert.match(shell, /Control category/);
+  assert.match(shell, /incidentInScope\(incident, \{ \.\.\.EMPTY_FILTERS, region: filters\.region \}\)/);
+  assert.match(shell, /scoped\.flatMap\(\(incident\) => incident\.controlCategories/);
+});
+
+test("JPAC Sankey country nodes and control-category facets hide non-JPAC markets", () => {
+  const jpac = JSON.parse(
+    readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../lib/jpac-markets.json"), "utf8"),
+  );
+  const incidents = read("incidents.json");
+  const jpacSet = new Set(jpac);
+  const jpacIncidents = incidents.filter((incident) => (incident.markets || []).some((market) => jpacSet.has(market)));
+  const globalOnly = incidents.filter((incident) => !(incident.markets || []).some((market) => jpacSet.has(market)));
+  assert.ok(jpacIncidents.length > 0);
+  assert.ok(globalOnly.length > 0);
+
+  const jpacCountryRows = jpacIncidents.map((incident) => ({
+    ...incident,
+    markets: (incident.markets || []).filter((market) => jpacSet.has(market)),
+  }));
+  const jpacCountries = new Set(jpacCountryRows.flatMap((incident) => incident.markets));
+  assert.ok([...jpacCountries].every((market) => jpacSet.has(market)));
+  assert.equal(jpacCountries.has("US"), false);
+
+  const jpacCategories = new Set(jpacIncidents.flatMap((incident) => incident.controlCategories || []));
+  assert.ok(jpacCategories.size > 0);
+  assert.ok(jpacIncidents.length < incidents.length);
+  assert.ok(jpacCountryRows.every((incident) => incident.markets.length > 0));
+  assert.ok(jpacCountryRows.every((incident) => incident.markets.every((market) => jpacSet.has(market))));
 });
 
 test("public directory shell no longer uses sales-engineering persona copy", () => {

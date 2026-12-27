@@ -8,6 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assignIncidentCodes, assignReportCodes } from "./public-codes.mjs";
+import { classifyControlCategories } from "./control-categories.mjs";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(scriptDir, "../../..");
@@ -584,7 +585,7 @@ function buildExport(corpus, catalog) {
       .trim()
       .toLowerCase();
     const severity = SEVERITY_CODES.has(severityValue) ? severityValue : "";
-    return {
+    const record = {
       id: incident.slug,
       incidentCode: corpus.incidentCodes.get(incident.id) || "",
       name: orgs[0]?.name ?? incident.slug,
@@ -609,6 +610,10 @@ function buildExport(corpus, catalog) {
       organisations: orgs.map((org) => ({ id: org.slug, name: org.name, sector: org.sector })),
       citations,
       technicalDetails: hasTechnicalContent(technicalDetails) ? technicalDetails : emptyTechnicalDetails(),
+    };
+    return {
+      ...record,
+      controlCategories: classifyControlCategories(record),
     };
   });
 
@@ -811,7 +816,7 @@ function buildExport(corpus, catalog) {
     basePath: "/cyber-observatory",
     marketCount: markets.length,
     incidentCount: incidents.length,
-    schemaVersion: "1.2.0",
+    schemaVersion: "1.3.0",
     source: corpus.source,
     redirects: corpus.redirects,
     notes: [
@@ -829,6 +834,7 @@ function buildExport(corpus, catalog) {
       "Claimed ransomware leak-site allegations stay distinct from confirmed breaches.",
       "UMD Cyber Events Database rows keep cited source URLs and named actors when the workbook provides them.",
       "The exported corpus contains only real published incidents. Demo rows are rejected rather than hidden by a toggle.",
+      "controlCategories lists evidenced Cloud / CSPM, Endpoint / EDR, Network, Application, Identity / IAM, and Third-Party / Supply Chain labels. Incidents with no stated vector or surface stay empty.",
     ],
   };
 

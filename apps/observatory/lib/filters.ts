@@ -15,6 +15,7 @@ export const EMPTY_FILTERS: FilterState = {
   industry: [],
   location: [],
   region: DEFAULT_REGION,
+  controlCategories: [],
 };
 
 export function withPlaybackClock(
@@ -61,6 +62,13 @@ export function matchesFilters(incident: Incident, filters: FilterState) {
   if (filters.confidences.length && !filters.confidences.includes(incident.confidence || "unspecified")) {
     return false;
   }
+  if (filters.controlCategories?.length) {
+    const recorded = incident.controlCategories ?? [];
+    const matches = filters.controlCategories.some((value) =>
+      value === "unclassified" ? recorded.length === 0 : recorded.includes(value),
+    );
+    if (!matches) return false;
+  }
   if (filters.query.trim()) {
     const haystack = [
       incident.name,
@@ -79,6 +87,7 @@ export function matchesFilters(incident: Incident, filters: FilterState) {
       incident.technicalDetails?.initialAccess ?? "",
       incident.technicalDetails?.malwareFamily ?? "",
       incident.technicalDetails?.affectedSystems.join(" ") ?? "",
+      ...(incident.controlCategories ?? []),
     ]
       .join(" ")
       .toLowerCase();

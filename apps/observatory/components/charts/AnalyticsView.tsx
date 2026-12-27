@@ -1,10 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { EChartsOption } from "echarts";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { controlCategoryLabel } from "@/lib/controlCategories";
 import { dateBounds } from "@/lib/filters";
 import { formatDate } from "@/lib/format";
 import type { VizProps } from "@/lib/types";
@@ -12,12 +13,15 @@ import {
   countBy,
   hasTechniqueData,
   monthlyStacked,
+  sankeyGraph,
   scopedCountryIncidents,
   scopedIncidents,
   sectorTechniqueHeatmap,
   topMarks,
   uniqueCount,
   type CountMark,
+  type SankeyGraph,
+  type SankeyMode,
   type StackMode,
   type StackedSeries,
 } from "./chartModel";
@@ -50,7 +54,19 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
   const peer = useMemo(() => scopedIncidents(data.incidents, filters), [data.incidents, filters]);
   const countryPeer = useMemo(() => scopedCountryIncidents(data.incidents, filters), [data.incidents, filters]);
   const [stackMode, setStackMode] = useState<StackMode>("country");
+  const [sankeyMode, setSankeyMode] = useState<SankeyMode>("country-industry-event");
+  const [includeUnclassified, setIncludeUnclassified] = useState(true);
   const [brush, setBrush] = useState<string[] | null>(null);
+  const [viewportWidth, setViewportWidth] = useState(1440);
+
+  useEffect(() => {
+    const update = () => setViewportWidth(window.innerWidth);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const narrow = viewportWidth <= 700;
 
   const windowedPeer = useMemo(
     () => peer.filter((incident) => !brush || brush.includes(incident.id)),
@@ -101,6 +117,14 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
   const stackedOption = useMemo<EChartsOption>(
     () => stackedChartOption(stacked),
     [stacked],
+  );
+  const sankey = useMemo(
+    () => sankeyGraph(windowedCountryPeer, sankeyMode, { includeUnclassified, topN: narrow ? 4 : 8 }),
+    [includeUnclassified, narrow, sankeyMode, windowedCountryPeer],
+  );
+  const sankeyOption = useMemo<EChartsOption>(
+    () => sankeyChartOption(sankey, sankeyMode, narrow),
+    [narrow, sankey, sankeyMode],
   );
 
   const barOption = (marks: CountMark[], color: string): EChartsOption => ({
@@ -227,6 +251,78 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
         </details>
       </article>
 
+      <article className="chart-block chart-block-sankey">
+        <div className="chart-block-head">
+          <div>
+            <h3>Flow</h3>
+            <p>
+              First-order counts of published incidents. Long-tail countries, industries, actors, and event types fold into Other.
+              {sankeyMode === "actor-industry-country"
+                ? " Only incidents with a named actor are shown."
+                : ""}
+              {sankeyMode === "country-industry-control"
+                ? " An incident with more than one control category contributes one flow per category."
+                : ""}
+            </p>
+          </div>
+          <div className="sankey-controls">
+            <Tabs value={sankeyMode} onValueChange={(value) => setSankeyMode(value as SankeyMode)}>
+              <TabsList aria-label="Sankey flow grouping">
+                <TabsTrigger value="country-industry-event">Country → Industry → Event Type</TabsTrigger>
+                <TabsTrigger value="actor-industry-country">Actor → Industry → Country</TabsTrigger>
+                <TabsTrigger value="country-industry-control">Country → Industry → Control Category</TabsTrigger>
+              </TabsList>
+            </Tabs>
+            {sankeyMode === "country-industry-control" ? (
+              <Button
+                type="button"
+                size="sm"
+                variant={includeUnclassified ? "default" : "outline"}
+                aria-pressed={includeUnclassified}
+                onClick={() => setIncludeUnclassified((current) => !current)}
+              >
+                {includeUnclassified ? "Unclassified shown" : "Unclassified hidden"}
+              </Button>
+            ) : null}
+          </div>
+        </div>
+        {sankey.links.length ? (
+          <>
+            <EChart
+              option={sankeyOption}
+              ariaLabel={`Sankey flow for ${sankeyMode}`}
+              height={narrow ? 420 : sankeyMode === "actor-industry-country" ? 560 : 480}
+              onEvents={{
+                click: (params) => {
+                  const data = params.data as { members?: string[] } | undefined;
+                  if (data?.members?.length) openMembers(data.members);
+                },
+              }}
+            />
+            {narrow ? <SankeyLegend graph={sankey} mode={sankeyMode} onSelect={openMembers} /> : null}
+            <details className="chart-list-wrap">
+              <summary>Flow totals</summary>
+              <ListEquivalent
+                title="Sankey flows"
+                marks={sankey.links.map((link) => ({
+                  key: `${link.source}-${link.target}`,
+                  label: `${displaySankeyLabel(link.source, sankeyMode)} → ${displaySankeyLabel(link.target, sankeyMode)}`,
+                  count: link.value,
+                  members: link.members,
+                }))}
+                onSelect={openMembers}
+              />
+            </details>
+          </>
+        ) : (
+          <p className="chart-empty">
+            {sankeyMode === "actor-industry-country"
+              ? "No named actor is recorded on the current incidents."
+              : "No incidents in the current industry, location, or time window."}
+          </p>
+        )}
+      </article>
+
       <div className="chart-grid">
         <BreakdownChart title="Top countries" marks={topMarks(countries)} color={token("--accent", "#c6a15b")} barOption={barOption} onSelect={openMembers} />
         <BreakdownChart title="Top industries" marks={topMarks(industries)} color={token("--severity-low", "#6f9a82")} barOption={barOption} onSelect={openMembers} />
@@ -278,6 +374,140 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
         )}
       </article>
     </section>
+  );
+}
+
+const SHORT_SANKEY_LABELS: Record<string, string> = {
+  "Public Administration": "Public admin",
+  "Finance and Insurance": "Finance",
+  "Health Care and Social Assistance": "Health care",
+  "Professional, Scientific, and Technical Services": "Professional",
+  "Transportation and Warehousing": "Transport",
+  "Exploitation of Application Server": "App server",
+  "Exploitation Of Application Server": "App server",
+  "Exploitation of End Hosts": "End hosts",
+  "Exploitation of Network Infrastructure": "Network gear",
+  "External Denial of Service": "External DoS",
+  "External Denial Of Service": "External DoS",
+  "External denial of service": "External DoS",
+  "Internal Denial of Service": "Internal DoS",
+  "Message Manipulation": "Msg. manipulation",
+  "Third-Party / Supply Chain": "Third-party",
+};
+
+function displaySankeyLabel(name: string, mode: SankeyMode, narrow = false) {
+  const raw = name.slice(2);
+  const labelled = mode === "country-industry-control" && name.startsWith("R:") ? controlCategoryLabel(raw) : raw;
+  if (SHORT_SANKEY_LABELS[labelled] && (narrow || name.startsWith("M:") || name.startsWith("R:"))) {
+    return narrow ? SHORT_SANKEY_LABELS[labelled] : labelled;
+  }
+  if (narrow) return labelled.length > 12 ? `${labelled.slice(0, 11)}…` : labelled;
+  if (mode === "actor-industry-country" && name.startsWith("L:") && labelled.length > 14) {
+    return `${labelled.slice(0, 13)}…`;
+  }
+  if (name.startsWith("L:") && labelled.length > 18) return `${labelled.slice(0, 17)}…`;
+  return labelled;
+}
+
+function sankeyChartOption(graph: SankeyGraph, mode: SankeyMode, narrow: boolean): EChartsOption {
+  return {
+    tooltip: {
+      trigger: "item",
+      formatter: (params: unknown) => {
+        const item = params as { dataType?: string; data?: { source?: string; target?: string; value?: number }; name?: string };
+        if (item.dataType === "edge" && item.data) {
+          return `${displaySankeyLabel(item.data.source ?? "", mode)} → ${displaySankeyLabel(item.data.target ?? "", mode)}<br/>${item.data.value ?? 0} incidents`;
+        }
+        return `${displaySankeyLabel(item.name ?? "", mode)}<br/>${(item.data as { members?: string[] } | undefined)?.members?.length ?? 0} incidents`;
+      },
+    },
+    series: [
+      {
+        type: "sankey",
+        emphasis: { focus: "adjacency" },
+        nodeAlign: "justify",
+        orient: "horizontal",
+        nodeGap: narrow ? 14 : mode === "actor-industry-country" ? 18 : 12,
+        nodeWidth: narrow ? 8 : 14,
+        left: narrow ? 78 : mode === "actor-industry-country" ? 108 : 72,
+        right: narrow ? 78 : 188,
+        top: 16,
+        bottom: 16,
+        draggable: false,
+        data: graph.nodes.map((node, index) => ({
+          name: node.name,
+          displayLabel: displaySankeyLabel(node.name, mode, narrow),
+          members: node.members,
+          itemStyle: { color: STACK_COLORS[index % STACK_COLORS.length] },
+          label: {
+            show: true,
+            position: node.name.startsWith("L:") ? "left" : "right",
+            width: narrow ? 68 : undefined,
+            overflow: "truncate",
+          },
+        })),
+        links: graph.links.map((link) => ({
+          source: link.source,
+          target: link.target,
+          value: link.value,
+          members: link.members,
+        })),
+        lineStyle: { color: "gradient", curveness: 0.5, opacity: 0.35 },
+        label: {
+          show: true,
+          color: token("--ink", "#e6eef3"),
+          fontSize: narrow ? 9 : 11,
+          formatter: (params: unknown) => {
+            const item = params as { data?: { displayLabel?: string }; name?: string };
+            return item.data?.displayLabel || displaySankeyLabel(item.name ?? "", mode, narrow);
+          },
+        },
+      },
+    ],
+  };
+}
+
+function SankeyLegend({
+  graph,
+  mode,
+  onSelect,
+}: {
+  graph: SankeyGraph;
+  mode: SankeyMode;
+  onSelect: (members: string[]) => void;
+}) {
+  const columns = [
+    { prefix: "L:", title: mode === "actor-industry-country" ? "Actor" : "Country" },
+    { prefix: "M:", title: "Industry" },
+    {
+      prefix: "R:",
+      title: mode === "country-industry-event" ? "Event type" : mode === "actor-industry-country" ? "Country" : "Control category",
+    },
+  ];
+  return (
+    <div className="sankey-legend" aria-label="Sankey node counts">
+      {columns.map((column) => (
+        <div key={column.prefix}>
+          <h4>{column.title}</h4>
+          <ul>
+            {graph.nodes
+              .filter((node) => node.name.startsWith(column.prefix))
+              .sort((a, b) => b.members.length - a.members.length || a.label.localeCompare(b.label))
+              .map((node) => {
+                const colorIndex = graph.nodes.findIndex((item) => item.name === node.name);
+                return (
+                  <li key={node.name}>
+                    <button type="button" onClick={() => onSelect(node.members)}>
+                      <i style={{ background: STACK_COLORS[colorIndex % STACK_COLORS.length] }} />
+                      {displaySankeyLabel(node.name, mode, true)}: {node.members.length}
+                    </button>
+                  </li>
+                );
+              })}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }
 
