@@ -20,7 +20,7 @@ import { loadObservatoryData } from "@/lib/data";
 import { UNCLASSIFIED_CONTROL } from "@/lib/controlCategories";
 import { applyFilters, dateBounds, EMPTY_FILTERS, uniqueSorted, withPlaybackClock } from "@/lib/filters";
 import { incidentsForActor, incidentsForOrganisation } from "@/lib/directory";
-import { incidentsForMarket } from "@/lib/market-list";
+import { incidentsForIds, incidentsForMarket } from "@/lib/market-list";
 import { incidentInScope, regionAllowsMarket, visibleIncidentMarkets, visibleMarkets } from "@/lib/region";
 import { formatDate } from "@/lib/format";
 import { reportedAffectedIndividuals, uniqueVictimOrganisations } from "@/lib/metrics";
@@ -75,9 +75,11 @@ function ObservatoryShell() {
   const [hydrated, setHydrated] = useState(false);
   const [selected, setSelected] = useState<Incident | null>(null);
   const [selectedMarket, setSelectedMarket] = useState<string | null>(null);
-  const [selectedGroup, setSelectedGroup] = useState<{ kind: "company" | "adversary"; key: string; name: string } | null>(
-    null,
-  );
+  const [selectedGroup, setSelectedGroup] = useState<
+    | { kind: "company" | "adversary"; key: string; name: string }
+    | { kind: "slice"; title: string; subtitle?: string; incidentIds: string[] }
+    | null
+  >(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -245,6 +247,13 @@ function ObservatoryShell() {
     patchSession({ incidentId: "" });
   }
 
+  function selectSlice(title: string, incidentIds: string[], subtitle?: string) {
+    setSelected(null);
+    setSelectedMarket(null);
+    setSelectedGroup({ kind: "slice", title, subtitle, incidentIds });
+    patchSession({ incidentId: "" });
+  }
+
   function backToList() {
     setSelected(null);
     patchSession({ incidentId: "" });
@@ -265,6 +274,10 @@ function ObservatoryShell() {
     }
     if (selection.kind === "market") {
       selectMarket(selection.id);
+      return;
+    }
+    if (selection.kind === "group") {
+      selectSlice(selection.title, selection.incidentIds, selection.subtitle);
       return;
     }
     const incidentId = selection.id.replace(/^incident:/, "");
@@ -351,9 +364,10 @@ function ObservatoryShell() {
               const location = filters.markets.filter((code) => regionAllowsMarket(code, region));
               const keepIncident = !selected || selected.markets.some((code) => regionAllowsMarket(code, region));
               const keepMarket = !selectedMarket || regionAllowsMarket(selectedMarket, region);
+              const keepGroup = selectedGroup?.kind !== "slice";
               if (!keepIncident) setSelected(null);
               if (!keepMarket) setSelectedMarket(null);
-              if (!keepIncident) setSelectedGroup(null);
+              if (!keepIncident || !keepGroup) setSelectedGroup(null);
               setSession((current) => ({
                 ...current,
                 incidentId: keepIncident ? current.incidentId : "",
@@ -535,13 +549,19 @@ function ObservatoryShell() {
           marketIncidents={selectedMarket ? incidentsForMarket(incidents, selectedMarket) : []}
           group={
             selectedGroup
-              ? {
-                  title: selectedGroup.name,
-                  incidents:
-                    selectedGroup.kind === "company"
-                      ? incidentsForOrganisation(incidents, selectedGroup.key)
-                      : incidentsForActor(incidents, selectedGroup.key),
-                }
+              ? selectedGroup.kind === "slice"
+                ? {
+                    title: selectedGroup.title,
+                    subtitle: selectedGroup.subtitle || "Published incidents in this chart slice.",
+                    incidents: incidentsForIds(incidents, selectedGroup.incidentIds),
+                  }
+                : {
+                    title: selectedGroup.name,
+                    incidents:
+                      selectedGroup.kind === "company"
+                        ? incidentsForOrganisation(incidents, selectedGroup.key)
+                        : incidentsForActor(incidents, selectedGroup.key),
+                  }
               : null
           }
           incidents={data.incidents}

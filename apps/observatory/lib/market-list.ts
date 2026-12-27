@@ -1,9 +1,16 @@
 import type { Incident, Market } from "./types";
 
+function byLatest(a: Incident, b: Incident) {
+  return b.occurredAt.localeCompare(a.occurredAt) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
+}
+
 export function incidentsForMarket(incidents: Incident[], marketCode: string) {
-  return incidents
-    .filter((incident) => incident.markets.includes(marketCode))
-    .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+  return incidents.filter((incident) => incident.markets.includes(marketCode)).sort(byLatest);
+}
+
+export function incidentsForIds(incidents: Incident[], ids: string[]) {
+  const wanted = new Set(ids);
+  return incidents.filter((incident) => wanted.has(incident.id)).sort(byLatest);
 }
 
 export function marketDisplayName(markets: Market[], code: string) {

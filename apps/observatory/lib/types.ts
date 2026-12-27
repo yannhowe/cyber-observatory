@@ -185,10 +185,9 @@ export type FilterState = {
   controlCategories: string[];
 };
 
-export type VizSelection = {
-  kind: "incident" | "market" | "node";
-  id: string;
-};
+export type VizSelection =
+  | { kind: "incident" | "market" | "node"; id: string }
+  | { kind: "group"; title: string; subtitle?: string; incidentIds: string[] };
 
 export type VizProps = {
   data: ObservatoryData;

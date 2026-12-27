@@ -2,6 +2,12 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Analytics slice flyout lists
+
+- Tapping a Sankey node or band, Analytics bar, heatmap cell, or list-equivalent row now brushes the charts and opens the flyout as a list of every matching incident. The drawer no longer opens only the first incident in that slice.
+- Slice lists reuse the market flyout: title and count, scrollable rows, incident detail, and Back to the slice list. A one-incident slice still opens a 1-item list.
+- The Directory tab, focused Graph default, globe incident-count view, From/Through date window, Flow card **Back to overview** control, and the flyout clipping fix stay in place.
+
 ## 27 December 2026 • Drop Record and focus the Graph default
 
 - Rebased onto `main` at `6f3843e` after pull request #31. The Directory tab, globe incident-count view with no overlay buttons, flyout clipping fix, From/Through date window, and Flow card **Back to overview** control stay in place.

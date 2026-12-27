@@ -114,9 +114,10 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
   const windowStart = clock.from || bounds.min;
   const windowEnd = clock.playhead || bounds.max;
 
-  const openMembers = (members: string[]) => {
+  const openMembers = (members: string[], title = "Selected slice") => {
+    if (!members.length) return;
     setBrush(members);
-    if (members[0]) onSelect({ kind: "incident", id: members[0] });
+    onSelect({ kind: "group", title, incidentIds: members });
   };
 
   const stackedOption = useMemo<EChartsOption>(
@@ -236,7 +237,9 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
                 const month = stacked.rows[params.dataIndex ?? -1];
                 const series = stacked.categories[params.seriesIndex ?? -1];
                 const members = series ? month?.parts[series]?.members : month?.members;
-                if (members?.length) openMembers(members);
+                if (members?.length) {
+                  openMembers(members, series ? `${month?.month} · ${series}` : month?.month || "Monthly incidents");
+                }
               },
             }}
           />
@@ -253,7 +256,8 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
               count: row.total,
               members: row.members,
             }))}
-            onSelect={openMembers}
+            onSelect={(members, title) => openMembers(members, title)}
+            titleFor={(mark) => mark.label}
           />
         </details>
       </article>
@@ -313,8 +317,18 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
               height={narrow ? 420 : sankeyMode === "actor-industry-country" ? 560 : 480}
               onEvents={{
                 click: (params) => {
-                  const data = params.data as { members?: string[] } | undefined;
-                  if (data?.members?.length) openMembers(data.members);
+                  const data = params.data as
+                    | { members?: string[]; source?: string; target?: string; name?: string }
+                    | undefined;
+                  if (!data?.members?.length) return;
+                  if (params.dataType === "edge" && data.source && data.target) {
+                    openMembers(
+                      data.members,
+                      `${sankeySliceLabel(data.source, sankey, sankeyMode)} → ${sankeySliceLabel(data.target, sankey, sankeyMode)}`,
+                    );
+                    return;
+                  }
+                  openMembers(data.members, sankeySliceLabel(params.name || data.name || "", sankey, sankeyMode));
                 },
               }}
             />
@@ -329,7 +343,8 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
                   count: link.value,
                   members: link.members,
                 }))}
-                onSelect={openMembers}
+                onSelect={(members, title) => openMembers(members, title)}
+                titleFor={(mark) => mark.label}
               />
             </details>
           </>
@@ -381,7 +396,7 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
                   const cell = heatmap.cells.find(
                     (item) => item.technique === heatmap.techniques[value[0]]?.id && item.sector === heatmap.sectors[value[1]],
                   );
-                  if (cell) openMembers(cell.members);
+                  if (cell) openMembers(cell.members, `${cell.sector} · ${cell.techniqueLabel}`);
                 },
               }}
             />
@@ -413,6 +428,11 @@ const SHORT_SANKEY_LABELS: Record<string, string> = {
   "Message Manipulation": "Msg. manipulation",
   "Third-Party / Supply Chain": "Third-party",
 };
+
+function sankeySliceLabel(name: string, graph: SankeyGraph, mode: SankeyMode) {
+  const node = graph.nodes.find((item) => item.name === name);
+  return displaySankeyLabel(node?.name || name, mode);
+}
 
 function displaySankeyLabel(name: string, mode: SankeyMode, narrow = false) {
   const raw = name.slice(2);
@@ -493,7 +513,7 @@ function SankeyLegend({
 }: {
   graph: SankeyGraph;
   mode: SankeyMode;
-  onSelect: (members: string[]) => void;
+  onSelect: (members: string[], title: string) => void;
 }) {
   const columns = [
     { prefix: "L:", title: mode === "actor-industry-country" ? "Actor" : "Country" },
@@ -516,7 +536,7 @@ function SankeyLegend({
                 const colorIndex = graph.nodes.findIndex((item) => item.name === node.name);
                 return (
                   <li key={node.name}>
-                    <button type="button" onClick={() => onSelect(node.members)}>
+                    <button type="button" onClick={() => onSelect(node.members, displaySankeyLabel(node.name, mode))}>
                       <i style={{ background: STACK_COLORS[colorIndex % STACK_COLORS.length] }} />
                       {displaySankeyLabel(node.name, mode, true)}: {node.members.length}
                     </button>
@@ -571,7 +591,7 @@ function BreakdownChart({
   marks: CountMark[];
   color: string;
   barOption: (marks: CountMark[], color: string) => EChartsOption;
-  onSelect: (members: string[]) => void;
+  onSelect: (members: string[], title: string) => void;
   empty?: string;
 }) {
   return (
@@ -586,11 +606,16 @@ function BreakdownChart({
             onEvents={{
               click: (params) => {
                 const mark = marks[params.dataIndex ?? -1];
-                if (mark) onSelect(mark.members);
+                if (mark) onSelect(mark.members, `${title} · ${mark.label}`);
               },
             }}
           />
-          <ListEquivalent title={title} marks={marks} onSelect={onSelect} />
+          <ListEquivalent
+            title={title}
+            marks={marks}
+            onSelect={onSelect}
+            titleFor={(mark) => `${title} · ${mark.label}`}
+          />
         </>
       ) : (
         <p className="chart-empty">{empty || `No ${title.toLowerCase()} in the current window.`}</p>
@@ -612,16 +637,18 @@ function ListEquivalent({
   title,
   marks,
   onSelect,
+  titleFor,
 }: {
   title: string;
   marks: CountMark[];
-  onSelect: (members: string[]) => void;
+  onSelect: (members: string[], title: string) => void;
+  titleFor: (mark: CountMark) => string;
 }) {
   return (
     <ol className="chart-list" aria-label={`${title} list equivalent`}>
       {marks.map((mark) => (
         <li key={mark.key}>
-          <button type="button" onClick={() => onSelect(mark.members)}>
+          <button type="button" onClick={() => onSelect(mark.members, titleFor(mark))}>
             {mark.label}: {mark.count}
           </button>
         </li>

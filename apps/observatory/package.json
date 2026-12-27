@@ -7,7 +7,7 @@
     "dev": "npm run export-data && next dev --port 3001",
     "build": "npm run export-data && npm run validate-data && next build",
     "lint": "next lint",
-    "test": "npm run export-data && npm run validate-data && node --experimental-strip-types --test scripts/export-static-data.test.mjs scripts/validate-data.test.mjs scripts/public-codes.test.mjs scripts/control-categories.test.mjs scripts/chart-model.test.mjs lib/session.test.mjs lib/region.test.mjs lib/spatial-window.test.mjs lib/date-window.test.mjs lib/ticker-feed.test.mjs lib/metrics.test.mjs components/spatial/hotspot-scale.test.mjs components/spatial/count-scale.test.mjs components/graph/graph-scope.test.mjs lib/evidence.test.mjs lib/market-list.test.mjs lib/directory.test.mjs"
+    "test": "npm run export-data && npm run validate-data && node --experimental-strip-types --test scripts/export-static-data.test.mjs scripts/validate-data.test.mjs scripts/public-codes.test.mjs scripts/control-categories.test.mjs scripts/chart-model.test.mjs lib/session.test.mjs lib/region.test.mjs lib/spatial-window.test.mjs lib/date-window.test.mjs lib/ticker-feed.test.mjs lib/metrics.test.mjs components/spatial/hotspot-scale.test.mjs components/spatial/count-scale.test.mjs components/graph/graph-scope.test.mjs lib/evidence.test.mjs lib/market-list.test.mjs lib/slice-list.test.mjs lib/directory.test.mjs"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",
