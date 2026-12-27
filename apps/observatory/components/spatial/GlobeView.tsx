@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo } from "react";
 import { visibleMarkets } from "@/lib/region";
 import type { VizProps } from "@/lib/types";
+import { CountLegend } from "./CountLegend";
 import { SpatialMarketList, SpatialToolbar } from "./SpatialChrome";
 import { useSpatialIncidents } from "./shell-bridge";
 import { useSpatialChrome } from "./useSpatialChrome";
@@ -52,12 +53,11 @@ export function GlobeView({ data, filters, onSelect, timeMs, playing }: VizProps
       data-from={spatial.clock.from}
       data-to={spatial.clock.to}
     >
-      <SpatialToolbar overlay={chrome.overlay} onOverlay={chrome.setOverlay} onReset={chrome.bumpFocus} />
+      <SpatialToolbar onReset={chrome.bumpFocus} />
       <div className="spatial-stage">
         <GlobeCanvas
           incidents={incidents}
           markets={markets}
-          overlay={chrome.overlay}
           theme={chrome.theme}
           reducedMotion={chrome.reducedMotion}
           selectedMarket={focusMarket}
@@ -70,12 +70,14 @@ export function GlobeView({ data, filters, onSelect, timeMs, playing }: VizProps
           }}
           onSelectMarket={openHotspot}
         />
+        <CountLegend theme={chrome.theme} />
       </div>
       <div className="spatial-footer">
         <p className="spatial-status">
           {incidents.length} incidents
           {spatial.clock.from ? ` from ${spatial.clock.from}` : ""}
           {spatial.clock.playhead ? ` through ${spatial.clock.playhead}` : " in the current window"}.
+          Click a hotspot or arc to open the evidence drawer.
         </p>
         <SpatialMarketList
           markets={markets}

@@ -2,6 +2,12 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Globe overlay buttons removed
+
+- Rebased onto `main` at `3b37497` after pull request #30. The Directory tab, flyout clipping fix, From/Through date window, Flow card **Back to overview** control, and the root README stay in place.
+- The 3D globe now uses the same stepped incident-count colours and legend as the 2D map. Activity, severity, and sector overlay buttons are removed from the globe toolbar. Reset view remains.
+- Overlay-mode state, globe colour helpers, and related GeoJSON properties are gone. The 2D Map / 3D Globe view switcher, Directory tab, filters, From/Through window, stepped ticker, hotspot flyouts, victim-count KPIs, flyout card width, and Flow-card Back to overview stay in place.
+
 ## 27 December 2026 • Directory tab
 
 - Added a Directory top-level tab (`?view=directory`) with Incidents, Companies, Adversaries, and Source Reports. The tables follow the active JPAC or Global region, the From/Through date window, and the other global filters. Graph stays on the view nav.

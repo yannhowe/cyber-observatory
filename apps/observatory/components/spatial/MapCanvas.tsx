@@ -50,7 +50,7 @@ type Props = {
 };
 
 function syncMapSources(map: MapLibreMap, incidents: Incident[], markets: Market[]) {
-  (map.getSource("markets") as GeoJSONSource | undefined)?.setData(enrichMarketCollection(incidents, markets, "activity"));
+  (map.getSource("markets") as GeoJSONSource | undefined)?.setData(enrichMarketCollection(incidents, markets));
   (map.getSource("incidents") as GeoJSONSource | undefined)?.setData(incidentPointCollection(incidents, markets));
   (map.getSource("hotspots") as GeoJSONSource | undefined)?.setData(hotspotCollection(incidents, markets));
 }
@@ -158,7 +158,7 @@ export default function MapCanvas({
       map.addSource("world", { type: "geojson", data: worldCollection });
       map.addSource("markets", {
         type: "geojson",
-        data: enrichMarketCollection(currentIncidents, currentMarkets, "activity"),
+        data: enrichMarketCollection(currentIncidents, currentMarkets),
       });
       map.addSource("incidents", {
         type: "geojson",

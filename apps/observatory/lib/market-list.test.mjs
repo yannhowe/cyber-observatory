@@ -54,7 +54,15 @@ test("market selection opens a list instead of the first filtered incident", () 
   assert.match(map, /onSelect\(\{ kind: "market", id: code \}\)/);
   assert.match(globe, /onSelect\(\{ kind: "market", id: code \}\)/);
   assert.match(map, /CountLegend/);
-  assert.match(map, /showOverlay=\{false\}/);
+  assert.match(globe, /CountLegend/);
+  const toolbar = readFileSync(join(root, "../components/spatial/SpatialChrome.tsx"), "utf8");
+  const chrome = readFileSync(join(root, "../components/spatial/useSpatialChrome.ts"), "utf8");
+  const globeCanvas = readFileSync(join(root, "../components/spatial/GlobeCanvas.tsx"), "utf8");
+  assert.doesNotMatch(toolbar, /activity|severity|sector|showOverlay|onOverlay/);
+  assert.doesNotMatch(chrome, /overlay|SpatialOverlay/);
+  assert.doesNotMatch(globe, /overlay|onOverlay|showOverlay/);
+  assert.doesNotMatch(globeCanvas, /overlay|severityColor|sectorColor|activityColor/);
+  assert.match(globeCanvas, /countStepColor/);
   assert.doesNotMatch(map, /latestIncident\(incidents, code\)/);
   assert.doesNotMatch(globe, /latestIncident\(incidents, code\)/);
 });

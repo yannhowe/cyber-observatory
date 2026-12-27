@@ -53,7 +53,7 @@ export function MapView({ data, filters, onSelect, timeMs, playing }: VizProps) 
       data-from={spatial.clock.from}
       data-to={spatial.clock.to}
     >
-      <SpatialToolbar onReset={chrome.bumpFocus} showOverlay={false} />
+      <SpatialToolbar onReset={chrome.bumpFocus} />
       <div className="spatial-stage">
         <MapCanvas
           incidents={incidents}

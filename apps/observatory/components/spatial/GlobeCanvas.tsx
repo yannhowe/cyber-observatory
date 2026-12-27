@@ -14,9 +14,8 @@ import {
   marketPosition,
   worldCollection,
 } from "./geo";
-import { activityColor, sectorColor, severityColor } from "./palette";
+import { countStepColor } from "./count-scale";
 import { escapeHtml, joinPresent, present } from "./text";
-import type { SpatialOverlay } from "./useSpatialChrome";
 import { ensurePortalRoot, watchAnchor } from "./persist-stage";
 import "./spatial.css";
 
@@ -27,7 +26,6 @@ let persistedReducedMotion: boolean | null = null;
 type Props = {
   incidents: Incident[];
   markets: Market[];
-  overlay: SpatialOverlay;
   theme: "dark" | "light";
   reducedMotion: boolean;
   selectedMarket: string | null;
@@ -38,15 +36,14 @@ type Props = {
   onSelectMarket: (code: string) => void;
 };
 
-function globePolygonCollection(incidents: Incident[], markets: Market[], overlay: SpatialOverlay) {
-  return [...worldCollection.features, ...enrichMarketCollection(incidents, markets, overlay).features];
+function globePolygonCollection(incidents: Incident[], markets: Market[]) {
+  return [...worldCollection.features, ...enrichMarketCollection(incidents, markets).features];
 }
 
 function syncGlobeData(
   globe: GlobeInstance,
   incidents: Incident[],
   markets: Market[],
-  overlay: SpatialOverlay,
   theme: "dark" | "light",
   reducedMotion: boolean,
   selectedMarket: string | null,
@@ -60,18 +57,12 @@ function syncGlobeData(
 
   globe
     .polygonsTransitionDuration(0)
-    .polygonsData(globePolygonCollection(incidents, markets, overlay))
+    .polygonsData(globePolygonCollection(incidents, markets))
     .polygonCapColor((feature) => {
       const props = (feature as { properties?: Record<string, unknown> }).properties ?? {};
       const code = String(props.market ?? "");
       if (!code) return dark ? "rgba(36, 50, 45, 0.88)" : "rgba(176, 190, 182, 0.92)";
-      if (overlay === "severity" && present(String(props.dominantSeverity ?? ""))) {
-        return severityColor(String(props.dominantSeverity));
-      }
-      if (overlay === "sector" && present(String(props.dominantSector ?? ""))) {
-        return sectorColor(String(props.dominantSector));
-      }
-      return activityColor(Number(props.incidentCount ?? 0), max, dark);
+      return countStepColor(Number(props.incidentCount ?? 0), theme);
     })
     .polygonSideColor(() => (dark ? "rgba(18, 28, 24, 0.35)" : "rgba(120, 136, 128, 0.25)"))
     .polygonStrokeColor((feature) => {
@@ -92,12 +83,7 @@ function syncGlobeData(
       return `<div><strong>${escapeHtml(String(props.name ?? code))}</strong><div>${Number(props.incidentCount ?? 0)} incidents</div></div>`;
     })
     .pointsData(points)
-    .pointColor((point) => {
-      const row = point as { severity: string; sector: string };
-      if (overlay === "severity") return severityColor(row.severity, "#c6a15b");
-      if (overlay === "sector") return sectorColor(row.sector);
-      return "#c6a15b";
-    })
+    .pointColor(() => "#c6a15b")
     .pointLabel((point) => {
       const row = point as GlobePointLabel;
       const incident = incidents.find((item) => item.id === row.incidentId);
@@ -147,7 +133,6 @@ function syncGlobeData(
 export default function GlobeCanvas({
   incidents,
   markets,
-  overlay,
   theme,
   reducedMotion,
   selectedMarket,
@@ -161,7 +146,6 @@ export default function GlobeCanvas({
   const globeRef = useRef<GlobeInstance | null>(null);
   const incidentsRef = useRef(incidents);
   const marketsRef = useRef(markets);
-  const overlayRef = useRef(overlay);
   const selectedMarketRef = useRef(selectedMarket);
   const regionRef = useRef(region);
   const timeMsRef = useRef(timeMs);
@@ -169,7 +153,6 @@ export default function GlobeCanvas({
   const selectMarketRef = useRef(onSelectMarket);
   incidentsRef.current = incidents;
   marketsRef.current = markets;
-  overlayRef.current = overlay;
   selectedMarketRef.current = selectedMarket;
   regionRef.current = region;
   timeMsRef.current = timeMs;
@@ -190,7 +173,6 @@ export default function GlobeCanvas({
         persistedGlobe,
         incidentsRef.current,
         marketsRef.current,
-        overlayRef.current,
         theme,
         reducedMotion,
         selectedMarketRef.current,
@@ -266,7 +248,6 @@ export default function GlobeCanvas({
       globe,
       incidentsRef.current,
       marketsRef.current,
-      overlayRef.current,
       theme,
       reducedMotion,
       selectedMarketRef.current,
@@ -294,8 +275,8 @@ export default function GlobeCanvas({
   useEffect(() => {
     const globe = globeRef.current;
     if (!globe) return;
-    syncGlobeData(globe, incidents, markets, overlay, theme, reducedMotion, selectedMarket, timeMs);
-  }, [incidents, markets, overlay, reducedMotion, selectedMarket, theme, timeMs]);
+    syncGlobeData(globe, incidents, markets, theme, reducedMotion, selectedMarket, timeMs);
+  }, [incidents, markets, reducedMotion, selectedMarket, theme, timeMs]);
 
   useEffect(() => {
     const globe = globeRef.current;

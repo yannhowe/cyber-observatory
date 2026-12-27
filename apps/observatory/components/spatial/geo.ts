@@ -33,8 +33,6 @@ export type MarketHotspot = {
   lat: number;
   lon: number;
   incidentCount: number;
-  dominantSeverity: string;
-  dominantSector: string;
 };
 
 export const marketsCollection = marketsGeo as FeatureCollection;
@@ -237,16 +235,6 @@ export function globeArcs(incidents: Incident[], markets: Market[]): GlobeArc[] 
   return arcs;
 }
 
-function dominant(values: string[]): string {
-  const counts = new Map<string, number>();
-  for (const value of values) {
-    const key = present(value);
-    if (!key) continue;
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-  }
-  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? "";
-}
-
 export function marketHotspots(incidents: Incident[], markets: Market[]): MarketHotspot[] {
   return markets.map((market) => {
     const related = incidents.filter((incident) => incident.markets.includes(market.code));
@@ -257,8 +245,6 @@ export function marketHotspots(incidents: Incident[], markets: Market[]): Market
       lat: position.lat,
       lon: position.lon,
       incidentCount: related.length,
-      dominantSeverity: dominant(related.map((incident) => incident.severity)),
-      dominantSector: dominant(related.flatMap((incident) => incident.sectors)),
     };
   });
 }
@@ -266,7 +252,6 @@ export function marketHotspots(incidents: Incident[], markets: Market[]): Market
 export function enrichMarketCollection(
   incidents: Incident[],
   markets: Market[],
-  overlay: "activity" | "severity" | "sector",
 ): FeatureCollection {
   const hotspots = marketHotspots(incidents, markets);
   const byCode = new Map(hotspots.map((spot) => [spot.code, spot]));
@@ -286,9 +271,6 @@ export function enrichMarketCollection(
           properties: {
             ...feature.properties,
             incidentCount: spot?.incidentCount ?? 0,
-            dominantSeverity: spot?.dominantSeverity ?? "",
-            dominantSector: spot?.dominantSector ?? "",
-            overlay,
           },
         } satisfies Feature;
       }),
