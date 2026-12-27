@@ -15,11 +15,14 @@ def test_parse_multilingual_fixtures():
     js = parse_feed("json", (FIXTURES / "my-cert.json").read_bytes())
     html = parse_feed("html", (FIXTURES / "id-page.html").read_bytes())
     km = parse_feed("atom", (FIXTURES / "kh-note.atom.xml").read_bytes())
+    rss1 = parse_feed("rss", (FIXTURES / "jpcert-rss1.rdf").read_bytes())
     assert atom[0]["url"].startswith("https://news.example.org/")
     assert "Harbourline" in rss[0]["title"]
     assert js[0]["language"] == "ms"
     assert html[0]["url"].endswith("garuda-note")
     assert km[0]["language"] == "km"
+    assert rss1[0]["published"] == "2026-03-12T10:00:00+09:00"
+    assert rss1[0]["url"].endswith("harbourline-note")
 
 
 def test_malformed_and_xxe_do_not_execute():

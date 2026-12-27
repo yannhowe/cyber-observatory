@@ -2,13 +2,13 @@
   {
     "code": "SG",
     "name": "Singapore",
-    "incidentCount": 0,
+    "incidentCount": 5,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 0
+      "unspecified": 5
     },
     "lat": 1.3521,
     "lon": 103.8198
@@ -16,13 +16,13 @@
   {
     "code": "MY",
     "name": "Malaysia",
-    "incidentCount": 2,
+    "incidentCount": 3,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 2
+      "unspecified": 3
     },
     "lat": 4.2105,
     "lon": 101.9758
@@ -30,13 +30,13 @@
   {
     "code": "TH",
     "name": "Thailand",
-    "incidentCount": 0,
+    "incidentCount": 1,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 0
+      "unspecified": 1
     },
     "lat": 15.87,
     "lon": 100.9925
@@ -44,13 +44,13 @@
   {
     "code": "ID",
     "name": "Indonesia",
-    "incidentCount": 0,
+    "incidentCount": 1,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 0
+      "unspecified": 1
     },
     "lat": -0.7893,
     "lon": 113.9213
@@ -100,13 +100,13 @@
   {
     "code": "HK",
     "name": "Hong Kong",
-    "incidentCount": 0,
+    "incidentCount": 2,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 0
+      "unspecified": 2
     },
     "lat": 22.3193,
     "lon": 114.1694
@@ -114,13 +114,13 @@
   {
     "code": "KR",
     "name": "South Korea",
-    "incidentCount": 0,
+    "incidentCount": 2,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 0
+      "unspecified": 2
     },
     "lat": 35.9078,
     "lon": 127.7669
@@ -128,13 +128,13 @@
   {
     "code": "JP",
     "name": "Japan",
-    "incidentCount": 0,
+    "incidentCount": 2,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 0
+      "unspecified": 2
     },
     "lat": 36.2048,
     "lon": 138.2529
@@ -142,13 +142,13 @@
   {
     "code": "AU",
     "name": "Australia",
-    "incidentCount": 1,
+    "incidentCount": 7,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 1
+      "unspecified": 7
     },
     "lat": -25.2744,
     "lon": 133.7751
@@ -156,13 +156,13 @@
   {
     "code": "NZ",
     "name": "New Zealand",
-    "incidentCount": 9,
+    "incidentCount": 24,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 9
+      "unspecified": 24
     },
     "lat": -40.9006,
     "lon": 174.886

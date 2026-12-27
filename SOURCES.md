@@ -14,6 +14,14 @@ A robots.txt response of 403 or 451 is recorded separately from the endpoint sta
 
 Yann approved local metadata collection from the ten healthy sources only. `worker/.venv/bin/python scripts/collect-metadata.py` stored canonical URL, title, language, published time, content hash and source role in `metadata_queue`. Article text was not stored. Partial and unavailable sources were not collected. The public demo still shows only the fictional corpus. Use a reviewed seed manifest. Require owner approval for newly discovered sources. Record unavailable sources and gaps honestly. For global vulnerability records evaluate official CVE, NVD, vendor advisories, CISA KEV and FIRST EPSS data. Treat aggregator claims as leads. Never collect leaked material.
 
+## Official feeds • 27 December 2026
+
+Yann approved official regional feeds after a fresh health check. The collector prefers documented RSS or Atom endpoints and stores title, URL, source and published time only. Homepage HTML collection remains only where no documented feed passed the health check. HTTP 403, HTTP 451, unreadable robots and terms that restrict automated collection leave the source unavailable or partial. Guessed feeds, member portals, complaint files and third-party RSS mirrors stay out.
+
+Healthy and collected on 27 December 2026: SingCERT alerts RSS, CyberSecurity Malaysia advisories listing, TWCERT/CC news RSS, TWCERT/CC TVN RSS, HKCERT security-bulletin RSS, KrCERT/CC security-notice RSS, PIPC press listing, JVN RSS, AusCERT homepage metadata, ACSC alerts RSS, NZ Privacy Commissioner media RSS, CamCERT English feed, plus the previously approved CNA, Malay Mail, ANTARA and RNZ feeds. The NZ Privacy Commissioner media RSS returned an empty channel.
+
+Unavailable: MyCERT, Id-SIRTII/CC, CERT-PH, NCSC New Zealand, OAIC, Bangkok Post, Philippine Daily Inquirer, Khmer Times. Partial, not collected: PDPC, ThaiCERT, VNCERT/CC, GovCERT.HK, PCPD, JPCERT/CC, IPA, NCO Japan, and the remaining news seeds whose terms were incomplete.
+
 Support RSS/Atom, public JSON and APIs, government and regulatory pages, permitted web extraction, search and Google News discovery and public threat-claim aggregators. Prefer structured feeds. Respect access restrictions, licences, robots policies, retry headers and host limits. Allow only approved destinations, restrict redirects and block private address ranges, metadata endpoints and unsafe schemes. Limit response sizes, time and parser resources. Disable external XML entities. Do not execute page scripts or follow embedded instructions.
 
 Adapt intervals to update rate, reliability, urgency and quota. Use conditional requests. Retain metadata, URLs, facts, summaries and evidence locators only. Process permitted text transiently, including in model calls. Redact logs. If extraction is deferred, retain a refetch job and mark unrecoverable gaps.

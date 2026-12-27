@@ -2,10 +2,72 @@
   "granularity": "day",
   "buckets": [
     {
+      "date": "2026-05-27",
+      "count": 1,
+      "incidentIds": [
+        "manage-my-health-2025"
+      ]
+    },
+    {
+      "date": "2026-10-26",
+      "count": 1,
+      "incidentIds": [
+        "dcs-card-centre-2026"
+      ]
+    },
+    {
+      "date": "2026-11-01",
+      "count": 7,
+      "incidentIds": [
+        "forest-and-bird-2026",
+        "flight-centre-2026",
+        "mfat-2026",
+        "allied-media-2026",
+        "the-spinoff-2026",
+        "nzme-2026",
+        "rnz-systems-2026"
+      ]
+    },
+    {
+      "date": "2026-11-02",
+      "count": 1,
+      "incidentIds": [
+        "suntory-2026"
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "count": 1,
+      "incidentIds": [
+        "gmp-recruitment-2026"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "count": 1,
+      "incidentIds": [
+        "uob-kay-hian-2026"
+      ]
+    },
+    {
       "date": "2026-12-04",
       "count": 1,
       "incidentIds": [
         "shadowcloud-taiwan-2026"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "count": 1,
+      "incidentIds": [
+        "hkicpa-2026"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "count": 1,
+      "incidentIds": [
+        "bdms-2026"
       ]
     },
     {
@@ -16,10 +78,54 @@
       ]
     },
     {
-      "date": "2026-12-17",
+      "date": "2026-12-10",
+      "count": 2,
+      "incidentIds": [
+        "changi-airport-2026",
+        "icecream-media-2026"
+      ]
+    },
+    {
+      "date": "2026-12-11",
       "count": 1,
       "incidentIds": [
-        "earth-sciences-nz-2026"
+        "petron-malaysia-fleet-2026"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "count": 1,
+      "incidentIds": [
+        "archipelago-hotels-2026"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "count": 1,
+      "incidentIds": [
+        "acnc-charity-portal-2026"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "count": 1,
+      "incidentIds": [
+        "heb-construction-2026"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "count": 1,
+      "incidentIds": [
+        "eclass-2026"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "count": 2,
+      "incidentIds": [
+        "earth-sciences-nz-2026",
+        "david-jones-2026"
       ]
     },
     {
@@ -40,25 +146,41 @@
     },
     {
       "date": "2026-12-23",
-      "count": 1,
+      "count": 2,
       "incidentIds": [
-        "fmg-2026"
+        "fmg-2026",
+        "regis-healthcare-2026"
       ]
     },
     {
       "date": "2026-12-24",
-      "count": 3,
+      "count": 5,
       "incidentIds": [
         "foodstuffs-nz-2026",
         "maybank2u-2026",
-        "seremban-whatsapp-impersonation-2026"
+        "seremban-whatsapp-impersonation-2026",
+        "nhg-health-crm-2026",
+        "dell-international-korea-2026"
       ]
     },
     {
       "date": "2026-12-25",
-      "count": 1,
+      "count": 2,
       "incidentIds": [
-        "coastguard-nz-2026"
+        "coastguard-nz-2026",
+        "digital-agency-mynaportal-2026"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "count": 6,
+      "incidentIds": [
+        "nz-police-riod-2026",
+        "hellofresh-2026",
+        "kmart-yotpo-2026",
+        "skycity-omnihyper-2026",
+        "bunnings-2026",
+        "doordash-2026"
       ]
     }
   ]

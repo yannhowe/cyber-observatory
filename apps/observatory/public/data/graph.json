@@ -6,7 +6,7 @@
       "label": "Singapore",
       "meta": {
         "code": "SG",
-        "incidentCount": 0
+        "incidentCount": 5
       }
     },
     {
@@ -15,7 +15,7 @@
       "label": "Malaysia",
       "meta": {
         "code": "MY",
-        "incidentCount": 2
+        "incidentCount": 3
       }
     },
     {
@@ -24,7 +24,7 @@
       "label": "Thailand",
       "meta": {
         "code": "TH",
-        "incidentCount": 0
+        "incidentCount": 1
       }
     },
     {
@@ -33,7 +33,7 @@
       "label": "Indonesia",
       "meta": {
         "code": "ID",
-        "incidentCount": 0
+        "incidentCount": 1
       }
     },
     {
@@ -69,7 +69,7 @@
       "label": "Hong Kong",
       "meta": {
         "code": "HK",
-        "incidentCount": 0
+        "incidentCount": 2
       }
     },
     {
@@ -78,7 +78,7 @@
       "label": "South Korea",
       "meta": {
         "code": "KR",
-        "incidentCount": 0
+        "incidentCount": 2
       }
     },
     {
@@ -87,7 +87,7 @@
       "label": "Japan",
       "meta": {
         "code": "JP",
-        "incidentCount": 0
+        "incidentCount": 2
       }
     },
     {
@@ -96,7 +96,7 @@
       "label": "Australia",
       "meta": {
         "code": "AU",
-        "incidentCount": 1
+        "incidentCount": 7
       }
     },
     {
@@ -105,7 +105,7 @@
       "label": "New Zealand",
       "meta": {
         "code": "NZ",
-        "incidentCount": 9
+        "incidentCount": 24
       }
     },
     {
@@ -397,6 +397,741 @@
       "label": "TWCERT/CC",
       "meta": {
         "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html"
+      }
+    },
+    {
+      "id": "incident:nz-police-riod-2026",
+      "type": "incident",
+      "label": "NZ Police",
+      "meta": {
+        "occurredAt": "2026-12-27",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:nz-police",
+      "type": "organisation",
+      "label": "NZ Police",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "incident:hellofresh-2026",
+      "type": "incident",
+      "label": "HelloFresh",
+      "meta": {
+        "occurredAt": "2026-12-27",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:hellofresh",
+      "type": "organisation",
+      "label": "HelloFresh",
+      "meta": {
+        "sector": "food"
+      }
+    },
+    {
+      "id": "incident:kmart-yotpo-2026",
+      "type": "incident",
+      "label": "Kmart",
+      "meta": {
+        "occurredAt": "2026-12-27",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:kmart-nz",
+      "type": "organisation",
+      "label": "Kmart",
+      "meta": {
+        "sector": "retail"
+      }
+    },
+    {
+      "id": "incident:skycity-omnihyper-2026",
+      "type": "incident",
+      "label": "SkyCity",
+      "meta": {
+        "occurredAt": "2026-12-27",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:skycity",
+      "type": "organisation",
+      "label": "SkyCity",
+      "meta": {
+        "sector": "hospitality"
+      }
+    },
+    {
+      "id": "incident:heb-construction-2026",
+      "type": "incident",
+      "label": "HEB Construction",
+      "meta": {
+        "occurredAt": "2026-12-15",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:heb-construction",
+      "type": "organisation",
+      "label": "HEB Construction",
+      "meta": {
+        "sector": "construction"
+      }
+    },
+    {
+      "id": "incident:bunnings-2026",
+      "type": "incident",
+      "label": "Bunnings",
+      "meta": {
+        "occurredAt": "2026-12-27",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:bunnings",
+      "type": "organisation",
+      "label": "Bunnings",
+      "meta": {
+        "sector": "retail"
+      }
+    },
+    {
+      "id": "incident:doordash-2026",
+      "type": "incident",
+      "label": "DoorDash",
+      "meta": {
+        "occurredAt": "2026-12-27",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:doordash",
+      "type": "organisation",
+      "label": "DoorDash",
+      "meta": {
+        "sector": "food"
+      }
+    },
+    {
+      "id": "incident:forest-and-bird-2026",
+      "type": "incident",
+      "label": "Forest & Bird",
+      "meta": {
+        "occurredAt": "2026-11-01",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:forest-and-bird",
+      "type": "organisation",
+      "label": "Forest & Bird",
+      "meta": {
+        "sector": "nonprofit"
+      }
+    },
+    {
+      "id": "incident:flight-centre-2026",
+      "type": "incident",
+      "label": "Flight Centre",
+      "meta": {
+        "occurredAt": "2026-11-01",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:flight-centre",
+      "type": "organisation",
+      "label": "Flight Centre",
+      "meta": {
+        "sector": "travel"
+      }
+    },
+    {
+      "id": "incident:mfat-2026",
+      "type": "incident",
+      "label": "Ministry of Foreign Affairs and Trade",
+      "meta": {
+        "occurredAt": "2026-11-01",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:mfat",
+      "type": "organisation",
+      "label": "Ministry of Foreign Affairs and Trade",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "incident:allied-media-2026",
+      "type": "incident",
+      "label": "Allied Media",
+      "meta": {
+        "occurredAt": "2026-11-01",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:allied-media",
+      "type": "organisation",
+      "label": "Allied Media",
+      "meta": {
+        "sector": "media"
+      }
+    },
+    {
+      "id": "incident:the-spinoff-2026",
+      "type": "incident",
+      "label": "The Spinoff",
+      "meta": {
+        "occurredAt": "2026-11-01",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:the-spinoff",
+      "type": "organisation",
+      "label": "The Spinoff",
+      "meta": {
+        "sector": "media"
+      }
+    },
+    {
+      "id": "incident:nzme-2026",
+      "type": "incident",
+      "label": "NZME",
+      "meta": {
+        "occurredAt": "2026-11-01",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:nzme",
+      "type": "organisation",
+      "label": "NZME",
+      "meta": {
+        "sector": "media"
+      }
+    },
+    {
+      "id": "incident:rnz-systems-2026",
+      "type": "incident",
+      "label": "RNZ",
+      "meta": {
+        "occurredAt": "2026-11-01",
+        "eventTypes": [
+          "disruption"
+        ]
+      }
+    },
+    {
+      "id": "organisation:rnz",
+      "type": "organisation",
+      "label": "RNZ",
+      "meta": {
+        "sector": "media"
+      }
+    },
+    {
+      "id": "incident:manage-my-health-2025",
+      "type": "incident",
+      "label": "Manage My Health",
+      "meta": {
+        "occurredAt": "2026-05-27",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:manage-my-health",
+      "type": "organisation",
+      "label": "Manage My Health",
+      "meta": {
+        "sector": "healthcare"
+      }
+    },
+    {
+      "id": "source:privacy.org.nz",
+      "type": "source",
+      "label": "privacy.org.nz",
+      "meta": {
+        "url": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/"
+      }
+    },
+    {
+      "id": "incident:changi-airport-2026",
+      "type": "incident",
+      "label": "Changi Airport Group",
+      "meta": {
+        "occurredAt": "2026-12-10",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:changi-airport-group",
+      "type": "organisation",
+      "label": "Changi Airport Group",
+      "meta": {
+        "sector": "aviation"
+      }
+    },
+    {
+      "id": "source:changiairport.com",
+      "type": "source",
+      "label": "changiairport.com",
+      "meta": {
+        "url": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html"
+      }
+    },
+    {
+      "id": "incident:uob-kay-hian-2026",
+      "type": "incident",
+      "label": "UOB Kay Hian",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:uob-kay-hian",
+      "type": "organisation",
+      "label": "UOB Kay Hian",
+      "meta": {
+        "sector": "banking"
+      }
+    },
+    {
+      "id": "source:uobkh.com.sg",
+      "type": "source",
+      "label": "uobkh.com.sg",
+      "meta": {
+        "url": "https://uobkh.com.sg/en/3dec-cybersecurity"
+      }
+    },
+    {
+      "id": "incident:nhg-health-crm-2026",
+      "type": "incident",
+      "label": "NHG Health",
+      "meta": {
+        "occurredAt": "2026-12-24",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:nhg-health",
+      "type": "organisation",
+      "label": "NHG Health",
+      "meta": {
+        "sector": "healthcare"
+      }
+    },
+    {
+      "id": "source:synapxe.sg",
+      "type": "source",
+      "label": "synapxe.sg",
+      "meta": {
+        "url": "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system"
+      }
+    },
+    {
+      "id": "incident:gmp-recruitment-2026",
+      "type": "incident",
+      "label": "GMP Recruitment Services",
+      "meta": {
+        "occurredAt": "2026-11-25",
+        "eventTypes": [
+          "ransomware",
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:gmp-recruitment",
+      "type": "organisation",
+      "label": "GMP Recruitment Services",
+      "meta": {
+        "sector": "professional-services"
+      }
+    },
+    {
+      "id": "event:ransomware",
+      "type": "eventType",
+      "label": "ransomware",
+      "meta": {}
+    },
+    {
+      "id": "source:pdpc.gov.sg",
+      "type": "source",
+      "label": "pdpc.gov.sg",
+      "meta": {
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd"
+      }
+    },
+    {
+      "id": "incident:dcs-card-centre-2026",
+      "type": "incident",
+      "label": "DCS Card Centre",
+      "meta": {
+        "occurredAt": "2026-10-26",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:dcs-card-centre",
+      "type": "organisation",
+      "label": "DCS Card Centre",
+      "meta": {
+        "sector": "banking"
+      }
+    },
+    {
+      "id": "incident:petron-malaysia-fleet-2026",
+      "type": "incident",
+      "label": "Petron Malaysia",
+      "meta": {
+        "occurredAt": "2026-12-11",
+        "eventTypes": [
+          "disruption"
+        ]
+      }
+    },
+    {
+      "id": "organisation:petron-malaysia",
+      "type": "organisation",
+      "label": "Petron Malaysia",
+      "meta": {
+        "sector": "energy"
+      }
+    },
+    {
+      "id": "source:nst.com.my",
+      "type": "source",
+      "label": "nst.com.my",
+      "meta": {
+        "url": "https://www.nst.com.my/news/nation/2026/12/1597196/cyberattack-forces-petron-suspend-fleet-cards"
+      }
+    },
+    {
+      "id": "incident:bdms-2026",
+      "type": "incident",
+      "label": "Bangkok Dusit Medical Services",
+      "meta": {
+        "occurredAt": "2026-12-06",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:bdms",
+      "type": "organisation",
+      "label": "Bangkok Dusit Medical Services",
+      "meta": {
+        "sector": "healthcare"
+      }
+    },
+    {
+      "id": "source:bdms.co.th",
+      "type": "source",
+      "label": "bdms.co.th",
+      "meta": {
+        "url": "https://www.bdms.co.th/discover-bdms/news-events/bdms-statement-cyber-incident-2026/"
+      }
+    },
+    {
+      "id": "incident:archipelago-hotels-2026",
+      "type": "incident",
+      "label": "Archipelago Hotels",
+      "meta": {
+        "occurredAt": "2026-12-13",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:archipelago-hotels",
+      "type": "organisation",
+      "label": "Archipelago Hotels",
+      "meta": {
+        "sector": "hospitality"
+      }
+    },
+    {
+      "id": "source:archipelagohotels.com",
+      "type": "source",
+      "label": "archipelagohotels.com",
+      "meta": {
+        "url": "https://www.archipelagohotels.com/press/1547-a-notice-to-our-guests-about-a-data-security-incident-affecting-our-hotels-in-southeast-asia"
+      }
+    },
+    {
+      "id": "incident:eclass-2026",
+      "type": "incident",
+      "label": "eClass",
+      "meta": {
+        "occurredAt": "2026-12-16",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:eclass",
+      "type": "organisation",
+      "label": "eClass",
+      "meta": {
+        "sector": "education"
+      }
+    },
+    {
+      "id": "source:hkcert.org",
+      "type": "source",
+      "label": "hkcert.org",
+      "meta": {
+        "url": "https://www.hkcert.org/blog/eclass-cyberattack-exposes-data-from-around-50-schools-hkcert-warns-schools-and-parents-of-targeted-phishing-attacks"
+      }
+    },
+    {
+      "id": "incident:hkicpa-2026",
+      "type": "incident",
+      "label": "Hong Kong Institute of Certified Public Accountants",
+      "meta": {
+        "occurredAt": "2026-12-05",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:hkicpa",
+      "type": "organisation",
+      "label": "Hong Kong Institute of Certified Public Accountants",
+      "meta": {
+        "sector": "professional-services"
+      }
+    },
+    {
+      "id": "source:hkicpa.org.hk",
+      "type": "source",
+      "label": "hkicpa.org.hk",
+      "meta": {
+        "url": "https://www.hkicpa.org.hk/en/News/News-Release/20261204_Data-Security-Incident"
+      }
+    },
+    {
+      "id": "incident:dell-international-korea-2026",
+      "type": "incident",
+      "label": "Dell International",
+      "meta": {
+        "occurredAt": "2026-12-24",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:dell-international-korea",
+      "type": "organisation",
+      "label": "Dell International",
+      "meta": {
+        "sector": "technology"
+      }
+    },
+    {
+      "id": "source:pipc.go.kr",
+      "type": "source",
+      "label": "pipc.go.kr",
+      "meta": {
+        "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12759"
+      }
+    },
+    {
+      "id": "incident:icecream-media-2026",
+      "type": "incident",
+      "label": "Icecream Media",
+      "meta": {
+        "occurredAt": "2026-12-10",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:icecream-media",
+      "type": "organisation",
+      "label": "Icecream Media",
+      "meta": {
+        "sector": "education"
+      }
+    },
+    {
+      "id": "incident:digital-agency-mynaportal-2026",
+      "type": "incident",
+      "label": "Digital Agency",
+      "meta": {
+        "occurredAt": "2026-12-25",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:digital-agency-japan",
+      "type": "organisation",
+      "label": "Digital Agency",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "source:digital.go.jp",
+      "type": "source",
+      "label": "digital.go.jp",
+      "meta": {
+        "url": "https://www.digital.go.jp/en/press/20261225_01"
+      }
+    },
+    {
+      "id": "incident:suntory-2026",
+      "type": "incident",
+      "label": "Suntory Group",
+      "meta": {
+        "occurredAt": "2026-11-02",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:suntory",
+      "type": "organisation",
+      "label": "Suntory Group",
+      "meta": {
+        "sector": "food"
+      }
+    },
+    {
+      "id": "source:suntory.com",
+      "type": "source",
+      "label": "suntory.com",
+      "meta": {
+        "url": "https://www.suntory.com/softdrink/note/detail/pdf/20261218_e.pdf"
+      }
+    },
+    {
+      "id": "incident:regis-healthcare-2026",
+      "type": "incident",
+      "label": "Regis Healthcare",
+      "meta": {
+        "occurredAt": "2026-12-23",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:regis-healthcare",
+      "type": "organisation",
+      "label": "Regis Healthcare",
+      "meta": {
+        "sector": "healthcare"
+      }
+    },
+    {
+      "id": "source:regis.com.au",
+      "type": "source",
+      "label": "regis.com.au",
+      "meta": {
+        "url": "https://www.regis.com.au/newsroom-update-on-cyber-security-incident-affecting-regis-healthcare/"
+      }
+    },
+    {
+      "id": "incident:acnc-charity-portal-2026",
+      "type": "incident",
+      "label": "Australian Charities and Not-for-profits Commission",
+      "meta": {
+        "occurredAt": "2026-12-14",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:acnc",
+      "type": "organisation",
+      "label": "Australian Charities and Not-for-profits Commission",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "source:acnc.gov.au",
+      "type": "source",
+      "label": "acnc.gov.au",
+      "meta": {
+        "url": "https://www.acnc.gov.au/media/news/unauthorised-access-names-and-email-addresses-352-acnc-charity-portal-records"
+      }
+    },
+    {
+      "id": "incident:david-jones-2026",
+      "type": "incident",
+      "label": "David Jones",
+      "meta": {
+        "occurredAt": "2026-12-17",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:david-jones",
+      "type": "organisation",
+      "label": "David Jones",
+      "meta": {
+        "sector": "retail"
       }
     }
   ],
@@ -692,6 +1427,798 @@
     {
       "source": "incident:shadowcloud-taiwan-2026",
       "target": "source:TWCERT/CC",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:nz-police-riod-2026",
+      "target": "organisation:nz-police",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:nz-police-riod-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:nz-police-riod-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:nz-police-riod-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:hellofresh-2026",
+      "target": "organisation:hellofresh",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:hellofresh-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:hellofresh-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:hellofresh-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:kmart-yotpo-2026",
+      "target": "organisation:kmart-nz",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:kmart-yotpo-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:kmart-yotpo-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:kmart-yotpo-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:skycity-omnihyper-2026",
+      "target": "organisation:skycity",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:skycity-omnihyper-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:skycity-omnihyper-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:skycity-omnihyper-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:heb-construction-2026",
+      "target": "organisation:heb-construction",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:heb-construction-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:heb-construction-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:heb-construction-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:bunnings-2026",
+      "target": "organisation:bunnings",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:bunnings-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:bunnings-2026",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:bunnings-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:bunnings-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:doordash-2026",
+      "target": "organisation:doordash",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:doordash-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:doordash-2026",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:doordash-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:doordash-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:forest-and-bird-2026",
+      "target": "organisation:forest-and-bird",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:forest-and-bird-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:forest-and-bird-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:forest-and-bird-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:flight-centre-2026",
+      "target": "organisation:flight-centre",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:flight-centre-2026",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:flight-centre-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:flight-centre-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:flight-centre-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:mfat-2026",
+      "target": "organisation:mfat",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:mfat-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:mfat-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:mfat-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:allied-media-2026",
+      "target": "organisation:allied-media",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:allied-media-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:allied-media-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:allied-media-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:the-spinoff-2026",
+      "target": "organisation:the-spinoff",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:the-spinoff-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:the-spinoff-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:the-spinoff-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:nzme-2026",
+      "target": "organisation:nzme",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:nzme-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:nzme-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:nzme-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:rnz-systems-2026",
+      "target": "organisation:rnz",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:rnz-systems-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:rnz-systems-2026",
+      "target": "event:disruption",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:rnz-systems-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:manage-my-health-2025",
+      "target": "organisation:manage-my-health",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:manage-my-health-2025",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:manage-my-health-2025",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:manage-my-health-2025",
+      "target": "source:privacy.org.nz",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:changi-airport-2026",
+      "target": "organisation:changi-airport-group",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:changi-airport-2026",
+      "target": "market:SG",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:changi-airport-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:changi-airport-2026",
+      "target": "source:changiairport.com",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:uob-kay-hian-2026",
+      "target": "organisation:uob-kay-hian",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:uob-kay-hian-2026",
+      "target": "market:SG",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:uob-kay-hian-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:uob-kay-hian-2026",
+      "target": "source:uobkh.com.sg",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:nhg-health-crm-2026",
+      "target": "organisation:nhg-health",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:nhg-health-crm-2026",
+      "target": "market:SG",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:nhg-health-crm-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:nhg-health-crm-2026",
+      "target": "source:synapxe.sg",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:gmp-recruitment-2026",
+      "target": "organisation:gmp-recruitment",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:gmp-recruitment-2026",
+      "target": "market:SG",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:gmp-recruitment-2026",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:gmp-recruitment-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:gmp-recruitment-2026",
+      "target": "source:pdpc.gov.sg",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:dcs-card-centre-2026",
+      "target": "organisation:dcs-card-centre",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:dcs-card-centre-2026",
+      "target": "market:SG",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:dcs-card-centre-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:dcs-card-centre-2026",
+      "target": "source:pdpc.gov.sg",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:petron-malaysia-fleet-2026",
+      "target": "organisation:petron-malaysia",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:petron-malaysia-fleet-2026",
+      "target": "market:MY",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:petron-malaysia-fleet-2026",
+      "target": "event:disruption",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:petron-malaysia-fleet-2026",
+      "target": "source:nst.com.my",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:bdms-2026",
+      "target": "organisation:bdms",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:bdms-2026",
+      "target": "market:TH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:bdms-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:bdms-2026",
+      "target": "source:bdms.co.th",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:archipelago-hotels-2026",
+      "target": "organisation:archipelago-hotels",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:archipelago-hotels-2026",
+      "target": "market:ID",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:archipelago-hotels-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:archipelago-hotels-2026",
+      "target": "source:archipelagohotels.com",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:eclass-2026",
+      "target": "organisation:eclass",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:eclass-2026",
+      "target": "market:HK",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:eclass-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:eclass-2026",
+      "target": "source:hkcert.org",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:hkicpa-2026",
+      "target": "organisation:hkicpa",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:hkicpa-2026",
+      "target": "market:HK",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:hkicpa-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:hkicpa-2026",
+      "target": "source:hkicpa.org.hk",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:dell-international-korea-2026",
+      "target": "organisation:dell-international-korea",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:dell-international-korea-2026",
+      "target": "market:KR",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:dell-international-korea-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:dell-international-korea-2026",
+      "target": "source:pipc.go.kr",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:icecream-media-2026",
+      "target": "organisation:icecream-media",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:icecream-media-2026",
+      "target": "market:KR",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:icecream-media-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:icecream-media-2026",
+      "target": "source:pipc.go.kr",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:digital-agency-mynaportal-2026",
+      "target": "organisation:digital-agency-japan",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:digital-agency-mynaportal-2026",
+      "target": "market:JP",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:digital-agency-mynaportal-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:digital-agency-mynaportal-2026",
+      "target": "source:digital.go.jp",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:suntory-2026",
+      "target": "organisation:suntory",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:suntory-2026",
+      "target": "market:JP",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:suntory-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:suntory-2026",
+      "target": "source:suntory.com",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:regis-healthcare-2026",
+      "target": "organisation:regis-healthcare",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:regis-healthcare-2026",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:regis-healthcare-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:regis-healthcare-2026",
+      "target": "source:regis.com.au",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:acnc-charity-portal-2026",
+      "target": "organisation:acnc",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:acnc-charity-portal-2026",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:acnc-charity-portal-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:acnc-charity-portal-2026",
+      "target": "source:acnc.gov.au",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:david-jones-2026",
+      "target": "organisation:david-jones",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:david-jones-2026",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:david-jones-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:david-jones-2026",
+      "target": "source:RNZ",
       "type": "cited",
       "weight": 1
     }

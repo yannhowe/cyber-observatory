@@ -17,9 +17,9 @@ test("export writes the required static files from real incidents", () => {
   const timeline = read("timeline.json");
   const meta = read("meta.json");
 
-  assert.equal(incidents.length, 12);
+  assert.equal(incidents.length, 44);
   assert.equal(markets.length, 13);
-  assert.equal(meta.incidentCount, 12);
+  assert.equal(meta.incidentCount, 44);
   assert.equal(meta.marketCount, 13);
   assert.equal(meta.basePath, "/cyber-observatory");
   assert.ok(graph.nodes.length > 0);

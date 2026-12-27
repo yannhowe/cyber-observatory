@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Collect metadata from the ten sources Yann approved.
+"""Collect metadata from the official feeds and news sources Yann approved.
 
 Stores canonical URL, title, language, published time, content hash and source
-role in metadata_queue. Does not store article text, does not publish records,
-and does not collect from partial or unavailable sources.
+role in metadata_queue. Does not store article text, bulletin descriptions or
+feed bodies, does not publish records, and does not collect from partial or
+unavailable sources.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 from datetime import datetime
 from email.utils import parsedate_to_datetime
@@ -26,18 +28,31 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from check_sources_loader import load_checker
 from sena_worker.parse import ParseError, parse_feed
 
+# Official feeds and previously approved news sources. Collection still requires a healthy health-check row.
 APPROVED = {
     "SingCERT",
     "CNA",
+    "PDPC",
     "Malay Mail",
+    "CyberSecurity Malaysia",
     "ANTARA",
     "TWCERT/CC",
+    "TWCERT/CC TVN",
     "HKCERT",
+    "GovCERT.HK",
     "KrCERT/CC",
+    "PIPC",
+    "JPCERT/CC",
+    "JVN",
+    "IPA",
+    "NCO Japan",
     "AusCERT",
+    "ACSC",
+    "NZ Privacy Commissioner",
     "RNZ",
     "CamCERT",
 }
+SKIP_HTML = re.compile(r"login|log-in|signin|sign-in|member|portal\.|complaint|report-incident|/form/", re.I)
 MAX_ITEMS = 40
 REPORT = os.path.join(ROOT, "sources", "metadata-collection.json")
 
@@ -101,6 +116,8 @@ def html_items(base: str, payload: bytes, language: str) -> list[dict]:
         if parsed.hostname != host and not parsed.hostname.endswith("." + host.split(".", 1)[-1]):
             continue
         if url in seen or len(title) < 8:
+            continue
+        if SKIP_HTML.search(url) or SKIP_HTML.search(title):
             continue
         seen.add(url)
         items.append({"url": url, "title": title, "language": language, "published": ""})
@@ -173,7 +190,7 @@ def main() -> None:
                 failure = type(exc).__name__
             else:
                 failure = None
-            role = "advisory" if candidate["role"] == "cert" else "report"
+            role = "advisory" if candidate["role"] in {"cert", "regulator"} else "report"
             collected = 0
             for item in items:
                 url = item["url"]

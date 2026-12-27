@@ -30,7 +30,7 @@ Evidence commands below were run on the local fixture demo at `http://127.0.0.1:
 | Official taxonomy import | Partially closed | `worker/.venv/bin/python scripts/import-taxonomy.py`. Pins are in `taxonomy/pins.json`. See the release table below. |
 | CIS Controls official file | Open | No official machine-readable CIS Controls file was available without a form, login or credentials. Fixture taxonomy was not relabelled as CIS. |
 | CVSS on public vulnerability rows | Closed locally | `worker/.venv/bin/python scripts/import-taxonomy.py` copied NVD CVSS vectors and scores onto 1867 non-demo KEV rows. The public page lists 1868 rows, including 1 demo fixture row, 25 at a time. |
-| Live source health and terms for 13 markets | Checked locally. Metadata collected from the 10 approved healthy sources. | `worker/.venv/bin/python scripts/check-sources.py`. Results are in `sources/health-check.json`. Unavailable and partial sources remain coverage gaps. The 310 collected titles are public. |
+| Live source health and terms for 13 markets | Rechecked on 27 December 2026. Metadata collected from the healthy approved official feeds and previously approved news sources. | `worker/.venv/bin/python scripts/check-sources.py` and `scripts/collect-metadata.py`. Results are in `sources/health-check.json` and `sources/metadata-collection.json`. Unavailable and partial sources remain coverage gaps. |
 | Encrypted offsite backup | Open | No independent encrypted backup target is enabled. Local restore evidence does not close this gate. |
 | Hosted CI | Open | `.github/workflows/ci.yml` was not executed on a hosted runner in this environment. |
 | Production rolling release | Open | Production deploy stays disabled until owner approval. |

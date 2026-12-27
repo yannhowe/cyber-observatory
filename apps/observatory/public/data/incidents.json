@@ -125,8 +125,8 @@
     "summary": "Oceania Healthcare said it was affected by an attack on 18 December 2026. A letter to residents and families said a range of Oceania information was accessed, including some residents personal information, and that care and operations were not disrupted.",
     "sources": [
       {
-        "title": "Rural insurer FMG hit by cyber attack",
-        "url": "https://www.rnz.co.nz/news/business/3318894/rural-insurer-fmg-hit-by-cyber-attack",
+        "title": "Radiology group, aged care hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/crime-and-justice/3318287/radiology-group-aged-care-hit-by-cyber-attacks",
         "publisher": "RNZ"
       }
     ],
@@ -650,6 +650,1753 @@
         "title": "TWCERT/CC notified domestic organisations suspected of being affected by Operation ShadowCloud",
         "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html",
         "publisher": "TWCERT/CC"
+      }
+    ]
+  },
+  {
+    "id": "nz-police-riod-2026",
+    "name": "NZ Police",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-27",
+    "summary": "NZ Police said suspicious activity was noticed on Christmas Eve on an externally provided operational intelligence system. Police said the vendor and its Cyber Security Centre shut the system down, and that attackers managed to retrieve some information. Core operational systems were not affected.",
+    "sources": [
+      {
+        "title": "Hackers retrieve information in attack on police system",
+        "url": "https://www.rnz.co.nz/news/crime-and-justice/3372393/hackers-retrieve-information-in-attack-on-police-system",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Police said attackers retrieved some information from an externally provided system.",
+    "organisations": [
+      {
+        "id": "nz-police",
+        "name": "NZ Police",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ report, 27 December 2026, NZ Police statement",
+        "stance": "support",
+        "predicate": "unauthorised_access",
+        "value": "some information retrieved from an externally provided system",
+        "title": "Hackers retrieve information in attack on police system",
+        "url": "https://www.rnz.co.nz/news/crime-and-justice/3372393/hackers-retrieve-information-in-attack-on-police-system",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "hellofresh-2026",
+    "name": "HelloFresh",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "food"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-27",
+    "summary": "HelloFresh confirmed it was the victim of a cyberattack. The company said unauthorised actors accessed some information, and that customer passwords and full payment details were not compromised. Operations were reported as unaffected.",
+    "sources": [
+      {
+        "title": "Investigation is ongoing: HelloFresh confirms cyberattack",
+        "url": "https://www.rnz.co.nz/news/business/3372676/investigation-is-ongoing-hellofresh-confirms-cyberattack",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Company confirmed a cyberattack that accessed some information.",
+    "organisations": [
+      {
+        "id": "hellofresh",
+        "name": "HelloFresh",
+        "sector": "food"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ report, 27 December 2026, HelloFresh confirmation",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "some information accessed; passwords and full payment details not compromised",
+        "title": "Investigation is ongoing: HelloFresh confirms cyberattack",
+        "url": "https://www.rnz.co.nz/news/business/3372676/investigation-is-ongoing-hellofresh-confirms-cyberattack",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "kmart-yotpo-2026",
+    "name": "Kmart",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "retail"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-27",
+    "summary": "Kmart said Yotpo advised that an unauthorised third party accessed Kmart customer information on Yotpo systems, including name, email address, order number and products purchased. Kmart said phone numbers, addresses, passwords, payment details and Kmart account information were not accessed.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Retailer said customer information held by a third-party provider was accessed.",
+    "organisations": [
+      {
+        "id": "kmart-nz",
+        "name": "Kmart",
+        "sector": "retail"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, Kmart statement on the Yotpo breach",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "Kmart customer information held by Yotpo",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "skycity-omnihyper-2026",
+    "name": "SkyCity",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "hospitality"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-27",
+    "summary": "SkyCity said a cyber breach at gift-voucher provider OmniHyper exposed some gift voucher codes and customer contact details. SkyCity said payment card, bank, password and other financial information was not accessed.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Operator said a gift-voucher provider breach exposed voucher codes and customer contact details.",
+    "organisations": [
+      {
+        "id": "skycity",
+        "name": "SkyCity",
+        "sector": "hospitality"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, SkyCity statement on the OmniHyper breach",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "gift voucher codes and customer contact details",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "heb-construction-2026",
+    "name": "HEB Construction",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "construction"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-15",
+    "summary": "HEB Construction told former staff on 15 December 2026 that an unknown third party gained unauthorised access to an external employee-management system. The company said contact and payroll-related information was involved, and that other HEB systems did not appear to be affected.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Company told former staff that an external employee-management system was accessed.",
+    "organisations": [
+      {
+        "id": "heb-construction",
+        "name": "HEB Construction",
+        "sector": "construction"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, HEB Construction email of 15 December 2026",
+        "stance": "support",
+        "predicate": "unauthorised_access",
+        "value": "external employee-management system accessed",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "bunnings-2026",
+    "name": "Bunnings",
+    "markets": [
+      "NZ",
+      "AU"
+    ],
+    "sectors": [
+      "retail"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-27",
+    "summary": "Bunnings confirmed that personal information of about 70,000 customers across Australia and New Zealand was accessed without authorisation. The company said the breach involved a system vulnerability relating to accounts on its New Zealand websites and apps.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      },
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Retailer said customer information was accessed through a system vulnerability.",
+    "organisations": [
+      {
+        "id": "bunnings",
+        "name": "Bunnings",
+        "sector": "retail"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, Bunnings customer email",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "about 70,000 customers across Australia and New Zealand",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "doordash-2026",
+    "name": "DoorDash",
+    "markets": [
+      "NZ",
+      "AU"
+    ],
+    "sectors": [
+      "food"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-27",
+    "summary": "DoorDash said customer data, including home addresses and contact details, was accessed. Reporting cited by RNZ said the company discovered the breach in November and that users in New Zealand and Australia were among those affected.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      },
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Company said customer contact data was accessed. New Zealand and Australian users were among those named.",
+    "organisations": [
+      {
+        "id": "doordash",
+        "name": "DoorDash",
+        "sector": "food"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, DoorDash statement",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "customer contact information including delivery addresses",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "forest-and-bird-2026",
+    "name": "Forest & Bird",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "nonprofit"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-11-01",
+    "summary": "Forest & Bird said in November 2026 that it had been hacked and supporters details were exposed. The organisation said names, phone numbers and email addresses were accessed, and that a smaller subset may have had payment card details, dates of birth and physical addresses taken.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Organisation said supporters details were exposed in a hack.",
+    "organisations": [
+      {
+        "id": "forest-and-bird",
+        "name": "Forest & Bird",
+        "sector": "nonprofit"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, Forest & Bird disclosure",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "supporters names, phone numbers and email addresses",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "flight-centre-2026",
+    "name": "Flight Centre",
+    "markets": [
+      "AU",
+      "NZ"
+    ],
+    "sectors": [
+      "travel"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-11-01",
+    "summary": "Flight Centre said in November 2026 that it was investigating a cyber breach that exposed customer records, including some passport details. RNZ reported that the New Zealand operation was also affected and that the breach targeted a third-party accommodation system.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      },
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Travel agency said a third-party system breach exposed customer records.",
+    "organisations": [
+      {
+        "id": "flight-centre",
+        "name": "Flight Centre",
+        "sector": "travel"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, Flight Centre disclosure",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "customer records including some passport details",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "mfat-2026",
+    "name": "Ministry of Foreign Affairs and Trade",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-11-01",
+    "summary": "The Ministry of Foreign Affairs and Trade said it found a cybersecurity attack on one of its systems. The ministry said contract information and bank details may have been compromised for some delivery partners, and described the incident as isolated.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Ministry said a cyber attack may have compromised partner contract and bank details.",
+    "organisations": [
+      {
+        "id": "mfat",
+        "name": "Ministry of Foreign Affairs and Trade",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, MFAT statement",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "contract information and bank details of some delivery partners",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "allied-media-2026",
+    "name": "Allied Media",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "media"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-11-01",
+    "summary": "Allied Media told subscribers that bank account numbers may have been accessed in a cyber attack in November 2026.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Publisher told subscribers bank account numbers may have been accessed.",
+    "organisations": [
+      {
+        "id": "allied-media",
+        "name": "Allied Media",
+        "sector": "media"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, Allied Media subscriber notice",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "subscriber bank account numbers may have been accessed",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "the-spinoff-2026",
+    "name": "The Spinoff",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "media"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-11-01",
+    "summary": "The Spinoff said about 2 percent of its user accounts were breached and some personal details were accessed after unauthorised access to its systems.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Publisher said some user accounts were breached.",
+    "organisations": [
+      {
+        "id": "the-spinoff",
+        "name": "The Spinoff",
+        "sector": "media"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, The Spinoff statement",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "about 2 percent of user accounts",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "nzme-2026",
+    "name": "NZME",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "media"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-11-01",
+    "summary": "NZME said it was investigating unauthorised access to some of its subscriber systems and was monitoring the situation.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Publisher said it was investigating unauthorised access to subscriber systems.",
+    "organisations": [
+      {
+        "id": "nzme",
+        "name": "NZME",
+        "sector": "media"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, NZME statement",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "unauthorised access to some subscriber systems under investigation",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "rnz-systems-2026",
+    "name": "RNZ",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "media"
+    ],
+    "eventTypes": [
+      "disruption"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-11-01",
+    "summary": "RNZ said a cyber incident in November 2026 affected access to Wi-Fi, editorial systems and the virtual private network for some staff for a time.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Broadcaster said a cyber incident affected staff access to internal systems.",
+    "organisations": [
+      {
+        "id": "rnz",
+        "name": "RNZ",
+        "sector": "media"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, RNZ incident note",
+        "stance": "support",
+        "predicate": "service_disruption",
+        "value": "staff access to Wi-Fi, editorial systems and VPN disrupted",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "manage-my-health-2025",
+    "name": "Manage My Health",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "healthcare"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-05-27",
+    "summary": "The Office of the Privacy Commissioner reported that Manage My Health suffered a cybersecurity breach in December 2025. In 2026 the Commissioner found Manage My Health and Health NZ breached the Privacy Act and later issued compliance notices. The final inquiry report was released on 30 October 2026.",
+    "sources": [
+      {
+        "title": "Privacy Commissioner findings on the Manage My Health cyber incident",
+        "url": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/",
+        "publisher": "privacy.org.nz"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Privacy Commissioner found Manage My Health and Health NZ breached the Privacy Act after a December 2025 cyber incident.",
+    "organisations": [
+      {
+        "id": "manage-my-health",
+        "name": "Manage My Health",
+        "sector": "healthcare"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "Office of the Privacy Commissioner media releases, 2026",
+        "stance": "support",
+        "predicate": "unauthorised_access",
+        "value": "December 2025 cybersecurity breach confirmed by the Privacy Commissioner",
+        "title": "Privacy Commissioner findings on the Manage My Health cyber incident",
+        "url": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/",
+        "publisher": "privacy.org.nz"
+      }
+    ]
+  },
+  {
+    "id": "changi-airport-2026",
+    "name": "Changi Airport Group",
+    "markets": [
+      "SG"
+    ],
+    "sectors": [
+      "aviation"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-10",
+    "summary": "Changi Airport Group said it detected unauthorised access to a cloud-based support environment on 6 December 2026. The operator said personal data tied to flight bookings, including passport information of about 1.7 million passengers, was exfiltrated, and that credit card and banking details were not compromised. Critical airport systems were not affected.",
+    "sources": [
+      {
+        "title": "Cybersecurity incident at Changi Airport",
+        "url": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+        "publisher": "changiairport.com"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "SG",
+        "lat": 1.3521,
+        "lon": 103.8198
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Airport operator confirmed unauthorised access to a cloud support environment and exfiltration of passenger data.",
+    "organisations": [
+      {
+        "id": "changi-airport-group",
+        "name": "Changi Airport Group",
+        "sector": "aviation"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "Changi Airport Group notice, 10 December 2026",
+        "stance": "support",
+        "predicate": "data_exfiltrated",
+        "value": "flight-booking personal data including passport information",
+        "title": "Cybersecurity incident at Changi Airport",
+        "url": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+        "publisher": "changiairport.com"
+      }
+    ]
+  },
+  {
+    "id": "uob-kay-hian-2026",
+    "name": "UOB Kay Hian",
+    "markets": [
+      "SG"
+    ],
+    "sectors": [
+      "banking"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-03",
+    "summary": "UOB Kay Hian said that on 30 November 2026 an unauthorised party accessed certain systems. The firm said personal information from account-opening and e-statement services was exfiltrated, and later said about 95,000 individuals may have been affected. Trading systems were reported as separate and operating normally.",
+    "sources": [
+      {
+        "title": "Notice Regarding Cybersecurity Incident",
+        "url": "https://uobkh.com.sg/en/3dec-cybersecurity",
+        "publisher": "uobkh.com.sg"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "SG",
+        "lat": 1.3521,
+        "lon": 103.8198
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Brokerage confirmed unauthorised access and exfiltration of client information.",
+    "organisations": [
+      {
+        "id": "uob-kay-hian",
+        "name": "UOB Kay Hian",
+        "sector": "banking"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "UOB Kay Hian notice, 3 December 2026 and 22 December 2026 update",
+        "stance": "support",
+        "predicate": "data_exfiltrated",
+        "value": "account-opening and e-statement client information",
+        "title": "Notice Regarding Cybersecurity Incident",
+        "url": "https://uobkh.com.sg/en/3dec-cybersecurity",
+        "publisher": "uobkh.com.sg"
+      }
+    ]
+  },
+  {
+    "id": "nhg-health-crm-2026",
+    "name": "NHG Health",
+    "markets": [
+      "SG"
+    ],
+    "sectors": [
+      "healthcare"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-24",
+    "summary": "NHG Health and Synapxe said unauthorised access to NHG Health customer relationship management system was detected on 22 December 2026. They said personal information relating to about 1.1 million individuals was accessed, while medical records, credit card details and banking details were not accessed. The precise cause was still under investigation.",
+    "sources": [
+      {
+        "title": "Cybersecurity Incident Involving Customer Relationship Management System",
+        "url": "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system",
+        "publisher": "synapxe.sg"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "SG",
+        "lat": 1.3521,
+        "lon": 103.8198
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Healthcare organisations confirmed unauthorised access to a CRM system.",
+    "organisations": [
+      {
+        "id": "nhg-health",
+        "name": "NHG Health",
+        "sector": "healthcare"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "Synapxe and NHG Health joint statement, 24 December 2026",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "administrative personal information of about 1.1 million individuals",
+        "title": "Cybersecurity Incident Involving Customer Relationship Management System",
+        "url": "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system",
+        "publisher": "synapxe.sg"
+      }
+    ]
+  },
+  {
+    "id": "gmp-recruitment-2026",
+    "name": "GMP Recruitment Services",
+    "markets": [
+      "SG"
+    ],
+    "sectors": [
+      "professional-services"
+    ],
+    "eventTypes": [
+      "ransomware",
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-11-25",
+    "summary": "PDPC said GMP Recruitment Services notified a ransomware incident on 1 April 2026. The Commission said a threat actor deployed ransomware on 30 March 2026, encrypting servers and backups, and likely exfiltrated personal data of 2,889 candidates and employees.",
+    "sources": [
+      {
+        "title": "Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd",
+        "publisher": "pdpc.gov.sg"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "SG",
+        "lat": 1.3521,
+        "lon": 103.8198
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Regulator published a ransomware incident notified by the organisation.",
+    "organisations": [
+      {
+        "id": "gmp-recruitment",
+        "name": "GMP Recruitment Services",
+        "sector": "professional-services"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "PDPC voluntary undertaking, 25 November 2026",
+        "stance": "support",
+        "predicate": "ransomware",
+        "value": "servers and backups encrypted; personal data likely exfiltrated",
+        "title": "Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd",
+        "publisher": "pdpc.gov.sg"
+      }
+    ]
+  },
+  {
+    "id": "dcs-card-centre-2026",
+    "name": "DCS Card Centre",
+    "markets": [
+      "SG"
+    ],
+    "sectors": [
+      "banking"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-10-26",
+    "summary": "PDPC said DCS Card Centre notified a personal data breach on 20 February 2026. The Commission said unknown threat actors accessed the credit card management system on 19 February 2026 by exploiting internal API endpoints that were publicly accessible, and exfiltrated personal data of 22,076 individuals.",
+    "sources": [
+      {
+        "title": "Voluntary Undertaking by DCS Card Centre Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd",
+        "publisher": "pdpc.gov.sg"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "SG",
+        "lat": 1.3521,
+        "lon": 103.8198
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Regulator published a breach involving publicly exposed API endpoints.",
+    "organisations": [
+      {
+        "id": "dcs-card-centre",
+        "name": "DCS Card Centre",
+        "sector": "banking"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "PDPC voluntary undertaking, 26 October 2026",
+        "stance": "support",
+        "predicate": "data_exfiltrated",
+        "value": "personal data of 22,076 individuals",
+        "title": "Voluntary Undertaking by DCS Card Centre Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd",
+        "publisher": "pdpc.gov.sg"
+      }
+    ]
+  },
+  {
+    "id": "petron-malaysia-fleet-2026",
+    "name": "Petron Malaysia",
+    "markets": [
+      "MY"
+    ],
+    "sectors": [
+      "energy"
+    ],
+    "eventTypes": [
+      "disruption"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-11",
+    "summary": "New Straits Times reported that Petron Malaysia temporarily shut its Fleet Card system after detecting a cyberattack, as a precaution to protect customer information. The report said a manual process was activated so fleet card holders could still buy fuel.",
+    "sources": [
+      {
+        "title": "Cyberattack forces Petron to suspend fleet cards",
+        "url": "https://www.nst.com.my/news/nation/2026/12/1597196/cyberattack-forces-petron-suspend-fleet-cards",
+        "publisher": "nst.com.my"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "MY",
+        "lat": 4.2105,
+        "lon": 101.9758
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "News report said the company shut its fleet card system after detecting a cyberattack.",
+    "organisations": [
+      {
+        "id": "petron-malaysia",
+        "name": "Petron Malaysia",
+        "sector": "energy"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "New Straits Times report, 11 December 2026, citing Petron Malaysia statement",
+        "stance": "support",
+        "predicate": "service_disruption",
+        "value": "Fleet Card system temporarily shut",
+        "title": "Cyberattack forces Petron to suspend fleet cards",
+        "url": "https://www.nst.com.my/news/nation/2026/12/1597196/cyberattack-forces-petron-suspend-fleet-cards",
+        "publisher": "nst.com.my"
+      }
+    ]
+  },
+  {
+    "id": "bdms-2026",
+    "name": "Bangkok Dusit Medical Services",
+    "markets": [
+      "TH"
+    ],
+    "sectors": [
+      "healthcare"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-06",
+    "summary": "Bangkok Dusit Medical Services said a cyberattack occurred at certain hospitals in its network. As of 6 December 2026 the company said some personal data such as patient names, telephone numbers, email addresses and home addresses may have been accessed, and that health records and financial data were not accessed.",
+    "sources": [
+      {
+        "title": "BDMS statement on cyber incident",
+        "url": "https://www.bdms.co.th/discover-bdms/news-events/bdms-statement-cyber-incident-2026/",
+        "publisher": "bdms.co.th"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "TH",
+        "lat": 15.87,
+        "lon": 100.9925
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Hospital group confirmed a cyberattack and possible unauthorised access to patient contact data.",
+    "organisations": [
+      {
+        "id": "bdms",
+        "name": "Bangkok Dusit Medical Services",
+        "sector": "healthcare"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "BDMS statement, 6 December 2026",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "patient contact and address information may have been accessed",
+        "title": "BDMS statement on cyber incident",
+        "url": "https://www.bdms.co.th/discover-bdms/news-events/bdms-statement-cyber-incident-2026/",
+        "publisher": "bdms.co.th"
+      }
+    ]
+  },
+  {
+    "id": "archipelago-hotels-2026",
+    "name": "Archipelago Hotels",
+    "markets": [
+      "ID"
+    ],
+    "sectors": [
+      "hospitality"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-13",
+    "summary": "Archipelago Hotels said a technology provider for some Southeast Asian hotels reported that reservation data was accessed without authorisation on 10 December 2026. The operator said affected records may include guest contact, identity-document and booking information, and that guests later received fraudulent WhatsApp messages.",
+    "sources": [
+      {
+        "title": "A notice to our guests about a data security incident affecting our hotels in Southeast Asia",
+        "url": "https://www.archipelagohotels.com/press/1547-a-notice-to-our-guests-about-a-data-security-incident-affecting-our-hotels-in-southeast-asia",
+        "publisher": "archipelagohotels.com"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "ID",
+        "lat": -0.7893,
+        "lon": 113.9213
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Hotel operator said a reservation provider system was accessed without authorisation.",
+    "organisations": [
+      {
+        "id": "archipelago-hotels",
+        "name": "Archipelago Hotels",
+        "sector": "hospitality"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "Archipelago Hotels notice, 13 December 2026",
+        "stance": "support",
+        "predicate": "unauthorised_access",
+        "value": "reservation data at a technology provider",
+        "title": "A notice to our guests about a data security incident affecting our hotels in Southeast Asia",
+        "url": "https://www.archipelagohotels.com/press/1547-a-notice-to-our-guests-about-a-data-security-incident-affecting-our-hotels-in-southeast-asia",
+        "publisher": "archipelagohotels.com"
+      }
+    ]
+  },
+  {
+    "id": "eclass-2026",
+    "name": "eClass",
+    "markets": [
+      "HK"
+    ],
+    "sectors": [
+      "education"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-16",
+    "summary": "HKCERT said eClass confirmed that its cloud services were subjected to a malicious cyberattack on 14 December 2026, involving unauthorised access to data and affecting approximately 50 schools. The specific types and volume of affected data had not been confirmed.",
+    "sources": [
+      {
+        "title": "eClass Cyberattack Exposes Data from Around 50 Schools",
+        "url": "https://www.hkcert.org/blog/eclass-cyberattack-exposes-data-from-around-50-schools-hkcert-warns-schools-and-parents-of-targeted-phishing-attacks",
+        "publisher": "hkcert.org"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "HK",
+        "lat": 22.3193,
+        "lon": 114.1694
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "CERT reported that the school platform confirmed a malicious cyberattack and unauthorised data access.",
+    "organisations": [
+      {
+        "id": "eclass",
+        "name": "eClass",
+        "sector": "education"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "HKCERT blog, 16 December 2026",
+        "stance": "support",
+        "predicate": "unauthorised_access",
+        "value": "cloud services attacked; about 50 schools affected",
+        "title": "eClass Cyberattack Exposes Data from Around 50 Schools",
+        "url": "https://www.hkcert.org/blog/eclass-cyberattack-exposes-data-from-around-50-schools-hkcert-warns-schools-and-parents-of-targeted-phishing-attacks",
+        "publisher": "hkcert.org"
+      }
+    ]
+  },
+  {
+    "id": "hkicpa-2026",
+    "name": "Hong Kong Institute of Certified Public Accountants",
+    "markets": [
+      "HK"
+    ],
+    "sectors": [
+      "professional-services"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-05",
+    "summary": "HKICPA said it became aware of a cybersecurity incident on 4 December 2026. The institute said some systems were breached and data of around 110,000 current and former members and student members was accessed without authorisation.",
+    "sources": [
+      {
+        "title": "HKICPA issues notification on data security incident",
+        "url": "https://www.hkicpa.org.hk/en/News/News-Release/20261204_Data-Security-Incident",
+        "publisher": "hkicpa.org.hk"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "HK",
+        "lat": 22.3193,
+        "lon": 114.1694
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Institute confirmed systems were breached and member data was obtained.",
+    "organisations": [
+      {
+        "id": "hkicpa",
+        "name": "Hong Kong Institute of Certified Public Accountants",
+        "sector": "professional-services"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "HKICPA notice, 5 December 2026",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "member and student-member data",
+        "title": "HKICPA issues notification on data security incident",
+        "url": "https://www.hkicpa.org.hk/en/News/News-Release/20261204_Data-Security-Incident",
+        "publisher": "hkicpa.org.hk"
+      }
+    ]
+  },
+  {
+    "id": "dell-international-korea-2026",
+    "name": "Dell International",
+    "markets": [
+      "KR"
+    ],
+    "sectors": [
+      "technology"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-24",
+    "summary": "South Korea Personal Information Protection Commission said Dell International reported a personal-data leak. The Commission said an unidentified party accessed a product-warranty portal from February 2024 and later downloaded warranty-related personal information of 16,420 people through an API that lacked proper authorisation checks.",
+    "sources": [
+      {
+        "title": "PIPC sanctions Dell International for a personal-data leak",
+        "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12759",
+        "publisher": "pipc.go.kr"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "KR",
+        "lat": 35.9078,
+        "lon": 127.7669
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Regulator said warranty-portal information was downloaded after unauthorised portal access.",
+    "organisations": [
+      {
+        "id": "dell-international-korea",
+        "name": "Dell International",
+        "sector": "technology"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "PIPC press release, 24 December 2026",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "warranty-related personal information of 16,420 people",
+        "title": "PIPC sanctions Dell International for a personal-data leak",
+        "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12759",
+        "publisher": "pipc.go.kr"
+      }
+    ]
+  },
+  {
+    "id": "icecream-media-2026",
+    "name": "Icecream Media",
+    "markets": [
+      "KR"
+    ],
+    "sectors": [
+      "education"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-10",
+    "summary": "South Korea Personal Information Protection Commission said Icecream Media suffered a hack in June 2025 that leaked member information from the Icecream S education service. The Commission said forensic review found about 450,000 records leaked, and that the company learned of the leak after KISA notice in March 2026.",
+    "sources": [
+      {
+        "title": "PIPC sanctions Icecream Media for a personal-data leak",
+        "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C010010000&nttId=12700",
+        "publisher": "pipc.go.kr"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "KR",
+        "lat": 35.9078,
+        "lon": 127.7669
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Regulator said a 2025 hack leaked education-service member information.",
+    "organisations": [
+      {
+        "id": "icecream-media",
+        "name": "Icecream Media",
+        "sector": "education"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "PIPC press release, 10 December 2026",
+        "stance": "support",
+        "predicate": "data_exfiltrated",
+        "value": "about 450,000 personal-information records",
+        "title": "PIPC sanctions Icecream Media for a personal-data leak",
+        "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C010010000&nttId=12700",
+        "publisher": "pipc.go.kr"
+      }
+    ]
+  },
+  {
+    "id": "digital-agency-mynaportal-2026",
+    "name": "Digital Agency",
+    "markets": [
+      "JP"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-25",
+    "summary": "Japan Digital Agency said errors detected on 19 December 2026 led to confirmation of unauthorised access to online application systems using Mynaportal. The agency said personal data of about 300,000 applicants may have leaked, including My Number data for about 9,000 people and account numbers for about 11,000 people. Related online services were suspended.",
+    "sources": [
+      {
+        "title": "Online application systems using Mynaportal and possible personal data leakage",
+        "url": "https://www.digital.go.jp/en/press/20261225_01",
+        "publisher": "digital.go.jp"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "JP",
+        "lat": 36.2048,
+        "lon": 138.2529
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Agency said unauthorised access may have leaked applicant personal data.",
+    "organisations": [
+      {
+        "id": "digital-agency-japan",
+        "name": "Digital Agency",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "Digital Agency notice, 25 December 2026",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "possible leakage of applicant personal data",
+        "title": "Online application systems using Mynaportal and possible personal data leakage",
+        "url": "https://www.digital.go.jp/en/press/20261225_01",
+        "publisher": "digital.go.jp"
+      }
+    ]
+  },
+  {
+    "id": "suntory-2026",
+    "name": "Suntory Group",
+    "markets": [
+      "JP"
+    ],
+    "sectors": [
+      "food"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-11-02",
+    "summary": "Suntory said it confirmed unauthorised access to an external cloud service used by the group. Files containing personal information were downloaded. On 18 December 2026 the company published investigation results covering employee, account, applicant and partner information, and said payment card details were not included.",
+    "sources": [
+      {
+        "title": "Investigation Results Regarding the Personal Data Breach Caused by Unauthorized Access to an External Cloud Service",
+        "url": "https://www.suntory.com/softdrink/note/detail/pdf/20261218_e.pdf",
+        "publisher": "suntory.com"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "JP",
+        "lat": 36.2048,
+        "lon": 138.2529
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Company confirmed unauthorised access to an external cloud service and leakage of personal data.",
+    "organisations": [
+      {
+        "id": "suntory",
+        "name": "Suntory Group",
+        "sector": "food"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "Suntory notices, 2 November 2026 and 18 December 2026",
+        "stance": "support",
+        "predicate": "data_exfiltrated",
+        "value": "personal data from an external cloud service",
+        "title": "Investigation Results Regarding the Personal Data Breach Caused by Unauthorized Access to an External Cloud Service",
+        "url": "https://www.suntory.com/softdrink/note/detail/pdf/20261218_e.pdf",
+        "publisher": "suntory.com"
+      }
+    ]
+  },
+  {
+    "id": "regis-healthcare-2026",
+    "name": "Regis Healthcare",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "healthcare"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-23",
+    "summary": "Regis Healthcare said an unauthorised third party downloaded some of its information. The provider said core care, health, financial and identity systems were not accessed, and that it had notified the ACSC and the OAIC.",
+    "sources": [
+      {
+        "title": "Update on cyber security incident affecting Regis Healthcare",
+        "url": "https://www.regis.com.au/newsroom-update-on-cyber-security-incident-affecting-regis-healthcare/",
+        "publisher": "regis.com.au"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Aged-care provider said an unauthorised third party downloaded some information.",
+    "organisations": [
+      {
+        "id": "regis-healthcare",
+        "name": "Regis Healthcare",
+        "sector": "healthcare"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "Regis Healthcare update, 23 December 2026",
+        "stance": "support",
+        "predicate": "data_exfiltrated",
+        "value": "some resident, workforce and visitor information",
+        "title": "Update on cyber security incident affecting Regis Healthcare",
+        "url": "https://www.regis.com.au/newsroom-update-on-cyber-security-incident-affecting-regis-healthcare/",
+        "publisher": "regis.com.au"
+      }
+    ]
+  },
+  {
+    "id": "acnc-charity-portal-2026",
+    "name": "Australian Charities and Not-for-profits Commission",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-14",
+    "summary": "The Australian Charities and Not-for-profits Commission said investigations confirmed unauthorised access to login information from the ACNC Charity Portal covering 2 to 5 December 2026 through a third-party service provider. Names and email addresses for 352 records were accessed.",
+    "sources": [
+      {
+        "title": "Unauthorised access to names and email addresses in 352 ACNC Charity Portal records",
+        "url": "https://www.acnc.gov.au/media/news/unauthorised-access-names-and-email-addresses-352-acnc-charity-portal-records",
+        "publisher": "acnc.gov.au"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Regulator confirmed unauthorised access to charity-portal login information.",
+    "organisations": [
+      {
+        "id": "acnc",
+        "name": "Australian Charities and Not-for-profits Commission",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "ACNC notice, 14 December 2026",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "names and email addresses for 352 records",
+        "title": "Unauthorised access to names and email addresses in 352 ACNC Charity Portal records",
+        "url": "https://www.acnc.gov.au/media/news/unauthorised-access-names-and-email-addresses-352-acnc-charity-portal-records",
+        "publisher": "acnc.gov.au"
+      }
+    ]
+  },
+  {
+    "id": "david-jones-2026",
+    "name": "David Jones",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "retail"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-17",
+    "summary": "RNZ reported that David Jones emailed customers on 17 December 2026 saying it was managing a cybersecurity incident that had affected customer information, including names, contact details, dates of birth and historical purchase details.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "RNZ reported that the retailer told customers a cybersecurity incident had affected customer information.",
+    "organisations": [
+      {
+        "id": "david-jones",
+        "name": "David Jones",
+        "sector": "retail"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, David Jones customer email of 17 December 2026",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "customer contact and purchase details",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
     ]
   }

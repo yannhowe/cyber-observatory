@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns="http://purl.org/rss/1.0/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xml:lang="ja">
+  <channel rdf:about="https://cert.example.org/jp/rss1.rdf">
+    <title>Fixture JPCERT RSS 1.0</title>
+    <link>https://cert.example.org/jp/</link>
+  </channel>
+  <item rdf:about="https://cert.example.org/jp/harbourline-note">
+    <title>Harbourline Retail fixture notice</title>
+    <link>https://cert.example.org/jp/harbourline-note</link>
+    <dc:date>2026-03-12T10:00:00+09:00</dc:date>
+    <description>Fictional RSS 1.0 item used only to test date parsing.</description>
+  </item>
+</rdf:RDF>
