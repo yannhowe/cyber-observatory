@@ -20,6 +20,30 @@ export function clampDate(value: string, min: string, max: string) {
   return value;
 }
 
+export type DateWindowChange = "from" | "to" | "both";
+
+export function clampDateWindow(
+  from: string,
+  to: string,
+  min: string,
+  max: string,
+  changed: DateWindowChange = "both",
+) {
+  let start = clampDate(from || min, min, max);
+  let end = clampDate(to || max, min, max);
+  if (start > end) {
+    if (changed === "from") start = end;
+    else if (changed === "to") end = start;
+    else end = start;
+  }
+  return { from: start, to: end };
+}
+
+export function persistWindowBound(value: string, bound: string) {
+  if (!value || value === bound) return "";
+  return value;
+}
+
 export function eachDay(min: string, max: string) {
   if (!min || !max) return [];
   const days: string[] = [];

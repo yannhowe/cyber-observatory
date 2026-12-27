@@ -10,13 +10,19 @@ function read(rel) {
   return readFileSync(join(root, rel), "utf8");
 }
 
-test("Window through scrubber keeps the manual slider and drops Play/Pause", () => {
+test("From and Through date window keeps the manual slider and drops Play/Pause", () => {
   const scrubber = read("components/shell/TimeScrubber.tsx");
   const app = read("components/shell/ObservatoryApp.tsx");
   assert.match(scrubber, /aria-label="Date window"/);
+  assert.match(scrubber, /aria-label="From date"/);
+  assert.match(scrubber, /aria-label="Through date"/);
   assert.match(scrubber, /<Slider/);
+  assert.match(scrubber, /value=\{\[fromIndex, toIndex\]\}/);
   assert.doesNotMatch(scrubber, /Play time window|Pause time playback|onTogglePlay/);
   assert.doesNotMatch(app, /setPlaying|onTogglePlay|setInterval/);
+  assert.match(app, /from=\{filters\.from\}/);
+  assert.match(app, /to=\{filters\.to\}/);
+  assert.match(app, /persistWindowBound\(clamped\.from, bounds\.min\)/);
   assert.match(app, /stage-body" key=\{`\$\{view\}-\$\{filters\.region\}-\$\{filters\.sectors\.join\(\)\}-\$\{filters\.markets\.join\(\)\}`\}/);
 });
 

@@ -30,7 +30,7 @@ Spatial and analytical surfaces mount through:
 
 Each mount receives `data`, `filters`, `onSelect`, `timeMs`, and `playing`.
 The shell writes the manual date window onto `filters.from`, `filters.to`, `filters.asOf`, and `filters.playbackDate`.
-`timeMs` is that window end in UTC milliseconds. `playing` stays false. Moving the slider updates globe and map layers in place and does not remount those views.
+**From** and **Through** date inputs stay synced with the dual-thumb slider. From stays on or before Through. `timeMs` is that window end in UTC milliseconds. `playing` stays false. Moving the window updates globe and map layers in place and does not remount those views.
 Industry and Location stay first-class: `filters.sectors` / `filters.industry` and `filters.markets` / `filters.location`.
 Those values sync to `industry` and `location` query params and to localStorage.
 Region defaults to JPAC (`filters.region`). Global writes `region=global`. The JSON export still contains every market and incident.
@@ -41,7 +41,7 @@ Filter and view changes keep GlobeCanvas and MapCanvas mounted and update their 
 The 2D map colours markets with a stepped incident-count scale (`0`, `1–9`, `10–39`, `40–99`, `100+`) and a legend. The map toolbar keeps **Reset view** and does not show activity, severity, or sector overlay buttons. Hotspot dots stay small at JPAC zoom, with a larger invisible hit target.
 User stories are in `USER_STORIES.md`.
 
-The shell uses shadcn/ui with Radix primitives: Command for Cmd/Ctrl+K, Sheet for the evidence and incident-record drawer, combobox filters for Industry and Location, Tabs for views, and Slider for the date window. Industry and Location still write `industry` and `location` query params and localStorage.
+The shell uses shadcn/ui with Radix primitives: Command for Cmd/Ctrl+K, Sheet for the evidence and incident-record drawer, combobox filters for Industry and Location, Tabs for views, date inputs for From and Through, and a dual-thumb Slider for the date window. Industry and Location still write `industry` and `location` query params and localStorage.
 A market pill or map hotspot opens the drawer as a list of every filtered incident for that market. An incident opened from that list has a Back control. Evidence and Record show every unique source and citation URL, with the public incident and report codes.
 
 Overview charts use first-order counts of published incidents. The monthly stacked chart groups by country or industry, folds long-tail categories into Other, and follows the active filters. The flow chart is an ECharts Sankey with Country → Industry → Event Type, Actor → Industry → Country, and Country → Industry → Control Category. Sankey country nodes and the control-category filter follow the active JPAC or Global region. After a Sankey node or band is tapped, the Flow card header shows **Back to overview** and a **Showing X of Y incidents** note so the slice can be cleared from the chart. Control categories appear in the incident table, evidence drawer, and filter rail, and stay Unclassified when no vector or surface is recorded.

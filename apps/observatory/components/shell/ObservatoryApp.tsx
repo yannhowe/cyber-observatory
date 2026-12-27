@@ -31,7 +31,7 @@ import {
   writeSessionUrl,
   writeStoredSession,
 } from "@/lib/session";
-import { clampDate, dateToMs } from "@/lib/time";
+import { clampDateWindow, dateToMs, persistWindowBound } from "@/lib/time";
 import type {
   FilterState,
   Incident,
@@ -155,6 +155,32 @@ function ObservatoryShell() {
   const affected = useMemo(() => reportedAffectedIndividuals(incidents), [incidents]);
   const bounds = useMemo(() => (data ? dateBounds(data.incidents) : { min: "", max: "" }), [data]);
   const timeMs = dateToMs(filters.to || bounds.max);
+
+  useEffect(() => {
+    if (!data || !bounds.min || !bounds.max) return;
+    const currentFrom = session.filters.from;
+    const currentTo = session.filters.to || session.filters.asOf || session.filters.playbackDate;
+    if (!currentFrom && !currentTo) return;
+    const clamped = clampDateWindow(
+      currentFrom || bounds.min,
+      currentTo || bounds.max,
+      bounds.min,
+      bounds.max,
+      "both",
+    );
+    const nextFrom = persistWindowBound(clamped.from, bounds.min);
+    const nextTo = currentTo ? clamped.to : "";
+    const clockInSync =
+      !currentTo ||
+      (session.filters.to === clamped.to &&
+        session.filters.asOf === clamped.to &&
+        session.filters.playbackDate === clamped.to);
+    if (nextFrom === currentFrom && nextTo === (session.filters.to || "") && clockInSync) return;
+    patchFilters({
+      from: nextFrom,
+      ...(currentTo ? { to: clamped.to, asOf: clamped.to, playbackDate: clamped.to } : {}),
+    });
+  }, [bounds.max, bounds.min, data, session.filters.asOf, session.filters.from, session.filters.playbackDate, session.filters.to]);
 
   const facets = useMemo(() => {
     if (!data) {
@@ -337,12 +363,19 @@ function ObservatoryShell() {
           <TimeScrubber
             min={bounds.min}
             max={bounds.max}
-            value={filters.to || bounds.max}
-            onChange={(to) => {
+            from={filters.from}
+            to={filters.to}
+            onChange={(next) => {
+              const currentFrom = filters.from || bounds.min;
+              const currentTo = filters.to || bounds.max;
+              const clamped = clampDateWindow(next.from, next.to, bounds.min, bounds.max, "both");
+              const fromMoved = clamped.from !== currentFrom;
+              const toMoved = clamped.to !== currentTo;
               patchFilters({
-                to: clampDate(to, bounds.min, bounds.max),
-                asOf: clampDate(to, bounds.min, bounds.max),
-                playbackDate: clampDate(to, bounds.min, bounds.max),
+                from: fromMoved || filters.from ? persistWindowBound(clamped.from, bounds.min) : "",
+                ...(toMoved || filters.to
+                  ? { to: clamped.to, asOf: clamped.to, playbackDate: clamped.to }
+                  : {}),
               });
             }}
           />
