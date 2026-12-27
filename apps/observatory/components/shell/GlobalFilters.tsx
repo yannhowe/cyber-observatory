@@ -4,8 +4,9 @@ import type { Baseline, Market, Persona } from "@/lib/types";
 
 export function GlobalFilters({
   industries,
-  locations,
   markets,
+  selectedIndustry,
+  selectedLocation,
   persona,
   baseline,
   onIndustry,
@@ -14,8 +15,9 @@ export function GlobalFilters({
   onBaseline,
 }: {
   industries: string[];
-  locations: string[];
   markets: Market[];
+  selectedIndustry: string;
+  selectedLocation: string;
   persona: Persona;
   baseline: Baseline;
   onIndustry: (value: string) => void;
@@ -38,7 +40,11 @@ export function GlobalFilters({
       </div>
       <label>
         Industry
-        <select value={industries[0] ?? ""} onChange={(event) => onIndustry(event.target.value)}>
+        <select
+          value={selectedIndustry}
+          aria-label="Industry"
+          onChange={(event) => onIndustry(event.target.value)}
+        >
           <option value="">All industries</option>
           {industries.map((industry) => (
             <option key={industry} value={industry}>
@@ -49,7 +55,11 @@ export function GlobalFilters({
       </label>
       <label>
         Location
-        <select value={locations[0] ?? ""} onChange={(event) => onLocation(event.target.value)}>
+        <select
+          value={selectedLocation}
+          aria-label="Location"
+          onChange={(event) => onLocation(event.target.value)}
+        >
           <option value="">All locations</option>
           {markets.map((market) => (
             <option key={market.code} value={market.code}>

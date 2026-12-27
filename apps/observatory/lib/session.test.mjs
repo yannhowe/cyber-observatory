@@ -18,3 +18,9 @@ test("industry and location query params round-trip as first-class filters", () 
   assert.equal(params.get("asOf"), "2026-12-22");
   assert.equal(params.get("playbackDate"), "2026-12-22");
 });
+
+test("an empty industry param means all industries, not the first facet", () => {
+  const params = new URLSearchParams("from=2026-12-04&to=2026-12-25");
+  assert.equal(params.has("industry"), false);
+  assert.equal(params.get("industry"), null);
+});

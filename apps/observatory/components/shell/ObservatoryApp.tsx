@@ -276,8 +276,9 @@ export function ObservatoryApp() {
         <main className="stage">
           <GlobalFilters
             industries={facets.sectors}
-            locations={filters.markets}
             markets={data.markets}
+            selectedIndustry={filters.sectors[0] ?? ""}
+            selectedLocation={filters.markets[0] ?? ""}
             persona={session.persona}
             baseline={session.baseline}
             onIndustry={(value) => patchFilters({ sectors: value ? [value] : [], industry: value ? [value] : [] })}
