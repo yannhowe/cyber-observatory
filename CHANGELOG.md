@@ -105,5 +105,10 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Left HTTP 403, HTTP 451, robots-unavailable and terms-restricted sources unavailable or partial. Did not bypass those controls.
 - Re-exported `apps/observatory/public/data` from the 44-incident `real-incidents.sql`. Actor, CVE, taxonomy and severity stay empty because the SQL has no evidenced codes for those fields.
 
+## 27 December 2026 • Agent and next-work docs
+
+- Expanded `AGENTS.md` with ingest, schema, source-reuse, verification and static-observatory instructions for coding agents.
+- Added `NEXT.md` with the observatory merge order, source-reuse decisions, coding enrichment, validation runbook and optional polish.
+
 
 

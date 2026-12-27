@@ -27,3 +27,8 @@
 - PDPC terms restrict automated copying without permission, so the PDPC listing was not collected. Public PDPC decision pages were still reviewed as incident sources.
 - Reviewed incidents record organisation sector as industry and `incident_markets` as location. Actors, CVEs and ATT&CK terms are left empty unless a public report supports them.
 - The static observatory JSON in `apps/observatory/public/data` is re-exported from the reviewed `real-incidents.sql`. Actor, CVE, taxonomy and severity stay empty when that SQL has no evidenced codes.
+
+## 27 December 2026 • Agent ingest docs
+
+- Coding and ingest agents may collect approved public metadata, review incidents into SQL, export static JSON, verify, and open a pull request. GitHub Actions deploys Pages after merge to `main`. GitHub Actions needs zero LLM API keys.
+- `AGENTS.md` and `NEXT.md` record the observatory stack, source-reuse holds, empty coding fields, Pages URL status, and the inherited Postgres 5432 CI clash. They do not change evidence standards, coverage, or release authority.
