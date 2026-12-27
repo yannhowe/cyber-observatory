@@ -93,6 +93,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Added a verified-incident ticker, time scrubber, Industry and Location filters, persona lenses, and account briefs.
 - Viz mounts now also receive `timeMs` and `playing`. Empty actor and taxonomy fields stay empty.
 - The shell scrubber writes `from`, `to`, `asOf`, and `playbackDate` so every viz mount follows one clock.
+- Pages workflow concurrency is scoped to the pull request or branch so one PR build does not cancel another. Deploy stays limited to `main`.
 - Documented Cloud SE and Customer stories in `apps/observatory/USER_STORIES.md`.
 
 
