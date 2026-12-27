@@ -47,15 +47,21 @@ export function AccountBrief({
       <h3>Source articles</h3>
       {links.length === 0 && <p className="muted">No source article URLs are attached to this record.</p>}
       {links.map((link) => (
-        <article key={link.url} className="source-card">
+        <a
+          key={link.url}
+          className="source-card source-card-link"
+          href={link.url}
+          target="_blank"
+          rel="noreferrer"
+        >
           <strong>
             {link.reportCode ? `${link.reportCode} · ` : ""}
             {link.publisher || link.title || link.url}
           </strong>
-          <a className="evidence-link" href={link.url} target="_blank" rel="noreferrer">
+          <span className="evidence-link">
             {link.title || link.url} <ExternalLink size={12} aria-hidden="true" />
-          </a>
-        </article>
+          </span>
+        </a>
       ))}
       <Separator className="my-3" />
       <h3>Related incidents</h3>

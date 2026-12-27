@@ -238,7 +238,8 @@ test("the shell keeps Overview, Graph, and Directory tabs and the flyout Record 
   assert.match(graphSource, /highlightIds/);
   assert.match(appSource, /applyGraphFocus/);
   assert.match(appSource, /onNodeFocus=\{focusGraphNode\}/);
-  assert.match(drawerSource, /TabsTrigger value="brief">Record/);
+  assert.match(drawerSource, /TabsTrigger value="brief"/);
+  assert.match(drawerSource, />\s*Record\s*</);
   assert.match(drawerSource, /onBackToMarket/);
 });
 

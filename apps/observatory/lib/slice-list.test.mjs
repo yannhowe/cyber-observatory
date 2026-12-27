@@ -72,7 +72,11 @@ test("Analytics slice clicks open a group list and keep Back to the slice", () =
   assert.match(drawer, /group\?\.subtitle/);
   assert.match(drawer, /onBackToMarket/);
   assert.match(drawer, /marketListTitle/);
-  assert.match(drawer, /w-full min-w-0 gap-0 overflow-x-hidden sm:max-w-md/);
+  assert.match(drawer, /w-full min-w-0/);
+  assert.match(drawer, /sm:max-w-md/);
+  assert.match(drawer, /overflow-x-hidden/);
+  assert.match(drawer, /max-h-\[88dvh\]/);
+  assert.match(drawer, /side=\{compact \? "bottom" : "right"\}/);
   const css = readFileSync(join(root, "../app/globals.css"), "utf8");
   assert.match(css, /max-width:\s*100vw/);
   assert.match(css, /max-height:\s*480px/);
