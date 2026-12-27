@@ -36,7 +36,7 @@ for (const viewport of [{ name: "desktop", width: 1280, height: 800 }, { name: "
     const img1 = PNG.sync.read(fs.readFileSync(baseline));
     const img2 = PNG.sync.read(fs.readFileSync(file));
     if (img1.width !== img2.width || img1.height !== img2.height) {
-      failures.push(`${viewport.name}-${name} size changed baseline ${img1.width}x${img1.height} current ${img2.width}x${img2.height}`);
+      failures.push(`${viewport.name}-${name} size changed`);
       continue;
     }
     const diff = pixelmatch(img1.data, img2.data, null, img1.width, img1.height, { threshold: 0.1 });

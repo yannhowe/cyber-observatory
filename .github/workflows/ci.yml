@@ -33,9 +33,3 @@ jobs:
       - run: psql postgresql://sena_migrator:local-migrator@127.0.0.1:5432/sena -f db/init/01-roles.sql
       - run: ./scripts/bootstrap.sh
       - run: ./scripts/verify.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: visual-current
-          path: tests/visual/current
-          if-no-files-found: ignore

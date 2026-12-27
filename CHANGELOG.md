@@ -178,7 +178,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - `ci / verify` runs on `ubuntu-24.04` so Playwright 1.55 can install Chromium. `ubuntu-latest` is currently Ubuntu 26.04, which that Playwright release does not support.
 - Bootstrap now inserts the publisher source rows already cited by `real-incidents.sql`, so a clean CI database can load the real-incident corpus without dropping incidents.
 - Rebased onto `main` at `0c258f7` after pull request #15. `validate-data` accepts the 946-incident export. Public incident-count checks now expect 946. Bootstrap also inserts the cited VnExpress source row that the expanded corpus references. The real-incident corpus is unchanged.
-- Rebased onto `main` at `b7c5cc8` after pull request #14. Visual baselines now match the Open Directory of Cyber Incidents pages. Cloud SE copy and fictional demo data were not restored.
+- Rebased onto `main` at `b7c5cc8` after pull request #14. Visual baselines now use the hosted `ubuntu-24.04` renders of the Open Directory of Cyber Incidents pages. Cloud SE copy and fictional demo data were not restored.
 
 ## 27 December 2026 • Observatory shadcn upgrade
 

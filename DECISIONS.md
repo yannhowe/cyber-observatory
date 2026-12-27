@@ -55,4 +55,4 @@
 - `./scripts/bootstrap.sh` does not collect live metadata. Verify must not require `metadata_queue` rows after a clean bootstrap. Public pages list real incidents only.
 - Bootstrap inserts the cited publisher source rows before loading `real-incidents.sql`, because those source IDs come from earlier collection and are absent on a clean CI database.
 - After pull request #15, that source preload also includes the VnExpress source cited by the expanded 946-incident corpus.
-- Visual regression baselines follow the Open Directory of Cyber Incidents UI from pull request #14. They do not restore Cloud SE copy or fictional demo pages.
+- Visual regression baselines follow the Open Directory of Cyber Incidents UI from pull request #14 and use hosted `ubuntu-24.04` captures. They do not restore Cloud SE copy or fictional demo pages.
