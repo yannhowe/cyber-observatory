@@ -6791,6 +6791,7 @@
     "affectedIndividuals": 15115516,
     "affectedIndividualsNote": "15,115,516 Trello members",
     "controlCategories": [
+      "cloud-cspm",
       "network",
       "application"
     ]
@@ -12242,6 +12243,7 @@
     "affectedIndividuals": null,
     "affectedIndividualsNote": "",
     "controlCategories": [
+      "cloud-cspm",
       "application"
     ]
   },
@@ -20397,6 +20399,7 @@
     "affectedIndividuals": null,
     "affectedIndividualsNote": "",
     "controlCategories": [
+      "cloud-cspm",
       "endpoint-edr",
       "identity-iam"
     ]
@@ -32030,6 +32033,7 @@
     "affectedIndividuals": 17368,
     "affectedIndividualsNote": "17,368 employees and business partners",
     "controlCategories": [
+      "cloud-cspm",
       "endpoint-edr",
       "identity-iam"
     ]
@@ -34589,6 +34593,7 @@
     "affectedIndividuals": null,
     "affectedIndividualsNote": "",
     "controlCategories": [
+      "cloud-cspm",
       "endpoint-edr",
       "application",
       "identity-iam"
@@ -34678,6 +34683,7 @@
     "affectedIndividuals": null,
     "affectedIndividualsNote": "",
     "controlCategories": [
+      "cloud-cspm",
       "endpoint-edr",
       "application",
       "identity-iam"
@@ -56969,6 +56975,7 @@
     "affectedIndividuals": null,
     "affectedIndividualsNote": "",
     "controlCategories": [
+      "cloud-cspm",
       "application",
       "third-party"
     ]
@@ -59278,6 +59285,7 @@
     "affectedIndividuals": 1646,
     "affectedIndividualsNote": "1,646 employees and partners",
     "controlCategories": [
+      "cloud-cspm",
       "endpoint-edr"
     ]
   },
@@ -60404,6 +60412,7 @@
     "affectedIndividuals": null,
     "affectedIndividualsNote": "",
     "controlCategories": [
+      "cloud-cspm",
       "endpoint-edr",
       "third-party"
     ]
@@ -60480,6 +60489,7 @@
     "affectedIndividuals": null,
     "affectedIndividualsNote": "",
     "controlCategories": [
+      "cloud-cspm",
       "endpoint-edr",
       "application",
       "third-party"

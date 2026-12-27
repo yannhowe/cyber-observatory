@@ -2,6 +2,11 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Widen Cloud / CSPM classification
+
+- Cloud / CSPM now also matches evidenced containers and Kubernetes, object storage and buckets, named cloud databases and platforms, IaC terms, and cloud-hosted or SaaS tenant wording. Generic on-prem web apps, container-shipping language, and attacker use of cloud services for delivery or command-and-control stay outside the label.
+- The 943-incident export keeps the same corpus. Cloud / CSPM coverage moves from 28 to 38 incidents globally and from 20 to 30 in JPAC.
+
 ## 27 December 2026 • Analytics slice flyout lists
 
 - Tapping a Sankey node or band, Analytics bar, heatmap cell, or list-equivalent row now brushes the charts and opens the flyout as a list of every matching incident. The drawer no longer opens only the first incident in that slice.

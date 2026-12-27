@@ -80,6 +80,88 @@ function mentionsThirdPartySurface(text) {
   return false;
 }
 
+function mentionsCloudCspmSurface(text) {
+  if (
+    has(
+      text,
+      /\b(cloud(?:-based|-hosted)?|aws|azure|gcp|google cloud|amazon web services|microsoft azure|oracle cloud|alibaba cloud|aliyun|tencent cloud|huawei cloud|ibm cloud|digitalocean|digital ocean|heroku|vercel|netlify|idc frontier|idcf|s3|cspm|virtual private cloud)\b/i,
+    )
+  ) {
+    return true;
+  }
+  if (
+    has(
+      text,
+      /\b(kubernetes|k8s|docker|amazon eks|amazon ecs|google kubernetes engine|azure kubernetes|eks|gke|aks|container images?|container runtime|container clusters?|containeri[sz]ed)\b/i,
+    )
+  ) {
+    return true;
+  }
+  if (
+    has(
+      text,
+      /\b(object[- ]storage|blob storage|azure blobs?|google cloud storage|cloud storage|storage buckets?|cloudflare r2)\b/i,
+    )
+  ) {
+    return true;
+  }
+  if (
+    has(
+      text,
+      /\b(?:exposed|public(?:ly)? accessible|open|unprotected|unsecured|misconfigured) (?:s3 |gcs |cloud |storage |object[- ]storage )?buckets?\b/i,
+    )
+  ) {
+    return true;
+  }
+  if (
+    has(
+      text,
+      /\b(elasticsearch|mongodb|firebase|firestore|supabase|snowflake|amazon rds|cosmos ?db|bigquery|dynamodb)\b/i,
+    )
+  ) {
+    return true;
+  }
+  if (has(text, /\b(terraform|cloudformation|pulumi|infrastructure[- ]as[- ]code)\b/i)) {
+    return true;
+  }
+  if (
+    has(
+      text,
+      /\b(?:misconfigur(?:ed|ation)|unprotected|unsecured|public(?:ly)? accessible) .{0,48}(?:cloud|s3|buckets?|blobs?|object[- ]storage|kubernetes|docker|saas|tenant|elasticsearch|mongodb|firebase|snowflake)\b/i,
+    )
+  ) {
+    return true;
+  }
+  if (
+    has(
+      text,
+      /\b(?:cloud|s3|buckets?|blobs?|object[- ]storage|kubernetes|docker|saas|tenant|elasticsearch|mongodb|firebase|snowflake).{0,48}(?:misconfigur(?:ed|ation)|unprotected|unsecured|public(?:ly)? accessible)\b/i,
+    )
+  ) {
+    return true;
+  }
+  if (
+    has(
+      text,
+      /\b(salesforce|google workspace|sharefile|mailchimp|trello|dropbox|sharepoint online|saas tenants?|cloud tenants?)\b/i,
+    )
+  ) {
+    return true;
+  }
+  if (has(text, /\bslack (?:messaging )?(?:environment|workspace|account|tenant)\b/i)) {
+    return true;
+  }
+  if (
+    has(
+      text,
+      /\b(?:microsoft 365|office 365|m365|o365) (?:account|tenant|environment|mailbox)\b/i,
+    )
+  ) {
+    return true;
+  }
+  return false;
+}
+
 export function classifyControlCategories(incident) {
   const text = textOf(incident);
   const types = (incident.eventTypes ?? []).map((value) => String(value).trim()).filter(Boolean);
@@ -145,12 +227,7 @@ export function classifyControlCategories(incident) {
     found.add("identity-iam");
   }
 
-  if (has(text, /\b(cloud(?:-based)?|aws|azure|gcp|google cloud|s3|cspm|virtual private cloud)\b/i)) {
-    found.add("cloud-cspm");
-  }
-  if (has(text, /\b(?:exposed|public(?:ly)? accessible) (?:s3 |storage )?buckets?\b/i)) {
-    found.add("cloud-cspm");
-  }
+  if (mentionsCloudCspmSurface(text)) found.add("cloud-cspm");
 
   if (mentionsThirdPartySurface(text)) found.add("third-party");
 
