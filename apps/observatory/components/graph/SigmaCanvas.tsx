@@ -24,6 +24,44 @@ function reducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+function drawNodeHover(
+  context: CanvasRenderingContext2D,
+  data: { x: number; y: number; size: number; label: string | null; color: string },
+  settings: { labelSize: number; labelFont: string; labelWeight: string },
+) {
+  const size = settings.labelSize;
+  context.font = `${settings.labelWeight} ${size}px ${settings.labelFont}`;
+  context.fillStyle = token("--bg-raised", "#171e1a");
+  context.strokeStyle = token("--accent", "#c6a15b");
+  context.lineWidth = 1;
+  const padding = 3;
+  if (typeof data.label === "string") {
+    const textWidth = context.measureText(data.label).width;
+    const boxWidth = Math.round(textWidth + 8);
+    const boxHeight = Math.round(size + 2 * padding);
+    const radius = Math.max(data.size, size / 2) + padding;
+    const angle = Math.asin(Math.min(1, boxHeight / 2 / radius));
+    const xDelta = Math.sqrt(Math.abs(radius ** 2 - (boxHeight / 2) ** 2));
+    context.beginPath();
+    context.moveTo(data.x + xDelta, data.y + boxHeight / 2);
+    context.lineTo(data.x + radius + boxWidth, data.y + boxHeight / 2);
+    context.lineTo(data.x + radius + boxWidth, data.y - boxHeight / 2);
+    context.lineTo(data.x + xDelta, data.y - boxHeight / 2);
+    context.arc(data.x, data.y, radius, angle, -angle);
+    context.closePath();
+    context.fill();
+    context.stroke();
+    context.fillStyle = token("--ink", "#e7eee8");
+    context.fillText(data.label, data.x + data.size + 4, data.y + size / 3);
+  } else {
+    context.beginPath();
+    context.arc(data.x, data.y, data.size + padding, 0, Math.PI * 2);
+    context.closePath();
+    context.fill();
+    context.stroke();
+  }
+}
+
 export default function SigmaCanvas({ graph, selectedId, query, highlightIds, onSelect }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const rendererRef = useRef<Sigma | null>(null);
@@ -37,14 +75,15 @@ export default function SigmaCanvas({ graph, selectedId, query, highlightIds, on
     const renderer = new Sigma(model, container, {
       allowInvalidContainer: true,
       renderEdgeLabels: false,
-      labelDensity: 0.5,
-      labelGridCellSize: 88,
-      labelRenderedSizeThreshold: 7,
+      labelDensity: 0.35,
+      labelGridCellSize: 110,
+      labelRenderedSizeThreshold: 6,
       zIndex: true,
       defaultEdgeColor: token("--line-strong", "#3d5248"),
       labelColor: { color: token("--ink", "#e7eee8") },
       labelFont: "IBM Plex Sans, sans-serif",
-      stagePadding: 28,
+      defaultDrawNodeHover: drawNodeHover,
+      stagePadding: 36,
     });
     renderer.on("clickNode", ({ node }) => onSelect(node));
     renderer.on("clickStage", () => onSelect(null));
@@ -89,6 +128,7 @@ export default function SigmaCanvas({ graph, selectedId, query, highlightIds, on
         size: (live ? 6 : 4) + Math.min(degree.get(node.id) ?? 1, 10),
         color: !matched || !live ? muted : NODE_COLORS[node.type] ?? accent,
         zIndex: live ? 2 : 1,
+        forceLabel: ["incident", "market", "sector"].includes(node.type),
       });
     }
 
