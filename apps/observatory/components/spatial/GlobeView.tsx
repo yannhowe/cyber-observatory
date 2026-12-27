@@ -70,7 +70,6 @@ export function GlobeView({
           reducedMotion={chrome.reducedMotion}
           selectedMarket={focusMarket}
           focusNonce={chrome.focusNonce}
-          region={filters.region}
           timeMs={timeMs}
           onSelectIncident={(id) => {
             onSelect({ kind: "incident", id });

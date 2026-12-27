@@ -19,11 +19,11 @@ test("export writes the required static files from real incidents", () => {
 
   assert.ok(incidents.length > 47);
   assert.equal(incidents.length, meta.incidentCount);
-  assert.ok(markets.length >= 13);
+  assert.equal(markets.length, 27);
   assert.equal(markets.length, meta.marketCount);
   assert.equal(meta.basePath, "/cyber-observatory");
   assert.equal(meta.schemaVersion, "1.3.0");
-  assert.equal(incidents.length, 943);
+  assert.equal(incidents.length, 684);
   assert.ok(incidents.every((incident) => /^INC-\d{4}-\d{4}$/.test(incident.incidentCode)));
   assert.ok(incidents.every((incident) => incident.sources.every((source) => /^RPT-\d{4}-\d{4}$/.test(source.reportCode))));
   assert.equal(new Set(incidents.map((incident) => incident.incidentCode)).size, incidents.length);
@@ -44,7 +44,9 @@ test("export writes the required static files from real incidents", () => {
   assert.ok(incidents.some((incident) => incident.id === "cambodia-banks-nbc-2026" && incident.status === "confirmed"));
   assert.ok(incidents.some((incident) => incident.id === "nguyen-tri-phuong-hospital-2026"));
   assert.ok(incidents.every((incident) => incident.status !== "claimed" || /unverified|claim/i.test(incident.summary)));
-  assert.ok(incidents.some((incident) => incident.markets.includes("US") && incident.geo[0]?.lat != null));
+  assert.equal(incidents.some((incident) => incident.markets.includes("US")), false);
+  assert.ok(incidents.every((incident) => incident.markets.every((market) => ["JP", "KR", "TW", "HK", "MO", "CN", "SG", "MY", "ID", "TH", "VN", "PH", "KH", "LA", "MM", "BN", "TL", "AU", "NZ", "IN", "PK", "BD", "LK", "NP", "MN", "PG", "FJ"].includes(market))));
+  assert.ok(incidents.some((incident) => incident.markets.includes("SG") && incident.geo[0]?.lat != null));
   assert.ok(incidents.every((incident) => incident.sources.every((source) => !/example\.org/i.test(source.url))));
   assert.ok(incidents.every((incident) => !/harbourline|fixture/i.test(`${incident.id} ${incident.name}`)));
 });

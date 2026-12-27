@@ -24,30 +24,31 @@ test("JPAC preset lists the requested 27 ISO codes", () => {
   ]);
 });
 
-test("default JPAC scope keeps the exported corpus and hides non-JPAC incidents", () => {
+test("published static export is JPAC-only", () => {
   const incidents = read("incidents.json");
   const markets = read("markets.json");
   const meta = read("meta.json");
   assert.equal(incidents.length, meta.incidentCount);
   assert.equal(markets.length, meta.marketCount);
-  assert.ok(markets.length > 27);
-  const jpacIncidents = incidents.filter(inJpac);
-  const globalOnly = incidents.filter((incident) => !inJpac(incident));
-  assert.ok(jpacIncidents.length > 0);
-  assert.ok(globalOnly.length > 0);
-  assert.equal(jpacIncidents.length + globalOnly.length, incidents.length);
-  assert.ok(globalOnly.every((incident) => incident.markets.every((market) => !jpac.includes(market))));
-  const jpacMarketRows = markets.filter((market) => jpac.includes(market.code));
-  assert.ok(jpacMarketRows.length > 0);
-  assert.ok(jpacMarketRows.length < markets.length);
-  assert.ok(incidents.some((incident) => incident.markets.includes("US")));
+  assert.equal(incidents.length, 684);
+  assert.equal(markets.length, 27);
+  assert.deepEqual(markets.map((market) => market.code), jpac);
+  assert.ok(incidents.every(inJpac));
+  assert.ok(incidents.every((incident) => incident.markets.every((market) => jpac.includes(market))));
+  assert.equal(incidents.some((incident) => incident.markets.includes("US")), false);
+  assert.ok(markets.some((market) => market.code === "LA" && market.incidentCount === 0));
+  assert.ok(markets.some((market) => market.code === "BN" && market.incidentCount === 0));
+  assert.ok(markets.some((market) => market.code === "TL" && market.incidentCount === 0));
+  assert.ok(markets.some((market) => market.code === "PG" && market.incidentCount === 0));
 });
 
-test("region=global is the only non-default region query value", () => {
+test("region=global is ignored and never written to the shareable URL", () => {
+  const sessionSource = readFileSync(join(root, "session.ts"), "utf8");
+  const filtersSource = readFileSync(join(root, "../components/shell/GlobalFilters.tsx"), "utf8");
+  assert.doesNotMatch(sessionSource, /region=global|params\.set\("region"/);
+  assert.doesNotMatch(filtersSource, /value="global"|TabsTrigger value="global"/);
   const params = new URLSearchParams("region=global");
   assert.equal(params.get("region"), "global");
-  const fallback = new URLSearchParams("");
-  assert.equal(fallback.get("region"), null);
 });
 
 test("event chips wrap labels so facet text stays visible", () => {

@@ -246,7 +246,7 @@ Local `apps/web` verification, when PostgreSQL is already bootstrapped:
 ./scripts/verify.sh
 ```
 
-After export, check `apps/observatory/public/data/meta.json` `incidentCount` and confirm new rows appear in `incidents.json` with the assigned codes, cited URLs, canonical tags, and null `affectedIndividuals` when unstated.
+After export, check `apps/observatory/public/data/meta.json` `incidentCount` and confirm new JPAC rows appear in `incidents.json` with the assigned codes, cited URLs, canonical tags, and null `affectedIndividuals` when unstated. The static JSON publishes JPAC markets only. A reviewed non-JPAC row can stay in `real-incidents.sql` so public codes remain stable, and it stays out of the published observatory JSON.
 
 ## 6. Pull request checklist
 

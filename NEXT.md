@@ -6,7 +6,7 @@ Prioritised remaining work for the static observatory and the reviewed regional 
 
 ## 1. Verify Pages after the graph, charts, and incident export
 
-Confirm the Pages workflow has deployed current `main`, then verify https://yannhowe.github.io/cyber-observatory/ at 1440, 768, and 390. The repository export on this branch has 943 real incidents after the confirmed UMD merges. Fictional demo incidents are not published.
+Confirm the Pages workflow has deployed current `main`, then verify https://yannhowe.github.io/cyber-observatory/ at 1440, 768, and 390. The reviewed SQL corpus has 943 real incidents after the confirmed UMD merges. The static observatory export publishes the 684 JPAC incidents. Fictional demo incidents are not published.
 
 ## 2. Keep SENA feed coverage current
 

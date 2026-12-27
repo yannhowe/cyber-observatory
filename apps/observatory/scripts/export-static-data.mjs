@@ -22,8 +22,8 @@ const repoRoot = join(scriptDir, "../../..");
 const outDir = join(scriptDir, "../public/data");
 const realIncidentsPath = join(repoRoot, "apps/web/data/real-incidents.sql");
 const snapshotPath = join(repoRoot, "apps/web/data/observatory-snapshot.sql");
-
-const OBSERVATORY_MARKETS = ["SG", "MY", "TH", "ID", "PH", "VN", "TW", "HK", "KR", "JP", "AU", "NZ", "KH"];
+const JPAC_MARKETS = JSON.parse(readFileSync(join(scriptDir, "../lib/jpac-markets.json"), "utf8"));
+const JPAC_MARKET_SET = new Set(JPAC_MARKETS);
 
 const MARKET_GEO = {
   SG: { name: "Singapore", lat: 1.3521, lon: 103.8198 },
@@ -642,12 +642,17 @@ function buildExport(corpus, catalog) {
       ...record,
       controlCategories: classifyControlCategories(record),
     };
-  });
+  }).filter((incident) => incident.markets.some((code) => JPAC_MARKET_SET.has(code)))
+    .map((incident) => ({
+      ...incident,
+      markets: incident.markets.filter((code) => JPAC_MARKET_SET.has(code)),
+      geo: incident.geo.filter((row) => JPAC_MARKET_SET.has(row.market)),
+    }));
 
   const extraMarketCodes = [
-    ...new Set(incidents.flatMap((incident) => incident.markets).filter((code) => !OBSERVATORY_MARKETS.includes(code))),
+    ...new Set(incidents.flatMap((incident) => incident.markets).filter((code) => !JPAC_MARKETS.includes(code))),
   ].sort();
-  const marketCodes = [...OBSERVATORY_MARKETS, ...extraMarketCodes];
+  const marketCodes = [...JPAC_MARKETS, ...extraMarketCodes];
   const markets = marketCodes.map((code) => {
     const meta = countryGeo[code] ?? { name: code, lat: null, lon: null };
     const related = incidents.filter((incident) => incident.markets.includes(code));
@@ -845,7 +850,7 @@ function buildExport(corpus, catalog) {
     incidentCount: incidents.length,
     schemaVersion: "1.3.0",
     source: corpus.source,
-    redirects: corpus.redirects,
+    redirects: corpus.redirects.filter((row) => incidents.some((incident) => incident.id === row.survivorSlug)),
     notes: [
       "incidentCode and reportCode are permanent public citations. Internal UUID primary keys stay unpublished.",
       "Retired incident codes redirect to the surviving incident after a reviewed merge.",
@@ -863,6 +868,7 @@ function buildExport(corpus, catalog) {
       "The exported corpus contains only real published incidents. Demo rows are rejected rather than hidden by a toggle.",
       "controlCategories lists evidenced Cloud / CSPM, Endpoint / EDR, Network, Application, Identity / IAM, and Third-Party / Supply Chain labels. Cloud / CSPM covers stated cloud platforms, containers, object storage, cloud databases, and SaaS tenants. Incidents with no stated vector or surface stay empty.",
       "affectedIndividuals is a positive integer only when a cited report states a people count. Unstated counts stay null.",
+      "The published static observatory export is JPAC-only. Incidents with no JPAC market stay in apps/web/data/real-incidents.sql and are omitted from the JSON files. Public INC-YYYY-NNNN and RPT-YYYY-NNNN codes stay assigned from the full SQL corpus.",
     ],
   };
 

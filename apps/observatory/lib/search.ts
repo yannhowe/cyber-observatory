@@ -27,7 +27,7 @@ export function marketNames(codes: string[] | undefined) {
 }
 
 export function isMarketCodeToken(token: string) {
-  return /^[a-z]{2}$/.test(token) && MARKET_CODE_SET.has(token.toUpperCase());
+  return /^[a-z]{2}$/.test(token);
 }
 
 function wholeTokenMatch(haystack: string, token: string) {

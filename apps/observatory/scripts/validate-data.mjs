@@ -20,6 +20,11 @@ import {
 
 const SLUG_RE = /^[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9]$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const JPAC_MARKETS = JSON.parse(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../lib/jpac-markets.json"), "utf8"),
+);
+const JPAC_MARKET_SET = new Set(JPAC_MARKETS);
+const defaultMarketsPath = join(dirname(fileURLToPath(import.meta.url)), "../public/data/markets.json");
 
 const CONFIRMED_MERGES = [
   {
@@ -222,6 +227,16 @@ export function validateIncidents(incidents, meta = null) {
       normalize: normalizeActors,
     });
     collectTagListErrors(incident?.markets, "markets", label, errors);
+    if (Array.isArray(incident?.markets)) {
+      if (incident.markets.length === 0) {
+        errors.push(`${label}: JPAC export requires at least one market`);
+      }
+      for (const market of incident.markets) {
+        if (typeof market === "string" && market && !JPAC_MARKET_SET.has(market)) {
+          errors.push(`${label}: non-JPAC market ${JSON.stringify(market)}`);
+        }
+      }
+    }
     collectTagListErrors(incident?.controlCategories, "controlCategories", label, errors);
     if (Array.isArray(incident?.organisations)) {
       const orgSectors = [
@@ -275,10 +290,35 @@ export function validateIncidents(incidents, meta = null) {
   return errors;
 }
 
-export function validateIncidentsFile(path = defaultIncidentsPath, metaPath = defaultMetaPath) {
+export function validateMarkets(markets) {
+  const errors = [];
+  if (!Array.isArray(markets)) return ["markets.json must be an array"];
+  const seen = new Set();
+  for (const market of markets) {
+    const code = market?.code;
+    if (typeof code !== "string" || !code) {
+      errors.push(`markets.json: invalid market code ${JSON.stringify(code)}`);
+      continue;
+    }
+    if (!JPAC_MARKET_SET.has(code)) errors.push(`markets.json: non-JPAC market ${JSON.stringify(code)}`);
+    if (seen.has(code)) errors.push(`markets.json: duplicate market ${code}`);
+    else seen.add(code);
+  }
+  for (const code of JPAC_MARKETS) {
+    if (!seen.has(code)) errors.push(`markets.json: missing JPAC market ${code}`);
+  }
+  return errors;
+}
+
+export function validateIncidentsFile(
+  path = defaultIncidentsPath,
+  metaPath = defaultMetaPath,
+  marketsPath = defaultMarketsPath,
+) {
   const incidents = JSON.parse(readFileSync(path, "utf8"));
   const meta = JSON.parse(readFileSync(metaPath, "utf8"));
-  return validateIncidents(incidents, meta);
+  const markets = JSON.parse(readFileSync(marketsPath, "utf8"));
+  return [...validateIncidents(incidents, meta), ...validateMarkets(markets)];
 }
 
 function isDirectRun() {

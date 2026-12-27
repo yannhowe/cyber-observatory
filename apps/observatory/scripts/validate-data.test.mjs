@@ -9,6 +9,7 @@ import {
   isIncidentSlug,
   validateIncidents,
   validateIncidentsFile,
+  validateMarkets,
 } from "./validate-data.mjs";
 
 const incidentsPath = join(dirname(fileURLToPath(import.meta.url)), "../public/data/incidents.json");
@@ -172,6 +173,16 @@ test("rejects event-type casing duplicates, kebab slugs, unsplit semicolons, whi
     ]),
     [],
   );
+});
+
+test("rejects non-JPAC markets on published incidents and markets.json", () => {
+  const errors = validateIncidents([
+    incident({
+      markets: ["US"],
+    }),
+  ]);
+  assert.match(errors.join("\n"), /non-JPAC market "US"/);
+  assert.match(validateMarkets([{ code: "US" }]).join("\n"), /non-JPAC market "US"/);
 });
 
 test("validate-data requires affectedIndividuals to be null, omitted, or a positive integer", () => {

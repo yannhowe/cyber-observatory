@@ -35,7 +35,7 @@ export function withPlaybackClock(
     location: filters.markets,
     sectors: filters.sectors,
     markets: filters.markets,
-    region: filters.region || DEFAULT_REGION,
+    region: DEFAULT_REGION,
   };
 }
 

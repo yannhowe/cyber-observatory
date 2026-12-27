@@ -70,7 +70,6 @@ export function MapView({
           reducedMotion={chrome.reducedMotion}
           selectedMarket={focusMarket}
           focusNonce={chrome.focusNonce}
-          region={filters.region}
           onSelectIncident={(id) => {
             onSelect({ kind: "incident", id });
             chrome.bumpFocus();

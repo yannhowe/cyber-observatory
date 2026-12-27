@@ -1,5 +1,5 @@
 import { EMPTY_FILTERS, withPlaybackClock } from "./filters";
-import { DEFAULT_REGION, parseRegion, regionAllowsMarket } from "./region";
+import { DEFAULT_REGION, regionAllowsMarket } from "./region";
 import type {
   DirectoryTab,
   DrawerGroupKind,
@@ -155,7 +155,7 @@ export function parseSessionParams(params: URLSearchParams, fallback = defaultSe
           : fallback.filters.playbackDate,
     industry: params.has("industry") ? list(params.get("industry")) : fallback.filters.industry,
     location: params.has("location") ? list(params.get("location")) : fallback.filters.location,
-    region: params.has("region") ? parseRegion(params.get("region")) : fallback.filters.region || DEFAULT_REGION,
+    region: DEFAULT_REGION,
     controlCategories: params.has("control")
       ? list(params.get("control"))
       : (fallback.filters.controlCategories ?? []),
@@ -239,7 +239,6 @@ export function sessionToParams(session: SessionState) {
   if (session.spatial === "globe" || session.spatial === "map") params.set("view", session.spatial);
   if (session.filters.query) params.set("q", session.filters.query);
   if (session.filters.markets.length) params.set("location", session.filters.markets.join(","));
-  if (session.filters.region === "global") params.set("region", "global");
   if (session.filters.sectors.length) params.set("industry", session.filters.sectors.join(","));
   if (session.filters.eventTypes.length) params.set("event", session.filters.eventTypes.join(","));
   if (session.filters.controlCategories?.length) {

@@ -13,7 +13,7 @@ function read(name) {
 
 test("control categories stay evidenced and leave silent records unclassified", () => {
   const incidents = read("incidents.json");
-  assert.equal(incidents.length, 943);
+  assert.equal(incidents.length, 684);
   assert.ok(incidents.every((incident) => Array.isArray(incident.controlCategories)));
   assert.ok(
     incidents.every((incident) =>
@@ -53,7 +53,6 @@ test("control categories stay evidenced and leave silent records unclassified", 
   assert.equal(byId["umd-koa-glass-co-ltd-2026-05-26-k9m2q7v4"].controlCategories.includes("cloud-cspm"), false);
   assert.equal(byId["umd-culines-2026-10-14-7445683e"].controlCategories.includes("cloud-cspm"), false);
   assert.equal(byId["parking-sg-2026"].controlCategories.includes("cloud-cspm"), false);
-  assert.equal(byId["umd-somalia-e-visa-platform-2025-11-13-a3c8e19d"].controlCategories.includes("cloud-cspm"), false);
   assert.ok(byId["ransomlook-goodoc-20261226"].controlCategories.includes("endpoint-edr"));
   assert.ok(
     incidents.some(

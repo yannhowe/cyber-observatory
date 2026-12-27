@@ -2,6 +2,13 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • JAPAC-only observatory
+
+- Rebased onto `main` at `fb96d58` after pull request #44. Severity-filter removal, the 1-second verified ticker, search token matching, ingest-runbook files, header brand home reset, monthly stacked-bar tooltip totals, canonical vocabulary, shareable URL state, and Graph deep links stay in place.
+- The static observatory now publishes only JPAC incidents and markets. The export drops 259 non-JPAC rows, leaving 684 published incidents. `apps/web/data/real-incidents.sql` still holds the 943-row reviewed corpus so JPAC `INC-YYYY-NNNN` and `RPT-YYYY-NNNN` codes stay unchanged.
+- Removed the Global / JPAC scope toggle, `region=global` URL state, and non-JPAC fallback. Spatial, Analytics, Breakdowns, Graph, and Directory stay on the JPAC corpus. The 3D globe and 2D map open on the JPAC view.
+- Product copy, metadata, and README now describe a JAPAC Open Directory of Cyber Incidents. Clicking the header brand still returns home and clears filters.
+
 ## 27 December 2026 • Drop the Severity filter
 
 - Rebased onto `main` at `b027390` after pull request #43. The 1-second verified ticker, token search matching, the incident ingest runbook, header brand home reset, monthly stacked-bar tooltip totals, canonical event-type, sector, and actor vocabulary, shareable URL state, Analytics Breakdowns, pruned ATT&CK charts, title info tooltips, slice flyout lists, and the widened Cloud / CSPM classification stay in place.

@@ -25,8 +25,8 @@ function uniqueUrls(incident) {
   return urls;
 }
 
-test("the published corpus stays at 943 incidents with public codes and control categories", () => {
-  assert.equal(incidents.length, 943);
+test("the published corpus stays at 684 JPAC incidents with public codes and control categories", () => {
+  assert.equal(incidents.length, 684);
   assert.ok(incidents.every((incident) => /^INC-\d{4}-\d{4}$/.test(incident.incidentCode)));
   assert.ok(incidents.every((incident) => Array.isArray(incident.controlCategories)));
 });

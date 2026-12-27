@@ -51,12 +51,12 @@ function stackedCounts(incidents, mode, topN = 8) {
 test("monthly stacked counts stay first-order incident totals", () => {
   const incidents = read("incidents.json");
   const meta = read("meta.json");
-  assert.equal(incidents.length, 943);
+  assert.equal(incidents.length, 684);
   assert.equal(incidents.length, meta.incidentCount);
   assert.ok(incidents.some((incident) => incident.status === "claimed"));
 
   const months = monthlyTotals(incidents);
-  assert.equal([...months.values()].reduce((sum, value) => sum + value, 0), 943);
+  assert.equal([...months.values()].reduce((sum, value) => sum + value, 0), 684);
 
   for (const mode of ["country", "industry"]) {
     const stacked = stackedCounts(incidents, mode);
@@ -270,7 +270,7 @@ test("control-category breakdowns rank labelled first-order counts including Unc
   }
   assert.ok((totals.get("application") ?? 0) > (totals.get("unclassified") ?? 0));
   assert.ok((totals.get("unclassified") ?? 0) > 0);
-  assert.equal(totals.get("cloud-cspm"), 38);
+  assert.equal(totals.get("cloud-cspm"), 30);
   assert.equal(
     [...totals.values()].reduce((sum, value) => sum + value, 0) >= incidents.length,
     true,
@@ -281,30 +281,21 @@ test("control-category breakdowns rank labelled first-order counts including Unc
   assert.match(analytics, /controlCategoryLabel\(mark\.key\)/);
 });
 
-test("JPAC Sankey country nodes and control-category facets hide non-JPAC markets", () => {
+test("JPAC Sankey country nodes and control-category facets use only JPAC markets", () => {
   const jpac = JSON.parse(
     readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../lib/jpac-markets.json"), "utf8"),
   );
   const incidents = read("incidents.json");
   const jpacSet = new Set(jpac);
-  const jpacIncidents = incidents.filter((incident) => (incident.markets || []).some((market) => jpacSet.has(market)));
-  const globalOnly = incidents.filter((incident) => !(incident.markets || []).some((market) => jpacSet.has(market)));
-  assert.ok(jpacIncidents.length > 0);
-  assert.ok(globalOnly.length > 0);
-
-  const jpacCountryRows = jpacIncidents.map((incident) => ({
-    ...incident,
-    markets: (incident.markets || []).filter((market) => jpacSet.has(market)),
-  }));
-  const jpacCountries = new Set(jpacCountryRows.flatMap((incident) => incident.markets));
+  assert.ok(incidents.length > 0);
+  assert.ok(incidents.every((incident) => (incident.markets || []).some((market) => jpacSet.has(market))));
+  const jpacCountries = new Set(incidents.flatMap((incident) => incident.markets || []));
   assert.ok([...jpacCountries].every((market) => jpacSet.has(market)));
   assert.equal(jpacCountries.has("US"), false);
-
-  const jpacCategories = new Set(jpacIncidents.flatMap((incident) => incident.controlCategories || []));
+  const jpacCategories = new Set(incidents.flatMap((incident) => incident.controlCategories || []));
   assert.ok(jpacCategories.size > 0);
-  assert.ok(jpacIncidents.length < incidents.length);
-  assert.ok(jpacCountryRows.every((incident) => incident.markets.length > 0));
-  assert.ok(jpacCountryRows.every((incident) => incident.markets.every((market) => jpacSet.has(market))));
+  assert.ok(incidents.every((incident) => (incident.markets || []).length > 0));
+  assert.ok(incidents.every((incident) => (incident.markets || []).every((market) => jpacSet.has(market))));
 });
 
 test("public directory shell no longer uses sales-engineering persona copy", () => {

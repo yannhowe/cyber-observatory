@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Globe, { type GlobeInstance } from "globe.gl";
 import { MeshPhongMaterial } from "three";
-import type { Incident, Market, RegionScope } from "@/lib/types";
+import type { Incident, Market } from "@/lib/types";
 import {
   enrichMarketCollection,
   globeArcs,
@@ -30,7 +30,6 @@ type Props = {
   reducedMotion: boolean;
   selectedMarket: string | null;
   focusNonce: number;
-  region: RegionScope;
   timeMs: number;
   onSelectIncident: (id: string) => void;
   onSelectMarket: (code: string) => void;
@@ -137,7 +136,6 @@ export default function GlobeCanvas({
   reducedMotion,
   selectedMarket,
   focusNonce,
-  region,
   timeMs,
   onSelectIncident,
   onSelectMarket,
@@ -147,14 +145,12 @@ export default function GlobeCanvas({
   const incidentsRef = useRef(incidents);
   const marketsRef = useRef(markets);
   const selectedMarketRef = useRef(selectedMarket);
-  const regionRef = useRef(region);
   const timeMsRef = useRef(timeMs);
   const selectIncidentRef = useRef(onSelectIncident);
   const selectMarketRef = useRef(onSelectMarket);
   incidentsRef.current = incidents;
   marketsRef.current = markets;
   selectedMarketRef.current = selectedMarket;
-  regionRef.current = region;
   timeMsRef.current = timeMs;
   selectIncidentRef.current = onSelectIncident;
   selectMarketRef.current = onSelectMarket;
@@ -239,7 +235,7 @@ export default function GlobeCanvas({
     controls.autoRotate = !reducedMotion;
     controls.autoRotateSpeed = 0.35;
     controls.enableDamping = !reducedMotion;
-    globe.pointOfView(globeHomeForRegion(regionRef.current), 0);
+    globe.pointOfView(globeHomeForRegion(), 0);
     globeRef.current = globe;
     persistedGlobe = globe;
     persistedGlobeTheme = theme;
@@ -282,14 +278,14 @@ export default function GlobeCanvas({
     const globe = globeRef.current;
     if (!globe) return;
     if (!selectedMarket) {
-      globe.pointOfView(globeHomeForRegion(region), reducedMotion ? 0 : 700);
+      globe.pointOfView(globeHomeForRegion(), reducedMotion ? 0 : 700);
       return;
     }
     const position = marketPosition(selectedMarket, markets);
     if (!position) return;
     globe.controls().autoRotate = false;
     globe.pointOfView({ lat: position.lat, lng: position.lon, altitude: 1.45 }, reducedMotion ? 0 : 900);
-  }, [focusNonce, markets, reducedMotion, region, selectedMarket]);
+  }, [focusNonce, markets, reducedMotion, selectedMarket]);
 
   return <div ref={hostRef} className="spatial-canvas" data-spatial="globe" />;
 }

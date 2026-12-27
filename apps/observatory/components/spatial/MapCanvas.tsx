@@ -10,7 +10,7 @@ import {
   type MapLayerMouseEvent,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { Incident, Market, RegionScope } from "@/lib/types";
+import type { Incident, Market } from "@/lib/types";
 import { withBasePath } from "@/lib/base-path";
 import { ensurePortalRoot, watchAnchor } from "./persist-stage";
 import {
@@ -44,7 +44,6 @@ type Props = {
   reducedMotion: boolean;
   selectedMarket: string | null;
   focusNonce: number;
-  region: RegionScope;
   onSelectIncident: (id: string) => void;
   onSelectMarket: (code: string) => void;
 };
@@ -83,7 +82,6 @@ export default function MapCanvas({
   reducedMotion,
   selectedMarket,
   focusNonce,
-  region,
   onSelectIncident,
   onSelectMarket,
 }: Props) {
@@ -137,7 +135,7 @@ export default function MapCanvas({
     const map = new MapLibreMap({
       container: portal,
       style: blankStyle(theme),
-      bounds: mapBoundsForRegion(region),
+      bounds: mapBoundsForRegion(),
       fitBoundsOptions: { padding: { top: 36, bottom: 64, left: 28, right: 40 } },
       attributionControl: false,
       dragRotate: false,
@@ -351,7 +349,7 @@ export default function MapCanvas({
     observer.observe(host);
     map.once("load", () => {
       map.resize();
-      map.fitBounds(mapBoundsForRegion(region), { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration: 0 });
+      map.fitBounds(mapBoundsForRegion(), { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration: 0 });
     });
 
     let frame = 0;
@@ -370,7 +368,7 @@ export default function MapCanvas({
       portal.style.visibility = "hidden";
       mapRef.current = persistedMap;
     };
-  }, [reducedMotion, region, theme]);
+  }, [reducedMotion, theme]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -415,8 +413,8 @@ export default function MapCanvas({
       return;
     }
     map.resize();
-    map.fitBounds(mapBoundsForRegion(region), { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration });
-  }, [focusNonce, markets, reducedMotion, region, selectedMarket]);
+    map.fitBounds(mapBoundsForRegion(), { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration });
+  }, [focusNonce, markets, reducedMotion, selectedMarket]);
 
   return <div ref={hostRef} className="spatial-canvas" data-spatial="map" />;
 }
