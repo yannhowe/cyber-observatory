@@ -11,6 +11,7 @@ import { layoutGraph, lerp } from "./layout";
 
 type Props = {
   graph: GraphData;
+  layoutGraphData?: GraphData;
   selectedId: string | null;
   query: string;
   highlightIds: Set<string>;
@@ -64,12 +65,13 @@ function drawNodeHover(
   }
 }
 
-export default function SigmaCanvas({ graph, selectedId, query, highlightIds, onSelect }: Props) {
+export default function SigmaCanvas({ graph, layoutGraphData, selectedId, query, highlightIds, onSelect }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const rendererRef = useRef<Sigma | null>(null);
   const graphRef = useRef<Graph | null>(null);
   const frameRef = useRef<number>(0);
   const [engine, setEngine] = useState<"pending" | "sigma" | "canvas">("pending");
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     setEngine(probeWebGLContext() ? "sigma" : "canvas");
@@ -103,11 +105,13 @@ export default function SigmaCanvas({ graph, selectedId, query, highlightIds, on
     renderer.on("clickStage", () => onSelect(null));
     rendererRef.current = renderer;
     graphRef.current = model;
+    setReady(true);
     return () => {
       cancelAnimationFrame(frameRef.current);
       renderer.kill();
       rendererRef.current = null;
       graphRef.current = null;
+      setReady(false);
     };
   }, [engine, onSelect]);
 
@@ -122,8 +126,8 @@ export default function SigmaCanvas({ graph, selectedId, query, highlightIds, on
     });
 
     model.clear();
-    const positions = layoutGraph(graph);
-    const degree = degrees(graph);
+    const positions = layoutGraph(layoutGraphData ?? graph);
+    const degree = degrees(layoutGraphData ?? graph);
     const needle = query.trim().toLowerCase();
     const muted = token("--ink-muted", "#9aaba0");
     const accent = token("--accent", "#c6a15b");
@@ -139,9 +143,9 @@ export default function SigmaCanvas({ graph, selectedId, query, highlightIds, on
         y: start.y,
         targetX: target.x,
         targetY: target.y,
-        size: (live ? 6 : 4) + Math.min(degree.get(node.id) ?? 1, 10),
+        size: (live ? 6 : 3.5) + Math.min(degree.get(node.id) ?? 1, 10),
         color: !matched || !live ? muted : NODE_COLORS[node.type] ?? accent,
-        zIndex: live ? 2 : 1,
+        zIndex: selectedId === node.id ? 3 : live ? 2 : 1,
         forceLabel: ["incident", "market", "sector", "actor"].includes(node.type),
       });
     }
@@ -179,7 +183,7 @@ export default function SigmaCanvas({ graph, selectedId, query, highlightIds, on
       if (t < 1) frameRef.current = requestAnimationFrame(tick);
     };
     frameRef.current = requestAnimationFrame(tick);
-  }, [graph, highlightIds, query]);
+  }, [engine, graph, highlightIds, layoutGraphData, query, ready, selectedId]);
 
   useEffect(() => {
     const renderer = rendererRef.current;
@@ -191,19 +195,13 @@ export default function SigmaCanvas({ graph, selectedId, query, highlightIds, on
       model.setNodeAttribute(node, "forceLabel", selected);
     });
     renderer.refresh();
-    if (!selectedId || !model.hasNode(selectedId)) return;
-    const attrs = model.getNodeAttributes(selectedId);
-    const camera = renderer.getCamera();
-    camera.animate(
-      { x: Number(attrs.x) || 0, y: Number(attrs.y) || 0, ratio: Math.min(camera.ratio || 1, 0.55) },
-      { duration: reducedMotion() ? 0 : 380 },
-    );
-  }, [graph, selectedId]);
+  }, [engine, graph, ready, selectedId]);
 
   if (engine === "canvas") {
     return (
       <GraphCanvas2D
         graph={graph}
+        layoutGraphData={layoutGraphData}
         selectedId={selectedId}
         query={query}
         highlightIds={highlightIds}

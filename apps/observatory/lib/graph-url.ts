@@ -41,12 +41,8 @@ export function nodeIdForDrawer(session: SessionState, incidents: Incident[] = [
   return session.node;
 }
 
-export function applyGraphExplore(
-  session: SessionState,
-  node: GraphNode | null,
-  incidents: Incident[],
-): SessionState {
-  const next: SessionState = {
+export function applyGraphFocus(session: SessionState, node: GraphNode | null): SessionState {
+  return {
     ...session,
     view: "graph",
     incidentId: "",
@@ -58,6 +54,21 @@ export function applyGraphExplore(
     lens: "evidence",
     node: node?.id ?? "",
   };
+}
+
+export function graphFocusSession(
+  node: GraphNode | null,
+  base: SessionState = { ...defaultSession(), view: "graph" },
+) {
+  return applyGraphFocus(base, node);
+}
+
+export function applyGraphExplore(
+  session: SessionState,
+  node: GraphNode | null,
+  incidents: Incident[],
+): SessionState {
+  const next = applyGraphFocus(session, node);
   if (!node) return next;
 
   if (node.type === "market") {

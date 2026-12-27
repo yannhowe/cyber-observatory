@@ -5,8 +5,8 @@
 }
 
 .graph-main {
-  display: grid;
-  grid-template-rows: auto auto minmax(22rem, 1fr) auto;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   border-right: 1px solid var(--line);
 }
@@ -48,13 +48,25 @@
   accent-color: var(--accent);
 }
 
-.graph-canvas,
-.graph-canvas canvas {
+.graph-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 28rem;
+}
+
+.graph-canvas {
+  position: relative;
   width: 100%;
+  flex: 1;
   min-height: 28rem;
   background:
     radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 46%),
     var(--bg-sunken);
+}
+
+.graph-canvas canvas {
+  background: transparent;
 }
 
 .graph-side {
@@ -132,6 +144,36 @@
   font-size: 0.76rem;
 }
 
+.graph-focus-hint {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.55rem;
+  left: 0.7rem;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.7rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-raised) 92%, var(--accent) 8%);
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+
+.graph-focus-hint p {
+  margin: 0;
+  min-width: 0;
+}
+
+.graph-focus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
 @media (max-width: 860px) {
   .graph-view {
     grid-template-columns: 1fr;
@@ -143,6 +185,7 @@
 }
 
 @media (max-width: 430px) {
+  .graph-stage,
   .graph-canvas {
     min-height: 20rem;
   }

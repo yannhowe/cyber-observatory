@@ -23,6 +23,7 @@ import { incidentsForActor, incidentsForOrganisation } from "@/lib/directory";
 import {
   actorNameForKey,
   applyGraphExplore,
+  applyGraphFocus,
   companyNameForKey,
   incidentsForEventType,
   incidentsForSector,
@@ -468,7 +469,7 @@ function ObservatoryShell() {
         groupKey: "",
         slice: "",
         sliceTitle: "",
-        node: current.view === "graph" ? "" : current.node,
+        node: current.node,
         lens: "evidence",
       }),
       "push",
@@ -493,10 +494,17 @@ function ObservatoryShell() {
     selectIncident(findIncident(data.incidents, incidentId, redirectsFromMeta(data.meta)));
   }
 
-  function exploreGraphNode(node: GraphNode | null) {
-    if (!data) return;
-    commitSession((current) => applyGraphExplore(current, node, data.incidents), "push");
-  }
+  const focusGraphNode = useCallback((node: GraphNode | null) => {
+    commitSession((current) => applyGraphFocus(current, node), "push");
+  }, []);
+
+  const exploreGraphNode = useCallback(
+    (node: GraphNode | null) => {
+      if (!data) return;
+      commitSession((current) => applyGraphExplore(current, node, data.incidents), "push");
+    },
+    [data],
+  );
 
   if (error) {
     return (
@@ -754,7 +762,9 @@ function ObservatoryShell() {
                   }
                   onQueryChange={(graphQuery) => patchSession({ graphQuery })}
                   onTypesChange={(graphTypes) => patchSession({ graphTypes }, "push")}
+                  onNodeFocus={focusGraphNode}
                   onNodeExplore={exploreGraphNode}
+                  detailsOpen={Boolean(session.incidentId || session.country || session.groupKind)}
                   onClearFocus={() =>
                     patchSession({ node: "", incidentId: "", country: "", groupKind: "", groupKey: "" }, "push")
                   }

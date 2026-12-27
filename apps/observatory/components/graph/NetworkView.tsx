@@ -18,6 +18,8 @@ import {
   egoNetwork,
   filterByNodeTypes,
   marketCode,
+  mergeGraphs,
+  neighborhoodIds,
   relatedIncidents,
 } from "./graphModel";
 import { graphScopeLabel, sliceGraphByScope } from "./graph-scope";
@@ -41,8 +43,10 @@ export function NetworkView({
   onScopeChange,
   onQueryChange,
   onTypesChange,
+  onNodeFocus,
   onNodeExplore,
   onClearFocus,
+  detailsOpen = false,
 }: VizProps & {
   scope?: GraphScope;
   selectedNodeId?: string;
@@ -51,8 +55,10 @@ export function NetworkView({
   onScopeChange?: (scope: GraphScope) => void;
   onQueryChange?: (query: string) => void;
   onTypesChange?: (types: string[]) => void;
+  onNodeFocus?: (node: GraphNode | null) => void;
   onNodeExplore?: (node: GraphNode | null) => void;
   onClearFocus?: () => void;
+  detailsOpen?: boolean;
 }) {
   const clock = shellClock(filters, timeMs, playing);
   const incidents = useMemo(() => scopedIncidents(data.incidents, filters), [data.incidents, filters]);
@@ -86,14 +92,23 @@ export function NetworkView({
 
   const scopedGraph = useMemo(() => sliceGraphByScope(fullGraph, scope), [fullGraph, scope]);
 
+  const relationshipGraph = useMemo(() => {
+    if (!focusId) return null;
+    if (builtGraph.nodes.some((node) => node.id === focusId)) return builtGraph;
+    if (fullGraph.nodes.some((node) => node.id === focusId)) return fullGraph;
+    return null;
+  }, [builtGraph, focusId, fullGraph]);
+
   const displayGraph = useMemo(() => {
-    if (!focusId) return scopedGraph;
-    if (builtGraph.nodes.some((node) => node.id === focusId)) {
-      return egoNetwork(builtGraph, focusId, 1);
-    }
-    if (!fullGraph.nodes.some((node) => node.id === focusId)) return scopedGraph;
-    return egoNetwork(fullGraph, focusId, 1);
-  }, [builtGraph, focusId, fullGraph, scopedGraph]);
+    if (!focusId || !relationshipGraph) return scopedGraph;
+    if (scopedGraph.nodes.some((node) => node.id === focusId)) return scopedGraph;
+    return mergeGraphs(scopedGraph, egoNetwork(relationshipGraph, focusId, 1));
+  }, [focusId, relationshipGraph, scopedGraph]);
+
+  const highlightIds = useMemo(() => {
+    if (!focusId || !relationshipGraph) return new Set<string>();
+    return neighborhoodIds(relationshipGraph, focusId);
+  }, [focusId, relationshipGraph]);
 
   const availableTypes = useMemo(
     () => [...new Set(buildVisibleGraph(data.graph, incidents).nodes.map((node) => node.type))],
@@ -122,12 +137,25 @@ export function NetworkView({
     [fullGraph, incidents, onSelect],
   );
 
+  const clearFocus = useCallback(() => {
+    setFocusId(null);
+    setSelectedIdState(null);
+    if (onClearFocus) onClearFocus();
+    else onNodeFocus?.(null);
+  }, [onClearFocus, onNodeFocus]);
+
+  const openNodeDetails = useCallback(
+    (node: GraphNode) => {
+      if (onNodeExplore) onNodeExplore(node);
+      else openEvidence(node);
+    },
+    [onNodeExplore, openEvidence],
+  );
+
   const onCanvasSelect = useCallback(
     (id: string | null) => {
-      if (selectedNodeId === undefined) setSelectedIdState(id);
       if (!id) {
-        setFocusId(null);
-        onNodeExplore?.(null);
+        clearFocus();
         return;
       }
       const node =
@@ -135,12 +163,40 @@ export function NetworkView({
         builtGraph.nodes.find((item) => item.id === id) ??
         displayGraph.nodes.find((item) => item.id === id);
       if (!node) return;
+      if (selectedId === id || focusId === id) {
+        openNodeDetails(node);
+        return;
+      }
+      if (selectedNodeId === undefined) setSelectedIdState(id);
       setFocusId(id);
-      if (onNodeExplore) onNodeExplore(node);
-      else openEvidence(node);
+      onNodeFocus?.(node);
     },
-    [builtGraph.nodes, displayGraph.nodes, fullGraph.nodes, onNodeExplore, openEvidence, selectedNodeId],
+    [
+      builtGraph.nodes,
+      clearFocus,
+      displayGraph.nodes,
+      fullGraph.nodes,
+      onNodeFocus,
+      focusId,
+      openNodeDetails,
+      selectedId,
+      selectedNodeId,
+    ],
   );
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+      if (document.getElementById("more-filters-drawer")) return;
+      if (!selectedId && !focusId) return;
+      event.preventDefault();
+      clearFocus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [clearFocus, focusId, selectedId]);
 
   return (
     <section
@@ -157,16 +213,7 @@ export function NetworkView({
             placeholder="Find a node"
             ariaLabel="Find a node"
           />
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setFocusId(null);
-              setSelectedIdState(null);
-              onClearFocus?.();
-            }}
-          >
+          <Button type="button" variant="outline" size="sm" onClick={clearFocus}>
             Clear focus
           </Button>
           <div className="graph-scope-select" role="group" aria-label="Graph scope">
@@ -179,9 +226,7 @@ export function NetworkView({
                 aria-pressed={scope === value}
                 onClick={() => {
                   setScope(value);
-                  setFocusId(null);
-                  setSelectedIdState(null);
-                  onClearFocus?.();
+                  clearFocus();
                 }}
               >
                 {graphScopeLabel(value)}
@@ -231,17 +276,38 @@ export function NetworkView({
             </Button>
           ))}
         </div>
-        {displayGraph.nodes.length ? (
-          <SigmaCanvas
-            graph={displayGraph}
-            selectedId={selectedId}
-            query={query}
-            highlightIds={new Set()}
-            onSelect={onCanvasSelect}
-          />
-        ) : (
-          <p className="graph-empty">No documented relationships match the current industry, location, or time window.</p>
-        )}
+        <div className="graph-stage">
+          {selected ? (
+            <div className="graph-focus-hint" role="status">
+              <p>
+                {detailsOpen
+                  ? `Details open for ${selected.label}.`
+                  : `Showing relationships for ${selected.label} — click again to open details`}
+              </p>
+              <div className="graph-focus-actions">
+                {detailsOpen ? null : (
+                  <Button type="button" size="sm" onClick={() => openNodeDetails(selected)}>
+                    Open details
+                  </Button>
+                )}
+                <Button type="button" variant="outline" size="sm" onClick={clearFocus}>
+                  Clear
+                </Button>
+              </div>
+            </div>
+          ) : null}
+          {displayGraph.nodes.length ? (
+            <SigmaCanvas
+              graph={displayGraph}
+              selectedId={selectedId}
+              query={query}
+              highlightIds={highlightIds}
+              onSelect={onCanvasSelect}
+            />
+          ) : (
+            <p className="graph-empty">No documented relationships match the current industry, location, or time window.</p>
+          )}
+        </div>
         <div className="graph-legend">
           {availableTypes.map((type) => (
             <span key={type}>
@@ -252,7 +318,7 @@ export function NetworkView({
           <span className="graph-showing">
             Showing {displayGraph.nodes.length} of {fullGraph.nodes.length} nodes
             {` · ${displayGraph.edges.length} links`}
-            {focusId ? " · ego network" : ` · ${graphScopeLabel(scope)}`}
+            {focusId ? " · relationships" : ` · ${graphScopeLabel(scope)}`}
           </span>
         </div>
       </div>
@@ -267,7 +333,7 @@ export function NetworkView({
           />
         ) : (
           <p className="muted">
-            Select a node to focus its neighbourhood. The default Focused view keeps the highest-degree clusters and most recent linked incidents so labels stay readable. Top 100 and All expand the same filtered graph. Type filters still hide source, actor, technique, and CVE nodes until you turn them on.
+            Click a node to highlight its relationships. Click the same node again to open details. The default Focused view keeps the highest-degree clusters and most recent linked incidents so labels stay readable. Top 100 and All expand the same filtered graph. Type filters still hide source, actor, technique, and CVE nodes until you turn them on.
           </p>
         )}
         <h3>List equivalent</h3>
