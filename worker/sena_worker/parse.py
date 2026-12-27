@@ -64,12 +64,19 @@ def _parse_xml_or_html(method: str, payload: bytes) -> list[dict]:
                 for child in node:
                     if child.tag.split("}")[-1].lower() == "link":
                         link = child.attrib.get("href") or (child.text or "")
+            if not link:
+                link = node.attrib.get("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about", "")
             items.append(
                 {
                     "title": title[:300],
                     "url": link,
                     "language": root.attrib.get("{http://www.w3.org/XML/1998/namespace}lang", "und"),
-                    "published": _child(node, "pubDate") or _child(node, "updated") or _child(node, "published"),
+                    "published": (
+                        _child(node, "pubDate")
+                        or _child(node, "updated")
+                        or _child(node, "published")
+                        or _child(node, "date")
+                    ),
                     "summary": (_child(node, "description") or _child(node, "summary"))[:500],
                 }
             )

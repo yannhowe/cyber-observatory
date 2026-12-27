@@ -61,7 +61,7 @@ def assert_check_url(url: str, hosts: set[str]) -> str:
 MANIFEST = os.path.join(ROOT, "sources", "candidates.json")
 REPORT = os.path.join(ROOT, "sources", "health-check.json")
 UA = "SENA-observatory-health-check/1.0"
-MAX_BYTES = 1_000_000
+MAX_BYTES = 2_000_000
 TIMEOUT = 15
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -71,8 +71,8 @@ class NoRedirect(HTTPRedirectHandler):
 OPENER = build_opener(NoRedirect)
 
 DISALLOW_TERMS = re.compile(
-    r"(may not|must not|shall not|prohibited|forbidden).{0,60}(scrap|crawl|spider|harvest|automated (access|collection|means))"
-    r"|(scrap|crawl|automated (access|collection)).{0,40}(prohibited|not permitted|forbidden)",
+    r"(may not|must not|shall not|will not|prohibited|forbidden).{0,80}(scrap|crawl|spider|harvest|robot|automated (access|collection|means|device))"
+    r"|(scrap|crawl|automated (access|collection)|robot, spider).{0,60}(prohibited|not permitted|forbidden|without .{0,40}permission)",
     re.I,
 )
 
@@ -201,7 +201,7 @@ def terms_note(payload: bytes) -> tuple[str, bool]:
     text = re.sub(r"\s+", " ", text).strip()
     blocked = bool(DISALLOW_TERMS.search(text))
     snippet = ""
-    for marker in ("copyright", "licence", "license", "terms of use", "terms & conditions", "terms and conditions", "user agreement", "all rights reserved", "hak cipta", "ketentuan penggunaan"):
+    for marker in ("copyright", "licence", "license", "terms of use", "terms & conditions", "terms and conditions", "user agreement", "all rights reserved", "hak cipta", "ketentuan penggunaan", "著作権", "著作權", "版権", "자유に", "利用条件"):
         index = text.lower().find(marker)
         if index >= 0:
             snippet = text[index:index + 180]
@@ -222,7 +222,7 @@ def classify(candidate: dict, robots: dict, endpoint: dict, terms: dict, note: s
         return "unavailable", "pending", endpoint.get("error") or "Endpoint unavailable."
     licence_seen = terms.get("ok") and not note.startswith("Terms page fetched. No short licence") and any(
         marker in note.lower()
-        for marker in ("copyright", "licence", "license", "terms of use", "terms & conditions", "terms and conditions", "user agreement", "all rights reserved", "hak cipta", "ketentuan penggunaan")
+        for marker in ("copyright", "licence", "license", "terms of use", "terms & conditions", "terms and conditions", "user agreement", "all rights reserved", "hak cipta", "ketentuan penggunaan", "著作権", "著作權", "版権", "이용조건")
     )
     robots_clear = robots.get("result") in {"allowed", "missing"}
     if terms.get("ok") and licence_seen and robots_clear:
@@ -343,7 +343,16 @@ def main() -> None:
             """,
             (urls,),
         )
-        cur.execute("DELETE FROM sources WHERE is_demo = false AND feed_url <> ALL(%s)", (urls,))
+        cur.execute(
+            """
+            DELETE FROM sources
+            WHERE is_demo = false
+              AND feed_url <> ALL(%s)
+              AND id NOT IN (SELECT source_id FROM metadata_queue)
+              AND id NOT IN (SELECT source_id FROM articles)
+            """,
+            (urls,),
+        )
         conn.commit()
     conn.close()
     report = {

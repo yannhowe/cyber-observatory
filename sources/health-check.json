@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T10:20:14+08:00",
+  "checked_at": "2026-12-27T13:41:03+08:00",
   "collection_enabled": false,
   "article_text_stored": false,
   "results": [
@@ -7,7 +7,7 @@
       "market": "SG",
       "role": "cert",
       "publisher": "SingCERT",
-      "endpoint": "https://www.csa.gov.sg/resources/singcert/",
+      "endpoint": "https://www.csa.gov.sg/alerts-and-advisories/rss.xml",
       "ownership": "Cyber Security Agency of Singapore",
       "terms_or_licence": "copyright, trademark and other forms of proprietary rights. All rights, title and interest in the Contents are owned by, licensed to or controlled by CSA. Privacy Policy Click here",
       "language": "en",
@@ -16,7 +16,7 @@
       "robots": "allowed",
       "robots_status": 200,
       "robots_error": null,
-      "homepage_url": "https://www.csa.gov.sg/",
+      "homepage_url": "https://www.csa.gov.sg/alerts-and-advisories/",
       "homepage_status": 200,
       "http_status": 200,
       "endpoint_fetched": true,
@@ -24,8 +24,32 @@
       "health": "healthy",
       "approval": "pending",
       "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
-      "final_url": "https://www.csa.gov.sg/resources/singcert/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "final_url": "https://www.csa.gov.sg/alerts-and-advisories/rss.xml",
+      "checked_at": "2026-12-27T13:41:03+08:00"
+    },
+    {
+      "market": "SG",
+      "role": "regulator",
+      "publisher": "PDPC",
+      "endpoint": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions",
+      "ownership": "Personal Data Protection Commission Singapore",
+      "terms_or_licence": "copyright, trademark and/or other intellectual property laws. All titles, rights and/or interests in the Contents are owned by, licensed to or controlled by PDPC.\\u003c/p\\u003e\\n\\u",
+      "language": "en",
+      "rights": "collection-not-enabled",
+      "attribution": "Personal Data Protection Commission Singapore",
+      "robots": "allowed",
+      "robots_status": 200,
+      "robots_error": null,
+      "homepage_url": "https://www.pdpc.gov.sg/",
+      "homepage_status": 200,
+      "http_status": 200,
+      "endpoint_fetched": true,
+      "available": true,
+      "health": "partial",
+      "approval": "pending",
+      "reason": "Endpoint was checked, but terms appear to restrict collection or redistribution. Collection was not enabled.",
+      "final_url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions",
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "SG",
@@ -49,7 +73,7 @@
       "approval": "pending",
       "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
       "final_url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "MY",
@@ -73,7 +97,31 @@
       "approval": "pending",
       "reason": "HTTP 403",
       "final_url": "https://www.mycert.org.my/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
+    },
+    {
+      "market": "MY",
+      "role": "cert",
+      "publisher": "CyberSecurity Malaysia",
+      "endpoint": "https://www.cybersecurity.my/portal-main/advisories",
+      "ownership": "CyberSecurity Malaysia",
+      "terms_or_licence": "Copyright 2026 CyberSecurity Malaysia All Rights Reserved HOME SERVICES Awareness Cyber Security Awareness For Everyone (CyberSAFE&#174;) Program CyberSAFE&#174; L.I.V.E Galeri Mal",
+      "language": "en",
+      "rights": "collection-not-enabled",
+      "attribution": "CyberSecurity Malaysia",
+      "robots": "allowed",
+      "robots_status": 200,
+      "robots_error": null,
+      "homepage_url": "https://www.cybersecurity.my/",
+      "homepage_status": 200,
+      "http_status": 200,
+      "endpoint_fetched": true,
+      "available": true,
+      "health": "healthy",
+      "approval": "pending",
+      "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
+      "final_url": "https://www.cybersecurity.my/portal-main/advisories",
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "MY",
@@ -97,7 +145,7 @@
       "approval": "pending",
       "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
       "final_url": "https://www.malaymail.com/feed/rss/malaysia",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "TH",
@@ -121,7 +169,7 @@
       "approval": "pending",
       "reason": "Endpoint available, but terms or licence evidence is incomplete. Collection stays disabled.",
       "final_url": "https://www.thaicert.or.th/en/homepage/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "TH",
@@ -145,7 +193,7 @@
       "approval": "pending",
       "reason": "HTTP 451",
       "final_url": "https://www.bangkokpost.com/rss/data/topstories.xml",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "ID",
@@ -169,7 +217,7 @@
       "approval": "pending",
       "reason": "HTTP 403",
       "final_url": "https://idsirtii.bssn.go.id/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "ID",
@@ -193,7 +241,7 @@
       "approval": "pending",
       "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
       "final_url": "https://www.antaranews.com/rss/tekno.xml",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "PH",
@@ -217,7 +265,7 @@
       "approval": "pending",
       "reason": "HTTP 403",
       "final_url": "https://ncert.gov.ph/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "PH",
@@ -229,19 +277,19 @@
       "language": "en",
       "rights": "collection-not-enabled",
       "attribution": "Philippine Daily Inquirer",
-      "robots": "allowed",
-      "robots_status": 200,
-      "robots_error": null,
+      "robots": "unavailable",
+      "robots_status": 403,
+      "robots_error": "HTTP 403",
       "homepage_url": "https://newsinfo.inquirer.net/",
       "homepage_status": 403,
-      "http_status": 200,
+      "http_status": 403,
       "endpoint_fetched": true,
-      "available": true,
-      "health": "partial",
+      "available": false,
+      "health": "unavailable",
       "approval": "pending",
-      "reason": "Endpoint available, but no public terms page was readable. Collection stays disabled.",
+      "reason": "HTTP 403",
       "final_url": "https://newsinfo.inquirer.net/feed",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "VN",
@@ -265,7 +313,7 @@
       "approval": "pending",
       "reason": "Endpoint available, but terms or licence evidence is incomplete. Collection stays disabled.",
       "final_url": "https://vncert.vn/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "VN",
@@ -289,22 +337,22 @@
       "approval": "pending",
       "reason": "Endpoint available, but terms or licence evidence is incomplete. Collection stays disabled.",
       "final_url": "https://vnexpress.net/rss/khoa-hoc-cong-nghe.rss",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "TW",
       "role": "cert",
       "publisher": "TWCERT/CC",
-      "endpoint": "https://www.twcert.org.tw/",
+      "endpoint": "https://www.twcert.org.tw/tw/rss-104-1.xml",
       "ownership": "TWCERT/CC",
-      "terms_or_licence": "Copyright © TWCERT/CC 台灣電腦網路危機處理暨協調中心 1998-2025 最佳瀏覽解析度為1024x768以上 更新日期： 2026-12-24 累計瀏覽人次： 35263011 TWCERT/CC台灣電腦網路危機處理暨協調中心 TLP 回頁首 new WOW().init();",
+      "terms_or_licence": "Copyright © TWCERT/CC 台灣電腦網路危機處理暨協調中心 1998-2025 最佳瀏覽解析度為1024x768以上 更新日期： 2026-12-24 累計瀏覽人次： 35354453 TWCERT/CC台灣電腦網路危機處理暨協調中心 TLP 回頁首 new WOW().init();",
       "language": "zh-Hant",
       "rights": "collection-not-enabled",
       "attribution": "TWCERT/CC",
       "robots": "missing",
       "robots_status": 404,
       "robots_error": null,
-      "homepage_url": "https://www.twcert.org.tw/",
+      "homepage_url": "https://www.twcert.org.tw/tw/lp-104-1.html",
       "homepage_status": 200,
       "http_status": 200,
       "endpoint_fetched": true,
@@ -312,8 +360,32 @@
       "health": "healthy",
       "approval": "pending",
       "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
-      "final_url": "https://www.twcert.org.tw/tw/mp-1.html",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "final_url": "https://www.twcert.org.tw/tw/rss-104-1.xml",
+      "checked_at": "2026-12-27T13:41:03+08:00"
+    },
+    {
+      "market": "TW",
+      "role": "cert",
+      "publisher": "TWCERT/CC TVN",
+      "endpoint": "https://www.twcert.org.tw/tw/rss-132-1.xml",
+      "ownership": "TWCERT/CC",
+      "terms_or_licence": "Copyright © TWCERT/CC 台灣電腦網路危機處理暨協調中心 1998-2025 最佳瀏覽解析度為1024x768以上 更新日期： 2026-12-24 累計瀏覽人次： 35354453 TWCERT/CC台灣電腦網路危機處理暨協調中心 TLP 回頁首 new WOW().init();",
+      "language": "zh-Hant",
+      "rights": "collection-not-enabled",
+      "attribution": "TWCERT/CC",
+      "robots": "missing",
+      "robots_status": 404,
+      "robots_error": null,
+      "homepage_url": "https://www.twcert.org.tw/tw/lp-132-1.html",
+      "homepage_status": 200,
+      "http_status": 200,
+      "endpoint_fetched": true,
+      "available": true,
+      "health": "healthy",
+      "approval": "pending",
+      "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
+      "final_url": "https://www.twcert.org.tw/tw/rss-132-1.xml",
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "TW",
@@ -337,22 +409,22 @@
       "approval": "pending",
       "reason": "Endpoint available, but terms or licence evidence is incomplete. Collection stays disabled.",
       "final_url": "https://feeds.feedburner.com/rsscna/engnews/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "HK",
       "role": "cert",
       "publisher": "HKCERT",
-      "endpoint": "https://www.hkcert.org/",
+      "endpoint": "https://www.hkcert.org/getrss/security-bulletin",
       "ownership": "Hong Kong Productivity Council",
       "terms_or_licence": "Copyright window.ga=window.ga||function(){(ga.q=ga.q||[]).push(arguments)};ga.l=+new Date; ga('create', 'UA-170594474-1', 'auto', {'name': 'tracker1'}); ga('tracker1.require', 'eve",
-      "language": "zh-Hant",
+      "language": "en",
       "rights": "collection-not-enabled",
       "attribution": "HKCERT",
       "robots": "allowed",
       "robots_status": 200,
       "robots_error": null,
-      "homepage_url": "https://www.hkcert.org/",
+      "homepage_url": "https://www.hkcert.org/getrss",
       "homepage_status": 200,
       "http_status": 200,
       "endpoint_fetched": true,
@@ -360,8 +432,56 @@
       "health": "healthy",
       "approval": "pending",
       "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
-      "final_url": "https://www.hkcert.org/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "final_url": "https://www.hkcert.org/getrss/security-bulletin",
+      "checked_at": "2026-12-27T13:41:03+08:00"
+    },
+    {
+      "market": "HK",
+      "role": "cert",
+      "publisher": "GovCERT.HK",
+      "endpoint": "https://www.govcert.gov.hk/en/rss_security_alerts.xml",
+      "ownership": "GovCERT.HK",
+      "terms_or_licence": "Terms page fetched. No short licence sentence was extracted.",
+      "language": "en",
+      "rights": "collection-not-enabled",
+      "attribution": "GovCERT.HK",
+      "robots": "missing",
+      "robots_status": 404,
+      "robots_error": null,
+      "homepage_url": "https://www.govcert.gov.hk/en/rss.html",
+      "homepage_status": 200,
+      "http_status": 200,
+      "endpoint_fetched": true,
+      "available": true,
+      "health": "partial",
+      "approval": "pending",
+      "reason": "Endpoint available, but terms or licence evidence is incomplete. Collection stays disabled.",
+      "final_url": "https://www.govcert.gov.hk/en/rss_security_alerts.xml",
+      "checked_at": "2026-12-27T13:41:03+08:00"
+    },
+    {
+      "market": "HK",
+      "role": "regulator",
+      "publisher": "PCPD",
+      "endpoint": "https://www.pcpd.org.hk/english/rss/rss_news_en.xml",
+      "ownership": "Office of the Privacy Commissioner for Personal Data, Hong Kong",
+      "terms_or_licence": "Terms page fetched. No short licence sentence was extracted.",
+      "language": "en",
+      "rights": "collection-not-enabled",
+      "attribution": "PCPD Hong Kong",
+      "robots": "allowed",
+      "robots_status": 200,
+      "robots_error": null,
+      "homepage_url": "https://www.pcpd.org.hk/",
+      "homepage_status": 200,
+      "http_status": 200,
+      "endpoint_fetched": true,
+      "available": true,
+      "health": "partial",
+      "approval": "pending",
+      "reason": "Endpoint available, but terms or licence evidence is incomplete. Collection stays disabled.",
+      "final_url": "https://www.pcpd.org.hk/english/rss/rss_news_en.xml",
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "HK",
@@ -385,13 +505,13 @@
       "approval": "pending",
       "reason": "Endpoint available, but terms or licence evidence is incomplete. Collection stays disabled.",
       "final_url": "https://rthk9.rthk.hk/rthk/news/rss/e_expressnews_elocal.xml",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "KR",
       "role": "cert",
       "publisher": "KrCERT/CC",
-      "endpoint": "https://www.krcert.or.kr/",
+      "endpoint": "https://www.boho.or.kr/kr/rss.do?bbsId=B0000133",
       "ownership": "Korea Internet & Security Agency",
       "terms_or_licence": "Copyright(C) 2023 KISA. All rights reserved. WA 품질인증 마크, 웹와치(WebWatch) 2024.01.07~2025.01.06 닫기 체크되지 않은 항목이 있습니다. 모든 설문을 체크한 후에 제출버튼을 눌러주세요. 확인 제출완료되었습니다. 참여해주셔서 감사합니다. 확인 설문 기간 마감",
       "language": "ko",
@@ -400,7 +520,7 @@
       "robots": "allowed",
       "robots_status": 200,
       "robots_error": null,
-      "homepage_url": "https://www.krcert.or.kr/",
+      "homepage_url": "https://www.krcert.or.kr/kr/subPage.do?menuNo=205121",
       "homepage_status": 200,
       "http_status": 200,
       "endpoint_fetched": true,
@@ -408,8 +528,32 @@
       "health": "healthy",
       "approval": "pending",
       "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
-      "final_url": "https://www.krcert.or.kr/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "final_url": "https://www.boho.or.kr/kr/rss.do?bbsId=B0000133",
+      "checked_at": "2026-12-27T13:41:03+08:00"
+    },
+    {
+      "market": "KR",
+      "role": "regulator",
+      "publisher": "PIPC",
+      "endpoint": "https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074",
+      "ownership": "Personal Information Protection Commission, Republic of Korea",
+      "terms_or_licence": "Copyright ⓒ Personal Information Protection Commission. All right reserved. 맨위로 이동 // 상단 메인 슬라이드 var mainSwiper = new Swiper(\".mainSwiper\", { slidesPerGroup: 1, slidesPerView: 'aut",
+      "language": "ko",
+      "rights": "collection-not-enabled",
+      "attribution": "Personal Information Protection Commission",
+      "robots": "allowed",
+      "robots_status": 200,
+      "robots_error": null,
+      "homepage_url": "https://pipc.go.kr/",
+      "homepage_status": 200,
+      "http_status": 200,
+      "endpoint_fetched": true,
+      "available": true,
+      "health": "healthy",
+      "approval": "pending",
+      "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
+      "final_url": "https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074",
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "KR",
@@ -433,13 +577,13 @@
       "approval": "pending",
       "reason": "Endpoint available, but terms or licence evidence is incomplete. Collection stays disabled.",
       "final_url": "https://www.yna.co.kr/rss/news.xml",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "JP",
       "role": "cert",
       "publisher": "JPCERT/CC",
-      "endpoint": "https://www.jpcert.or.jp/",
+      "endpoint": "https://www.jpcert.or.jp/rss/jpcert.rdf",
       "ownership": "JPCERT Coordination Center",
       "terms_or_licence": "Terms page fetched. No short licence sentence was extracted.",
       "language": "ja",
@@ -448,7 +592,7 @@
       "robots": "missing",
       "robots_status": 404,
       "robots_error": null,
-      "homepage_url": "https://www.jpcert.or.jp/",
+      "homepage_url": "https://www.jpcert.or.jp/rss/",
       "homepage_status": 200,
       "http_status": 200,
       "endpoint_fetched": true,
@@ -456,8 +600,80 @@
       "health": "partial",
       "approval": "pending",
       "reason": "Endpoint available, but terms or licence evidence is incomplete. Collection stays disabled.",
-      "final_url": "https://www.jpcert.or.jp/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "final_url": "https://www.jpcert.or.jp/rss/jpcert.rdf",
+      "checked_at": "2026-12-27T13:41:03+08:00"
+    },
+    {
+      "market": "JP",
+      "role": "cert",
+      "publisher": "JVN",
+      "endpoint": "https://jvn.jp/rss/jvn.rdf",
+      "ownership": "JPCERT/CC and IPA",
+      "terms_or_licence": "Copyright &copy; 2000-2015 JPCERT/CC and IPA. All rights reserved.",
+      "language": "ja",
+      "rights": "collection-not-enabled",
+      "attribution": "JVN",
+      "robots": "missing",
+      "robots_status": 404,
+      "robots_error": null,
+      "homepage_url": "https://jvn.jp/en/rss/",
+      "homepage_status": 200,
+      "http_status": 200,
+      "endpoint_fetched": true,
+      "available": true,
+      "health": "healthy",
+      "approval": "pending",
+      "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
+      "final_url": "https://jvn.jp/rss/jvn.rdf",
+      "checked_at": "2026-12-27T13:41:03+08:00"
+    },
+    {
+      "market": "JP",
+      "role": "cert",
+      "publisher": "IPA",
+      "endpoint": "https://www.ipa.go.jp/security/alert-rss.rdf",
+      "ownership": "Information-technology Promotion Agency, Japan",
+      "terms_or_licence": "Terms page fetched. No short licence sentence was extracted.",
+      "language": "ja",
+      "rights": "collection-not-enabled",
+      "attribution": "IPA",
+      "robots": "missing",
+      "robots_status": 404,
+      "robots_error": null,
+      "homepage_url": "https://www.ipa.go.jp/security/",
+      "homepage_status": 200,
+      "http_status": 200,
+      "endpoint_fetched": true,
+      "available": true,
+      "health": "partial",
+      "approval": "pending",
+      "reason": "Endpoint available, but terms or licence evidence is incomplete. Collection stays disabled.",
+      "final_url": "https://www.ipa.go.jp/security/alert-rss.rdf",
+      "checked_at": "2026-12-27T13:41:03+08:00"
+    },
+    {
+      "market": "JP",
+      "role": "cert",
+      "publisher": "NCO Japan",
+      "endpoint": "https://www.cyber.go.jp/news/press/tyuuikanki.html",
+      "ownership": "National Cybersecurity Office, Japan",
+      "terms_or_licence": "Terms page fetched. No short licence sentence was extracted.",
+      "language": "ja",
+      "rights": "collection-not-enabled",
+      "attribution": "National Cybersecurity Office, Japan",
+      "robots": "missing",
+      "robots_status": 404,
+      "robots_error": null,
+      "homepage_url": "https://www.cyber.go.jp/",
+      "homepage_status": 200,
+      "http_status": 200,
+      "endpoint_fetched": true,
+      "available": true,
+      "health": "partial",
+      "approval": "pending",
+      "reason": "Endpoint available, but terms or licence evidence is incomplete. Collection stays disabled.",
+      "final_url": "https://www.cyber.go.jp/news/press/tyuuikanki.html",
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "JP",
@@ -481,7 +697,7 @@
       "approval": "pending",
       "reason": "Endpoint available, but terms or licence evidence is incomplete. Collection stays disabled.",
       "final_url": "https://news.web.nhk/n-data/conf/na/rss/cat0.xml",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "AU",
@@ -505,7 +721,55 @@
       "approval": "pending",
       "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
       "final_url": "https://auscert.org.au/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
+    },
+    {
+      "market": "AU",
+      "role": "cert",
+      "publisher": "ACSC",
+      "endpoint": "https://www.cyber.gov.au/rss/alerts",
+      "ownership": "Australian Signals Directorate, Australian Cyber Security Centre",
+      "terms_or_licence": "Copyright | cyber.gov.au {\"path\":{\"baseUrl\":\"\\/\",\"pathPrefix\":\"\",\"currentPath\":\"node\\/756\",\"currentPathIsAdmin\":false,\"isFront\":false,\"currentLanguage\":\"en\",\"themeUrl\":\"themes\\/cus",
+      "language": "en",
+      "rights": "collection-not-enabled",
+      "attribution": "ASD ACSC",
+      "robots": "allowed",
+      "robots_status": 200,
+      "robots_error": null,
+      "homepage_url": "https://www.cyber.gov.au/",
+      "homepage_status": 200,
+      "http_status": 200,
+      "endpoint_fetched": true,
+      "available": true,
+      "health": "healthy",
+      "approval": "pending",
+      "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
+      "final_url": "https://www.cyber.gov.au/rss/alerts",
+      "checked_at": "2026-12-27T13:41:03+08:00"
+    },
+    {
+      "market": "AU",
+      "role": "regulator",
+      "publisher": "OAIC",
+      "endpoint": "https://www.oaic.gov.au/rss",
+      "ownership": "Office of the Australian Information Commissioner",
+      "terms_or_licence": "No public terms page was readable. HTTP 403",
+      "language": "en",
+      "rights": "collection-not-enabled",
+      "attribution": "OAIC",
+      "robots": "unavailable",
+      "robots_status": 403,
+      "robots_error": "HTTP 403",
+      "homepage_url": "https://www.oaic.gov.au/",
+      "homepage_status": 403,
+      "http_status": 403,
+      "endpoint_fetched": true,
+      "available": false,
+      "health": "unavailable",
+      "approval": "pending",
+      "reason": "HTTP 403",
+      "final_url": "https://www.oaic.gov.au/rss",
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "AU",
@@ -529,13 +793,13 @@
       "approval": "pending",
       "reason": "Endpoint available, but no public terms page was readable. Collection stays disabled.",
       "final_url": "https://www.abc.net.au/news/feed/51120/rss.xml",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "NZ",
       "role": "cert",
       "publisher": "NCSC",
-      "endpoint": "https://www.ncsc.govt.nz/",
+      "endpoint": "https://www.ncsc.govt.nz/alerts/",
       "ownership": "National Cyber Security Centre, formerly CERT NZ",
       "terms_or_licence": "No public terms page was readable. HTTP 403",
       "language": "en",
@@ -552,8 +816,32 @@
       "health": "unavailable",
       "approval": "pending",
       "reason": "HTTP 403",
-      "final_url": "https://www.ncsc.govt.nz/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "final_url": "https://www.ncsc.govt.nz/alerts/",
+      "checked_at": "2026-12-27T13:41:03+08:00"
+    },
+    {
+      "market": "NZ",
+      "role": "regulator",
+      "publisher": "NZ Privacy Commissioner",
+      "endpoint": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/rss/",
+      "ownership": "Office of the Privacy Commissioner, New Zealand",
+      "terms_or_licence": "Copyright and disclaimer body { padding-bottom: 20px; } (function(w){ // This fix addresses an iOS bug, so return early if the UA claims its something else. if ( !( /iPhone|iPad|iP",
+      "language": "en",
+      "rights": "collection-not-enabled",
+      "attribution": "Office of the Privacy Commissioner, New Zealand",
+      "robots": "allowed",
+      "robots_status": 200,
+      "robots_error": null,
+      "homepage_url": "https://www.privacy.org.nz/rss-feeds/",
+      "homepage_status": 200,
+      "http_status": 200,
+      "endpoint_fetched": true,
+      "available": true,
+      "health": "healthy",
+      "approval": "pending",
+      "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
+      "final_url": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/rss/",
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "NZ",
@@ -577,22 +865,22 @@
       "approval": "pending",
       "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
       "final_url": "https://www.rnz.co.nz/rss/news.xml",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "KH",
       "role": "cert",
       "publisher": "CamCERT",
-      "endpoint": "https://www.camcert.gov.kh/",
+      "endpoint": "https://www.camcert.gov.kh/en/feed/",
       "ownership": "CamCERT",
       "terms_or_licence": "Copyright &copy; 2010–2026 CamCERT | Department of ICT Security, General Department of ICT, Ministry of Posts and Telecommunications (MPTC). {\"prefetch\":[{\"source\":\"document\",\"wher",
-      "language": "km",
+      "language": "en",
       "rights": "collection-not-enabled",
       "attribution": "CamCERT",
       "robots": "allowed",
       "robots_status": 200,
       "robots_error": null,
-      "homepage_url": "https://www.camcert.gov.kh/",
+      "homepage_url": "https://www.camcert.gov.kh/en/",
       "homepage_status": 200,
       "http_status": 200,
       "endpoint_fetched": true,
@@ -600,8 +888,8 @@
       "health": "healthy",
       "approval": "pending",
       "reason": "Endpoint available and terms were readable. Collection stays disabled pending owner approval.",
-      "final_url": "https://www.camcert.gov.kh/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "final_url": "https://www.camcert.gov.kh/en/feed/",
+      "checked_at": "2026-12-27T13:41:03+08:00"
     },
     {
       "market": "KH",
@@ -625,7 +913,7 @@
       "approval": "pending",
       "reason": "HTTP 403",
       "final_url": "https://www.khmertimeskh.com/feed/",
-      "checked_at": "2026-12-25T10:20:14+08:00"
+      "checked_at": "2026-12-27T13:41:03+08:00"
     }
   ]
 }

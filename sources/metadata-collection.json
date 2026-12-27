@@ -4,16 +4,29 @@
   "sources": [
     {
       "publisher": "SingCERT",
-      "collected": 19,
-      "seen": 19,
+      "collected": 40,
+      "seen": 40,
       "failure": null,
       "http_status": 200,
       "robots": "allowed"
     },
     {
+      "publisher": "PDPC",
+      "collected": 0,
+      "failure": "source is not healthy"
+    },
+    {
       "publisher": "CNA",
       "collected": 20,
       "seen": 20,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "CyberSecurity Malaysia",
+      "collected": 40,
+      "seen": 40,
       "failure": null,
       "http_status": 200,
       "robots": "allowed"
@@ -36,14 +49,43 @@
     },
     {
       "publisher": "TWCERT/CC",
-      "collected": 40,
-      "seen": 40,
+      "collected": 20,
+      "seen": 20,
+      "failure": null,
+      "http_status": 200,
+      "robots": "missing"
+    },
+    {
+      "publisher": "TWCERT/CC TVN",
+      "collected": 20,
+      "seen": 20,
       "failure": null,
       "http_status": 200,
       "robots": "missing"
     },
     {
       "publisher": "HKCERT",
+      "collected": 20,
+      "seen": 20,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "GovCERT.HK",
+      "collected": 0,
+      "failure": "source is not healthy"
+    },
+    {
+      "publisher": "KrCERT/CC",
+      "collected": 10,
+      "seen": 10,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "PIPC",
       "collected": 40,
       "seen": 40,
       "failure": null,
@@ -51,17 +93,48 @@
       "robots": "allowed"
     },
     {
-      "publisher": "KrCERT/CC",
-      "collected": 25,
-      "seen": 25,
+      "publisher": "JPCERT/CC",
+      "collected": 0,
+      "failure": "source is not healthy"
+    },
+    {
+      "publisher": "JVN",
+      "collected": 20,
+      "seen": 20,
+      "failure": null,
+      "http_status": 200,
+      "robots": "missing"
+    },
+    {
+      "publisher": "IPA",
+      "collected": 0,
+      "failure": "source is not healthy"
+    },
+    {
+      "publisher": "NCO Japan",
+      "collected": 0,
+      "failure": "source is not healthy"
+    },
+    {
+      "publisher": "AusCERT",
+      "collected": 23,
+      "seen": 23,
       "failure": null,
       "http_status": 200,
       "robots": "allowed"
     },
     {
-      "publisher": "AusCERT",
-      "collected": 26,
-      "seen": 26,
+      "publisher": "ACSC",
+      "collected": 10,
+      "seen": 10,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "NZ Privacy Commissioner",
+      "collected": 0,
+      "seen": 0,
       "failure": null,
       "http_status": 200,
       "robots": "allowed"
@@ -76,8 +149,8 @@
     },
     {
       "publisher": "CamCERT",
-      "collected": 40,
-      "seen": 40,
+      "collected": 14,
+      "seen": 14,
       "failure": null,
       "http_status": 200,
       "robots": "allowed"

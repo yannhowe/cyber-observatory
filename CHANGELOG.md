@@ -96,5 +96,13 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Pages workflow concurrency is scoped to the pull request or branch so one PR build does not cancel another. Deploy stays limited to `main`.
 - Documented Cloud SE and Customer stories in `apps/observatory/USER_STORIES.md`.
 
+## 27 December 2026 • Official regional feeds and reviewed incidents
+
+- Health-checked official CERT, government advisory and privacy-regulator endpoints for the 13 markets, preferring documented RSS or Atom feeds.
+- Collected metadata titles, URLs, sources and published times from the healthy approved sources. Feed bodies and article text were not stored.
+- Extended the RSS parser to read RSS 1.0 `dc:date` values.
+- Published additional reviewed incidents with organisation sector and affected-market fields. A vulnerability alert was not treated as a local incident.
+- Left HTTP 403, HTTP 451, robots-unavailable and terms-restricted sources unavailable or partial. Did not bypass those controls.
+
 
 
