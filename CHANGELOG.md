@@ -2,6 +2,14 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • From and Through date window
+
+- Rebased onto `main` at `b493fb0` after pull request #26. The Flow card **Back to overview** control stays in place.
+- Added a **From** start-date control beside **Through** on the observatory date window. Compact date inputs stay synced with the dual-thumb slider.
+- From stays on or before Through. Both bounds stay inside the exported dataset span. A fresh load and **Reset all filters** restore the full date span. Default bounds stay empty in the URL and in `observatory-session-v2`.
+- Changing From or Through updates globe and map layers in place, and the same window filters overview KPIs, the verified ticker, spatial hotspots and arcs, flyout market lists, and analytics charts.
+- JPAC remains the default region. Play/Pause stays removed. Public codes, control categories, Sankey flows, the Flow card Back to overview control, victim-count KPIs, the stepped ticker, map hotspots and legend, flyout lists, and the 943-incident corpus stay in place.
+
 ## 27 December 2026 • Flow card Back to overview
 
 - After a Sankey node or band is tapped, the Flow card header now shows **Back to overview** and a short **Showing X of Y incidents** note. Tapping that control clears the chart brush and restores the full Sankey without scrolling to the Analytics toolbar.

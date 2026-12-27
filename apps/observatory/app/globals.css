@@ -708,14 +708,34 @@ kbd {
 
 .scrubber {
   margin-bottom: 0.95rem;
-  align-items: center;
+  align-items: end;
+}
+
+.scrubber-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: end;
+}
+
+.scrubber-date {
+  min-width: 10.4rem;
+}
+
+.scrubber-date input[type="date"] {
+  min-height: 2.25rem;
+  color: var(--ink);
 }
 
 .scrubber-field {
   display: grid;
   gap: 0.28rem;
-  flex: 1;
+  flex: 1 1 16rem;
   min-width: 12rem;
+}
+
+.scrubber-span {
+  padding-bottom: 0.2rem;
 }
 
 .observatory-focal {
@@ -857,6 +877,22 @@ kbd {
 @media (max-width: 480px) {
   .filter-field {
     width: 100%;
+  }
+
+  .scrubber-dates {
+    width: 100%;
+  }
+
+  .scrubber-date {
+    flex: 1 1 8.4rem;
+    min-width: 0;
+    width: auto;
+  }
+
+  .scrubber-field,
+  .scrubber-span {
+    width: 100%;
+    min-width: 0;
   }
 
   .view-tabs [data-slot="tabs-list"] {

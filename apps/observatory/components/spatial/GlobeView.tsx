@@ -74,6 +74,7 @@ export function GlobeView({ data, filters, onSelect, timeMs, playing }: VizProps
       <div className="spatial-footer">
         <p className="spatial-status">
           {incidents.length} incidents
+          {spatial.clock.from ? ` from ${spatial.clock.from}` : ""}
           {spatial.clock.playhead ? ` through ${spatial.clock.playhead}` : " in the current window"}.
         </p>
         <SpatialMarketList

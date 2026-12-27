@@ -74,6 +74,7 @@ export function MapView({ data, filters, onSelect, timeMs, playing }: VizProps) 
       <div className="spatial-footer">
         <p className="spatial-status">
           {incidents.length} incidents
+          {spatial.clock.from ? ` from ${spatial.clock.from}` : ""}
           {spatial.clock.playhead ? ` through ${spatial.clock.playhead}` : ""}.
           Click a hotspot or arc to open the evidence drawer.
         </p>
