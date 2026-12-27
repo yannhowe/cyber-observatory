@@ -175,6 +175,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Synced the root `package-lock.json` with `apps/web` so `npm ci` records `@electric-sql/pglite@0.6.4`.
 - Rebased onto `main` at `5f29aa7`. `validate-data` accepts the 870-incident export, including UMD slugs with mixed-case hash suffixes and consecutive hyphens.
 - `ci / verify` runs on `ubuntu-24.04` so Playwright 1.55 can install Chromium. `ubuntu-latest` is currently Ubuntu 26.04, which that Playwright release does not support.
+- Bootstrap now inserts the publisher source rows already cited by `real-incidents.sql`, so a clean CI database can load the 870-incident corpus without dropping real incidents.
 - The real-incident corpus is unchanged.
 
 ## 27 December 2026 • Observatory shadcn upgrade

@@ -53,3 +53,4 @@
 - Hosted `ci / verify` installs Playwright Chromium so journey checks can run on GitHub Actions. The verify job uses `ubuntu-24.04` because Playwright 1.55 does not support the current `ubuntu-latest` Ubuntu 26.04 image.
 - `validate-data` accepts the current real-incident export, including UMD slugs that are not strict lowercase kebab-case.
 - `./scripts/bootstrap.sh` does not collect live metadata. Verify must not require `metadata_queue` rows after a clean bootstrap. Public pages list real incidents only.
+- Bootstrap inserts the cited publisher source rows before loading `real-incidents.sql`, because those source IDs come from earlier collection and are absent on a clean CI database.

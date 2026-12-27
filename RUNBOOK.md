@@ -47,7 +47,7 @@ node scripts/reports.mjs
 ./scripts/scan.sh
 ```
 
-`./scripts/bootstrap.sh` reuses PostgreSQL already listening on port 5432. `./scripts/verify.sh` runs serial acceptance tests, worker tests, Playwright journeys, pixel-diff visual regression, axe, secret scanning, dependency scanning, the local container scan, and the lightweight observatory `validate-data` check.
+`./scripts/bootstrap.sh` reuses PostgreSQL already listening on port 5432. Before loading `apps/web/data/real-incidents.sql`, it inserts the cited publisher source rows in `apps/web/data/real-incident-sources.sql`, because a clean database does not run live collection. `./scripts/verify.sh` runs serial acceptance tests, worker tests, Playwright journeys, pixel-diff visual regression, axe, secret scanning, dependency scanning, the local container scan, and the lightweight observatory `validate-data` check.
 
 Local app: http://127.0.0.1:3000. Owner console uses `OWNER_USERNAME` and `OWNER_PASSWORD` from `.env.example`.
 
