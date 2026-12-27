@@ -2,6 +2,14 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Mobile incident drawer polish
+
+- Rebased onto `main` at `bac5ade` after pull request #51. Two-click Graph focus, the Overview tab, the More filters drawer, globe arc removal, the WebGL globe fallback, Directory crawl-source catalog, JAPAC-only export, Severity-filter removal, 1-second verified ticker, search token matching, and Graph deep links stay in place.
+- On a narrow viewport the incident, market, and slice flyout opens as a bottom sheet with rounded top corners, a centered drag-handle pill, and a stronger dimmed scrim. The sheet height is capped at 88dvh, and the body scroll stays contained.
+- The incident header shows the title and compact metadata pills for the public code, markets, date, and status. The boilerplate “Evidence and recorded fields” subtitle is removed. The close control is a 44×44 touch target.
+- Evidence and Record sit in a full-width segmented control. Summary, Control category, Technical breakdown, and Source articles use tighter cards. Impact notes that only restate the Summary stay hidden. Mobile scroll padding clears the iOS Safari bottom bar. The desktop right-side drawer keeps the same header, tabs, and cards.
+- Evidence standards, coverage, and the published JPAC corpus stay unchanged.
+
 ## 27 December 2026 • Two-click Graph node interaction
 
 - Rebased onto `main` at `f47f557` after pull request #50. The Overview tab, More filters drawer, globe arc removal, the WebGL globe fallback, Directory crawl-source catalog, JAPAC-only export, Severity-filter removal, 1-second verified ticker, search token matching, ingest runbook, header brand home reset, monthly stacked-bar tooltip totals, canonical vocabulary, shareable URL state, and Graph deep links stay in place.
