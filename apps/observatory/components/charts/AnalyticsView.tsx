@@ -1,8 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Pause, Play } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { EChartsOption } from "echarts";
 import { formatDate } from "@/lib/format";
 import type { VizProps } from "@/lib/types";
@@ -17,16 +16,7 @@ import {
   velocitySeries,
   type CountMark,
 } from "./chartModel";
-import {
-  inTimeWindow,
-  industryValues,
-  locationValues,
-  readStoredTime,
-  subscribeTime,
-  timeFromFilters,
-  writeTime,
-  type TimeWindow,
-} from "./observatoryTime";
+import { industryValues, locationValues, shellClock } from "./observatoryTime";
 import "./analytics.css";
 
 const EChart = dynamic(() => import("./EChart"), {
@@ -47,31 +37,18 @@ function axis() {
   };
 }
 
-export function AnalyticsView({ data, filters, onSelect }: VizProps) {
+export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizProps) {
+  const clock = shellClock(filters, timeMs, playing);
   const peer = useMemo(() => scopedIncidents(data.incidents, filters), [data.incidents, filters]);
   const baseline = useMemo(() => industryBaseline(data.incidents, filters), [data.incidents, filters]);
-  const dates = useMemo(
-    () => [...new Set(peer.map((incident) => incident.occurredAt).filter(Boolean))].sort(),
-    [peer],
-  );
   const [granularity, setGranularity] = useState<"day" | "month">("day");
   const [brush, setBrush] = useState<string[] | null>(null);
-  const [time, setTime] = useState<TimeWindow>(() => ({ ...readStoredTime(), ...timeFromFilters(filters) }));
-
-  useEffect(() => subscribeTime(setTime), []);
-  useEffect(() => {
-    const fromShell = timeFromFilters(filters);
-    if (fromShell.date || fromShell.from || fromShell.to) setTime((current) => ({ ...current, ...fromShell }));
-  }, [filters]);
 
   const windowedPeer = useMemo(
-    () => peer.filter((incident) => inTimeWindow(incident.occurredAt, time) && (!brush || brush.includes(incident.id))),
-    [brush, peer, time],
+    () => peer.filter((incident) => !brush || brush.includes(incident.id)),
+    [brush, peer],
   );
-  const windowedBaseline = useMemo(
-    () => baseline.filter((incident) => inTimeWindow(incident.occurredAt, time)),
-    [baseline, time],
-  );
+  const windowedBaseline = baseline;
 
   const velocity = useMemo(() => velocitySeries(windowedPeer, data.timeline, granularity), [data.timeline, granularity, windowedPeer]);
   const baselineVelocity = useMemo(
@@ -167,32 +144,22 @@ export function AnalyticsView({ data, filters, onSelect }: VizProps) {
     };
   }, [heatmap]);
 
-  const dateIndex = Math.max(0, dates.indexOf(time.date || dates.at(-1) || ""));
   const marketsInPeer = new Set(windowedPeer.flatMap((incident) => incident.markets)).size;
   const sectorsInPeer = new Set(windowedPeer.flatMap((incident) => incident.sectors)).size;
 
-  useEffect(() => {
-    if (!time.playing || dates.length < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setTime((current) => {
-        const index = Math.max(0, dates.indexOf(current.date || dates[0]));
-        const nextDate = dates[Math.min(dates.length - 1, index + 1)];
-        const next = { ...current, date: nextDate, to: nextDate, playing: nextDate !== dates.at(-1) };
-        writeTime(next);
-        return next;
-      });
-    }, 900);
-    return () => window.clearInterval(timer);
-  }, [dates, time.playing]);
-
   return (
-    <section className="analytics-view" aria-label="Analytical charts">
+    <section
+      className="analytics-view"
+      aria-label="Analytical charts"
+      data-time-ms={timeMs}
+      data-playing={playing ? "true" : "false"}
+    >
       <div className="analytics-toolbar">
         <div>
           <p>
             Peer filter: industry {industry.length ? industry.join(", ") : "all"}, location {location.length ? location.join(", ") : "all"}.
-            Industry baseline keeps the industry scope and drops the location cut.
+            Window {clock.from ? formatDate(clock.from) : "start"} – {clock.playhead ? formatDate(clock.playhead) : "end"}
+            {playing ? " · playing" : ""}. Industry baseline keeps the industry scope and drops the location cut.
           </p>
         </div>
         <div className="time-scrub">
@@ -203,36 +170,8 @@ export function AnalyticsView({ data, filters, onSelect }: VizProps) {
               <option value="month">Month</option>
             </select>
           </label>
-          <button
-            type="button"
-            className="icon-btn"
-            aria-label={time.playing ? "Pause playback" : "Play playback"}
-            onClick={() => {
-              const next = { ...time, playing: !time.playing, date: time.date || dates[0] || "", to: time.date || dates[0] || "" };
-              setTime(next);
-              writeTime(next);
-            }}
-          >
-            {time.playing ? <Pause size={14} /> : <Play size={14} />}
-          </button>
-          {dates.length > 0 && (
-            <input
-              type="range"
-              min={0}
-              max={Math.max(dates.length - 1, 0)}
-              value={dateIndex}
-              aria-label="Timeline playback"
-              onChange={(event) => {
-                const date = dates[Number(event.target.value)] ?? "";
-                const next = { ...time, date, to: date, playing: false };
-                setTime(next);
-                writeTime(next);
-              }}
-            />
-          )}
-          <span className="muted">{time.date ? formatDate(time.date) : "Full span"}</span>
-          <button type="button" className="chip" onClick={() => { setBrush(null); const next = { date: "", from: "", to: "", playing: false }; setTime(next); writeTime(next); }}>
-            Clear window
+          <button type="button" className="chip" onClick={() => setBrush(null)}>
+            Clear selection
           </button>
         </div>
       </div>
@@ -260,10 +199,6 @@ export function AnalyticsView({ data, filters, onSelect }: VizProps) {
               click: (params) => {
                 const row = contrast[params.dataIndex ?? -1];
                 if (!row) return;
-                const date = row.key.length === 7 ? `${row.key}-01` : row.key;
-                const next = { ...time, date, to: row.key.length === 7 ? `${row.key}-31` : row.key, playing: false };
-                setTime(next);
-                writeTime(next);
                 openMembers(row.members);
               },
             }}

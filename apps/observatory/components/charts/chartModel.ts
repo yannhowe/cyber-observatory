@@ -24,6 +24,8 @@ export function scopedIncidents(incidents: Incident[], filters: FilterState) {
     ...filters,
     sectors: industry.length ? industry : filters.sectors,
     markets: location.length ? location : filters.markets,
+    industry,
+    location,
   });
 }
 
@@ -32,7 +34,9 @@ export function industryBaseline(incidents: Incident[], filters: FilterState) {
   return applyFilters(incidents, {
     ...filters,
     markets: [],
+    location: [],
     sectors: industry,
+    industry,
   });
 }
 
