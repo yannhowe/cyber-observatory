@@ -24,7 +24,7 @@ import {
   writeSessionUrl,
   writeStoredSession,
 } from "@/lib/session";
-import { addDays, clampDate, dateToMs } from "@/lib/time";
+import { clampDate, dateToMs } from "@/lib/time";
 import type {
   FilterState,
   Incident,
@@ -83,7 +83,6 @@ export function ObservatoryApp() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [playing, setPlaying] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
 
   const filters = withPlaybackClock(session.filters);
@@ -134,22 +133,6 @@ export function ObservatoryApp() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  useEffect(() => {
-    if (!playing || !data) return;
-    const bounds = dateBounds(data.incidents);
-    const timer = window.setInterval(() => {
-      setSession((current) => {
-        const next = addDays(current.filters.to || bounds.min, 1);
-        if (next > bounds.max) {
-          setPlaying(false);
-          return current;
-        }
-        return { ...current, filters: withPlaybackClock(current.filters, { to: next }) };
-      });
-    }, reduceMotion ? 1400 : 700);
-    return () => window.clearInterval(timer);
-  }, [playing, data, reduceMotion]);
-
   const incidents = useMemo(() => (data ? applyFilters(data.incidents, filters) : []), [data, filters]);
   const bounds = useMemo(() => (data ? dateBounds(data.incidents) : { min: "", max: "" }), [data]);
   const timeMs = dateToMs(filters.to || bounds.max);
@@ -188,7 +171,6 @@ export function ObservatoryApp() {
   }
 
   function resetAllFilters() {
-    setPlaying(false);
     setSelected(null);
     patchSession({
       filters: withPlaybackClock({ ...EMPTY_FILTERS }),
@@ -234,7 +216,7 @@ export function ObservatoryApp() {
     );
   }
 
-  const viz = { data, filters, onSelect, timeMs, playing };
+  const viz = { data, filters, onSelect, timeMs, playing: false };
   const shareUrl = typeof window === "undefined" ? "" : shareableUrl(session);
   const briefIncident = selected ?? incidents[0] ?? null;
   const directoryCopy =
@@ -314,25 +296,11 @@ export function ObservatoryApp() {
             min={bounds.min}
             max={bounds.max}
             value={filters.to || bounds.max}
-            playing={playing}
             onChange={(to) => {
-              setPlaying(false);
               patchFilters({
                 to: clampDate(to, bounds.min, bounds.max),
                 asOf: clampDate(to, bounds.min, bounds.max),
                 playbackDate: clampDate(to, bounds.min, bounds.max),
-              });
-            }}
-            onTogglePlay={() => {
-              setPlaying((current) => {
-                if (!current && (filters.to || bounds.max) >= bounds.max) {
-                  patchFilters({
-                    to: bounds.min,
-                    asOf: bounds.min,
-                    playbackDate: bounds.min,
-                  });
-                }
-                return !current;
               });
             }}
           />
@@ -347,7 +315,7 @@ export function ObservatoryApp() {
             </TabsList>
           </Tabs>
 
-          <div className="stage-body" key={`${view}-${filters.region}-${filters.sectors.join()}-${filters.markets.join()}-${filters.to}`}>
+          <div className="stage-body" key={`${view}-${filters.region}-${filters.sectors.join()}-${filters.markets.join()}`}>
             {view === "map" && (
               <section className="observatory-focal">
                 <div className="focal-copy">

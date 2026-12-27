@@ -157,6 +157,6 @@ Viz mounts receive `data`, `filters`, `onSelect`, `timeMs`, and `playing`:
 - `components/graph/NetworkView.tsx`
 - `components/charts/AnalyticsView.tsx`
 
-The shell writes one playback clock onto `filters.from`, `filters.to`, `filters.asOf`, and `filters.playbackDate`. Industry and Location stay first-class and sync to `industry` and `location` query params. User stories are in `apps/observatory/USER_STORIES.md`. App notes are in `apps/observatory/README.md`.
+The shell writes the manual date window onto `filters.from`, `filters.to`, `filters.asOf`, and `filters.playbackDate`. Industry and Location stay first-class and sync to `industry` and `location` query params. User stories are in `apps/observatory/USER_STORIES.md`. App notes are in `apps/observatory/README.md`.
 
 Pages `deploy` runs from `main` only. Verify the live site at 1440, 768, and 390: https://yannhowe.github.io/cyber-observatory/.

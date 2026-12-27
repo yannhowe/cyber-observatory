@@ -43,6 +43,17 @@ type Props = {
   onSelectMarket: (code: string) => void;
 };
 
+function syncMapSources(
+  map: MapLibreMap,
+  incidents: Incident[],
+  markets: Market[],
+  overlay: SpatialOverlay,
+) {
+  (map.getSource("markets") as GeoJSONSource | undefined)?.setData(enrichMarketCollection(incidents, markets, overlay));
+  (map.getSource("incidents") as GeoJSONSource | undefined)?.setData(incidentPointCollection(incidents, markets));
+  (map.getSource("hotspots") as GeoJSONSource | undefined)?.setData(hotspotCollection(incidents, markets));
+}
+
 function blankStyle(theme: "dark" | "light") {
   return {
     version: 8 as const,
@@ -157,6 +168,7 @@ export default function MapCanvas({
         clusterMaxZoom: 7,
       });
       map.addSource("hotspots", { type: "geojson", data: hotspotCollection(currentIncidents, currentMarkets) });
+      syncMapSources(map, currentIncidents, currentMarkets, currentOverlay);
       map.addLayer({
         id: "world-fill",
         type: "fill",
@@ -372,11 +384,7 @@ export default function MapCanvas({
     if (!styleReady || !map) return;
     const syncMapData = () => {
       if (!map.getSource("markets")) return;
-      (map.getSource("markets") as GeoJSONSource | undefined)?.setData(enrichMarketCollection(incidents, markets, overlay));
-      (map.getSource("incidents") as GeoJSONSource | undefined)?.setData(incidentPointCollection(incidents, markets));
-      (map.getSource("hotspots") as GeoJSONSource | undefined)?.setData(hotspotCollection(incidents, markets));
-      map.resize();
-      if (!selectedMarket) map.fitBounds(mapBoundsForRegion(region), { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration: 0 });
+      syncMapSources(map, incidents, markets, overlay);
       if (map.getLayer("market-line")) {
         map.setPaintProperty("market-line", "line-color", [
           "case",
@@ -415,7 +423,7 @@ export default function MapCanvas({
       };
     }
     syncMapData();
-  }, [incidents, markets, overlay, region, selectedMarket, styleReady, theme]);
+  }, [incidents, markets, overlay, selectedMarket, styleReady, theme]);
 
   useEffect(() => {
     const map = mapRef.current;

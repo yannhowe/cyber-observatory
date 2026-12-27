@@ -27,16 +27,13 @@ export function MapView({ data, filters, onSelect, timeMs, playing }: VizProps) 
     return next;
   }, [incidents]);
   const selectedMarket = (filters.location[0] || filters.markets[0]) ?? null;
-  const windowEnd = data.incidents.map((incident) => incident.occurredAt).filter(Boolean).sort().at(-1) ?? "";
-  const midPlayback = playing || Boolean(spatial.clock.playhead && windowEnd && spatial.clock.playhead < windowEnd);
   const focusMarket =
     (filters.location.length === 1 ? filters.location[0] : null) ||
-    (filters.markets.length === 1 ? filters.markets[0] : null) ||
-    (midPlayback ? latestIncident(incidents)?.markets[0] ?? null : null);
+    (filters.markets.length === 1 ? filters.markets[0] : null);
 
   useEffect(() => {
     chrome.bumpFocus();
-  }, [chrome.bumpFocus, spatial.clock.playhead, spatial.clock.timeMs, playing, filters.region]);
+  }, [chrome.bumpFocus, filters.region]);
 
   function openHotspot(code: string) {
     const incident = latestIncident(incidents, code);
