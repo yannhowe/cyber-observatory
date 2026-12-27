@@ -1,5 +1,11 @@
 # Runtime and trust boundaries
 
+## Current shipped path • 28 December 2026
+
+The public product on `main` is the static GitHub Pages directory in `apps/observatory`. It exports `apps/web/data/real-incidents.sql` to JSON and serves Overview, Graph, and Directory with no database at request time. GitHub Actions builds and deploys Pages from `main`. Local `apps/web` still uses PostgreSQL for the owner console and worker collection. The original Vercel, Supabase, and container plan below remains the longer-term SENA design. It is not the current Pages runtime.
+
+
+
 Use Next.js and TypeScript on Vercel, Tailwind and accessible components, managed Supabase PostgreSQL and Supabase Auth for admins. Containerise Python workers on a low-cost scheduler or host. Use Docker Compose locally with PostgreSQL, web, worker and test adapters. Keep infrastructure configuration and CI/CD in the private repository. Prefer relational edges, indexed search, a PostgreSQL job queue and optional vector similarity only when benchmarks justify it.
 
 ```mermaid

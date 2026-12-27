@@ -1,5 +1,11 @@
 # Local readiness matrix
 
+## Current public path • 28 December 2026
+
+The published Pages site is the static JAPAC directory. Recheck live `meta.json` after a `main` deploy. The dated matrix below is historical local evidence for `apps/web`.
+
+
+
 Date: 25 December 2026 (Asia/Singapore).
 
 The project is not done. This matrix covers each `ACCEPTANCE.md` scenario and each remaining release gate. Local build continues while the PostgreSQL container findings remain open. The repository was not published. Production was not deployed. Public pages show the 310 collected source titles, URLs, sources, languages and published times. Full article text is not published. The hosted copy uses the one-time snapshot at `apps/web/data/observatory-snapshot.sql` and does not need a separate hosted database.

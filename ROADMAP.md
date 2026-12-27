@@ -1,5 +1,11 @@
 # Execution ledger
 
+## Current state • 28 December 2026
+
+The static JAPAC directory is on `main` and published at https://yannhowe.github.io/cyber-observatory/. Hosted Pages and `ci / verify` use the observatory export. Remaining work is in `NEXT.md`. The dated ledger below is historical.
+
+
+
 All six phases start pending. Complete them in order. Introduce essential safety, cost and monitoring controls before connecting any live services. For every phase append status, changed paths, commands and outcomes, open issues and the next runnable task. Continue automatically across boundaries.
 
 | Phase | Exit evidence |

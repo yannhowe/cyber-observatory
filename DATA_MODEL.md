@@ -1,5 +1,9 @@
 # Relational design
 
+The public Pages export reads `apps/web/data/real-incidents.sql` and publishes JAPAC incidents only. Permanent public codes are `INC-YYYY-NNNN` and `RPT-YYYY-NNNN`. Schema notes for the static JSON are in `apps/observatory/DATA_SCHEMA.md`. Ingest steps are in `INGEST.md`.
+
+
+
 Implement versioned migrations and rollback or forward-recovery steps. Use stable IDs, UTC timestamps, original timezone and date precision. Use foreign keys, uniqueness constraints and composite indexes. Parenthesised fields are minimum logical requirements. Split tables further where useful.
 
 | Tables | Key fields and relationships |

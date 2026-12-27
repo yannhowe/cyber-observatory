@@ -1,5 +1,7 @@
 # Collection and coverage
 
+The published static observatory covers 27 JAPAC markets: JP, KR, TW, HK, MO, CN, SG, MY, ID, TH, VN, PH, KH, LA, MM, BN, TL, AU, NZ, IN, PK, BD, LK, NP, MN, PG, FJ. Collection started with the 13 SENA markets below. A zero published count for a JAPAC market is a coverage gap.
+
 Monitor Singapore SG, Malaysia MY, Thailand TH, Indonesia ID, Philippines PH, Vietnam VN, Taiwan TW, Hong Kong HK, South Korea KR, Japan JP, Australia AU, New Zealand NZ and Cambodia KH.
 
 Seed one candidate national or local CERT, regulator or public disclosure channel and one local news source for each market. Validate actual endpoints, ownership, terms, language, rights, attribution and current availability before enabling.

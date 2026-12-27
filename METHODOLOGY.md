@@ -1,5 +1,9 @@
 # What readers can conclude
 
+The public directory shows first-order counts of published JAPAC incidents. Those counts are disclosed records, not attack rates. Empty coding fields stay empty.
+
+
+
 Measure publicly disclosed events. Never present disclosure counts as underlying attack rates. Default to first public disclosure date in the source's local calendar, preserving original precision. Separate attack, discovery and collection dates. Show unknowns and coverage gaps explicitly. Count each incident once regionally and once per materially affected market. Require evidence of impact beyond location of headquarters. Count individual victims separately when a campaign spans distinct breaches. Link related events without merging unrelated cases.
 
 | Tier | Evidence and action |

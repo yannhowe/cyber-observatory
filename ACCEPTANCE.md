@@ -1,5 +1,9 @@
 # Release tests
 
+Current public checks for the static directory are `cd apps/observatory && npm test` and `GITHUB_PAGES=1 npm run build`. The scenarios below remain the longer-term SENA acceptance contract.
+
+
+
 Build repeatable fixtures and automate these checks. Compare actual IDs as well as counts.
 
 | Scenario | Expected result |

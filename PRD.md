@@ -1,5 +1,11 @@
 # Product and reader journeys
 
+## Current shipped product • 28 December 2026
+
+The live reader product is the static JAPAC Open Directory of Cyber Incidents at https://yannhowe.github.io/cyber-observatory/. Readers use three tabs: Overview, Graph, and Directory. Shared filters, the date window, and the incident drawer live on that single page. The original journeys and page map below are the longer-term SENA product plan. They are not the current Pages routes.
+
+
+
 Open Directory of Cyber Incidents • Built and maintained by Yann Howe Kwan. A personal, independent, vendor-neutral public directory. Give readers a searchable, evidence-backed record of real cyber incidents. Include an About page explaining the engineering and authorship. Covered markets are listed explicitly on that page.
 
 ## Homepage

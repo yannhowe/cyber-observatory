@@ -1,5 +1,9 @@
 # Operations and recovery
 
+The public Pages site is a static export from `apps/observatory`. Local commands below still cover `apps/web`, PostgreSQL bootstrap, and verification. Hosted Pages and `ci / verify` do not start PostgreSQL.
+
+
+
 Implement and document exact commands for local setup, migrations, seeds, tests, worker replay, isolated restore, CI, deployment and rollback. Provide .env.example with placeholders. Keep private keys outside web bundles and backups. Record provider configuration and minimum roles without credentials.
 
 - Show fetch freshness, queue age, dead letters, failure rate, source gaps, model costs and backup status in admin. Persistent technical faults open deduplicated private GitHub Issues only when enabled. Redact content and secrets. In demo use a fake sink.

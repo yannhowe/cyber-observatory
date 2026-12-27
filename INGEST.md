@@ -114,7 +114,7 @@ Event types in the current export:
 
 Reviewed organisation sectors in `taxonomy-maps.json` include `Aviation`, `Banking`, `Construction`, `Education`, `Energy`, `Finance and Insurance`, `Food`, `Government`, `Health Care and Social Assistance`, `Healthcare`, `Hospitality`, `Insurance`, `Media`, `Nonprofit`, `Professional Services`, `Research`, `Retail`, `Technology`, `Telecommunications`, `Travel`, and `Unspecified`. `Healthcare` stays distinct from `Health Care and Social Assistance`. UMD NAICS-style sector strings already in the corpus may stay as recorded. Do not invent a sector from a publisher headquarters.
 
-Store markets as uppercase ISO-like codes. The 13 observatory markets are SG, MY, TH, ID, PH, VN, TW, HK, KR, JP, AU, NZ, KH. Industry maps to recorded organisation sectors. Location maps to recorded incident markets.
+Store markets as uppercase ISO-like codes. The published observatory covers the 27 JAPAC markets: JP, KR, TW, HK, MO, CN, SG, MY, ID, TH, VN, PH, KH, LA, MM, BN, TL, AU, NZ, IN, PK, BD, LK, NP, MN, PG, FJ. A reviewed row with no JAPAC market can stay in `real-incidents.sql` so public codes remain stable, and it stays out of the published JSON. Industry maps to recorded organisation sectors. Location maps to recorded incident markets.
 
 Actor names in `taxonomy-maps.json` include `ByteToBreach`, `Direwolf`, `Nullsec Philippines`, `SETTRA`, `Brain Cipher`, and `Happy Go Lucky PH`. Add an actor only when a credible public source names one. Keep actor claims separate from assessed attribution.
 
@@ -238,7 +238,7 @@ npm test
 GITHUB_PAGES=1 npm run build
 ```
 
-`npm test` re-exports JSON, runs `validate-data`, and runs the export, validator, taxonomy, public-code, and session tests. The exporter also writes `public/data/sources.json` from `sources/candidates.json`, `sources/health-check.json`, and the recorded UMD CISSM dataset. `validate-data` checks those crawl-source rows. The Pages build must set `GITHUB_PAGES=1` so `basePath` and `assetPrefix` resolve under `/cyber-observatory`.
+`npm test` re-exports JSON, runs `validate-data`, and runs the export, validator, taxonomy, public-code, and session tests. The exporter writes `incidents.json`, `markets.json`, `graph.json`, `timeline.json`, `sources.json`, and `meta.json`. `graph.json` includes weighted cross-category edges from co-occurrence on published incidents. `sources.json` comes from `sources/candidates.json`, `sources/health-check.json`, and the recorded UMD CISSM dataset. `validate-data` checks those crawl-source rows. The Pages build must set `GITHUB_PAGES=1` so `basePath` and `assetPrefix` resolve under `/cyber-observatory`.
 
 Local `apps/web` verification, when PostgreSQL is already bootstrapped:
 

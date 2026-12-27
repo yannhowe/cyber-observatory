@@ -2,6 +2,12 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 28 December 2026 • Refresh README and agent docs
+
+- Rewrote `README.md` as a current walkthrough of Overview, Graph, Directory, filters, the incident drawer, shareable links, and the static export pipeline.
+- Updated agent docs so they describe the 3-tab JAPAC directory, public codes, weighted `graph.json` export, ingest and dedupe rules, and the `npm test` / `GITHUB_PAGES=1 npm run build` checks.
+- Evidence standards, coverage, and the published JAPAC corpus stay unchanged.
+
 ## 28 December 2026 • Remove the 3D globe and keep the 2D map
 
 - Overview now shows only the compact 2D map above the Analytics charts. The Globe / Map switcher, 3D globe canvases, `globe.gl`, and Three.js globe code are removed. Unused `globe.gl`, `three`, and `@types/three` dependencies are dropped.
