@@ -65,7 +65,7 @@ npm run export-data
 npm run validate-data
 ```
 
-`validate-data` checks incident slugs, dates, HTTP(S) URLs, unique slugs, duplicate source URLs on the same incident, permanent `INC-YYYY-NNNN` / `RPT-YYYY-NNNN` codes, and the confirmed UMD merges. UMD slugs may include mixed-case hash suffixes and consecutive hyphens. Repeated citation URLs are allowed when several evidence locators share one report. Then, in the static app:
+`validate-data` checks incident slugs, dates, HTTP(S) URLs, unique slugs, duplicate source URLs on the same incident, permanent `INC-YYYY-NNNN` / `RPT-YYYY-NNNN` codes, the confirmed UMD merges, and `affectedIndividuals`. `affectedIndividuals` must be omitted, null, or a positive integer. UMD slugs may include mixed-case hash suffixes and consecutive hyphens. Repeated citation URLs are allowed when several evidence locators share one report. Then, in the static app:
 
 ```bash
 cd apps/observatory
@@ -86,6 +86,7 @@ GitHub Actions for this loop needs checkout, Node, and the Pages deploy token th
 
 - Follow `DATA_MODEL.md` for SQL and `apps/observatory/DATA_SCHEMA.md` for JSON.
 - Required incident JSON fields include `id`, `name`, `markets`, `sectors`, `eventTypes`, `severity`, `confidence`, `occurredAt`, `summary`, `sources`, `taxonomy`, `actors`, `cves`, and `geo`.
+- `affectedIndividuals` is optional. It is a positive integer only when a cited report states a people count, otherwise null. `validate-data` rejects zero, negative, fractional, or non-numeric values.
 - `markets.json` covers the 13 observatory markets: SG, MY, TH, ID, PH, VN, TW, HK, KR, JP, AU, NZ, KH. A zero `incidentCount` means no exported incident is linked to that market. Treat that as a coverage gap.
 - `geo` uses market centroids for placement on the map and globe.
 - Public `apps/web` and `apps/observatory` pages list real incidents only. Demo rows stay out of the public views. CISA KEV, NVD and EPSS scores enrich only CVEs named on a real incident. Do not surface standalone unlinked CVE lists in the observatory UI.
@@ -97,6 +98,7 @@ GitHub Actions for this loop needs checkout, Node, and the Pages deploy token th
 - Add a CVE only with regional evidence. A global KEV or NVD row is not a regional incident link.
 - Add an ATT&CK or other taxonomy term only from evidenced observation or a labelled inference. Never invent official equivalences.
 - Record severity only when the source supports it. Current incident rows store `severity_rationale` text. They do not store a fabricated severity code.
+- Record `affectedIndividuals` only when a cited summary, impact note, or official notice states a count of affected individuals, people, or customers. Leave the field null when unstated. Never estimate or fabricate.
 - Industry maps to recorded organisation sectors. Location maps to recorded incident markets. Do not infer either from a publisher headquarters alone.
 
 ### Source reuse and licensing

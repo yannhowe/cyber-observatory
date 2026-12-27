@@ -15,6 +15,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { controlCategoryLabel, incidentControlCategories } from "@/lib/controlCategories";
 import { formatDate, severityLabel } from "@/lib/format";
+import { formatCount } from "@/lib/metrics";
 import type { Incident, TechnicalDetails } from "@/lib/types";
 import { AccountBrief } from "./AccountBrief";
 
@@ -143,6 +144,12 @@ export function DetailDrawer({
                 {incident.incidentCode} · {incident.markets.join(", ")} · {formatDate(incident.occurredAt)} · {incident.status}
               </p>
               <p className="mt-3">{incident.summary}</p>
+              {typeof incident.affectedIndividuals === "number" && incident.affectedIndividuals > 0 ? (
+                <p className="mt-3">
+                  Reported affected individuals: {formatCount(incident.affectedIndividuals)}
+                  {incident.affectedIndividualsNote ? ` (${incident.affectedIndividualsNote})` : ""}
+                </p>
+              ) : null}
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {incident.severity ? (
                   <Badge variant="outline" className="sev" data-level={severity}>

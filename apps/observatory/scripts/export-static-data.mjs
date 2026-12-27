@@ -249,6 +249,16 @@ function unique(values) {
   return [...new Set(values.filter(Boolean))];
 }
 
+function parseAffectedIndividuals(incidentAssertions) {
+  const assertion = incidentAssertions.find((row) => row.predicate === "affected_individuals");
+  if (!assertion) return null;
+  const raw = String(assertion.value ?? "").trim();
+  if (!/^[1-9]\d*$/.test(raw)) {
+    throw new Error(`affected_individuals must be a positive integer, got ${JSON.stringify(assertion.value)}`);
+  }
+  return Number(raw);
+}
+
 function parseTechnique(value, mode) {
   const match = String(value || "").trim().match(TECHNIQUE_RE);
   if (!match) return null;
@@ -585,6 +595,12 @@ function buildExport(corpus, catalog) {
       .trim()
       .toLowerCase();
     const severity = SEVERITY_CODES.has(severityValue) ? severityValue : "";
+    const affectedIndividuals = parseAffectedIndividuals(incidentAssertions);
+    const affectedIndividualsNote = affectedIndividuals
+      ? String(
+          incidentAssertions.find((row) => row.predicate === "affected_individuals_note")?.value || "",
+        ).trim()
+      : "";
     const record = {
       id: incident.slug,
       incidentCode: corpus.incidentCodes.get(incident.id) || "",
@@ -610,6 +626,8 @@ function buildExport(corpus, catalog) {
       organisations: orgs.map((org) => ({ id: org.slug, name: org.name, sector: org.sector })),
       citations,
       technicalDetails: hasTechnicalContent(technicalDetails) ? technicalDetails : emptyTechnicalDetails(),
+      affectedIndividuals,
+      affectedIndividualsNote,
     };
     return {
       ...record,
@@ -835,6 +853,7 @@ function buildExport(corpus, catalog) {
       "UMD Cyber Events Database rows keep cited source URLs and named actors when the workbook provides them.",
       "The exported corpus contains only real published incidents. Demo rows are rejected rather than hidden by a toggle.",
       "controlCategories lists evidenced Cloud / CSPM, Endpoint / EDR, Network, Application, Identity / IAM, and Third-Party / Supply Chain labels. Incidents with no stated vector or surface stay empty.",
+      "affectedIndividuals is a positive integer only when a cited report states a people count. Unstated counts stay null.",
     ],
   };
 

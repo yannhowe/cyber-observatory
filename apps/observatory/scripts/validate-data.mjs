@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Checks exported incident slugs, public codes, dates, URLs, and reviewed merges.
+ * Checks exported incident slugs, public codes, dates, URLs, reviewed merges, and affectedIndividuals.
+ * affectedIndividuals must be omitted, null, or a positive integer.
  * This is not the full schema validator planned in NEXT.md.
  */
 import { readFileSync } from "node:fs";
@@ -68,6 +69,11 @@ export function isHttpUrl(value) {
   }
 }
 
+export function isAffectedIndividuals(value) {
+  return value == null || (typeof value === "number" && Number.isInteger(value) && value > 0);
+}
+
+
 function collectUrlErrors(urls, label, slug, errors, { unique = true } = {}) {
   const seen = new Set();
   for (const url of urls) {
@@ -110,6 +116,13 @@ export function validateIncidents(incidents, meta = null) {
     if (!isIncidentDate(incident?.occurredAt)) {
       errors.push(`${label}: invalid date ${JSON.stringify(incident?.occurredAt)}`);
     }
+
+    if (!isAffectedIndividuals(incident?.affectedIndividuals)) {
+      errors.push(
+        `${label}: affectedIndividuals must be null, omitted, or a positive integer, got ${JSON.stringify(incident?.affectedIndividuals)}`,
+      );
+    }
+
 
     const sources = Array.isArray(incident?.sources) ? incident.sources : [];
     if (sources.length === 0) errors.push(`${label}: missing source URLs`);

@@ -398,7 +398,7 @@ kbd {
 
 .readout {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   border: 1px solid var(--line);
   margin-bottom: 1rem;
   background: var(--bg-raised);
@@ -425,6 +425,14 @@ kbd {
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.readout em {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ink-muted);
+  font-size: 0.68rem;
+  font-style: normal;
 }
 
 .table-wrap {
@@ -739,7 +747,7 @@ kbd {
   }
 
   .readout {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

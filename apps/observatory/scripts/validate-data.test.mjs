@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  isAffectedIndividuals,
   isHttpUrl,
   isIncidentDate,
   isIncidentSlug,
@@ -118,4 +119,28 @@ test("requires public incident and report codes", () => {
   ]);
   assert.ok(missing.some((error) => error.includes("invalid incidentCode")));
   assert.ok(missing.some((error) => error.includes("invalid reportCode")));
+});
+
+test("affectedIndividuals accepts omitted, null, and positive integers", () => {
+  assert.equal(isAffectedIndividuals(undefined), true);
+  assert.equal(isAffectedIndividuals(null), true);
+  assert.equal(isAffectedIndividuals(1), true);
+  assert.equal(isAffectedIndividuals(22076), true);
+});
+
+test("affectedIndividuals rejects zero, negatives, fractions, and strings", () => {
+  assert.equal(isAffectedIndividuals(0), false);
+  assert.equal(isAffectedIndividuals(-4), false);
+  assert.equal(isAffectedIndividuals(1.5), false);
+  assert.equal(isAffectedIndividuals("22076"), false);
+});
+
+test("validate-data requires affectedIndividuals to be null, omitted, or a positive integer", () => {
+  assert.deepEqual(validateIncidents([incident({ affectedIndividuals: 22076 })]), []);
+  assert.deepEqual(validateIncidents([incident({ affectedIndividuals: null })]), []);
+  assert.deepEqual(validateIncidents([incident()]), []);
+  assert.match(
+    validateIncidents([incident({ affectedIndividuals: 0 })]).join("\n"),
+    /affectedIndividuals must be null, omitted, or a positive integer/,
+  );
 });

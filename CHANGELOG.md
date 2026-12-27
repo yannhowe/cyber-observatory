@@ -141,6 +141,12 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Re-exported `apps/observatory/public/data` from the expanded SQL while keeping the `technicalDetails` export: 47 incidents on current `main`, 870 after the UMD slice. Cambodia remains at zero exported incidents for this window.
 - The published corpus stays real incidents only. When the hosted copy loads real incidents it deletes leftover demo snapshot rows. The Pages export rejects demo or fictional rows. A duplicate UMD workbook row for KT Skylife was kept once. One UMD row that the workbook itself marked as not a discrete event was left out.
 
+## 27 December 2026 • Victim organisation metrics
+
+- Added Overview counts for unique victim organisations and reported affected individuals. Unique organisations use normalised organisation id, falling back to name. Affected individuals are summed only from incidents whose cited reports state a people count, with a caption of how many incidents in the current selection reported a figure.
+- Backfilled `affectedIndividuals` from stored summaries, impact notes, and official notices only where a people count was explicit. Record counts, account counts, mixed people-and-organisation notices, and unstated figures stay null.
+- The evidence drawer and incident record show the figure when present. `validate-data` requires `affectedIndividuals` to be null, omitted, or a positive integer.
+
 ## 27 December 2026 • Directory rebase onto the 946-incident corpus
 
 - Rebased the dashboard cleanup onto `main` at `0c258f7` after pull request #15. The published corpus is 946 real incidents, including claimed RansomLook rows. Demo data and Cloud SE copy were not restored.
