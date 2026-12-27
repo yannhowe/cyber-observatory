@@ -38,8 +38,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <div>
-      <h1 className="text-2xl mb-2">SENA Cyber Observatory</h1>
-      <p className="mb-4 text-sm">Public disclosure record for SG, MY, TH, ID, PH, VN, TW, HK, KR, JP, AU, NZ and KH. Counts are disclosures, not attack rates.</p>
+      <h1 className="text-2xl mb-2">Open Directory of Cyber Incidents</h1>
+      <p className="mb-4 text-sm">Public, evidence-backed directory of real cyber incidents for SG, MY, TH, ID, PH, VN, TW, HK, KR, JP, AU, NZ and KH. Counts are disclosures, not attack rates.</p>
       <section className="intent-grid mb-6" aria-label="Reader journeys">
         <Link className="border border-line bg-panel p-3" href="/landscape">Compare markets</Link>
         <Link className="border border-line bg-panel p-3" href="/incidents">Investigate a breach</Link>

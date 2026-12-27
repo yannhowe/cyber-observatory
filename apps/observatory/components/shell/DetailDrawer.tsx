@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatDate, severityLabel } from "@/lib/format";
-import type { Baseline, Incident, Persona, TechnicalDetails } from "@/lib/types";
+import type { Incident, TechnicalDetails } from "@/lib/types";
 import { AccountBrief } from "./AccountBrief";
 
 function hasTechnicalBreakdown(details: TechnicalDetails | undefined) {
@@ -104,21 +104,17 @@ function TechnicalBreakdown({ details }: { details: TechnicalDetails }) {
 export function DetailDrawer({
   incident,
   incidents,
-  persona,
-  baseline,
   shareUrl,
   onClose,
   onSelectPeer,
 }: {
   incident: Incident;
   incidents: Incident[];
-  persona: Persona;
-  baseline: Baseline;
   shareUrl: string;
   onClose: () => void;
   onSelectPeer: (incident: Incident) => void;
 }) {
-  const [tab, setTab] = useState<"evidence" | "brief">(persona === "analyst" ? "evidence" : "brief");
+  const [tab, setTab] = useState<"evidence" | "brief">("evidence");
   const severity = severityLabel(incident.severity);
 
   return (
@@ -132,13 +128,13 @@ export function DetailDrawer({
         <SheetHeader className="border-b border-[var(--line)]">
           <SheetTitle>{incident.name}</SheetTitle>
           <SheetDescription>
-            Evidence drawer and Cloud SE Account Threat Brief for the selected disclosure.
+            Evidence and recorded fields for the selected incident.
           </SheetDescription>
         </SheetHeader>
         <Tabs value={tab} onValueChange={(value) => setTab(value as "evidence" | "brief")} className="min-h-0 flex-1">
           <TabsList variant="line" className="mx-4 mt-3" aria-label="Drawer lenses">
             <TabsTrigger value="evidence">Evidence</TabsTrigger>
-            <TabsTrigger value="brief">Account brief</TabsTrigger>
+            <TabsTrigger value="brief">Record</TabsTrigger>
           </TabsList>
           <ScrollArea className="h-[calc(100vh-9.5rem)] px-4 pb-6">
             <TabsContent value="evidence" className="pt-3">
@@ -189,8 +185,6 @@ export function DetailDrawer({
               <AccountBrief
                 incident={incident}
                 incidents={incidents}
-                persona={persona}
-                baseline={baseline}
                 shareUrl={shareUrl}
                 onSelectPeer={onSelectPeer}
               />

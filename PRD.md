@@ -1,6 +1,6 @@
 # Product and reader journeys
 
-SENA Cyber Observatory • Built and maintained by Yann Howe Kwan. A personal, independent, vendor-neutral portfolio project. Give readers a searchable public record of disclosures, regional trends and defensive implications. Include an About page explaining the engineering and authorship. Define SENA here by listing all covered markets explicitly.
+Open Directory of Cyber Incidents • Built and maintained by Yann Howe Kwan. A personal, independent, vendor-neutral public directory. Give readers a searchable, evidence-backed record of real cyber incidents. Include an About page explaining the engineering and authorship. Covered markets are listed explicitly on that page.
 
 ## Homepage
 

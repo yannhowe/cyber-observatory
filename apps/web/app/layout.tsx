@@ -4,8 +4,8 @@ import "./globals.css";
 
 export const metadata = {
   metadataBase: new URL("https://example.org"),
-  title: "SENA Cyber Observatory",
-  description: "Public record of disclosed cyber incidents across Southeast and East Asia, Australia and New Zealand.",
+  title: "Open Directory of Cyber Incidents",
+  description: "Public, evidence-backed directory of real cyber incidents.",
   alternates: { canonical: "/" },
 };
 
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </header>
         <main className="px-4 py-5 max-w-6xl mx-auto">{children}</main>
         <footer className="px-4 py-6 text-xs text-mist/70 border-t border-line">
-          SENA Cyber Observatory · Built and maintained by Yann Howe Kwan · Counts are disclosures, not attack rates.
+          Open Directory of Cyber Incidents · Built and maintained by Yann Howe Kwan · Counts are disclosures, not attack rates.
         </footer>
       </body>
     </html>

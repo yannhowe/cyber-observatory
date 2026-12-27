@@ -88,3 +88,20 @@ test("overview analytics no longer publish velocity or sparkline widgets", () =>
   assert.match(analytics, /Stacked by Industry/);
   assert.match(shell, /Published incidents/);
 });
+
+test("public directory shell no longer uses sales-engineering persona copy", () => {
+  const files = [
+    "../components/shell/ObservatoryApp.tsx",
+    "../components/shell/GlobalFilters.tsx",
+    "../components/shell/DetailDrawer.tsx",
+    "../components/shell/AccountBrief.tsx",
+    "../components/shell/CommandPalette.tsx",
+    "../lib/brief.ts",
+    "../app/layout.tsx",
+  ];
+  for (const file of files) {
+    const source = readFileSync(join(dirname(fileURLToPath(import.meta.url)), file), "utf8");
+    assert.equal(/Cloud SE|cloud-se|Customer Exposure|Account threat brief|Peer baseline|Global baseline/i.test(source), false, file);
+  }
+});
+

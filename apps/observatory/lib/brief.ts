@@ -1,16 +1,16 @@
-import type { Baseline, Incident, Persona } from "./types";
+import type { Incident } from "./types";
 
-export function peerIncidents(incident: Incident, incidents: Incident[], baseline: Baseline) {
-  if (baseline === "global") {
-    return incidents.filter((row) => row.id !== incident.id);
-  }
+export function relatedIncidents(incident: Incident, incidents: Incident[]) {
   const sectors = new Set(incident.sectors);
-  return incidents.filter(
-    (row) => row.id !== incident.id && row.sectors.some((sector) => sectors.has(sector)),
-  );
+  if (!sectors.size) {
+    return incidents.filter((row) => row.id !== incident.id).slice(0, 12);
+  }
+  return incidents
+    .filter((row) => row.id !== incident.id && row.sectors.some((sector) => sectors.has(sector)))
+    .slice(0, 12);
 }
 
-export function talkingPoints(incident: Incident, persona: Persona) {
+export function talkingPoints(incident: Incident) {
   const markets = incident.markets.join(", ") || "an unrecorded market";
   const industry = incident.sectors.join(", ") || "an unrecorded industry";
   const events = incident.eventTypes.join(", ") || "an unrecorded event type";
@@ -40,11 +40,6 @@ export function talkingPoints(incident: Incident, persona: Persona) {
   if (sources.length) {
     points.push(`Cited public sources: ${sources.join(", ")}.`);
   }
-  if (persona === "customer") {
-    points.push("This brief uses only published statements. It is not an attack-rate or exposure score.");
-  }
-  if (persona === "cloud-se") {
-    points.push("Use the cited statements in a customer conversation. Do not add unrecorded techniques or vendors.");
-  }
+  points.push("This record uses only published statements and cited sources.");
   return points;
 }

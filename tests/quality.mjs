@@ -47,7 +47,7 @@ for (const viewport of [{ name: "desktop", width: 1280, height: 800 }, { name: "
   await page.goto(base + "/", { waitUntil: "networkidle" });
   const html = await page.content();
   if (!html.includes('rel="canonical"')) failures.push(`${viewport.name} missing canonical`);
-  if (!html.includes("SENA Cyber Observatory")) failures.push(`${viewport.name} missing title`);
+  if (!html.includes("Open Directory of Cyber Incidents")) failures.push(`${viewport.name} missing title`);
   await page.keyboard.press("Tab");
   const focused = await page.evaluate(() => document.activeElement?.tagName);
   if (!focused) failures.push(`${viewport.name} keyboard focus missing`);

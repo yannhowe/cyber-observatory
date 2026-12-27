@@ -5,7 +5,7 @@ export async function GET() {
     `SELECT slug, summary, disclosed_on::text FROM public_incidents ORDER BY disclosed_on DESC LIMIT 30`,
   );
   const items = rows.map((row) => `<item><title>${escapeXml(row.slug)}</title><link>https://example.org/incidents/${row.slug}</link><description>${escapeXml(row.summary)}</description></item>`).join("");
-  const title = "SENA incident summaries";
+  const title = "Open Directory of Cyber Incidents";
   const xml = `<?xml version="1.0"?><rss version="2.0"><channel><title>${title}</title>${items}</channel></rss>`;
   return new Response(xml, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
 }

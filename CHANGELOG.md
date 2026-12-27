@@ -135,6 +135,12 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Re-exported `apps/observatory/public/data` from the expanded SQL while keeping the `technicalDetails` export: 47 incidents on current `main`, 870 after the UMD slice. Cambodia remains at zero exported incidents for this window.
 - The published corpus stays real incidents only. When the hosted copy loads real incidents it deletes leftover demo snapshot rows. The Pages export rejects demo or fictional rows. A duplicate UMD workbook row for KT Skylife was kept once. One UMD row that the workbook itself marked as not a discrete event was left out.
 
+## 27 December 2026 • Open Directory of Cyber Incidents
+
+- Removed Cloud SE Briefing, Customer Exposure, Analyst persona lenses, and Peer/Global baseline tabs from the public directory UI.
+- Renamed Account brief and Account threat brief to Incident record. Talking points stay limited to recorded fields.
+- Reframed public titles, metadata, and directory copy as an Open Directory of Cyber Incidents: a public, evidence-backed, maintainable directory of real cyber incidents.
+
 ## 27 December 2026 • Dashboard counts only
 
 - Removed incident-velocity, disclosure-velocity, sparkline, severity/confidence distribution, baseline-contrast, known-vector share, and previous-window widgets from the public observatory and web views.

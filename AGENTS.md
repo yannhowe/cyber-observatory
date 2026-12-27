@@ -125,7 +125,7 @@ npm run build
 GITHUB_PAGES=1 npm run build
 ```
 
-Also verify the rendered UI at 1440, 768, and 390 CSS pixels. Check the default observatory view, a filter or drawer path, and that Pages assets resolve under `/cyber-observatory/`.
+Also verify the rendered UI at 1440, 768, and 390 CSS pixels. Check the default directory overview, a filter or drawer path, and that Pages assets resolve under `/cyber-observatory/`.
 
 ## Working on `apps/observatory`
 

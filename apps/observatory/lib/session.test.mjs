@@ -8,11 +8,10 @@ function list(value) {
 
 test("industry and location query params round-trip as first-class filters", () => {
   const params = new URLSearchParams(
-    "industry=healthcare,retail&location=NZ,AU&persona=cloud-se&from=2026-12-04&to=2026-12-22&asOf=2026-12-22&playbackDate=2026-12-22",
+    "industry=healthcare,retail&location=NZ,AU&from=2026-12-04&to=2026-12-22&asOf=2026-12-22&playbackDate=2026-12-22",
   );
   assert.deepEqual(list(params.get("industry")), ["healthcare", "retail"]);
   assert.deepEqual(list(params.get("location")), ["NZ", "AU"]);
-  assert.equal(params.get("persona"), "cloud-se");
   assert.equal(params.get("from"), "2026-12-04");
   assert.equal(params.get("to"), "2026-12-22");
   assert.equal(params.get("asOf"), "2026-12-22");

@@ -1,6 +1,6 @@
-# SENA Cyber Observatory
+# Open Directory of Cyber Incidents
 
-Personal independent portfolio observatory maintained by Yann Howe Kwan. Local and hosted copies list the 870 real disclosed incidents. Parser fixtures stay in worker tests and are not published.
+Personal independent public directory maintained by Yann Howe Kwan. Local and hosted copies list the 870 real disclosed incidents. Parser fixtures stay in worker tests and are not published. The directory is evidence-backed and maintainable: each published row keeps cited sources and does not invent missing fields.
 
 ## One bootstrap command
 

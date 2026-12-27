@@ -179,14 +179,8 @@ export type VizProps = {
 
 export type PresetView = "overview" | "map" | "graph" | "explorer" | "brief";
 
-export type Persona = "analyst" | "cloud-se" | "customer";
-
-export type Baseline = "peer" | "global";
-
 export type SessionState = {
   view: PresetView;
-  persona: Persona;
-  baseline: Baseline;
   filters: FilterState;
   incidentId: string;
 };

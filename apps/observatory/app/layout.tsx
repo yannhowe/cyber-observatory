@@ -24,8 +24,8 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata = {
-  title: "SENA Cyber Observatory",
-  description: "Static intelligence observatory of public cyber disclosures across the covered markets.",
+  title: "Open Directory of Cyber Incidents",
+  description: "Public, evidence-backed directory of real cyber incidents.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

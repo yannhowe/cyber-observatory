@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     [slug],
   );
   return {
-    title: `${rows[0]?.name || slug} · SENA Cyber Observatory`,
+    title: `${rows[0]?.name || slug} · Open Directory of Cyber Incidents`,
     alternates: { canonical: `https://example.org/incidents/${slug}` },
   };
 }

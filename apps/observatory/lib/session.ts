@@ -1,11 +1,9 @@
 import { EMPTY_FILTERS, withPlaybackClock } from "./filters";
-import type { Baseline, FilterState, Persona, PresetView, SessionState } from "./types";
+import type { FilterState, PresetView, SessionState } from "./types";
 
 export const SESSION_KEY = "observatory-session";
 
 const VIEWS: PresetView[] = ["overview", "map", "graph", "explorer", "brief"];
-const PERSONAS: Persona[] = ["analyst", "cloud-se", "customer"];
-const BASELINES: Baseline[] = ["peer", "global"];
 
 function list(value: string | null) {
   if (!value) return [];
@@ -22,9 +20,7 @@ function one<T extends string>(value: string | null, allowed: T[], fallback: T):
 
 export function defaultSession(): SessionState {
   return {
-    view: "map",
-    persona: "analyst",
-    baseline: "peer",
+    view: "overview",
     filters: { ...EMPTY_FILTERS },
     incidentId: "",
   };
@@ -52,8 +48,6 @@ export function parseSessionParams(params: URLSearchParams, fallback = defaultSe
   filters.location = filters.markets;
   return {
     view: one(params.get("view"), VIEWS, fallback.view),
-    persona: one(params.get("persona"), PERSONAS, fallback.persona),
-    baseline: one(params.get("baseline"), BASELINES, fallback.baseline),
     filters: withPlaybackClock(filters),
     incidentId: params.get("incident") ?? fallback.incidentId,
   };
@@ -61,9 +55,7 @@ export function parseSessionParams(params: URLSearchParams, fallback = defaultSe
 
 export function sessionToParams(session: SessionState) {
   const params = new URLSearchParams();
-  if (session.view !== "map") params.set("view", session.view);
-  if (session.persona !== "analyst") params.set("persona", session.persona);
-  if (session.baseline !== "peer") params.set("baseline", session.baseline);
+  if (session.view !== "overview") params.set("view", session.view);
   if (session.filters.query) params.set("q", session.filters.query);
   if (session.filters.markets.length) params.set("location", session.filters.markets.join(","));
   if (session.filters.sectors.length) params.set("industry", session.filters.sectors.join(","));
