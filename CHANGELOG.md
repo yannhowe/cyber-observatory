@@ -2,6 +2,15 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Two-click Graph node interaction
+
+- Rebased onto `main` at `f47f557` after pull request #50. The Overview tab, More filters drawer, globe arc removal, the WebGL globe fallback, Directory crawl-source catalog, JAPAC-only export, Severity-filter removal, 1-second verified ticker, search token matching, ingest runbook, header brand home reset, monthly stacked-bar tooltip totals, canonical vocabulary, shareable URL state, and Graph deep links stay in place.
+- The first Graph node click now focuses that node and shows its relationships: the node, its direct neighbors, and connecting edges stay highlighted while unrelated nodes and edges dim. The details drawer stays closed on that first click. A compact hint reads **Showing relationships for \<Node\> — click again to open details**, with **Open details** and **Clear**. The current Graph slice stays on screen so the focused node remains in place for the second click.
+- A second click on the already-focused node opens the existing details drawer (incident detail or matching incidents list). Clicking a different node switches the relationship focus and keeps the drawer closed until that new node is clicked again. Empty canvas, **Clear focus**, **Clear**, and Escape clear the focused node. Closing the drawer leaves the relationship focus in place.
+- First-click URLs write `view=graph` and `node=…` without `country`, `entity`, `actor`, or `incident`. Second-click and legacy URLs that already include those drawer targets still restore Graph with the node focused and the same drawer open.
+- The WebGL canvas Graph fallback uses the same two-click focus, relationship highlight, and details-drawer sequence.
+- Sigma canvases no longer inherit an opaque background, so node and label layers stay visible above the Graph stage.
+
 ## 27 December 2026 • Overview tab and clickable view bar
 
 - Rebased onto `main` at `bda4e02` after pull request #49. The More filters drawer, collapsed left filter rail, Directory crawl-source catalog, WebGL globe fallback, globe arc removal, JAPAC-only export, header brand home reset, Severity-filter removal, 1-second verified ticker, search token matching, and the 684-incident JPAC corpus stay in place.

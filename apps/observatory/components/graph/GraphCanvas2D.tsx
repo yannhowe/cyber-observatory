@@ -7,6 +7,7 @@ import { layoutGraph } from "./layout";
 
 type Props = {
   graph: GraphData;
+  layoutGraphData?: GraphData;
   selectedId: string | null;
   query: string;
   highlightIds: Set<string>;
@@ -18,9 +19,10 @@ function token(name: string, fallback: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 }
 
-export default function GraphCanvas2D({ graph, selectedId, query, highlightIds, onSelect }: Props) {
+export default function GraphCanvas2D({ graph, layoutGraphData, selectedId, query, highlightIds, onSelect }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const previousLayout = useRef<Map<string, { x: number; y: number }>>(new Map());
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -28,6 +30,8 @@ export default function GraphCanvas2D({ graph, selectedId, query, highlightIds, 
     if (!canvas || !host) return;
     const context = canvas.getContext("2d");
     if (!context) return;
+
+    const positionsFor = () => layoutGraph(layoutGraphData ?? graph);
 
     const draw = () => {
       const width = host.clientWidth || 640;
@@ -40,12 +44,14 @@ export default function GraphCanvas2D({ graph, selectedId, query, highlightIds, 
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       context.clearRect(0, 0, width, height);
 
-      const positions = layoutGraph(graph);
-      const degree = degrees(graph);
+      const positions = positionsFor();
+      previousLayout.current = positions;
+      const degree = degrees(layoutGraphData ?? graph);
       const needle = query.trim().toLowerCase();
       const muted = token("--ink-muted", "#9aaba0");
       const accent = token("--accent", "#c6a15b");
       const line = token("--line-strong", "#3d5248");
+      const dimLine = token("--line", "#2c3b33");
       const scale = Math.min(width, height) * 0.38;
       const cx = width / 2;
       const cy = height / 2;
@@ -58,18 +64,19 @@ export default function GraphCanvas2D({ graph, selectedId, query, highlightIds, 
         placed.set(node.id, {
           x: cx + layout.x * scale,
           y: cy + layout.y * scale,
-          size: (live ? 6 : 4) + Math.min(degree.get(node.id) ?? 1, 10),
+          size: (live ? 6 : 3.5) + Math.min(degree.get(node.id) ?? 1, 10),
           color: !matched || !live ? muted : NODE_COLORS[node.type] ?? accent,
           label: node.label,
         });
       }
 
-      context.strokeStyle = line;
-      context.lineWidth = 1;
       for (const edge of graph.edges) {
         const source = placed.get(edge.source);
         const target = placed.get(edge.target);
         if (!source || !target) continue;
+        const live = highlightIds.size === 0 || (highlightIds.has(edge.source) && highlightIds.has(edge.target));
+        context.strokeStyle = live ? line : dimLine;
+        context.lineWidth = live ? 1.2 : 0.6;
         context.beginPath();
         context.moveTo(source.x, source.y);
         context.lineTo(target.x, target.y);
@@ -105,7 +112,7 @@ export default function GraphCanvas2D({ graph, selectedId, query, highlightIds, 
       const rect = canvas.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
-      const positions = layoutGraph(graph);
+      const positions = previousLayout.current.size ? previousLayout.current : positionsFor();
       const width = host.clientWidth || 640;
       const height = host.clientHeight || 360;
       const scale = Math.min(width, height) * 0.38;
@@ -126,7 +133,7 @@ export default function GraphCanvas2D({ graph, selectedId, query, highlightIds, 
       observer.disconnect();
       canvas.removeEventListener("click", onClick);
     };
-  }, [graph, highlightIds, onSelect, query, selectedId]);
+  }, [graph, highlightIds, layoutGraphData, onSelect, query, selectedId]);
 
   return (
     <div ref={hostRef} className="graph-canvas" data-graph-engine="canvas">

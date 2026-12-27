@@ -157,6 +157,30 @@ export function filterByNodeTypes(graph: GraphData, enabled: string[]): GraphDat
   };
 }
 
+export function neighborhoodIds(graph: GraphData, focusId: string): Set<string> {
+  const keep = new Set<string>([focusId]);
+  for (const edge of graph.edges) {
+    if (edge.source === focusId) keep.add(edge.target);
+    if (edge.target === focusId) keep.add(edge.source);
+  }
+  return keep;
+}
+
+export function mergeGraphs(...graphs: GraphData[]): GraphData {
+  const nodes = new Map<string, GraphNode>();
+  const edges: GraphEdge[] = [];
+  const seen = new Set<string>();
+  for (const graph of graphs) {
+    for (const node of graph.nodes) addNode(nodes, node);
+  }
+  for (const graph of graphs) {
+    for (const edge of graph.edges) {
+      if (nodes.has(edge.source) && nodes.has(edge.target)) addEdge(edges, seen, edge);
+    }
+  }
+  return { nodes: [...nodes.values()], edges };
+}
+
 export function egoNetwork(graph: GraphData, focusId: string, hops = 1): GraphData {
   const adjacency = new Map<string, Set<string>>();
   for (const node of graph.nodes) adjacency.set(node.id, new Set());

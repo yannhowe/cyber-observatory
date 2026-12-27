@@ -50,7 +50,7 @@ const {
 const { findIncident } = await import("./codes.ts");
 const { applyFilters, EMPTY_FILTERS } = await import("./filters.ts");
 const { incidentInScope } = await import("./region.ts");
-const { applyGraphExplore, graphExploreSession } = await import("./graph-url.ts");
+const { applyGraphExplore, applyGraphFocus, graphExploreSession, graphFocusSession } = await import("./graph-url.ts");
 const { parseView, DEFAULT_VIEW } = await import("./view.ts");
 const { resolveSliceMembers } = await import("./slice.ts");
 
@@ -233,6 +233,11 @@ test("the shell keeps Overview, Graph, and Directory tabs and the flyout Record 
   assert.match(graphSource, /Showing \{displayGraph\.nodes\.length\} of \{fullGraph\.nodes\.length\} nodes/);
   assert.match(graphSource, /Focused/);
   assert.match(graphSource, /Top 100/);
+  assert.match(graphSource, /click again to open details/);
+  assert.match(graphSource, /onNodeFocus/);
+  assert.match(graphSource, /highlightIds/);
+  assert.match(appSource, /applyGraphFocus/);
+  assert.match(appSource, /onNodeFocus=\{focusGraphNode\}/);
   assert.match(drawerSource, /TabsTrigger value="brief">Record/);
   assert.match(drawerSource, /onBackToMarket/);
 });
@@ -352,6 +357,42 @@ test("Analytics slice URLs restore the slice token and title for the list drawer
   );
   assert.equal(withIncident.slice, "sankey:L:SG");
   assert.equal(withIncident.incidentId, "INC-2026-0511");
+});
+
+test("Graph first click focuses a node without opening the details drawer", () => {
+  const japan = {
+    id: "market:JP",
+    type: "market",
+    label: "Japan",
+    meta: { code: "JP" },
+  };
+  const focused = graphFocusSession(japan);
+  const params = sessionToParams(focused);
+  assert.equal(params.get("view"), "graph");
+  assert.equal(params.get("node"), "market:JP");
+  assert.equal(params.has("country"), false);
+  assert.equal(params.has("incident"), false);
+  assert.equal(params.has("entity"), false);
+  const restored = parseSessionParams(params, defaultSession());
+  assert.equal(restored.view, "graph");
+  assert.equal(restored.node, "market:JP");
+  assert.equal(restored.country, "");
+  assert.equal(restored.incidentId, "");
+  assert.equal(restored.groupKind, "");
+
+  const switched = applyGraphFocus(
+    applyGraphExplore(focused, japan, incidents),
+    {
+      id: "organisation:umd-bandai-namco-filmworks-jp-d509f018",
+      type: "organisation",
+      label: "Bandai Namco Filmworks",
+      meta: { sector: "Information" },
+    },
+  );
+  assert.equal(switched.node, "organisation:umd-bandai-namco-filmworks-jp-d509f018");
+  assert.equal(switched.country, "");
+  assert.equal(switched.groupKind, "");
+  assert.equal(switched.incidentId, "");
 });
 
 test("Graph deep-link round-trip: Japan country node, Bandai entity, then incident", () => {
