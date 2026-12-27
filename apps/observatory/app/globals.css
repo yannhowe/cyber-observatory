@@ -518,13 +518,13 @@ kbd {
 
 .ticker {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto 1fr;
   gap: 0.75rem;
-  align-items: start;
+  align-items: center;
   border-bottom: 1px solid var(--line);
   background: var(--bg-sunken);
   padding: 0.5rem 1.25rem;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .ticker-label {
@@ -533,26 +533,26 @@ kbd {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
-  padding-top: 0.28rem;
 }
 
 .ticker-track {
-  overflow: visible;
-  min-width: 0;
-  max-width: 100%;
+  overflow: hidden;
 }
 
 .ticker-lane {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 0;
-  width: 100%;
-  max-width: 100%;
+  gap: 0;
+  width: max-content;
+  animation: ticker-scroll 42s linear infinite;
+}
+
+.ticker:hover .ticker-lane,
+.ticker:focus-within .ticker-lane {
+  animation-play-state: paused;
 }
 
 .ticker-item {
   display: inline-flex;
-  flex-wrap: wrap;
   gap: 0.45rem;
   align-items: baseline;
   border: 0;
@@ -560,23 +560,19 @@ kbd {
   background: transparent;
   color: var(--ink);
   cursor: pointer;
-  white-space: normal;
-  max-width: 100%;
-  min-width: 0;
+  white-space: nowrap;
   padding: 0.15rem 0.9rem;
-  text-align: left;
-}
-
-.ticker-item strong,
-.ticker-item span {
-  overflow-wrap: anywhere;
-  white-space: normal;
 }
 
 .ticker-item span {
   color: var(--ink-muted);
   font-family: var(--font-ibm-mono), "IBM Plex Mono", monospace;
   font-size: 0.72rem;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 .global-filters,
@@ -699,6 +695,7 @@ kbd {
   display: none;
 }
 
+.shell.reduce-motion .ticker-lane,
 .shell.reduce-motion .stage-body {
   animation: none;
 }
@@ -785,22 +782,6 @@ kbd {
   .ticker {
     grid-template-columns: 1fr;
   }
-
-  .ticker-item {
-    width: 100%;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  .ticker-item:last-child {
-    border-bottom: 0;
-  }
-
-  .ticker-item:nth-child(n + 5) {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -813,8 +794,13 @@ kbd {
     scroll-behavior: auto !important;
   }
 
+  .ticker-lane,
   .stage-body {
     animation: none;
+  }
+
+  .ticker-track {
+    overflow-x: auto;
   }
 }
 

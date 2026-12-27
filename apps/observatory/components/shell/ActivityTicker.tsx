@@ -10,9 +10,7 @@ export function ActivityTicker({
   incidents: Incident[];
   onSelect: (incident: Incident) => void;
 }) {
-  const items = [...incidents]
-    .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt))
-    .slice(0, 8);
+  const items = [...incidents].sort((a, b) => b.occurredAt.localeCompare(a.occurredAt));
   if (!items.length) {
     return (
       <div className="ticker" role="status">
@@ -27,9 +25,9 @@ export function ActivityTicker({
       <span className="ticker-label">Verified</span>
       <div className="ticker-track">
         <div className="ticker-lane">
-          {items.map((incident) => (
+          {items.concat(items).map((incident, index) => (
             <button
-              key={incident.id}
+              key={`${incident.id}-${index}`}
               type="button"
               className="ticker-item"
               onClick={() => onSelect(incident)}
