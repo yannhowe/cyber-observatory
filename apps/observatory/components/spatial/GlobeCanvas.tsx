@@ -7,7 +7,6 @@ import type { Incident, Market } from "@/lib/types";
 import { canUseWebGL, tryCreateWebGLRenderer } from "@/lib/webgl";
 import {
   enrichMarketCollection,
-  globeArcs,
   globeHomeForRegion,
   globePoints,
   marketHotspots,
@@ -54,7 +53,6 @@ function syncGlobeData(
   const hotspots = marketHotspots(incidents, markets);
   const max = Math.max(1, ...hotspots.map((spot) => spot.incidentCount));
   const points = globePoints(incidents, markets);
-  const arcs = globeArcs(incidents, markets);
 
   globe
     .polygonsTransitionDuration(0)
@@ -99,19 +97,7 @@ function syncGlobeData(
         .filter(Boolean)
         .join("");
     })
-    .arcsTransitionDuration(0)
-    .arcsData(arcs)
-    .arcStartLat("startLat")
-    .arcStartLng("startLng")
-    .arcEndLat("endLat")
-    .arcEndLng("endLng")
-    .arcColor(() => ["#c6a15b", "#d06a52"])
-    .arcStroke(reducedMotion ? 0.35 : 0.42)
-    .arcAltitudeAutoScale(0.35)
-    .arcDashLength(reducedMotion ? 1 : 0.38)
-    .arcDashGap(reducedMotion ? 0 : 0.22)
-    .arcDashAnimateTime(reducedMotion ? 0 : 2400)
-    .arcLabel((arc) => `<strong>${escapeHtml(String((arc as { name?: string }).name ?? ""))}</strong>`)
+    .arcsData([])
     .ringsData([
       ...hotspots
         .filter((spot) => spot.incidentCount > 0)
@@ -271,9 +257,7 @@ export default function GlobeCanvas({
         .pointAltitude(0.012)
         .pointRadius(0.38)
         .pointsMerge(false)
-        .arcsTransitionDuration(0)
-        .arcDashAnimateTime(reducedMotion ? 0 : 1800)
-        .arcStroke(reducedMotion ? 0.4 : 0.55)
+        .arcsData([])
         .ringMaxRadius(reducedMotion ? 2.4 : 5.2)
         .ringPropagationSpeed(reducedMotion ? 0 : 2.1)
         .ringRepeatPeriod(reducedMotion ? 0 : 700)
@@ -284,10 +268,6 @@ export default function GlobeCanvas({
         .onPolygonClick((polygon) => {
           const code = String((polygon as { properties?: { market?: string } }).properties?.market ?? "");
           if (code) selectMarketRef.current(code);
-        })
-        .onArcClick((arc) => {
-          const id = String((arc as { incidentId?: string }).incidentId ?? "");
-          if (id) selectIncidentRef.current(id);
         });
     } catch {
       stopWatch();

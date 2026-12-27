@@ -32,5 +32,5 @@ The flyout **Record** tab repeats the organisation, markets, date, industry, eve
 - Event-type chips in the filter column wrap so full facet labels stay visible at 1440 and 390 CSS pixels.
 - The verified ticker shows one wrapped headline at a time. Long names stay fully visible at 1440 and 390 CSS pixels.
 - Analytics counts roll when filters change. The view tabs use a sliding pill. Copy shareable link and Reset all filters confirm with a short toast. Search clear dissolves the query instead of wiping it instantly. Clicking the header brand still returns home and clears filters.
-- The 2D map and 3D globe show incident volume with a stepped count scale and legend. Map hotspot dots stay distinct at JPAC zoom. Both toolbars keep Reset view.
+- The 2D map and 3D globe show incident volume with a stepped count scale and legend. Map hotspot dots stay distinct at JPAC zoom. Both toolbars keep Reset view. The 3D globe plots country polygons and incident beacons and does not draw arcs between markets.
 - `prefers-reduced-motion` stops automatic ticker motion, stage transitions, rolling counters, sliding pills, shimmer, globe sonar, toast springs, and confetti. The current ticker headline stays readable and tappable. Those states snap in place. The date window stays a manual slider.

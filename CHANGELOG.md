@@ -2,6 +2,12 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Remove 3D globe multi-market arcs
+
+- Rebased onto `main` at `70b1795` after pull request #47. The WebGL globe fallback, Directory crawl-source catalog, JAPAC-only export, header brand home reset, Severity-filter removal, 1-second verified ticker, search token matching, and the 684-incident JPAC corpus stay in place.
+- The 3D globe no longer draws animated arcs between markets for multi-market incidents. Those lines read as attacker-to-victim links. Country polygons, incident beacons and markers, hotspot rings, hover labels, click interactions, the stepped incident-count legend, and the WebGL fallback stay.
+- Spatial footer copy on the globe and map now asks visitors to click a hotspot or incident mark. It no longer mentions arcs.
+
 ## 27 December 2026 • WebGL globe fallback
 
 - Rebased onto `main` at `27468d6` after pull request #46. The Directory crawl-source catalog, JAPAC-only export, Severity-filter removal, the 1-second verified ticker, search token matching, and the 684-incident published corpus stay in place.
