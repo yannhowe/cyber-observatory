@@ -8,10 +8,11 @@ Use migrations, typed contracts, deterministic tests and pinned dependencies. Pu
 
 ## Current repository facts
 
-These facts describe `main` and the open work as of 27 December 2026. Recheck them before acting.
+These facts describe `main` and the open work as of 28 December 2026. Recheck them before acting.
 
-- `main` serves the Next.js app in `apps/web` and the static observatory in `apps/observatory`. The hosted web copy reads `apps/web/data/observatory-snapshot.sql` and `apps/web/data/real-incidents.sql`. Public pages list real incidents only. After the confirmed UMD merges, that SQL holds 943 real incidents. The static observatory JSON publishes the 684 JPAC incidents from that corpus. Each incident and cited report has a permanent public code. The snapshot holds schema, official sources and CVE lookup metadata. Fictional demo incidents are not stored or published.
-- [#2 Static Cyber Observatory shell for GitHub Pages](https://github.com/yannhowe/cyber-observatory/pull/2), [#6 Living globe and map for the static observatory](https://github.com/yannhowe/cyber-observatory/pull/6), [#8 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/8), [#5 Add official regional feeds and reviewed public incidents](https://github.com/yannhowe/cyber-observatory/pull/5), and [#11 Export evidenced technical details and show only real incidents](https://github.com/yannhowe/cyber-observatory/pull/11) are merged. `main` includes the shell, globe, map, graph, charts, technical details, and the real-incident-only pages.
+- `main` serves the Next.js app in `apps/web` and the static observatory in `apps/observatory`. The public product is the JAPAC Open Directory of Cyber Incidents at https://yannhowe.github.io/cyber-observatory/. The shipped tabs are Overview, Graph, and Directory. Overview shows the compact 2D map, KPIs, verified ticker, monthly stacked chart, and ECharts Sankey. Graph uses weighted cross-category edges and two-step node clicks. Directory lists incidents, companies, adversaries, source reports, and crawled sources.
+- The hosted web copy reads `apps/web/data/observatory-snapshot.sql` and `apps/web/data/real-incidents.sql`. Public pages list real incidents only. After the confirmed UMD merges, that SQL holds 943 real incidents. The static observatory JSON publishes the 684 JAPAC incidents from that corpus. Each incident and cited report has a permanent public code (`INC-YYYY-NNNN`, `RPT-YYYY-NNNN`). The snapshot holds schema, official sources and CVE lookup metadata. Fictional demo incidents are not stored or published.
+- The static export writes `incidents.json`, `markets.json`, `graph.json`, `timeline.json`, `sources.json`, and `meta.json`. `graph.json` includes incident spokes and weighted cross-category edges derived only from co-occurrence on published incidents. The published JSON is JAPAC-only. Non-JAPAC reviewed rows stay in `real-incidents.sql` so public codes stay stable.
 - GitHub Pages source is GitHub Actions (`build_type: workflow`). https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. Recheck the live `meta.json` after the latest `main` deploy.
 - `.github/workflows/pages.yml` is on `main`. Pull-request Pages builds compile with `GITHUB_PAGES=1`. Deploy runs only from `main`. Those builds need no LLM API keys.
 - The published Pages site and hosted `ci / verify` read static JSON exported from `apps/web/data/real-incidents.sql`. They do not need PostgreSQL, Docker, or container images. Local `apps/web` still uses PostgreSQL unless `SENA_USE_SNAPSHOT=1`.
@@ -54,7 +55,7 @@ worker/.venv/bin/python scripts/collect-metadata.py
 
 On current `main`, `scripts/collect-metadata.py` uses the expanded approved official-feed list from the merged regional-feeds work. Follow `SOURCES.md` for which sources were healthy and collected. Leave a source unavailable after 403 or 451. Leave it partial when terms are incomplete or restrict automated copying.
 
-3. Normalise reviewed disclosures into the SQL schema in `DATA_MODEL.md` and `apps/web/data/real-incidents.sql`. Keep stable slugs, UTC or source-local disclosure dates, publication state, status, markets, organisations, short summaries, and cited article URLs. `apps/observatory/scripts/export-static-data.mjs` reads that SQL and writes the JSON files described in `apps/observatory/DATA_SCHEMA.md`: `incidents.json`, `markets.json`, `graph.json`, `timeline.json`, and `meta.json`.
+3. Normalise reviewed disclosures into the SQL schema in `DATA_MODEL.md` and `apps/web/data/real-incidents.sql`. Keep stable slugs, UTC or source-local disclosure dates, publication state, status, markets, organisations, short summaries, and cited article URLs. `apps/observatory/scripts/export-static-data.mjs` reads that SQL and writes the JSON files described in `apps/observatory/DATA_SCHEMA.md`: `incidents.json`, `markets.json`, `graph.json`, `timeline.json`, `sources.json`, and `meta.json`. Deduplicate against existing source URLs, organisation-plus-date matches, and confirmed merges before inserting.
 4. Validate. Run the incident check, then the SENA verification command:
 
 ```bash
@@ -87,8 +88,8 @@ GitHub Actions for this loop needs checkout, Node, and the Pages deploy token th
 - Follow `DATA_MODEL.md` for SQL and `apps/observatory/DATA_SCHEMA.md` for JSON.
 - Required incident JSON fields include `id`, `name`, `markets`, `sectors`, `eventTypes`, `severity`, `confidence`, `occurredAt`, `summary`, `sources`, `taxonomy`, `actors`, `cves`, and `geo`.
 - `affectedIndividuals` is optional. It is a positive integer only when a cited report states a people count, otherwise null. `validate-data` rejects zero, negative, fractional, or non-numeric values.
-- `markets.json` covers the 27 JPAC markets: JP, KR, TW, HK, MO, CN, SG, MY, ID, TH, VN, PH, KH, LA, MM, BN, TL, AU, NZ, IN, PK, BD, LK, NP, MN, PG, FJ. A zero `incidentCount` means no exported incident is linked to that market. Treat that as a coverage gap. Non-JPAC markets stay out of the published static JSON.
-- `geo` uses market centroids for placement on the map.
+- `markets.json` covers the 27 JAPAC markets: JP, KR, TW, HK, MO, CN, SG, MY, ID, TH, VN, PH, KH, LA, MM, BN, TL, AU, NZ, IN, PK, BD, LK, NP, MN, PG, FJ. A zero `incidentCount` means no exported incident is linked to that market. Treat that as a coverage gap. Non-JAPAC markets stay out of the published static JSON.
+- `geo` uses market centroids for placement on the 2D map.
 - Public `apps/web` and `apps/observatory` pages list real incidents only. Demo rows stay out of the public views. CISA KEV, NVD and EPSS scores enrich only CVEs named on a real incident. Do not surface standalone unlinked CVE lists in the observatory UI.
 
 ### No fabricated coding
@@ -136,7 +137,7 @@ Also verify the rendered UI at 1440, 768, and 390 CSS pixels. Check the default 
 
 ## Working on `apps/observatory`
 
-Start from current `main`. It contains `apps/observatory`, the Pages workflow, the 2D map, the graph, and the charts.
+Start from current `main`. It contains `apps/observatory`, the Pages workflow, the 2D map, the weighted relationship graph, and the Analytics charts. The public tabs are Overview, Graph, and Directory.
 
 ```bash
 cd apps/observatory

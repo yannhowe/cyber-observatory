@@ -1,5 +1,9 @@
 # Classification and defence
 
+Public observatory charts show first-order incident counts. ATT&CK terms appear only when a public report supports them, labelled observed or inferred. Control categories are a reading aid over evidenced vector or surface statements.
+
+
+
 Maintain distinct streams for incidents, actor claims and vulnerability intelligence. Cover confirmed breaches, ransomware claims, cloud incidents, supply-chain compromises, leaks and exposed databases, nation-state activity, critical vulnerabilities, DDoS and service disruptions. A disruption alone does not establish a cyberattack. Include global critical or known-exploited vulnerabilities, flag regional relevance separately and require evidence for local exploitation.
 
 Import and pin official releases and usage terms. Preserve identifiers, canonical links, version dates, relationships and deprecations. Show crosswalk changes for review. Never invent official equivalences.
