@@ -213,7 +213,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Added a Control category filter, table chips, and evidence-drawer chips. Empty records show Unclassified.
 - Added an ECharts Sankey on Overview for Country → Industry → Event Type, Actor → Industry → Country, and Country → Industry → Control Category. Counts stay first-order. Long-tail labels fold into Other. Active filters still apply.
 - Rebased onto the public-codes branch so the 943-incident export keeps both public codes and control categories.
-- Rebased onto `main` at `82e4d44` through pull request #16. JPAC remains the default region. Sankey country nodes and the control-category filter follow JPAC or Global scope. Hosted `ci / verify` stays static-only.
+- Rebased onto `main` at `f0b7ca1` through pull request #16. JPAC remains the default region, event-type chips keep wrapping full labels, and Sankey country nodes plus the control-category filter follow JPAC or Global scope. Hosted `ci / verify` stays static-only.
 
 ## 27 December 2026 • Observatory shadcn upgrade
 
