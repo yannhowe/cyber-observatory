@@ -72,6 +72,40 @@
   min-height: 22rem;
 }
 
+.sankey-brush-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+  width: 100%;
+  margin-top: 0.7rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  background: var(--bg-sunken);
+}
+
+.sankey-brush-bar [data-slot="button"] {
+  min-height: 2.75rem;
+  min-width: 9.5rem;
+  padding-inline: 1rem;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.sankey-brush-note {
+  height: auto;
+  min-height: 1.7rem;
+  max-width: 100%;
+  white-space: normal;
+  overflow: visible;
+  border-color: var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  padding: 0.28rem 0.7rem;
+}
+
 .sankey-legend {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -225,6 +259,10 @@
     padding-block: 0.35rem;
   }
 
+  .sankey-brush-bar [data-slot="button"] {
+    width: 100%;
+  }
+
   .chart-block-sankey .chart-canvas {
     min-height: 16rem;
   }
@@ -244,5 +282,11 @@
 
   .kpi-card:last-child {
     border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sankey-brush-bar [data-slot="button"] {
+    transition: none;
   }
 }

@@ -2,6 +2,11 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Flow card Back to overview
+
+- After a Sankey node or band is tapped, the Flow card header now shows **Back to overview** and a short **Showing X of Y incidents** note. Tapping that control clears the chart brush and restores the full Sankey without scrolling to the Analytics toolbar.
+- The existing **Clear selection** control, Window through slider, stepped ticker, map hotspots and legend, flyout list and sources, victim KPIs, transitions, and Map/Globe switcher stay in place.
+
 ## 27 December 2026 • Market flyout incident list
 
 - Rebased onto `main` at `2d10e6f` after pull request #24. Tightened map hotspots, the stepped incident-count legend, removed map overlay buttons, observatory transitions, victim-count KPIs, the upward stepped ticker, the manual Window through slider with no Play/Pause, and in-place globe/map `setData` stay in place. Public codes, control categories, Sankey flows, and the 943-incident corpus stay in place. Merged survivors keep every unique cited source.

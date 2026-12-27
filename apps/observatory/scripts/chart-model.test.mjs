@@ -139,6 +139,10 @@ test("overview analytics no longer publish velocity or sparkline widgets", () =>
   assert.match(analytics, /Actor → Industry → Country/);
   assert.match(analytics, /Country → Industry → Control Category/);
   assert.match(analytics, /sankeyGraph\(windowedCountryPeer/);
+  assert.match(analytics, /chart-block-sankey/);
+  assert.match(analytics, /Back to overview/);
+  assert.match(analytics, /Showing \{windowedPeer\.length\} of \{peer\.length\} incidents/);
+  assert.match(analytics, /onClick=\{\(\) => setBrush\(null\)\}/);
   assert.match(shell, /Published incidents/);
   assert.match(shell, /Control category/);
   assert.match(shell, /incidentInScope\(incident, \{ \.\.\.EMPTY_FILTERS, region: filters\.region \}\)/);
