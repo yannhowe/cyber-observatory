@@ -1,0 +1,184 @@
+[
+  {
+    "code": "SG",
+    "name": "Singapore",
+    "incidentCount": 0,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 0
+    },
+    "lat": 1.3521,
+    "lon": 103.8198
+  },
+  {
+    "code": "MY",
+    "name": "Malaysia",
+    "incidentCount": 2,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 2
+    },
+    "lat": 4.2105,
+    "lon": 101.9758
+  },
+  {
+    "code": "TH",
+    "name": "Thailand",
+    "incidentCount": 0,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 0
+    },
+    "lat": 15.87,
+    "lon": 100.9925
+  },
+  {
+    "code": "ID",
+    "name": "Indonesia",
+    "incidentCount": 0,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 0
+    },
+    "lat": -0.7893,
+    "lon": 113.9213
+  },
+  {
+    "code": "PH",
+    "name": "Philippines",
+    "incidentCount": 0,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 0
+    },
+    "lat": 12.8797,
+    "lon": 121.774
+  },
+  {
+    "code": "VN",
+    "name": "Vietnam",
+    "incidentCount": 0,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 0
+    },
+    "lat": 14.0583,
+    "lon": 108.2772
+  },
+  {
+    "code": "TW",
+    "name": "Taiwan",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": 23.6978,
+    "lon": 120.9605
+  },
+  {
+    "code": "HK",
+    "name": "Hong Kong",
+    "incidentCount": 0,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 0
+    },
+    "lat": 22.3193,
+    "lon": 114.1694
+  },
+  {
+    "code": "KR",
+    "name": "South Korea",
+    "incidentCount": 0,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 0
+    },
+    "lat": 35.9078,
+    "lon": 127.7669
+  },
+  {
+    "code": "JP",
+    "name": "Japan",
+    "incidentCount": 0,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 0
+    },
+    "lat": 36.2048,
+    "lon": 138.2529
+  },
+  {
+    "code": "AU",
+    "name": "Australia",
+    "incidentCount": 1,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 1
+    },
+    "lat": -25.2744,
+    "lon": 133.7751
+  },
+  {
+    "code": "NZ",
+    "name": "New Zealand",
+    "incidentCount": 9,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 9
+    },
+    "lat": -40.9006,
+    "lon": 174.886
+  },
+  {
+    "code": "KH",
+    "name": "Cambodia",
+    "incidentCount": 0,
+    "severityBreakdown": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unspecified": 0
+    },
+    "lat": 12.5657,
+    "lon": 104.991
+  }
+]

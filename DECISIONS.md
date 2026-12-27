@@ -20,3 +20,6 @@
 - This build does not provision paid resources or publish production.
 - Collected metadata may live in the repository as a one-time snapshot. The hosted copy reads `apps/web/data/observatory-snapshot.sql` and does not require a separate hosted database. Full article text is not published.
 - On 27 December 2026 Yann asked the hosted copy to show real incidents instead of the fictional demo and unrelated collected titles. The hosted copy loads `apps/web/data/real-incidents.sql`, hides demo rows, and does not list the collected-title queue. Local fixture tests keep the demo corpus.
+- The static GitHub Pages observatory is a separate Next.js export in `apps/observatory`. It reads the same real-incident SQL through a JSON export and does not replace the existing web app. Empty actor, CVE, taxonomy, and severity codes stay empty.
+- The static shell keeps Industry and Location as first-class filters, synced to the URL and localStorage. Viz mounts receive `timeMs` and `playing` so spatial and analytical workers can drive motion without a second clock. Account briefs use only recorded fields.
+- One shell scrubber owns playback. It writes `from`, `to`, `asOf`, and `playbackDate` on the shared filter object so later globe, map, graph, and chart mounts can follow the same clock.

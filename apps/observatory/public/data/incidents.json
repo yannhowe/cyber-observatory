@@ -1,0 +1,656 @@
+[
+  {
+    "id": "earth-sciences-nz-2026",
+    "name": "Earth Sciences New Zealand",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "research"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-17",
+    "summary": "Earth Sciences New Zealand confirmed that a malicious actor gained unauthorised access to its data on 17 December 2026. The organisation said potentially sensitive personal information may be involved and that it was still identifying affected people and organisations.",
+    "sources": [
+      {
+        "title": "More government organisations, healthcare provider hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Organisation confirmed unauthorised access. Extent still being established.",
+    "organisations": [
+      {
+        "id": "earth-sciences-nz",
+        "name": "Earth Sciences New Zealand",
+        "sector": "research"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ report, 24 December 2026, Earth Sciences New Zealand confirmation",
+        "stance": "support",
+        "predicate": "unauthorised_access",
+        "value": "confirmed by the organisation",
+        "title": "More government organisations, healthcare provider hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "rhcnz-2026",
+    "name": "RHCNZ",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "healthcare"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-22",
+    "summary": "RHCNZ, which runs Auckland, Bay and Pacific Radiology, said on 22 December 2026 that a cyber incident accessed patient administrative and booking information. The organisation said medical images, clinical reports and credit card details were not accessed.",
+    "sources": [
+      {
+        "title": "Radiology group, aged care hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/crime-and-justice/3318287/radiology-group-aged-care-hit-by-cyber-attacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Organisation told patients that personal information was accessed.",
+    "organisations": [
+      {
+        "id": "rhcnz",
+        "name": "RHCNZ",
+        "sector": "healthcare"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ report, 23 December 2026, RHCNZ patient email",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "patient administrative and booking information",
+        "title": "Radiology group, aged care hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/crime-and-justice/3318287/radiology-group-aged-care-hit-by-cyber-attacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "oceania-healthcare-2026",
+    "name": "Oceania Healthcare",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "healthcare"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-18",
+    "summary": "Oceania Healthcare said it was affected by an attack on 18 December 2026. A letter to residents and families said a range of Oceania information was accessed, including some residents personal information, and that care and operations were not disrupted.",
+    "sources": [
+      {
+        "title": "Rural insurer FMG hit by cyber attack",
+        "url": "https://www.rnz.co.nz/news/business/3318894/rural-insurer-fmg-hit-by-cyber-attack",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Organisation letter said information, including some residents personal information, was accessed.",
+    "organisations": [
+      {
+        "id": "oceania-healthcare",
+        "name": "Oceania Healthcare",
+        "sector": "healthcare"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ report, 23 December 2026, Oceania Healthcare letter",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "some residents personal information",
+        "title": "Radiology group, aged care hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/crime-and-justice/3318287/radiology-group-aged-care-hit-by-cyber-attacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "fmg-2026",
+    "name": "FMG",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "insurance"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-23",
+    "summary": "FMG said on 23 December 2026 that more than 13,000 files were compromised in a cyber attack. The insurer said core insurance, banking and credit card systems were not accessed, and that some client information was affected.",
+    "sources": [
+      {
+        "title": "Rural insurer FMG hit by cyber attack",
+        "url": "https://www.rnz.co.nz/news/business/3318894/rural-insurer-fmg-hit-by-cyber-attack",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Insurer said more than 13,000 files were compromised.",
+    "organisations": [
+      {
+        "id": "fmg",
+        "name": "FMG",
+        "sector": "insurance"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ report, 23 December 2026, FMG statement",
+        "stance": "support",
+        "predicate": "files_compromised",
+        "value": "more than 13,000 files",
+        "title": "Rural insurer FMG hit by cyber attack",
+        "url": "https://www.rnz.co.nz/news/business/3318894/rural-insurer-fmg-hit-by-cyber-attack",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "bpac-clinical-solutions-2026",
+    "name": "BPAC Clinical Solutions",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "healthcare"
+    ],
+    "eventTypes": [
+      "disruption"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-22",
+    "summary": "BPAC Clinical Solutions said it detected malicious activity on 22 December 2026 and took some clinical software services offline. Those services were restored on 24 December. The provider said it was still determining whether any information was accessed.",
+    "sources": [
+      {
+        "title": "More government organisations, healthcare provider hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Provider confirmed malicious activity and a temporary service outage.",
+    "organisations": [
+      {
+        "id": "bpac-clinical-solutions",
+        "name": "BPAC Clinical Solutions",
+        "sector": "healthcare"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ report, 24 December 2026, BPAC statement",
+        "stance": "support",
+        "predicate": "service_disruption",
+        "value": "clinical software taken offline, then restored",
+        "title": "More government organisations, healthcare provider hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "foodstuffs-nz-2026",
+    "name": "Foodstuffs",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "retail"
+    ],
+    "eventTypes": [
+      "disruption"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-24",
+    "summary": "Foodstuffs said it took the New World, Pak n Save and Four Square websites offline on 24 December 2026 after detecting malicious activity against its digital systems. Stores remained open. The company had not given a restoration time.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Company said it took customer websites offline after detecting malicious activity.",
+    "organisations": [
+      {
+        "id": "foodstuffs-nz",
+        "name": "Foodstuffs",
+        "sector": "retail"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, Foodstuffs statement",
+        "stance": "support",
+        "predicate": "service_disruption",
+        "value": "customer websites taken offline",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "coastguard-nz-2026",
+    "name": "Coastguard NZ",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "nonprofit"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-25",
+    "summary": "Coastguard NZ said on 25 December 2026 that an unauthorised party gained access to its database through a third-party email platform. The platform access was shut and websites were taken down as a precaution. The Office of the Privacy Commissioner was notified.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Organisation said an unauthorised party accessed a database through a third-party email platform.",
+    "organisations": [
+      {
+        "id": "coastguard-nz",
+        "name": "Coastguard NZ",
+        "sector": "nonprofit"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, Coastguard NZ statement of 25 December 2026",
+        "stance": "support",
+        "predicate": "unauthorised_access",
+        "value": "database accessed through a third-party email platform",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "woolworths-online-2026",
+    "name": "Woolworths",
+    "markets": [
+      "NZ",
+      "AU"
+    ],
+    "sectors": [
+      "retail"
+    ],
+    "eventTypes": [
+      "disruption"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-08",
+    "summary": "Woolworths shut supermarket online shopping and Everyday Rewards services in New Zealand and Australia on 8 December 2026 after identifying potential unauthorised activity. On 18 December, reporting said New Zealand customers Everyday Rewards data may have been accessed.",
+    "sources": [
+      {
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      },
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Retailer shut online shopping after identifying potential unauthorised activity.",
+    "organisations": [
+      {
+        "id": "woolworths",
+        "name": "Woolworths",
+        "sector": "retail"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ tracker, Woolworths online shutdown from 8 December 2026",
+        "stance": "support",
+        "predicate": "service_disruption",
+        "value": "online shopping and rewards services shut",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "taumata-arowai-2026",
+    "name": "Taumata Arowai",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-22",
+    "summary": "Taumata Arowai, the Water Services Authority, said it detected suspicious activity involving a third-party system on 22 December 2026 and disconnected it. The authority contacted nearly 5,300 people and organisations about a potential data breach and said it had not confirmed whether information was compromised.",
+    "sources": [
+      {
+        "title": "More government organisations, healthcare provider hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks",
+        "publisher": "RNZ"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Authority reported suspicious activity and a possible breach. Compromise was not confirmed.",
+    "organisations": [
+      {
+        "id": "taumata-arowai",
+        "name": "Taumata Arowai",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RNZ report, 24 December 2026, Taumata Arowai statement",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "potential data breach; compromise not confirmed",
+        "title": "More government organisations, healthcare provider hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks",
+        "publisher": "RNZ"
+      }
+    ]
+  },
+  {
+    "id": "maybank2u-2026",
+    "name": "Maybank",
+    "markets": [
+      "MY"
+    ],
+    "sectors": [
+      "banking"
+    ],
+    "eventTypes": [
+      "disruption"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-24",
+    "summary": "Maybank said on 24 December 2026 that the Maybank2u website would stay unavailable until 8am on 26 December as a precaution amid evolving cyber incidents. The bank said customers could still use the MAE app, self-service machines and branches.",
+    "sources": [
+      {
+        "title": "Maybank2u website to remain unavailable until 8am on Dec 26 as precaution amid cyber incidents",
+        "url": "https://www.malaymail.com/news/money/2026/12/24/maybank2u-website-to-remain-unavailable-until-8am-on-dec-26-as-precaution-amid-cyber-incidents/248308",
+        "publisher": "Malay Mail"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "MY",
+        "lat": 4.2105,
+        "lon": 101.9758
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Bank confirmed the website suspension and described it as a precaution amid cyber incidents.",
+    "organisations": [
+      {
+        "id": "maybank",
+        "name": "Maybank",
+        "sector": "banking"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "Malay Mail report, 24 December 2026, Maybank announcement",
+        "stance": "support",
+        "predicate": "service_disruption",
+        "value": "Maybank2u website suspended as a precaution",
+        "title": "Maybank2u website to remain unavailable until 8am on Dec 26 as precaution amid cyber incidents",
+        "url": "https://www.malaymail.com/news/money/2026/12/24/maybank2u-website-to-remain-unavailable-until-8am-on-dec-26-as-precaution-amid-cyber-incidents/248308",
+        "publisher": "Malay Mail"
+      }
+    ]
+  },
+  {
+    "id": "seremban-whatsapp-impersonation-2026",
+    "name": "Seremban City Council",
+    "markets": [
+      "MY"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "impersonation"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-24",
+    "summary": "Seremban mayor Datuk Masri Baharuddin lodged police reports on 24 December 2026 after his photograph was used on a WhatsApp account that offered Seremban City Council projects. The council said the number on that account was not his.",
+    "sources": [
+      {
+        "title": "Seremban mayor lodges three police reports over scam using his photo to offer council projects",
+        "url": "https://www.malaymail.com/news/malaysia/2026/12/24/seremban-mayor-lodges-three-police-reports-over-scam-using-his-photo-to-offer-council-projects/248370",
+        "publisher": "Malay Mail"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "MY",
+        "lat": 4.2105,
+        "lon": 101.9758
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Mayor reported WhatsApp impersonation to police. The account holder was not identified in the report.",
+    "organisations": [
+      {
+        "id": "seremban-city-council",
+        "name": "Seremban City Council",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "Malay Mail report, 24 December 2026, mayor police reports",
+        "stance": "support",
+        "predicate": "impersonation",
+        "value": "WhatsApp account used the mayor photograph",
+        "title": "Seremban mayor lodges three police reports over scam using his photo to offer council projects",
+        "url": "https://www.malaymail.com/news/malaysia/2026/12/24/seremban-mayor-lodges-three-police-reports-over-scam-using-his-photo-to-offer-council-projects/248370",
+        "publisher": "Malay Mail"
+      }
+    ]
+  },
+  {
+    "id": "shadowcloud-taiwan-2026",
+    "name": "Organisations notified by TWCERT/CC",
+    "markets": [
+      "TW"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "suspected-intrusion"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-04",
+    "summary": "TWCERT/CC said on 4 December 2026 that it had notified Taiwan organisations suspected of being affected by Operation ShadowCloud. The centre said recovered command records do not by themselves prove that data was taken, and it did not publish the names of the notified organisations.",
+    "sources": [
+      {
+        "title": "TWCERT/CC notified domestic organisations suspected of being affected by Operation ShadowCloud",
+        "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html",
+        "publisher": "TWCERT/CC"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "TW",
+        "lat": 23.6978,
+        "lon": 120.9605
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "National CERT notified suspected victims. Named organisations were not published, and data theft was not confirmed.",
+    "organisations": [
+      {
+        "id": "twcert-notified-organisations",
+        "name": "Organisations notified by TWCERT/CC",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "TWCERT/CC notice, 4 December 2026",
+        "stance": "support",
+        "predicate": "suspected_intrusion",
+        "value": "CERT notified suspected affected organisations",
+        "title": "TWCERT/CC notified domestic organisations suspected of being affected by Operation ShadowCloud",
+        "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html",
+        "publisher": "TWCERT/CC"
+      }
+    ]
+  }
+]

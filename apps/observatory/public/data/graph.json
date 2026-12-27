@@ -1,0 +1,699 @@
+{
+  "nodes": [
+    {
+      "id": "market:SG",
+      "type": "market",
+      "label": "Singapore",
+      "meta": {
+        "code": "SG",
+        "incidentCount": 0
+      }
+    },
+    {
+      "id": "market:MY",
+      "type": "market",
+      "label": "Malaysia",
+      "meta": {
+        "code": "MY",
+        "incidentCount": 2
+      }
+    },
+    {
+      "id": "market:TH",
+      "type": "market",
+      "label": "Thailand",
+      "meta": {
+        "code": "TH",
+        "incidentCount": 0
+      }
+    },
+    {
+      "id": "market:ID",
+      "type": "market",
+      "label": "Indonesia",
+      "meta": {
+        "code": "ID",
+        "incidentCount": 0
+      }
+    },
+    {
+      "id": "market:PH",
+      "type": "market",
+      "label": "Philippines",
+      "meta": {
+        "code": "PH",
+        "incidentCount": 0
+      }
+    },
+    {
+      "id": "market:VN",
+      "type": "market",
+      "label": "Vietnam",
+      "meta": {
+        "code": "VN",
+        "incidentCount": 0
+      }
+    },
+    {
+      "id": "market:TW",
+      "type": "market",
+      "label": "Taiwan",
+      "meta": {
+        "code": "TW",
+        "incidentCount": 1
+      }
+    },
+    {
+      "id": "market:HK",
+      "type": "market",
+      "label": "Hong Kong",
+      "meta": {
+        "code": "HK",
+        "incidentCount": 0
+      }
+    },
+    {
+      "id": "market:KR",
+      "type": "market",
+      "label": "South Korea",
+      "meta": {
+        "code": "KR",
+        "incidentCount": 0
+      }
+    },
+    {
+      "id": "market:JP",
+      "type": "market",
+      "label": "Japan",
+      "meta": {
+        "code": "JP",
+        "incidentCount": 0
+      }
+    },
+    {
+      "id": "market:AU",
+      "type": "market",
+      "label": "Australia",
+      "meta": {
+        "code": "AU",
+        "incidentCount": 1
+      }
+    },
+    {
+      "id": "market:NZ",
+      "type": "market",
+      "label": "New Zealand",
+      "meta": {
+        "code": "NZ",
+        "incidentCount": 9
+      }
+    },
+    {
+      "id": "market:KH",
+      "type": "market",
+      "label": "Cambodia",
+      "meta": {
+        "code": "KH",
+        "incidentCount": 0
+      }
+    },
+    {
+      "id": "incident:earth-sciences-nz-2026",
+      "type": "incident",
+      "label": "Earth Sciences New Zealand",
+      "meta": {
+        "occurredAt": "2026-12-17",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:earth-sciences-nz",
+      "type": "organisation",
+      "label": "Earth Sciences New Zealand",
+      "meta": {
+        "sector": "research"
+      }
+    },
+    {
+      "id": "event:data-breach",
+      "type": "eventType",
+      "label": "data-breach",
+      "meta": {}
+    },
+    {
+      "id": "source:RNZ",
+      "type": "source",
+      "label": "RNZ",
+      "meta": {
+        "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks"
+      }
+    },
+    {
+      "id": "incident:rhcnz-2026",
+      "type": "incident",
+      "label": "RHCNZ",
+      "meta": {
+        "occurredAt": "2026-12-22",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:rhcnz",
+      "type": "organisation",
+      "label": "RHCNZ",
+      "meta": {
+        "sector": "healthcare"
+      }
+    },
+    {
+      "id": "incident:oceania-healthcare-2026",
+      "type": "incident",
+      "label": "Oceania Healthcare",
+      "meta": {
+        "occurredAt": "2026-12-18",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:oceania-healthcare",
+      "type": "organisation",
+      "label": "Oceania Healthcare",
+      "meta": {
+        "sector": "healthcare"
+      }
+    },
+    {
+      "id": "incident:fmg-2026",
+      "type": "incident",
+      "label": "FMG",
+      "meta": {
+        "occurredAt": "2026-12-23",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:fmg",
+      "type": "organisation",
+      "label": "FMG",
+      "meta": {
+        "sector": "insurance"
+      }
+    },
+    {
+      "id": "incident:bpac-clinical-solutions-2026",
+      "type": "incident",
+      "label": "BPAC Clinical Solutions",
+      "meta": {
+        "occurredAt": "2026-12-22",
+        "eventTypes": [
+          "disruption"
+        ]
+      }
+    },
+    {
+      "id": "organisation:bpac-clinical-solutions",
+      "type": "organisation",
+      "label": "BPAC Clinical Solutions",
+      "meta": {
+        "sector": "healthcare"
+      }
+    },
+    {
+      "id": "event:disruption",
+      "type": "eventType",
+      "label": "disruption",
+      "meta": {}
+    },
+    {
+      "id": "incident:foodstuffs-nz-2026",
+      "type": "incident",
+      "label": "Foodstuffs",
+      "meta": {
+        "occurredAt": "2026-12-24",
+        "eventTypes": [
+          "disruption"
+        ]
+      }
+    },
+    {
+      "id": "organisation:foodstuffs-nz",
+      "type": "organisation",
+      "label": "Foodstuffs",
+      "meta": {
+        "sector": "retail"
+      }
+    },
+    {
+      "id": "incident:coastguard-nz-2026",
+      "type": "incident",
+      "label": "Coastguard NZ",
+      "meta": {
+        "occurredAt": "2026-12-25",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:coastguard-nz",
+      "type": "organisation",
+      "label": "Coastguard NZ",
+      "meta": {
+        "sector": "nonprofit"
+      }
+    },
+    {
+      "id": "incident:woolworths-online-2026",
+      "type": "incident",
+      "label": "Woolworths",
+      "meta": {
+        "occurredAt": "2026-12-08",
+        "eventTypes": [
+          "disruption"
+        ]
+      }
+    },
+    {
+      "id": "organisation:woolworths",
+      "type": "organisation",
+      "label": "Woolworths",
+      "meta": {
+        "sector": "retail"
+      }
+    },
+    {
+      "id": "incident:taumata-arowai-2026",
+      "type": "incident",
+      "label": "Taumata Arowai",
+      "meta": {
+        "occurredAt": "2026-12-22",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:taumata-arowai",
+      "type": "organisation",
+      "label": "Taumata Arowai",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "event:suspected-breach",
+      "type": "eventType",
+      "label": "suspected-breach",
+      "meta": {}
+    },
+    {
+      "id": "incident:maybank2u-2026",
+      "type": "incident",
+      "label": "Maybank",
+      "meta": {
+        "occurredAt": "2026-12-24",
+        "eventTypes": [
+          "disruption"
+        ]
+      }
+    },
+    {
+      "id": "organisation:maybank",
+      "type": "organisation",
+      "label": "Maybank",
+      "meta": {
+        "sector": "banking"
+      }
+    },
+    {
+      "id": "source:Malay Mail",
+      "type": "source",
+      "label": "Malay Mail",
+      "meta": {
+        "url": "https://www.malaymail.com/news/money/2026/12/24/maybank2u-website-to-remain-unavailable-until-8am-on-dec-26-as-precaution-amid-cyber-incidents/248308"
+      }
+    },
+    {
+      "id": "incident:seremban-whatsapp-impersonation-2026",
+      "type": "incident",
+      "label": "Seremban City Council",
+      "meta": {
+        "occurredAt": "2026-12-24",
+        "eventTypes": [
+          "impersonation"
+        ]
+      }
+    },
+    {
+      "id": "organisation:seremban-city-council",
+      "type": "organisation",
+      "label": "Seremban City Council",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "event:impersonation",
+      "type": "eventType",
+      "label": "impersonation",
+      "meta": {}
+    },
+    {
+      "id": "incident:shadowcloud-taiwan-2026",
+      "type": "incident",
+      "label": "Organisations notified by TWCERT/CC",
+      "meta": {
+        "occurredAt": "2026-12-04",
+        "eventTypes": [
+          "suspected-intrusion"
+        ]
+      }
+    },
+    {
+      "id": "organisation:twcert-notified-organisations",
+      "type": "organisation",
+      "label": "Organisations notified by TWCERT/CC",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "event:suspected-intrusion",
+      "type": "eventType",
+      "label": "suspected-intrusion",
+      "meta": {}
+    },
+    {
+      "id": "source:TWCERT/CC",
+      "type": "source",
+      "label": "TWCERT/CC",
+      "meta": {
+        "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "incident:earth-sciences-nz-2026",
+      "target": "organisation:earth-sciences-nz",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:earth-sciences-nz-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:earth-sciences-nz-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:earth-sciences-nz-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:rhcnz-2026",
+      "target": "organisation:rhcnz",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:rhcnz-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:rhcnz-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:rhcnz-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:oceania-healthcare-2026",
+      "target": "organisation:oceania-healthcare",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:oceania-healthcare-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:oceania-healthcare-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:oceania-healthcare-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:fmg-2026",
+      "target": "organisation:fmg",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:fmg-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:fmg-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:fmg-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:bpac-clinical-solutions-2026",
+      "target": "organisation:bpac-clinical-solutions",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:bpac-clinical-solutions-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:bpac-clinical-solutions-2026",
+      "target": "event:disruption",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:bpac-clinical-solutions-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:foodstuffs-nz-2026",
+      "target": "organisation:foodstuffs-nz",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:foodstuffs-nz-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:foodstuffs-nz-2026",
+      "target": "event:disruption",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:foodstuffs-nz-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:coastguard-nz-2026",
+      "target": "organisation:coastguard-nz",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:coastguard-nz-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:coastguard-nz-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:coastguard-nz-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:woolworths-online-2026",
+      "target": "organisation:woolworths",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:woolworths-online-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:woolworths-online-2026",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:woolworths-online-2026",
+      "target": "event:disruption",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:woolworths-online-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:taumata-arowai-2026",
+      "target": "organisation:taumata-arowai",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:taumata-arowai-2026",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:taumata-arowai-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:taumata-arowai-2026",
+      "target": "source:RNZ",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:maybank2u-2026",
+      "target": "organisation:maybank",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:maybank2u-2026",
+      "target": "market:MY",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:maybank2u-2026",
+      "target": "event:disruption",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:maybank2u-2026",
+      "target": "source:Malay Mail",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:seremban-whatsapp-impersonation-2026",
+      "target": "organisation:seremban-city-council",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:seremban-whatsapp-impersonation-2026",
+      "target": "market:MY",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:seremban-whatsapp-impersonation-2026",
+      "target": "event:impersonation",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:seremban-whatsapp-impersonation-2026",
+      "target": "source:Malay Mail",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:shadowcloud-taiwan-2026",
+      "target": "organisation:twcert-notified-organisations",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:shadowcloud-taiwan-2026",
+      "target": "market:TW",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:shadowcloud-taiwan-2026",
+      "target": "event:suspected-intrusion",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:shadowcloud-taiwan-2026",
+      "target": "source:TWCERT/CC",
+      "type": "cited",
+      "weight": 1
+    }
+  ]
+}

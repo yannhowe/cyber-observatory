@@ -82,5 +82,19 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - The hosted copy hides the fictional demo corpus and the unrelated collected titles.
 - It publishes 12 real incidents drawn from public RNZ, Malay Mail and TWCERT/CC reports. Summaries are short. Full article text is not stored.
 
+## 27 December 2026 • Static observatory shell
+
+- Added `apps/observatory`, a Next.js static export for GitHub Pages.
+- The shell exports JSON from the real-incident SQL, with empty actor, CVE, taxonomy, and severity fields left empty.
+- Spatial and analytical mounts accept shared `data`, `filters`, and `onSelect` props.
+
+## 27 December 2026 • Living observatory shell
+
+- Added a verified-incident ticker, time scrubber, Industry and Location filters, persona lenses, and account briefs.
+- Viz mounts now also receive `timeMs` and `playing`. Empty actor and taxonomy fields stay empty.
+- The shell scrubber writes `from`, `to`, `asOf`, and `playbackDate` so every viz mount follows one clock.
+- Pages workflow concurrency is scoped to the pull request or branch so one PR build does not cancel another. Deploy stays limited to `main`.
+- Documented Cloud SE and Customer stories in `apps/observatory/USER_STORIES.md`.
+
 
 
