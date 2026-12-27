@@ -205,7 +205,7 @@ export function DetailDrawer({
   incident: Incident | null;
   market: Market | null;
   marketIncidents: Incident[];
-  group?: { title: string; incidents: Incident[] } | null;
+  group?: { title: string; subtitle?: string; incidents: Incident[] } | null;
   incidents: Incident[];
   shareUrl: string;
   onClose: () => void;
@@ -241,7 +241,9 @@ export function DetailDrawer({
           <SheetTitle className="min-w-0 max-w-full break-words pr-8">{title}</SheetTitle>
           <SheetDescription className="min-w-0 max-w-full break-words pr-8">
             {showingList
-              ? `Filtered published incidents for ${marketName}. ${marketIncidentCountLabel(marketCount)}.`
+              ? group?.subtitle
+                ? `${group.subtitle} ${marketIncidentCountLabel(marketCount)}.`
+                : `Filtered published incidents for ${marketName}. ${marketIncidentCountLabel(marketCount)}.`
               : `${incident?.incidentCode ? `${incident.incidentCode} · ` : ""}Evidence and recorded fields for the selected incident.`}
           </SheetDescription>
         </SheetHeader>
