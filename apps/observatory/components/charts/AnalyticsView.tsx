@@ -3,6 +3,14 @@
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import type { EChartsOption } from "echarts";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { formatDate } from "@/lib/format";
 import type { VizProps } from "@/lib/types";
 import {
@@ -163,16 +171,21 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
           </p>
         </div>
         <div className="time-scrub">
-          <label>
-            Grain{" "}
-            <select value={granularity} onChange={(event) => setGranularity(event.target.value as "day" | "month")}>
-              <option value="day">Day</option>
-              <option value="month">Month</option>
-            </select>
+          <label className="filter-field">
+            <span>Grain</span>
+            <Select value={granularity} onValueChange={(value) => setGranularity(value as "day" | "month")}>
+              <SelectTrigger aria-label="Chart grain" className="min-w-[7.5rem]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="day">Day</SelectItem>
+                <SelectItem value="month">Month</SelectItem>
+              </SelectContent>
+            </Select>
           </label>
-          <button type="button" className="chip" onClick={() => setBrush(null)}>
+          <Button type="button" variant="outline" size="sm" onClick={() => setBrush(null)}>
             Clear selection
-          </button>
+          </Button>
         </div>
       </div>
 

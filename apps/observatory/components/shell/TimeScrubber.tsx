@@ -1,6 +1,9 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Slider } from "@/components/ui/slider";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { formatDate } from "@/lib/format";
 
 export function TimeScrubber({
@@ -26,29 +29,42 @@ export function TimeScrubber({
 
   return (
     <div className="scrubber">
-      <button
-        type="button"
-        className="icon-btn"
-        aria-label={playing ? "Pause time playback" : "Play time window"}
-        onClick={onTogglePlay}
-      >
-        {playing ? <Pause size={16} /> : <Play size={16} />}
-      </button>
-      <label className="scrubber-field">
-        <span className="muted">Window through {formatDate(value)}</span>
-        <input
-          type="range"
-          min={0}
-          max={days}
-          value={index}
-          aria-valuetext={formatDate(value)}
-          onChange={(event) => {
-            const next = new Date(Date.parse(`${min}T00:00:00Z`) + Number(event.target.value) * 86_400_000);
-            onChange(next.toISOString().slice(0, 10));
-          }}
-        />
-      </label>
-      <span className="muted">
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label={playing ? "Pause time playback" : "Play time window"}
+            onClick={onTogglePlay}
+          >
+            {playing ? <Pause /> : <Play />}
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>{playing ? "Pause playback" : "Play the disclosure window"}</TooltipContent>
+      </Tooltip>
+      <div className="scrubber-field">
+        <span className="muted telemetry">Window through {formatDate(value)}</span>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Slider
+              min={0}
+              max={days}
+              step={1}
+              value={[index]}
+              aria-label="Playback date"
+              aria-valuetext={formatDate(value)}
+              onValueChange={(next) => {
+                const day = next[0] ?? 0;
+                const date = new Date(Date.parse(`${min}T00:00:00Z`) + day * 86_400_000);
+                onChange(date.toISOString().slice(0, 10));
+              }}
+            />
+          </TooltipTrigger>
+          <TooltipContent className="telemetry">{formatDate(value)}</TooltipContent>
+        </Tooltip>
+      </div>
+      <span className="muted telemetry">
         {formatDate(min)} – {formatDate(max)}
       </span>
     </div>

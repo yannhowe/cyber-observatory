@@ -6,9 +6,14 @@ import { AnalyticsView } from "@/components/charts/AnalyticsView";
 import { NetworkView } from "@/components/graph/NetworkView";
 import { GlobeView } from "@/components/spatial/GlobeView";
 import { MapView } from "@/components/spatial/MapView";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { loadObservatoryData } from "@/lib/data";
 import { applyFilters, dateBounds, EMPTY_FILTERS, uniqueSorted, withPlaybackClock } from "@/lib/filters";
-import { formatDate, severityLabel } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 import {
   defaultSession,
   readInitialSession,
@@ -72,6 +77,8 @@ export function ObservatoryApp() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.classList.toggle("light", theme === "light");
     window.localStorage.setItem("observatory-theme", theme);
   }, [theme]);
 
@@ -111,11 +118,6 @@ export function ObservatoryApp() {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         setPaletteOpen(true);
-      }
-      if (event.key === "Escape") {
-        setPaletteOpen(false);
-        setSelected(null);
-        setSession((current) => ({ ...current, incidentId: "" }));
       }
     };
     window.addEventListener("keydown", onKey);
@@ -211,7 +213,7 @@ export function ObservatoryApp() {
   if (!data) {
     return (
       <main className="stage">
-        <p>Loading the observatory record…</p>
+        <p className="telemetry">Loading the observatory record…</p>
       </main>
     );
   }
@@ -237,22 +239,28 @@ export function ObservatoryApp() {
           </div>
         </div>
         <div className="mast-actions">
-          <button type="button" className="ghost-btn mobile-only" onClick={() => setFiltersOpen((open) => !open)}>
-            <Filter size={16} aria-hidden="true" /> Filters
-          </button>
-          <button type="button" className="ghost-btn" onClick={() => setPaletteOpen(true)}>
-            <Search size={16} aria-hidden="true" />
+          <Button type="button" variant="outline" className="mobile-only" onClick={() => setFiltersOpen((open) => !open)}>
+            <Filter data-icon="inline-start" /> Filters
+          </Button>
+          <Button type="button" variant="outline" onClick={() => setPaletteOpen(true)}>
+            <Search data-icon="inline-start" />
             Search
             <kbd>⌘K</kbd>
-          </button>
-          <button
-            type="button"
-            className="icon-btn"
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
-          >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
+          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+                onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
+              >
+                {theme === "dark" ? <Sun /> : <Moon />}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{theme === "dark" ? "Light theme" : "Dark theme"}</TooltipContent>
+          </Tooltip>
         </div>
       </header>
 
@@ -316,26 +324,22 @@ export function ObservatoryApp() {
             }}
           />
 
-          <nav className="view-nav" aria-label="Preset views">
-            {VIEWS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className="view-btn"
-                aria-current={view === item.id ? "page" : undefined}
-                onClick={() => patchSession({ view: item.id })}
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
+          <Tabs className="view-tabs" value={view} onValueChange={(next) => patchSession({ view: next as PresetView })}>
+            <TabsList variant="line" aria-label="Preset views">
+              {VIEWS.map((item) => (
+                <TabsTrigger key={item.id} value={item.id}>
+                  {item.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
 
           <div className="stage-body" key={`${view}-${filters.sectors.join()}-${filters.markets.join()}-${filters.to}`}>
             {view === "map" && (
               <section className="observatory-focal">
                 <div className="focal-copy">
                   <p className="briefing">{personaCopy}</p>
-                  <p className="muted">
+                  <p className="muted telemetry">
                     {incidents.length} incidents · {session.baseline} baseline
                     {filters.sectors[0] ? ` · ${filters.sectors[0]}` : ""}
                     {filters.markets[0] ? ` · ${filters.markets[0]}` : ""}
@@ -370,7 +374,7 @@ export function ObservatoryApp() {
                 <section className="panel">
                   <div className="panel-head">
                     <h2>Disclosure velocity</h2>
-                    <p>{data.meta.incidentCount} records exported</p>
+                    <p className="telemetry">{data.meta.incidentCount} records exported</p>
                   </div>
                   <AnalyticsView {...viz} />
                 </section>
@@ -383,14 +387,16 @@ export function ObservatoryApp() {
                   <h2>{briefIncident.name}</h2>
                   <p>Account threat brief</p>
                 </div>
-                <AccountBrief
-                  incident={briefIncident}
-                  incidents={session.baseline === "peer" ? data.incidents : data.incidents}
-                  persona={session.persona}
-                  baseline={session.baseline}
-                  shareUrl={shareUrl}
-                  onSelectPeer={selectIncident}
-                />
+                <div className="px-4 pb-4">
+                  <AccountBrief
+                    incident={briefIncident}
+                    incidents={data.incidents}
+                    persona={session.persona}
+                    baseline={session.baseline}
+                    shareUrl={shareUrl}
+                    onSelectPeer={selectIncident}
+                  />
+                </div>
               </section>
             )}
 
@@ -408,9 +414,11 @@ export function ObservatoryApp() {
               <section className="panel">
                 <div className="panel-head">
                   <h2>Incident explorer</h2>
-                  <p>{incidents.length} records</p>
+                  <Badge variant="secondary" className="telemetry">
+                    {incidents.length} records
+                  </Badge>
                 </div>
-                <div className="table-wrap">
+                <ScrollArea className="table-wrap">
                   <table className="incident-table">
                     <thead>
                       <tr>
@@ -437,7 +445,7 @@ export function ObservatoryApp() {
                       ))}
                     </tbody>
                   </table>
-                </div>
+                </ScrollArea>
               </section>
             )}
           </div>

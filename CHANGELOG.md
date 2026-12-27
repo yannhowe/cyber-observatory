@@ -114,5 +114,12 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Named open pull request #8 as the graph and charts step after pull request #3 closed.
 - After pull requests #8 and #5 merged, refreshed the current-state notes so they no longer treat those pull requests as waiting to merge.
 
+## 27 December 2026 • Observatory shadcn upgrade
+
+- Rebased onto `main` at `907fb31`, which already contains the globe, map, Sigma graph, ECharts analytics, the 44-incident export, and the agent docs.
+- Replaced hand-rolled shell controls with shadcn/ui: Command palette, Sheet drawers, Industry and Location comboboxes, lens and view Tabs, and a Slider playback scrubber.
+- Applied a dark-first intelligence theme with CSS variable tokens. Empty actor, CVE, taxonomy, and severity fields stay empty.
+
+
 
 
