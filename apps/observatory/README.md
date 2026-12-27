@@ -36,6 +36,7 @@ Those values sync to `industry` and `location` query params and to localStorage.
 Region defaults to JPAC (`filters.region`). Global writes `region=global`. The JSON export still contains every market and incident.
 Default `from`/`to` stay empty so the full corpus window stays open. **Reset all filters** on the main bar restores JPAC defaults and writes `observatory-session-v2`.
 Event-type chips wrap full labels at 1440 and 390 CSS pixels.
+The verified ticker is an upward stepped feed: one headline, a 4.5 second hold, then a smooth upward step. Hover, keyboard focus, and pointer-down pause the feed. Reduced motion keeps the current headline stationary.
 User stories are in `USER_STORIES.md`.
 
 The shell uses shadcn/ui with Radix primitives: Command for Cmd/Ctrl+K, Sheet for the evidence and incident-record drawer, combobox filters for Industry and Location, Tabs for views, and Slider for the date window. Industry and Location still write `industry` and `location` query params and localStorage.

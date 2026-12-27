@@ -237,6 +237,12 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Fixed the 2D map so the first load paints market fills and incident hotspots instead of waiting for a region toggle.
 - Wrapped event-type filter chips so full facet labels stay visible at 1440 and 390 CSS pixels.
 
+## 27 December 2026 • Verified ticker stepped feed
+
+- Replaced the horizontal verified-incident marquee with an upward stepped feed. The ticker shows one verified headline at a time, holds it stationary for 4.5 seconds, then slides upward to the next item.
+- Hover, keyboard focus, and touch or pointer-down pause the feed. The current headline stays tappable and opens that incident. `prefers-reduced-motion` stops automatic ticker motion and keeps the current item readable.
+- Long incident names wrap inside the ticker so labels stay unclipped at desktop and mobile widths. Event-type chip wrapping, public codes, control categories, and Sankey flows from `main` stay in place. Incident data and JPAC scope are unchanged.
+
 
 
 
