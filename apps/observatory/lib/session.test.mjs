@@ -5,11 +5,14 @@ import { register } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+const observatoryRoot = pathToFileURL(`${join(dirname(fileURLToPath(import.meta.url)), "..")}/`).href;
+
 register(
   `data:text/javascript,${encodeURIComponent(`
+    const observatoryRoot = ${JSON.stringify(observatoryRoot)};
     export async function resolve(specifier, context, nextResolve) {
       if (specifier.startsWith("@/")) {
-        const mapped = new URL("../" + specifier.slice(2), context.parentURL);
+        const mapped = new URL(specifier.slice(2), observatoryRoot);
         try {
           return await nextResolve(mapped.href, context);
         } catch {
