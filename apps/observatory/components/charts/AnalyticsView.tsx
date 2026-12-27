@@ -32,6 +32,7 @@ import { SlidingPills } from "@/components/motion/SlidingPills";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { ChartInfo } from "./ChartInfo";
 import { industryValues, shellClock } from "./observatoryTime";
+import { formatStackedMonthTooltip } from "./stackedTooltip";
 import "./analytics.css";
 
 const EChart = dynamic(() => import("./EChart"), {
@@ -638,8 +639,18 @@ function SankeyLegend({
 }
 
 function stackedChartOption(stacked: StackedSeries): EChartsOption {
+  const ink = token("--ink", "#e6eef3");
+  const muted = token("--ink-muted", "#8ea0ad");
+  const line = token("--line", "#24323c");
   return {
-    tooltip: { trigger: "axis" },
+    tooltip: {
+      trigger: "axis",
+      backgroundColor: token("--bg-raised", "#141c23"),
+      borderColor: line,
+      textStyle: { color: ink, fontSize: 12 },
+      extraCssText: "box-shadow: 0 8px 24px rgba(4, 8, 12, 0.45);",
+      formatter: (params: unknown) => formatStackedMonthTooltip(params, stacked, { ink, muted, line }),
+    },
     legend: {
       type: "scroll",
       data: stacked.categories,
