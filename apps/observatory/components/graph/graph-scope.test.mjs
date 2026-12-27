@@ -50,6 +50,43 @@ test("focused graph scope keeps a readable default slice", () => {
   );
 });
 
+test("focused scope prefers multi-category hubs over isolated dots", () => {
+  const graph = sampleGraph();
+  graph.nodes.push(node("organisation:hub", "organisation"));
+  graph.nodes.push(node("control:network", "controlCategory"));
+  graph.nodes.push(node("sector:lonely", "sector"));
+  graph.edges.push(edge("organisation:hub", "sector:healthcare"));
+  graph.edges.push(edge("organisation:hub", "market:SG"));
+  graph.edges.push(edge("event:breach", "control:network"));
+  graph.nodes.push(node("event:breach", "eventType"));
+  const focused = sliceGraphByScope(graph, "focused");
+  assert.ok(focused.nodes.some((item) => item.id === "organisation:hub"));
+  assert.ok(focused.nodes.some((item) => item.id === "control:network"));
+  assert.ok(focused.nodes.some((item) => item.id === "market:SG" || item.id === "sector:healthcare"));
+  assert.equal(focused.nodes.some((item) => item.id === "sector:lonely"), false);
+  assert.ok(focused.edges.length > 0);
+  const degree = new Map(focused.nodes.map((item) => [item.id, 0]));
+  for (const item of focused.edges) {
+    degree.set(item.source, (degree.get(item.source) ?? 0) + 1);
+    degree.set(item.target, (degree.get(item.target) ?? 0) + 1);
+  }
+  assert.equal(
+    focused.nodes.every((item) => (degree.get(item.id) ?? 0) > 0),
+    true,
+  );
+});
+
+test("focused scope still keeps recent incident spokes when category hubs are linked", () => {
+  const graph = sampleGraph();
+  graph.edges.push(edge("market:SG", "sector:healthcare"));
+  graph.edges[graph.edges.length - 1].weight = 12;
+  graph.edges.push(edge("market:AU", "sector:healthcare"));
+  graph.edges[graph.edges.length - 1].weight = 8;
+  const focused = sliceGraphByScope(graph, "focused");
+  assert.ok(focused.nodes.some((item) => item.type === "incident"));
+  assert.ok(focused.nodes.some((item) => item.type === "market" || item.type === "sector"));
+});
+
 test("top 100 expands beyond focused and all keeps every node", () => {
   const graph = sampleGraph();
   const focused = sliceGraphByScope(graph, "focused");

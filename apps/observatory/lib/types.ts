@@ -229,7 +229,7 @@ export type SortDirection = "asc" | "desc";
 
 export type DrawerLens = "evidence" | "brief";
 
-export type DrawerGroupKind = "company" | "adversary" | "sector" | "event";
+export type DrawerGroupKind = "company" | "adversary" | "sector" | "event" | "control";
 
 export type SessionState = {
   view: PresetView;

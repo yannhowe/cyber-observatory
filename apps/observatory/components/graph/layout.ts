@@ -10,6 +10,7 @@ const RING: Record<string, number> = {
   taxonomy: 0.66,
   cve: 0.62,
   eventType: 0.84,
+  controlCategory: 0.9,
   market: 0.98,
   source: 1.12,
 };

@@ -5,7 +5,7 @@ import Graph from "graphology";
 import Sigma from "sigma";
 import type { GraphData } from "@/lib/types";
 import { probeWebGLContext } from "@/lib/webgl";
-import { NODE_COLORS, degrees } from "./graphModel";
+import { NODE_COLORS, degrees, edgeVisualWeight } from "./graphModel";
 import GraphCanvas2D from "./GraphCanvas2D";
 import { layoutGraph, lerp } from "./layout";
 
@@ -146,7 +146,7 @@ export default function SigmaCanvas({ graph, layoutGraphData, selectedId, query,
         size: (live ? 6 : 3.5) + Math.min(degree.get(node.id) ?? 1, 10),
         color: !matched || !live ? muted : NODE_COLORS[node.type] ?? accent,
         zIndex: selectedId === node.id ? 3 : live ? 2 : 1,
-        forceLabel: ["incident", "market", "sector", "actor"].includes(node.type),
+        forceLabel: ["incident", "market", "sector", "actor", "organisation", "controlCategory"].includes(node.type),
       });
     }
 
@@ -154,7 +154,7 @@ export default function SigmaCanvas({ graph, layoutGraphData, selectedId, query,
       if (!model.hasNode(edge.source) || !model.hasNode(edge.target) || model.hasEdge(edge.source, edge.target)) continue;
       const live = highlightIds.size === 0 || (highlightIds.has(edge.source) && highlightIds.has(edge.target));
       model.addEdge(edge.source, edge.target, {
-        size: live ? Math.max(0.8, Math.min(edge.weight || 1, 3.2)) : 0.4,
+        size: live ? edgeVisualWeight(edge.weight) : 0.4,
         color: live ? token("--line-strong", "#3d5248") : token("--line", "#2c3b33"),
       });
     }

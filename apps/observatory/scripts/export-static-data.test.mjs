@@ -23,7 +23,7 @@ test("export writes the required static files from real incidents", () => {
   assert.equal(markets.length, 27);
   assert.equal(markets.length, meta.marketCount);
   assert.equal(meta.basePath, "/cyber-observatory");
-  assert.equal(meta.schemaVersion, "1.4.0");
+  assert.equal(meta.schemaVersion, "1.5.0");
   assert.equal(sources.length, meta.sourceCount);
   assert.equal(incidents.length, 684);
   assert.ok(incidents.every((incident) => /^INC-\d{4}-\d{4}$/.test(incident.incidentCode)));
@@ -91,6 +91,9 @@ test("export reads later assertion inserts and publishes evidenced technical fie
   assert.ok(incidents.every((incident) => Array.isArray(incident.technicalDetails.cveEnrichment)));
   assert.ok(graph.nodes.every((node) => node.type !== "cve" || incidents.some((incident) => incident.cves.includes(node.label))));
   assert.equal(graph.nodes.filter((node) => node.type === "cve").length, 0);
+  assert.ok(graph.nodes.some((node) => node.type === "controlCategory"));
+  assert.ok(graph.edges.some((edge) => edge.type === "affected-sector" && edge.weight >= 2));
+  assert.ok(graph.edges.some((edge) => edge.type === "based-in"));
   assert.ok(graph.nodes.some((node) => node.type === "actor" && node.label === "UNC3886"));
   assert.ok(graph.nodes.some((node) => node.type === "actor" && node.label === "Kazu"));
   assert.ok(
@@ -119,7 +122,7 @@ test("canonical event types keep Bank Indonesia on the shared Denial of Service 
   assert.ok(denial.some((incident) => incident.id === square.id));
   assert.equal(graph.nodes.some((node) => node.id === "event:External Denial Of Service"), false);
   const linked = graph.edges
-    .filter((edge) => edge.target === "event:External Denial of Service")
+    .filter((edge) => edge.target === "event:External Denial of Service" && edge.source.startsWith("incident:"))
     .map((edge) => edge.source);
   assert.equal(linked.length, denial.length);
   assert.ok(linked.includes("incident:umd-bank-indonesia-2025-03-19-a1c3e5b7"));

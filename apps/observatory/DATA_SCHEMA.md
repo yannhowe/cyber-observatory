@@ -75,7 +75,17 @@ The static UI is JPAC-only. `incidents.json`, `markets.json`, `graph.json`, `tim
 }
 ```
 
-Node types in the export: `incident`, `organisation`, `market`, `eventType`, `source`. Actor, taxonomy, and CVE nodes appear only when those incident fields are populated. A CVE linked to two or more incidents also creates a campaign node. Unlinked global CVE catalogs are not exported.
+Node types in the export: `incident`, `organisation`, `market`, `sector`, `eventType`, `source`, `controlCategory`. Actor, taxonomy, and CVE nodes appear only when those incident fields are populated. Control-category nodes appear only for evidenced `controlCategories` on a published incident. A CVE linked to two or more incidents also creates a campaign node. Unlinked global CVE catalogs are not exported.
+
+Incident spokes stay on the incident node. Direct cross-category edges are derived only from co-occurrence on published incidents, with `weight` equal to the shared-incident count:
+
+- `actor` → `sector` (`targets-sector`), `market` (`active-in`), `eventType` (`uses-method`), `organisation` (`targeted`), `cve` (`exploits`), `taxonomy` (`uses-technique`)
+- `organisation` → `sector` (`in-sector`), `market` (`based-in`)
+- `incident` → `controlCategory` (`control-category`)
+- `eventType` → `controlCategory` (`mitigated-by`)
+- `sector` → `eventType` (`exposed-to`) and `market` → `sector` (`affected-sector`) keep weight ≥ 2 on the full export, or ≥ 1 when the visible incident slice is small
+
+The Graph view rebuilds these links from the currently visible incidents so a filter cannot keep a stale full-corpus weight.
 
 ## `timeline.json`
 
