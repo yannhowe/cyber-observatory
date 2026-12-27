@@ -1,7 +1,9 @@
 import { EMPTY_FILTERS, withPlaybackClock } from "./filters";
+import { DEFAULT_REGION, parseRegion, regionAllowsMarket } from "./region";
 import type { FilterState, PresetView, SessionState } from "./types";
 
-export const SESSION_KEY = "observatory-session";
+export const SESSION_KEY = "observatory-session-v2";
+export const LEGACY_SESSION_KEY = "observatory-session";
 
 const VIEWS: PresetView[] = ["overview", "map", "graph", "explorer", "brief"];
 
@@ -41,11 +43,14 @@ export function parseSessionParams(params: URLSearchParams, fallback = defaultSe
       params.get("playbackDate") ?? params.get("asOf") ?? params.get("to") ?? fallback.filters.playbackDate,
     industry: params.has("industry") ? list(params.get("industry")) : fallback.filters.industry,
     location: params.has("location") ? list(params.get("location")) : fallback.filters.location,
+    region: params.has("region") ? parseRegion(params.get("region")) : fallback.filters.region || DEFAULT_REGION,
   };
   filters.sectors = filters.industry.length ? filters.industry : filters.sectors;
   filters.markets = filters.location.length ? filters.location : filters.markets;
   filters.industry = filters.sectors;
   filters.location = filters.markets;
+  filters.location = filters.location.filter((code) => regionAllowsMarket(code, filters.region));
+  filters.markets = filters.location;
   return {
     view: one(params.get("view"), VIEWS, fallback.view),
     filters: withPlaybackClock(filters),
@@ -58,6 +63,7 @@ export function sessionToParams(session: SessionState) {
   if (session.view !== "overview") params.set("view", session.view);
   if (session.filters.query) params.set("q", session.filters.query);
   if (session.filters.markets.length) params.set("location", session.filters.markets.join(","));
+  if (session.filters.region === "global") params.set("region", "global");
   if (session.filters.sectors.length) params.set("industry", session.filters.sectors.join(","));
   if (session.filters.eventTypes.length) params.set("event", session.filters.eventTypes.join(","));
   if (session.filters.severities.length) params.set("severity", session.filters.severities.join(","));
@@ -70,12 +76,32 @@ export function sessionToParams(session: SessionState) {
   return params;
 }
 
+function withoutStoredDateWindow(session: SessionState): SessionState {
+  return {
+    ...session,
+    filters: {
+      ...session.filters,
+      from: "",
+      to: "",
+      asOf: "",
+      playbackDate: "",
+    },
+  };
+}
+
+function parseStoredSession(raw: string, dropDateWindow: boolean): SessionState {
+  const parsed = JSON.parse(raw) as SessionState;
+  const session = parseSessionParams(sessionToParams(parsed), defaultSession());
+  return dropDateWindow ? withoutStoredDateWindow(session) : session;
+}
+
 export function readStoredSession(): SessionState | null {
   try {
-    const raw = window.localStorage.getItem(SESSION_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as SessionState;
-    return parseSessionParams(sessionToParams(parsed), defaultSession());
+    const current = window.localStorage.getItem(SESSION_KEY);
+    if (current) return parseStoredSession(current, false);
+    const legacy = window.localStorage.getItem(LEGACY_SESSION_KEY);
+    if (!legacy) return null;
+    return parseStoredSession(legacy, true);
   } catch {
     return null;
   }
@@ -88,6 +114,14 @@ export function writeStoredSession(session: SessionState) {
 export function readInitialSession(): SessionState {
   const stored = readStoredSession() ?? defaultSession();
   const params = new URLSearchParams(window.location.search);
+  const migratingLegacy =
+    !window.localStorage.getItem(SESSION_KEY) && Boolean(window.localStorage.getItem(LEGACY_SESSION_KEY));
+  if (migratingLegacy) {
+    params.delete("from");
+    params.delete("to");
+    params.delete("asOf");
+    params.delete("playbackDate");
+  }
   if ([...params.keys()].length === 0) return stored;
   return parseSessionParams(params, stored);
 }

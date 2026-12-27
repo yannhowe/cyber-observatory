@@ -10,16 +10,15 @@ import {
   type MapLayerMouseEvent,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { Incident, Market } from "@/lib/types";
+import type { Incident, Market, RegionScope } from "@/lib/types";
 import { withBasePath } from "@/lib/base-path";
 import { ensurePortalRoot, watchAnchor } from "./persist-stage";
 import {
-  REGION_BOUNDS,
+  mapBoundsForRegion,
   enrichMarketCollection,
   hotspotCollection,
   incidentPointCollection,
   marketPosition,
-  marketsCollection,
   worldCollection,
 } from "./geo";
 import { escapeHtml, joinPresent, present } from "./text";
@@ -39,6 +38,7 @@ type Props = {
   reducedMotion: boolean;
   selectedMarket: string | null;
   focusNonce: number;
+  region: RegionScope;
   onSelectIncident: (id: string) => void;
   onSelectMarket: (code: string) => void;
 };
@@ -65,6 +65,7 @@ export default function MapCanvas({
   reducedMotion,
   selectedMarket,
   focusNonce,
+  region,
   onSelectIncident,
   onSelectMarket,
 }: Props) {
@@ -73,12 +74,14 @@ export default function MapCanvas({
   const popupRef = useRef<Popup | null>(null);
   const incidentsRef = useRef(incidents);
   const marketsRef = useRef(markets);
+  const overlayRef = useRef(overlay);
   const selectIncidentRef = useRef(onSelectIncident);
   const selectMarketRef = useRef(onSelectMarket);
   const [styleReady, setStyleReady] = useState(false);
 
   incidentsRef.current = incidents;
   marketsRef.current = markets;
+  overlayRef.current = overlay;
   selectIncidentRef.current = onSelectIncident;
   selectMarketRef.current = onSelectMarket;
 
@@ -122,7 +125,7 @@ export default function MapCanvas({
     const map = new MapLibreMap({
       container: portal,
       style: blankStyle(theme),
-      bounds: REGION_BOUNDS,
+      bounds: mapBoundsForRegion(region),
       fitBoundsOptions: { padding: { top: 36, bottom: 64, left: 28, right: 40 } },
       attributionControl: false,
       dragRotate: false,
@@ -138,16 +141,22 @@ export default function MapCanvas({
     map.on("load", () => {
       persistedMapReady = true;
       setStyleReady(true);
+      const currentIncidents = incidentsRef.current;
+      const currentMarkets = marketsRef.current;
+      const currentOverlay = overlayRef.current;
       map.addSource("world", { type: "geojson", data: worldCollection });
-      map.addSource("markets", { type: "geojson", data: marketsCollection });
+      map.addSource("markets", {
+        type: "geojson",
+        data: enrichMarketCollection(currentIncidents, currentMarkets, currentOverlay),
+      });
       map.addSource("incidents", {
         type: "geojson",
-        data: incidentPointCollection([], []),
+        data: incidentPointCollection(currentIncidents, currentMarkets),
         cluster: true,
         clusterRadius: 46,
         clusterMaxZoom: 7,
       });
-      map.addSource("hotspots", { type: "geojson", data: hotspotCollection([], []) });
+      map.addSource("hotspots", { type: "geojson", data: hotspotCollection(currentIncidents, currentMarkets) });
       map.addLayer({
         id: "world-fill",
         type: "fill",
@@ -186,7 +195,7 @@ export default function MapCanvas({
             [
               "interpolate",
               ["linear"],
-              ["get", "incidentCount"],
+              ["coalesce", ["get", "incidentCount"], 0],
               0,
               theme === "light" ? "#d5ddd6" : "#31443c",
               1,
@@ -328,12 +337,12 @@ export default function MapCanvas({
 
     const observer = new ResizeObserver(() => {
       map.resize();
-      if (!selectedMarket) map.fitBounds(REGION_BOUNDS, { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration: 0 });
+      if (!selectedMarket) map.fitBounds(mapBoundsForRegion(region), { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration: 0 });
     });
     observer.observe(host);
     map.once("load", () => {
       map.resize();
-      map.fitBounds(REGION_BOUNDS, { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration: 0 });
+      map.fitBounds(mapBoundsForRegion(region), { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration: 0 });
     });
 
     let frame = 0;
@@ -356,47 +365,57 @@ export default function MapCanvas({
       portal.style.visibility = "hidden";
       mapRef.current = persistedMap;
     };
-  }, [reducedMotion, theme]);
+  }, [reducedMotion, region, theme]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!styleReady || !map?.isStyleLoaded()) return;
-    (map.getSource("markets") as GeoJSONSource | undefined)?.setData(enrichMarketCollection(incidents, markets, overlay));
-    (map.getSource("incidents") as GeoJSONSource | undefined)?.setData(incidentPointCollection(incidents, markets));
-    (map.getSource("hotspots") as GeoJSONSource | undefined)?.setData(hotspotCollection(incidents, markets));
-    map.resize();
-    if (!selectedMarket) map.fitBounds(REGION_BOUNDS, { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration: 0 });
-    if (map.getLayer("market-line")) {
-      map.setPaintProperty("market-line", "line-color", [
-        "case",
-        ["==", ["get", "market"], selectedMarket ?? ""],
-        "#e0c07a",
-        theme === "light" ? "#3f524a" : "#9bb0a6",
-      ]);
-      map.setPaintProperty("market-line", "line-width", ["case", ["==", ["get", "market"], selectedMarket ?? ""], 2.2, 1]);
+    if (!styleReady || !map) return;
+    const syncMapData = () => {
+      if (!map.getSource("markets")) return;
+      (map.getSource("markets") as GeoJSONSource | undefined)?.setData(enrichMarketCollection(incidents, markets, overlay));
+      (map.getSource("incidents") as GeoJSONSource | undefined)?.setData(incidentPointCollection(incidents, markets));
+      (map.getSource("hotspots") as GeoJSONSource | undefined)?.setData(hotspotCollection(incidents, markets));
+      map.resize();
+      if (!selectedMarket) map.fitBounds(mapBoundsForRegion(region), { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration: 0 });
+      if (map.getLayer("market-line")) {
+        map.setPaintProperty("market-line", "line-color", [
+          "case",
+          ["==", ["get", "market"], selectedMarket ?? ""],
+          "#e0c07a",
+          theme === "light" ? "#3f524a" : "#9bb0a6",
+        ]);
+        map.setPaintProperty("market-line", "line-width", ["case", ["==", ["get", "market"], selectedMarket ?? ""], 2.2, 1]);
+      }
+      if (map.getLayer("incident-points")) {
+        map.setPaintProperty(
+          "incident-points",
+          "circle-color",
+          overlay === "sector"
+            ? ["case", ["==", ["coalesce", ["get", "sector"], ""], ""], "#8b968e", "#c9844a"]
+            : [
+                "match",
+                ["downcase", ["coalesce", ["get", "severity"], ""]],
+                "critical",
+                "#d06a52",
+                "high",
+                "#d0893b",
+                "medium",
+                "#c4a15a",
+                "low",
+                "#6f9a82",
+                "#c6a15b",
+              ],
+        );
+      }
+    };
+    if (!map.isStyleLoaded() || !map.getSource("markets")) {
+      map.once("idle", syncMapData);
+      return () => {
+        map.off("idle", syncMapData);
+      };
     }
-    if (map.getLayer("incident-points")) {
-      map.setPaintProperty(
-        "incident-points",
-        "circle-color",
-        overlay === "sector"
-          ? ["case", ["==", ["coalesce", ["get", "sector"], ""], ""], "#8b968e", "#c9844a"]
-          : [
-              "match",
-              ["downcase", ["coalesce", ["get", "severity"], ""]],
-              "critical",
-              "#d06a52",
-              "high",
-              "#d0893b",
-              "medium",
-              "#c4a15a",
-              "low",
-              "#6f9a82",
-              "#c6a15b",
-            ],
-      );
-    }
-  }, [incidents, markets, overlay, selectedMarket, styleReady, theme]);
+    syncMapData();
+  }, [incidents, markets, overlay, region, selectedMarket, styleReady, theme]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -413,8 +432,8 @@ export default function MapCanvas({
       return;
     }
     map.resize();
-    map.fitBounds(REGION_BOUNDS, { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration });
-  }, [focusNonce, markets, reducedMotion, selectedMarket]);
+    map.fitBounds(mapBoundsForRegion(region), { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration });
+  }, [focusNonce, markets, reducedMotion, region, selectedMarket]);
 
   return <div ref={hostRef} className="spatial-canvas" data-spatial="map" />;
 }

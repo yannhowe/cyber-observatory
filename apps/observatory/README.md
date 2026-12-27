@@ -33,6 +33,8 @@ The shell writes one playback clock onto `filters.from`, `filters.to`, `filters.
 `timeMs` is that playhead in UTC milliseconds. `playing` is true while the window is advancing.
 Industry and Location stay first-class: `filters.sectors` / `filters.industry` and `filters.markets` / `filters.location`.
 Those values sync to `industry` and `location` query params and to localStorage.
+Region defaults to JPAC (`filters.region`). Global writes `region=global`. The JSON export still contains every market and incident.
+Default `from`/`to` stay empty so the full corpus window stays open. **Reset all filters** on the main bar restores JPAC defaults and writes `observatory-session-v2`.
 User stories are in `USER_STORIES.md`.
 
 The shell uses shadcn/ui with Radix primitives: Command for Cmd/Ctrl+K, Sheet for the evidence and incident-record drawer, combobox filters for Industry and Location, Tabs for views, and Slider for playback. Industry and Location still write `industry` and `location` query params and localStorage.

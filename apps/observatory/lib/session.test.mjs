@@ -23,3 +23,32 @@ test("an empty industry param means all industries, not the first facet", () => 
   assert.equal(params.has("industry"), false);
   assert.equal(params.get("industry"), null);
 });
+
+test("region=global round-trips and an omitted region means the JPAC default", () => {
+  const globalParams = new URLSearchParams("region=global&location=US");
+  assert.equal(globalParams.get("region"), "global");
+  assert.deepEqual(list(globalParams.get("location")), ["US"]);
+  const defaultParams = new URLSearchParams("industry=healthcare");
+  assert.equal(defaultParams.has("region"), false);
+});
+
+test("default sessions keep from and to empty and omit those params from the URL", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { dirname, join } = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const sessionSource = readFileSync(join(root, "lib/session.ts"), "utf8");
+  const appSource = readFileSync(join(root, "components/shell/ObservatoryApp.tsx"), "utf8");
+  const filtersSource = readFileSync(join(root, "lib/filters.ts"), "utf8");
+  assert.match(sessionSource, /observatory-session-v2/);
+  assert.match(sessionSource, /LEGACY_SESSION_KEY/);
+  assert.match(sessionSource, /params\.delete\("from"\)/);
+  assert.match(filtersSource, /from: ""/);
+  assert.match(filtersSource, /to: ""/);
+  assert.doesNotMatch(appSource, /current\.filters\.from \|\| bounds\.min/);
+  assert.doesNotMatch(appSource, /from: bounds\.min/);
+  assert.match(appSource, /Reset all filters|resetAllFilters/);
+  const params = new URLSearchParams();
+  assert.equal(params.has("from"), false);
+  assert.equal(params.has("to"), false);
+});

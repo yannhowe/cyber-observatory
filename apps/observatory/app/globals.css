@@ -567,6 +567,19 @@ kbd {
   min-width: 11.5rem;
 }
 
+.global-filters .filter-field:first-child {
+  min-width: 9.5rem;
+}
+
+.filter-reset {
+  min-width: 10.5rem;
+}
+
+.filter-reset button {
+  min-height: 2.25rem;
+  width: 100%;
+}
+
 .filter-field > span {
   font-size: 0.68rem;
   letter-spacing: 0.1em;

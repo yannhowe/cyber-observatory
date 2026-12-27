@@ -1,3 +1,4 @@
+import { DEFAULT_REGION, incidentInScope } from "./region";
 import type { FilterState, Incident } from "./types";
 
 export const EMPTY_FILTERS: FilterState = {
@@ -13,6 +14,7 @@ export const EMPTY_FILTERS: FilterState = {
   playbackDate: "",
   industry: [],
   location: [],
+  region: DEFAULT_REGION,
 };
 
 export function withPlaybackClock(
@@ -32,6 +34,7 @@ export function withPlaybackClock(
     location: filters.markets,
     sectors: filters.sectors,
     markets: filters.markets,
+    region: filters.region || DEFAULT_REGION,
   };
 }
 
@@ -39,7 +42,7 @@ export function matchesFilters(incident: Incident, filters: FilterState) {
   const playhead = filters.playbackDate || filters.asOf || filters.to;
   if (filters.from && incident.occurredAt < filters.from) return false;
   if (playhead && incident.occurredAt > playhead) return false;
-  if (filters.markets.length && !incident.markets.some((market) => filters.markets.includes(market))) {
+  if (!incidentInScope(incident, filters)) {
     return false;
   }
   if (filters.sectors.length && !incident.sectors.some((sector) => filters.sectors.includes(sector))) {

@@ -6,7 +6,7 @@
     "dev": "npm run export-data && next dev --port 3001",
     "build": "npm run export-data && next build",
     "lint": "next lint",
-    "test": "npm run export-data && node --test scripts/export-static-data.test.mjs scripts/chart-model.test.mjs lib/session.test.mjs"
+    "test": "npm run export-data && node --test scripts/export-static-data.test.mjs scripts/chart-model.test.mjs lib/session.test.mjs lib/region.test.mjs"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",

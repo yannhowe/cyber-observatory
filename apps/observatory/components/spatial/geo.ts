@@ -45,6 +45,26 @@ export const REGION_BOUNDS: [[number, number], [number, number]] = [
   [182, 50],
 ];
 
+export const JPAC_BOUNDS: [[number, number], [number, number]] = [
+  [66, -50],
+  [186, 54],
+];
+
+export const GLOBAL_BOUNDS: [[number, number], [number, number]] = [
+  [-168, -56],
+  [192, 74],
+];
+
+export function mapBoundsForRegion(region: "jpac" | "global"): [[number, number], [number, number]] {
+  return region === "global" ? GLOBAL_BOUNDS : JPAC_BOUNDS;
+}
+
+export function globeHomeForRegion(region: "jpac" | "global") {
+  return region === "global"
+    ? { lat: 18, lng: 12, altitude: 2.35 }
+    : { lat: 6, lng: 122, altitude: 1.72 };
+}
+
 function ringCentroid(ring: Position[]): { lon: number; lat: number; area: number } | null {
   let area = 0;
   let x = 0;
@@ -120,8 +140,10 @@ function jitter(id: string, lat: number, lon: number): { lat: number; lon: numbe
 }
 
 export function resolveIncidentPoints(incident: Incident, markets: Market[]): ResolvedPoint[] {
+  const allowed = new Set(markets.map((market) => market.code));
   const fromGeo = (incident.geo ?? [])
     .filter((entry) => entry.lat != null && entry.lon != null && Number.isFinite(entry.lat) && Number.isFinite(entry.lon))
+    .filter((entry) => !allowed.size || allowed.has(entry.market))
     .map((entry) => {
       const placed = jitter(`${incident.id}:${entry.market}`, entry.lat as number, entry.lon as number);
       return {
@@ -134,7 +156,7 @@ export function resolveIncidentPoints(incident: Incident, markets: Market[]): Re
     });
   if (fromGeo.length) return fromGeo;
 
-  return (incident.markets ?? []).flatMap((market) => {
+  return (incident.markets ?? []).filter((market) => !allowed.size || allowed.has(market)).flatMap((market) => {
     const position = marketPosition(market, markets);
     if (!position) return [];
     const placed = jitter(`${incident.id}:${market}`, position.lat, position.lon);
@@ -218,22 +240,28 @@ export function enrichMarketCollection(
 ): FeatureCollection {
   const hotspots = marketHotspots(incidents, markets);
   const byCode = new Map(hotspots.map((spot) => [spot.code, spot]));
+  const allowed = new Set(markets.map((market) => market.code));
   return {
     type: "FeatureCollection",
-    features: marketsCollection.features.map((feature) => {
-      const code = String(feature.properties?.market ?? "");
-      const spot = byCode.get(code);
-      return {
-        ...feature,
-        properties: {
-          ...feature.properties,
-          incidentCount: spot?.incidentCount ?? 0,
-          dominantSeverity: spot?.dominantSeverity ?? "",
-          dominantSector: spot?.dominantSector ?? "",
-          overlay,
-        },
-      } satisfies Feature;
-    }),
+    features: marketsCollection.features
+      .filter((feature) => {
+        const code = String(feature.properties?.market ?? "");
+        return !allowed.size || allowed.has(code);
+      })
+      .map((feature) => {
+        const code = String(feature.properties?.market ?? "");
+        const spot = byCode.get(code);
+        return {
+          ...feature,
+          properties: {
+            ...feature.properties,
+            incidentCount: spot?.incidentCount ?? 0,
+            dominantSeverity: spot?.dominantSeverity ?? "",
+            dominantSector: spot?.dominantSector ?? "",
+            overlay,
+          },
+        } satisfies Feature;
+      }),
   };
 }
 

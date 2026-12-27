@@ -149,6 +149,8 @@ export type ObservatoryData = {
   meta: ObservatoryMeta;
 };
 
+export type RegionScope = "jpac" | "global";
+
 export type FilterState = {
   query: string;
   markets: string[];
@@ -162,6 +164,7 @@ export type FilterState = {
   playbackDate: string;
   industry: string[];
   location: string[];
+  region: RegionScope;
 };
 
 export type VizSelection = {

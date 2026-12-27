@@ -172,6 +172,15 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Replaced hand-rolled shell controls with shadcn/ui: Command palette, Sheet drawers, Industry and Location comboboxes, lens and view Tabs, and a Slider playback scrubber.
 - Applied a dark-first intelligence theme with CSS variable tokens. Empty actor, CVE, taxonomy, and severity fields stay empty.
 
+## 27 December 2026 • JPAC default region scope
+
+- Added a Region toggle on the observatory filter bar: JPAC (default) and Global. SENA was left out so the control stays a two-way choice.
+- JPAC scopes the globe, map, overview counts, monthly stacked chart, incident list, location filter, graph, and ticker to the 27 JPAC ISO codes. Global reveals every exported market. The 946-incident corpus is unchanged.
+- Sankey is not on `main` yet. Open pull request #17 adds Sankey and a control-category filter. Region filtering already runs through `applyFilters` and `scopedIncidents`, so that Sankey inherits the JPAC scope after a rebase.
+- Stopped auto-writing corpus `from`/`to` bounds into the session, URL, and localStorage. Returning visitors with a stale `observatory-session` date window now load `observatory-session-v2` on the full 03 Jan 2024 – 27 Dec 2026 span.
+- Added a **Reset all filters** button on the main filter bar. It restores JPAC defaults, clears every facet, and updates localStorage and the URL.
+- Fixed the 2D map so the first load paints market fills and incident hotspots instead of waiting for a region toggle.
+
 
 
 
