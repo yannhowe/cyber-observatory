@@ -1,0 +1,410 @@
+[
+  {
+    "id": "acsc",
+    "name": "ACSC",
+    "market": "AU",
+    "category": "CERT",
+    "status": "active",
+    "url": "https://www.cyber.gov.au/"
+  },
+  {
+    "id": "auscert",
+    "name": "AusCERT",
+    "market": "AU",
+    "category": "CERT",
+    "status": "active",
+    "url": "https://www.auscert.org.au/"
+  },
+  {
+    "id": "umd-cissm-cyber-events-database",
+    "name": "UMD CISSM Cyber Events Database",
+    "market": "Global",
+    "category": "Dataset",
+    "status": "active",
+    "url": "https://gotech.umd.edu/sites/default/files/2026-12/Cyber%20Events%20Database%20-%202014-November2026.xlsx"
+  },
+  {
+    "id": "hkcert",
+    "name": "HKCERT",
+    "market": "HK",
+    "category": "CERT",
+    "status": "active",
+    "url": "https://www.hkcert.org/getrss"
+  },
+  {
+    "id": "antara",
+    "name": "ANTARA",
+    "market": "ID",
+    "category": "News",
+    "status": "active",
+    "url": "https://www.antaranews.com/"
+  },
+  {
+    "id": "jvn",
+    "name": "JVN",
+    "market": "JP",
+    "category": "CERT",
+    "status": "active",
+    "url": "https://jvn.jp/en/rss/"
+  },
+  {
+    "id": "cambodia-daily",
+    "name": "Cambodia Daily",
+    "market": "KH",
+    "category": "News",
+    "status": "active",
+    "url": "https://english.cambodiadaily.com/"
+  },
+  {
+    "id": "camcert",
+    "name": "CamCERT",
+    "market": "KH",
+    "category": "CERT",
+    "status": "active",
+    "url": "https://www.camcert.gov.kh/en/"
+  },
+  {
+    "id": "phnom-penh-post",
+    "name": "Phnom Penh Post",
+    "market": "KH",
+    "category": "News",
+    "status": "active",
+    "url": "https://phnompenhpost.com/feed/"
+  },
+  {
+    "id": "krcert-cc",
+    "name": "KrCERT/CC",
+    "market": "KR",
+    "category": "CERT",
+    "status": "active",
+    "url": "https://www.krcert.or.kr/kr/subPage.do?menuNo=205121"
+  },
+  {
+    "id": "pipc",
+    "name": "PIPC",
+    "market": "KR",
+    "category": "Regulator",
+    "status": "active",
+    "url": "https://pipc.go.kr/"
+  },
+  {
+    "id": "cybersecurity-malaysia",
+    "name": "CyberSecurity Malaysia",
+    "market": "MY",
+    "category": "CERT",
+    "status": "active",
+    "url": "https://www.cybersecurity.my/"
+  },
+  {
+    "id": "malay-mail",
+    "name": "Malay Mail",
+    "market": "MY",
+    "category": "News",
+    "status": "active",
+    "url": "https://www.malaymail.com/"
+  },
+  {
+    "id": "nz-privacy-commissioner",
+    "name": "NZ Privacy Commissioner",
+    "market": "NZ",
+    "category": "Regulator",
+    "status": "active",
+    "url": "https://www.privacy.org.nz/rss-feeds/"
+  },
+  {
+    "id": "rnz",
+    "name": "RNZ",
+    "market": "NZ",
+    "category": "News",
+    "status": "active",
+    "url": "https://www.rnz.co.nz/"
+  },
+  {
+    "id": "gma-scitech",
+    "name": "GMA SciTech",
+    "market": "PH",
+    "category": "News",
+    "status": "active",
+    "url": "https://www.gmanetwork.com/news/scitech/"
+  },
+  {
+    "id": "npc-philippines",
+    "name": "NPC Philippines",
+    "market": "PH",
+    "category": "Regulator",
+    "status": "active",
+    "url": "https://privacy.gov.ph/"
+  },
+  {
+    "id": "philstar",
+    "name": "Philstar",
+    "market": "PH",
+    "category": "News",
+    "status": "active",
+    "url": "https://www.philstar.com/"
+  },
+  {
+    "id": "rappler",
+    "name": "Rappler",
+    "market": "PH",
+    "category": "News",
+    "status": "active",
+    "url": "https://www.rappler.com/"
+  },
+  {
+    "id": "bleepingcomputer",
+    "name": "BleepingComputer",
+    "market": "SG",
+    "category": "News",
+    "status": "active",
+    "url": "https://www.bleepingcomputer.com/feed/"
+  },
+  {
+    "id": "cna",
+    "name": "CNA",
+    "market": "SG",
+    "category": "News",
+    "status": "active",
+    "url": "https://www.channelnewsasia.com/"
+  },
+  {
+    "id": "databreaches-net",
+    "name": "DataBreaches.net",
+    "market": "SG",
+    "category": "News",
+    "status": "active",
+    "url": "https://databreaches.net/feed/"
+  },
+  {
+    "id": "databreachtoday-asia",
+    "name": "DataBreachToday Asia",
+    "market": "SG",
+    "category": "News",
+    "status": "active",
+    "url": "https://www.databreachtoday.asia/"
+  },
+  {
+    "id": "pdpc",
+    "name": "PDPC",
+    "market": "SG",
+    "category": "Regulator",
+    "status": "active",
+    "url": "https://www.pdpc.gov.sg/"
+  },
+  {
+    "id": "ransomlook",
+    "name": "RansomLook",
+    "market": "SG",
+    "category": "Aggregator",
+    "status": "active",
+    "url": "https://www.ransomlook.io/"
+  },
+  {
+    "id": "singcert",
+    "name": "SingCERT",
+    "market": "SG",
+    "category": "CERT",
+    "status": "active",
+    "url": "https://www.csa.gov.sg/alerts-and-advisories/"
+  },
+  {
+    "id": "the-record",
+    "name": "The Record",
+    "market": "SG",
+    "category": "News",
+    "status": "active",
+    "url": "https://therecord.media/"
+  },
+  {
+    "id": "twcert-cc",
+    "name": "TWCERT/CC",
+    "market": "TW",
+    "category": "CERT",
+    "status": "active",
+    "url": "https://www.twcert.org.tw/tw/lp-104-1.html"
+  },
+  {
+    "id": "twcert-cc-tvn",
+    "name": "TWCERT/CC TVN",
+    "market": "TW",
+    "category": "CERT",
+    "status": "active",
+    "url": "https://www.twcert.org.tw/tw/lp-132-1.html"
+  },
+  {
+    "id": "tuoi-tre-news",
+    "name": "Tuoi Tre News",
+    "market": "VN",
+    "category": "News",
+    "status": "active",
+    "url": "https://tuoitrenews.vn/"
+  },
+  {
+    "id": "vnexpress",
+    "name": "VnExpress",
+    "market": "VN",
+    "category": "News",
+    "status": "active",
+    "url": "https://vnexpress.net/"
+  },
+  {
+    "id": "abc-news",
+    "name": "ABC News",
+    "market": "AU",
+    "category": "News",
+    "status": "partial",
+    "url": "https://www.abc.net.au/"
+  },
+  {
+    "id": "govcert-hk",
+    "name": "GovCERT.HK",
+    "market": "HK",
+    "category": "CERT",
+    "status": "partial",
+    "url": "https://www.govcert.gov.hk/en/rss.html"
+  },
+  {
+    "id": "pcpd",
+    "name": "PCPD",
+    "market": "HK",
+    "category": "Regulator",
+    "status": "partial",
+    "url": "https://www.pcpd.org.hk/"
+  },
+  {
+    "id": "rthk",
+    "name": "RTHK",
+    "market": "HK",
+    "category": "News",
+    "status": "partial",
+    "url": "https://rthk.hk/"
+  },
+  {
+    "id": "ipa",
+    "name": "IPA",
+    "market": "JP",
+    "category": "CERT",
+    "status": "partial",
+    "url": "https://www.ipa.go.jp/security/"
+  },
+  {
+    "id": "jpcert-cc",
+    "name": "JPCERT/CC",
+    "market": "JP",
+    "category": "CERT",
+    "status": "partial",
+    "url": "https://www.jpcert.or.jp/rss/"
+  },
+  {
+    "id": "nco-japan",
+    "name": "NCO Japan",
+    "market": "JP",
+    "category": "CERT",
+    "status": "partial",
+    "url": "https://www.cyber.go.jp/"
+  },
+  {
+    "id": "nhk",
+    "name": "NHK",
+    "market": "JP",
+    "category": "News",
+    "status": "partial",
+    "url": "https://www.nhk.or.jp/"
+  },
+  {
+    "id": "yonhap",
+    "name": "Yonhap",
+    "market": "KR",
+    "category": "News",
+    "status": "partial",
+    "url": "https://www.yna.co.kr/"
+  },
+  {
+    "id": "thaicert",
+    "name": "ThaiCERT",
+    "market": "TH",
+    "category": "CERT",
+    "status": "partial",
+    "url": "https://www.thaicert.or.th/"
+  },
+  {
+    "id": "focus-taiwan",
+    "name": "Focus Taiwan",
+    "market": "TW",
+    "category": "News",
+    "status": "partial",
+    "url": "https://focustaiwan.tw/"
+  },
+  {
+    "id": "vncert-cc",
+    "name": "VNCERT/CC",
+    "market": "VN",
+    "category": "CERT",
+    "status": "partial",
+    "url": "https://vncert.vn/"
+  },
+  {
+    "id": "oaic",
+    "name": "OAIC",
+    "market": "AU",
+    "category": "Regulator",
+    "status": "unavailable",
+    "url": "https://www.oaic.gov.au/rss"
+  },
+  {
+    "id": "id-sirtii-cc",
+    "name": "Id-SIRTII/CC",
+    "market": "ID",
+    "category": "CERT",
+    "status": "unavailable",
+    "url": "https://idsirtii.bssn.go.id/"
+  },
+  {
+    "id": "khmer-times",
+    "name": "Khmer Times",
+    "market": "KH",
+    "category": "News",
+    "status": "unavailable",
+    "url": "https://www.khmertimeskh.com/feed/"
+  },
+  {
+    "id": "mycert",
+    "name": "MyCERT",
+    "market": "MY",
+    "category": "CERT",
+    "status": "unavailable",
+    "url": "https://www.mycert.org.my/portal/rss"
+  },
+  {
+    "id": "ncsc",
+    "name": "NCSC",
+    "market": "NZ",
+    "category": "CERT",
+    "status": "unavailable",
+    "url": "https://www.ncsc.govt.nz/alerts/"
+  },
+  {
+    "id": "cert-ph",
+    "name": "CERT-PH",
+    "market": "PH",
+    "category": "CERT",
+    "status": "unavailable",
+    "url": "https://www.ncert.gov.ph/"
+  },
+  {
+    "id": "philippine-daily-inquirer",
+    "name": "Philippine Daily Inquirer",
+    "market": "PH",
+    "category": "News",
+    "status": "unavailable",
+    "url": "https://newsinfo.inquirer.net/feed"
+  },
+  {
+    "id": "bangkok-post",
+    "name": "Bangkok Post",
+    "market": "TH",
+    "category": "News",
+    "status": "unavailable",
+    "url": "https://www.bangkokpost.com/rss/data/topstories.xml"
+  }
+]

@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -10,9 +11,11 @@ import {
   validateIncidents,
   validateIncidentsFile,
   validateMarkets,
+  validateSources,
 } from "./validate-data.mjs";
 
 const incidentsPath = join(dirname(fileURLToPath(import.meta.url)), "../public/data/incidents.json");
+const sourcesPath = join(dirname(fileURLToPath(import.meta.url)), "../public/data/sources.json");
 
 function incident(overrides = {}) {
   return {
@@ -183,6 +186,44 @@ test("rejects non-JPAC markets on published incidents and markets.json", () => {
   ]);
   assert.match(errors.join("\n"), /non-JPAC market "US"/);
   assert.match(validateMarkets([{ code: "US" }]).join("\n"), /non-JPAC market "US"/);
+});
+
+test("exported crawl sources pass the lightweight validator", () => {
+  const sources = JSON.parse(readFileSync(sourcesPath, "utf8"));
+  assert.deepEqual(validateSources(sources), []);
+  assert.ok(sources.length >= 51);
+});
+
+test("validateSources rejects missing fields, bad URLs, and omitted required catalogs", () => {
+  const valid = {
+    id: "singcert",
+    name: "SingCERT",
+    market: "SG",
+    category: "CERT",
+    status: "active",
+    url: "https://www.csa.gov.sg/alerts-and-advisories/",
+  };
+  const umd = {
+    id: "umd-cissm-cyber-events-database",
+    name: "UMD CISSM Cyber Events Database",
+    market: "Global",
+    category: "Dataset",
+    status: "active",
+    url: "https://gotech.umd.edu/sites/default/files/2026-12/Cyber%20Events%20Database%20-%202014-November2026.xlsx",
+  };
+  const ransomlook = {
+    id: "ransomlook",
+    name: "RansomLook",
+    market: "SG",
+    category: "Aggregator",
+    status: "active",
+    url: "https://www.ransomlook.io/",
+  };
+  assert.deepEqual(validateSources([valid, umd, ransomlook]), []);
+  assert.match(validateSources([{ ...valid, url: "not-a-url" }, umd, ransomlook]).join("\n"), /invalid source URL/);
+  assert.match(validateSources([{ ...valid, status: "healthy" }, umd, ransomlook]).join("\n"), /invalid status/);
+  assert.match(validateSources([valid, ransomlook]).join("\n"), /UMD CISSM/);
+  assert.match(validateSources([valid, umd]).join("\n"), /RansomLook/);
 });
 
 test("validate-data requires affectedIndividuals to be null, omitted, or a positive integer", () => {

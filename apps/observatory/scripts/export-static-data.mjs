@@ -9,6 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assignIncidentCodes, assignReportCodes } from "./public-codes.mjs";
 import { classifyControlCategories } from "./control-categories.mjs";
+import { loadCrawlSources } from "./crawl-sources.mjs";
 import {
   normalizeActors,
   normalizeEventTypes,
@@ -527,7 +528,7 @@ function technicalDetailsFor(incidentAssertions, evidenceByAssertion, articleByI
   return details;
 }
 
-function buildExport(corpus, catalog) {
+function buildExport(corpus, catalog, crawlSources) {
   const countryGeo = loadCountryGeo();
   const orgById = new Map(corpus.organisations.map((org) => [org.id, org]));
   const articleById = new Map(corpus.articles.map((article) => [article.id, article]));
@@ -848,8 +849,9 @@ function buildExport(corpus, catalog) {
     basePath: "/cyber-observatory",
     marketCount: markets.length,
     incidentCount: incidents.length,
-    schemaVersion: "1.3.0",
+    schemaVersion: "1.4.0",
     source: corpus.source,
+    sourceCount: crawlSources.length,
     redirects: corpus.redirects.filter((row) => incidents.some((incident) => incident.id === row.survivorSlug)),
     notes: [
       "incidentCode and reportCode are permanent public citations. Internal UUID primary keys stay unpublished.",
@@ -869,10 +871,11 @@ function buildExport(corpus, catalog) {
       "controlCategories lists evidenced Cloud / CSPM, Endpoint / EDR, Network, Application, Identity / IAM, and Third-Party / Supply Chain labels. Cloud / CSPM covers stated cloud platforms, containers, object storage, cloud databases, and SaaS tenants. Incidents with no stated vector or surface stay empty.",
       "affectedIndividuals is a positive integer only when a cited report states a people count. Unstated counts stay null.",
       "The published static observatory export is JPAC-only. Incidents with no JPAC market stay in apps/web/data/real-incidents.sql and are omitted from the JSON files. Public INC-YYYY-NNNN and RPT-YYYY-NNNN codes stay assigned from the full SQL corpus.",
+      "sources.json lists configured crawl sources from sources/candidates.json, sources/health-check.json, and the recorded UMD CISSM dataset. Status is active, partial, or unavailable from the latest health check.",
     ],
   };
 
-  return { incidents, markets, graph: { nodes, edges }, timeline, meta };
+  return { incidents, markets, graph: { nodes, edges }, timeline, meta, sources: crawlSources };
 }
 
 function writeJson(name, data) {
@@ -881,12 +884,14 @@ function writeJson(name, data) {
 
 mkdirSync(outDir, { recursive: true });
 const catalog = parseSnapshotCatalog(readFileSync(snapshotPath, "utf8"));
-const exported = buildExport(loadRealCorpus(), catalog);
+const crawlSources = loadCrawlSources(repoRoot);
+const exported = buildExport(loadRealCorpus(), catalog, crawlSources);
 writeJson("incidents.json", exported.incidents);
 writeJson("markets.json", exported.markets);
 writeJson("graph.json", exported.graph);
 writeJson("timeline.json", exported.timeline);
+writeJson("sources.json", exported.sources);
 writeJson("meta.json", exported.meta);
 console.log(
-  `Exported ${exported.meta.incidentCount} incidents and ${exported.meta.marketCount} markets to ${outDir}`,
+  `Exported ${exported.meta.incidentCount} incidents, ${exported.meta.marketCount} markets, and ${exported.meta.sourceCount} crawl sources to ${outDir}`,
 );

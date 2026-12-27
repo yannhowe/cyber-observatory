@@ -25,7 +25,8 @@ import {
 } from "@/lib/directory";
 import { formatDate } from "@/lib/format";
 import { formatCount } from "@/lib/metrics";
-import type { Incident } from "@/lib/types";
+import type { CrawlSource, Incident } from "@/lib/types";
+import { DirectorySourcesPanel } from "./DirectorySourcesPanel";
 
 type Column = { key: string; label: string; numeric?: boolean };
 
@@ -81,6 +82,7 @@ function displayValue(column: Column, value: unknown) {
 
 export function DirectoryView({
   incidents,
+  sources = [],
   selectedIncidentId,
   onSelectIncident,
   onSelectCompany,
@@ -93,6 +95,7 @@ export function DirectoryView({
   onSortChange,
 }: {
   incidents: Incident[];
+  sources?: CrawlSource[];
   selectedIncidentId?: string;
   onSelectIncident: (incident: Incident) => void;
   onSelectCompany: (key: string, name: string) => void;
@@ -230,6 +233,8 @@ export function DirectoryView({
           </Button>
         </div>
       </div>
+
+      <DirectorySourcesPanel sources={sources} />
 
       {rows.length === 0 ? (
         <p className="muted empty-shake" style={{ padding: "0.9rem 1.1rem" }}>

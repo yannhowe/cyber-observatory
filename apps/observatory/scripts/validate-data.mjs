@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Checks exported incident slugs, public codes, dates, URLs, reviewed merges, affectedIndividuals,
- * and canonical event-type, sector, actor, market, and control-category vocabulary.
+ * crawl-source catalog fields, and canonical event-type, sector, actor, market, and control-category vocabulary.
  * affectedIndividuals must be omitted, null, or a positive integer.
  * This is not the full schema validator planned in NEXT.md.
  */
@@ -62,6 +62,10 @@ const KEEP_SEPARATE = [
 
 const defaultIncidentsPath = join(dirname(fileURLToPath(import.meta.url)), "../public/data/incidents.json");
 const defaultMetaPath = join(dirname(fileURLToPath(import.meta.url)), "../public/data/meta.json");
+const defaultSourcesPath = join(dirname(fileURLToPath(import.meta.url)), "../public/data/sources.json");
+
+const CRAWL_SOURCE_STATUSES = new Set(["active", "partial", "unavailable"]);
+const CRAWL_SOURCE_CATEGORIES = new Set(["CERT", "Regulator", "News", "Dataset", "Aggregator"]);
 
 export function isIncidentSlug(value) {
   return typeof value === "string" && SLUG_RE.test(value);
@@ -310,15 +314,66 @@ export function validateMarkets(markets) {
   return errors;
 }
 
+export function validateSources(sources, meta = null) {
+  const errors = [];
+  if (!Array.isArray(sources)) return ["sources.json must be an array"];
+  if (sources.length === 0) return ["sources.json must contain at least one crawl source"];
+
+  const seenIds = new Set();
+  const seenNames = new Set();
+  for (const [index, source] of sources.entries()) {
+    const label = source?.id || `source[${index}]`;
+    if (typeof source?.id !== "string" || !source.id.trim()) {
+      errors.push(`${label}: missing source id`);
+    } else if (seenIds.has(source.id)) {
+      errors.push(`${source.id}: duplicate source id`);
+    } else {
+      seenIds.add(source.id);
+    }
+    if (typeof source?.name !== "string" || !source.name.trim()) {
+      errors.push(`${label}: missing source name`);
+    } else if (seenNames.has(source.name)) {
+      errors.push(`${label}: duplicate source name ${JSON.stringify(source.name)}`);
+    } else {
+      seenNames.add(source.name);
+    }
+    if (typeof source?.market !== "string" || !source.market.trim()) {
+      errors.push(`${label}: missing market`);
+    }
+    if (!CRAWL_SOURCE_CATEGORIES.has(source?.category)) {
+      errors.push(`${label}: invalid category ${JSON.stringify(source?.category)}`);
+    }
+    if (!CRAWL_SOURCE_STATUSES.has(source?.status)) {
+      errors.push(`${label}: invalid status ${JSON.stringify(source?.status)}`);
+    }
+    if (!isHttpUrl(source?.url)) {
+      errors.push(`${label}: invalid source URL ${JSON.stringify(source?.url)}`);
+    }
+  }
+
+  if (!sources.some((source) => source?.id === "umd-cissm-cyber-events-database" && source?.category === "Dataset")) {
+    errors.push("sources.json must include the UMD CISSM Cyber Events Database dataset");
+  }
+  if (!sources.some((source) => source?.name === "RansomLook")) {
+    errors.push("sources.json must include RansomLook");
+  }
+  if (meta && typeof meta.sourceCount === "number" && meta.sourceCount !== sources.length) {
+    errors.push(`meta.sourceCount ${meta.sourceCount} does not match sources.json length ${sources.length}`);
+  }
+  return errors;
+}
+
 export function validateIncidentsFile(
   path = defaultIncidentsPath,
   metaPath = defaultMetaPath,
   marketsPath = defaultMarketsPath,
+  sourcesPath = defaultSourcesPath,
 ) {
   const incidents = JSON.parse(readFileSync(path, "utf8"));
   const meta = JSON.parse(readFileSync(metaPath, "utf8"));
   const markets = JSON.parse(readFileSync(marketsPath, "utf8"));
-  return [...validateIncidents(incidents, meta), ...validateMarkets(markets)];
+  const sources = JSON.parse(readFileSync(sourcesPath, "utf8"));
+  return [...validateIncidents(incidents, meta), ...validateMarkets(markets), ...validateSources(sources, meta)];
 }
 
 function isDirectRun() {
@@ -336,4 +391,6 @@ if (isDirectRun()) {
     process.exit(1);
   }
   console.log(`validate-data ok: ${path}`);
+  console.log(`validate-data ok: ${defaultMarketsPath}`);
+  console.log(`validate-data ok: ${defaultSourcesPath}`);
 }
