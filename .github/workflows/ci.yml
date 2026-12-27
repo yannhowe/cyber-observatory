@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - run: psql postgresql://sena_migrator:local-migrator@127.0.0.1:5432/sena -f db/init/01-roles.sql
       - run: ./scripts/bootstrap.sh
       - run: ./scripts/verify.sh

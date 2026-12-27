@@ -20,7 +20,7 @@ The static exporter now reads every assertion insert and can publish evidenced s
 
 ## 4. Add a strict validate-data script and an ingest runbook
 
-`apps/observatory/scripts/validate-data.mjs` now checks incident slugs, dates, HTTP(S) URLs, unique slugs, and duplicate source or citation URLs on the same incident. Observatory tests, `./scripts/verify.sh`, and the Pages build run that check.
+`apps/observatory/scripts/validate-data.mjs` now checks incident slugs, dates, HTTP(S) URLs, unique slugs, and duplicate source URLs on the same incident. Repeated citation URLs are allowed when several evidence locators share one report. Observatory tests, `./scripts/verify.sh`, and the Pages build run that check.
 
 A stricter validator for the reviewed SQL and the full exported JSON schema is still open, along with a Codex-driven ingest runbook: health check, metadata collection, review into `real-incidents.sql`, export, validate, observatory tests, Pages build with `GITHUB_PAGES=1`, and a pull request. GitHub Actions should keep deploying Pages on merge with zero LLM API keys.
 

@@ -65,7 +65,7 @@ npm run export-data
 npm run validate-data
 ```
 
-`validate-data` checks incident slugs, dates, HTTP(S) URLs, unique slugs, and duplicate source or citation URLs on the same incident. Then, in the static app:
+`validate-data` checks incident slugs, dates, HTTP(S) URLs, unique slugs, and duplicate source URLs on the same incident. Repeated citation URLs are allowed when several evidence locators share one report. Then, in the static app:
 
 ```bash
 cd apps/observatory

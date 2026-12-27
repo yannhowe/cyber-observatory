@@ -50,4 +50,5 @@
 - On 27 December 2026 the static observatory defaulted the directory view to JPAC so 137 country codes do not clutter the globe. Global remains available. The exported corpus is not deleted. A SENA preset was omitted to keep the region control to JPAC and Global.
 - Default date bounds stay empty in session state unless the visitor sets a range or moves the scrubber. The stored session key is `observatory-session-v2` so a stale Dec 2026 `from` in the old `observatory-session` value cannot hide the 2024–2026 window. **Reset all filters** on the main bar restores those defaults.
 - A lightweight validate-data check covers incident slugs, dates, URLs, and basic deduplication before the Pages build. The stricter SQL and JSON schema validator remains later work.
+- Hosted `ci / verify` installs Playwright Chromium so journey checks can run on GitHub Actions.
 - `./scripts/bootstrap.sh` does not collect live metadata. Verify must not require `metadata_queue` rows after a clean bootstrap. Public pages list real incidents only.

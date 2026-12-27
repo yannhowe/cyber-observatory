@@ -35,13 +35,14 @@ export function isHttpUrl(value) {
   }
 }
 
-function collectUrlErrors(urls, label, slug, errors) {
+function collectUrlErrors(urls, label, slug, errors, { unique = true } = {}) {
   const seen = new Set();
   for (const url of urls) {
     if (!isHttpUrl(url)) {
       errors.push(`${slug}: invalid ${label} URL ${JSON.stringify(url)}`);
       continue;
     }
+    if (!unique) continue;
     if (seen.has(url)) {
       errors.push(`${slug}: duplicate ${label} URL ${url}`);
     } else {
@@ -95,6 +96,7 @@ export function validateIncidents(incidents) {
         "citation",
         label,
         errors,
+        { unique: false },
       );
     }
   }

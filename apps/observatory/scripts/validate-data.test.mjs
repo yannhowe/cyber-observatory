@@ -67,3 +67,17 @@ test("rejects duplicate incident slugs and duplicate source URLs on one incident
   assert.ok(errors.some((error) => error.includes("duplicate slug")));
   assert.ok(errors.some((error) => error.includes("duplicate source URL")));
 });
+
+test("allows repeated citation URLs when several evidence locators share one report", () => {
+  assert.deepEqual(
+    validateIncidents([
+      incident({
+        citations: [
+          { url: "https://example.org/incident" },
+          { url: "https://example.org/incident" },
+        ],
+      }),
+    ]),
+    [],
+  );
+});
