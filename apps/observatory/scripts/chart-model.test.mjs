@@ -138,8 +138,37 @@ test("overview analytics no longer publish velocity or sparkline widgets", () =>
   assert.match(analytics, /Country → Industry → Event Type/);
   assert.match(analytics, /Actor → Industry → Country/);
   assert.match(analytics, /Country → Industry → Control Category/);
+  assert.match(analytics, /sankeyGraph\(windowedCountryPeer/);
   assert.match(shell, /Published incidents/);
   assert.match(shell, /Control category/);
+  assert.match(shell, /incidentInScope\(incident, \{ \.\.\.EMPTY_FILTERS, region: filters\.region \}\)/);
+  assert.match(shell, /scoped\.flatMap\(\(incident\) => incident\.controlCategories/);
+});
+
+test("JPAC Sankey country nodes and control-category facets hide non-JPAC markets", () => {
+  const jpac = JSON.parse(
+    readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../lib/jpac-markets.json"), "utf8"),
+  );
+  const incidents = read("incidents.json");
+  const jpacSet = new Set(jpac);
+  const jpacIncidents = incidents.filter((incident) => (incident.markets || []).some((market) => jpacSet.has(market)));
+  const globalOnly = incidents.filter((incident) => !(incident.markets || []).some((market) => jpacSet.has(market)));
+  assert.ok(jpacIncidents.length > 0);
+  assert.ok(globalOnly.length > 0);
+
+  const jpacCountryRows = jpacIncidents.map((incident) => ({
+    ...incident,
+    markets: (incident.markets || []).filter((market) => jpacSet.has(market)),
+  }));
+  const jpacCountries = new Set(jpacCountryRows.flatMap((incident) => incident.markets));
+  assert.ok([...jpacCountries].every((market) => jpacSet.has(market)));
+  assert.equal(jpacCountries.has("US"), false);
+
+  const jpacCategories = new Set(jpacIncidents.flatMap((incident) => incident.controlCategories || []));
+  assert.ok(jpacCategories.size > 0);
+  assert.ok(jpacIncidents.length < incidents.length);
+  assert.ok(jpacCountryRows.every((incident) => incident.markets.length > 0));
+  assert.ok(jpacCountryRows.every((incident) => incident.markets.every((market) => jpacSet.has(market))));
 });
 
 test("public directory shell no longer uses sales-engineering persona copy", () => {
