@@ -2,6 +2,13 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • More filters drawer
+
+- Rebased onto `main` at `af03eed` after pull request #48. Globe arc removal, the WebGL globe fallback, Directory crawl sources, the JAPAC-only export, Severity-filter removal, the 1-second verified ticker, search token matching, ingest runbook, header brand home reset, monthly stacked-bar tooltip totals, canonical vocabulary, shareable URL state, and the lean chrome stay in place.
+- Hid the left filter rail on load at desktop, tablet, and mobile widths so Spatial, Analytics, Graph, and Directory use the full stage width.
+- Added a **More filters** control in the top filter bar. It opens a left overlay drawer with backdrop click, a close button, and Escape. A count badge shows active refinement chips.
+- Moved Search into the top filter bar beside Industry, Location, and Reset. The drawer keeps Control category, Event type, and **Reset all filters**, and does not repeat the top-bar controls.
+
 ## 27 December 2026 • Remove 3D globe multi-market arcs
 
 - Rebased onto `main` at `70b1795` after pull request #47. The WebGL globe fallback, Directory crawl-source catalog, JAPAC-only export, header brand home reset, Severity-filter removal, 1-second verified ticker, search token matching, and the 684-incident JPAC corpus stay in place.
