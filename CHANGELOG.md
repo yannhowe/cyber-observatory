@@ -2,6 +2,12 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Directory crawl-source catalog
+
+- Rebased onto `main` at `4271e27` after pull request #45. The JAPAC-only export, Severity-filter removal, 1-second verified ticker, search token matching, ingest runbook, header brand home reset, monthly stacked-bar tooltip totals, canonical vocabulary, shareable URL state, and the lean chrome stay in place.
+- The static export now writes `public/data/sources.json` from `sources/candidates.json`, `sources/health-check.json`, and the recorded UMD CISSM Cyber Events Database. Each row carries name, market, category, health status (`active`, `partial`, or `unavailable`), and a verified URL. `meta.json` records `sourceCount` and schema `1.4.0`.
+- Directory shows a compact **Sources we crawl (N active)** bar that expands into a scannable table of those sources. The incident table stays on screen while the catalog is collapsed. `validate-data` checks the exported source rows.
+
 ## 27 December 2026 • JAPAC-only observatory
 
 - Rebased onto `main` at `fb96d58` after pull request #44. Severity-filter removal, the 1-second verified ticker, search token matching, ingest-runbook files, header brand home reset, monthly stacked-bar tooltip totals, canonical vocabulary, shareable URL state, and Graph deep links stay in place.

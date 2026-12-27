@@ -711,6 +711,7 @@ function ObservatoryShell() {
             {view === "directory" && (
               <DirectoryView
                 incidents={incidents}
+                sources={data?.sources ?? []}
                 selectedIncidentId={selected?.id}
                 onSelectIncident={selectIncident}
                 onSelectCompany={selectCompany}

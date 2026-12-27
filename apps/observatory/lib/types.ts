@@ -154,8 +154,22 @@ export type ObservatoryMeta = {
   incidentCount: number;
   schemaVersion: string;
   source: string;
+  sourceCount: number;
   notes: string[];
   redirects: PublicCodeRedirect[];
+};
+
+export type CrawlSourceStatus = "active" | "partial" | "unavailable";
+
+export type CrawlSourceCategory = "CERT" | "Regulator" | "News" | "Dataset" | "Aggregator";
+
+export type CrawlSource = {
+  id: string;
+  name: string;
+  market: string;
+  category: CrawlSourceCategory;
+  status: CrawlSourceStatus;
+  url: string;
 };
 
 export type ObservatoryData = {
@@ -163,6 +177,7 @@ export type ObservatoryData = {
   markets: Market[];
   graph: GraphData;
   timeline: TimelineData;
+  sources: CrawlSource[];
   meta: ObservatoryMeta;
 };
 

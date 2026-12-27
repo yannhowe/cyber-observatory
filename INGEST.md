@@ -238,7 +238,7 @@ npm test
 GITHUB_PAGES=1 npm run build
 ```
 
-`npm test` re-exports JSON, runs `validate-data`, and runs the export, validator, taxonomy, public-code, and session tests. The Pages build must set `GITHUB_PAGES=1` so `basePath` and `assetPrefix` resolve under `/cyber-observatory`.
+`npm test` re-exports JSON, runs `validate-data`, and runs the export, validator, taxonomy, public-code, and session tests. The exporter also writes `public/data/sources.json` from `sources/candidates.json`, `sources/health-check.json`, and the recorded UMD CISSM dataset. `validate-data` checks those crawl-source rows. The Pages build must set `GITHUB_PAGES=1` so `basePath` and `assetPrefix` resolve under `/cyber-observatory`.
 
 Local `apps/web` verification, when PostgreSQL is already bootstrapped:
 

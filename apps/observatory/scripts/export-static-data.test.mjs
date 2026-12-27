@@ -16,13 +16,15 @@ test("export writes the required static files from real incidents", () => {
   const graph = read("graph.json");
   const timeline = read("timeline.json");
   const meta = read("meta.json");
+  const sources = read("sources.json");
 
   assert.ok(incidents.length > 47);
   assert.equal(incidents.length, meta.incidentCount);
   assert.equal(markets.length, 27);
   assert.equal(markets.length, meta.marketCount);
   assert.equal(meta.basePath, "/cyber-observatory");
-  assert.equal(meta.schemaVersion, "1.3.0");
+  assert.equal(meta.schemaVersion, "1.4.0");
+  assert.equal(sources.length, meta.sourceCount);
   assert.equal(incidents.length, 684);
   assert.ok(incidents.every((incident) => /^INC-\d{4}-\d{4}$/.test(incident.incidentCode)));
   assert.ok(incidents.every((incident) => incident.sources.every((source) => /^RPT-\d{4}-\d{4}$/.test(source.reportCode))));
@@ -49,6 +51,24 @@ test("export writes the required static files from real incidents", () => {
   assert.ok(incidents.some((incident) => incident.markets.includes("SG") && incident.geo[0]?.lat != null));
   assert.ok(incidents.every((incident) => incident.sources.every((source) => !/example\.org/i.test(source.url))));
   assert.ok(incidents.every((incident) => !/harbourline|fixture/i.test(`${incident.id} ${incident.name}`)));
+});
+
+test("export writes configured crawl sources with health-check status", () => {
+  const sources = read("sources.json");
+  const meta = read("meta.json");
+  assert.equal(sources.length, 51);
+  assert.equal(meta.sourceCount, 51);
+  assert.ok(sources.every((source) => source.id && source.name && source.market && source.category && source.status));
+  assert.ok(sources.every((source) => /^https?:\/\//.test(source.url)));
+  assert.ok(sources.every((source) => ["active", "partial", "unavailable"].includes(source.status)));
+  assert.ok(sources.every((source) => ["CERT", "Regulator", "News", "Dataset", "Aggregator"].includes(source.category)));
+  assert.ok(sources.some((source) => source.name === "SingCERT" && source.category === "CERT" && source.market === "SG"));
+  assert.ok(sources.some((source) => source.name === "RansomLook" && source.category === "Aggregator"));
+  assert.ok(sources.some((source) => source.name === "UMD CISSM Cyber Events Database" && source.category === "Dataset"));
+  assert.ok(sources.some((source) => source.name === "TWCERT/CC"));
+  assert.ok(sources.some((source) => source.name === "CNA" && source.category === "News"));
+  assert.equal(sources.filter((source) => source.status === "active").length, 31);
+  assert.equal(new Set(sources.map((source) => source.id)).size, sources.length);
 });
 
 test("export reads later assertion inserts and publishes evidenced technical fields", () => {

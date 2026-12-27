@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-12-27T11:43:04.227Z",
+  "generatedAt": "2026-12-27T11:59:13.558Z",
   "basePath": "/cyber-observatory",
   "marketCount": 27,
   "incidentCount": 684,
-  "schemaVersion": "1.3.0",
+  "schemaVersion": "1.4.0",
   "source": "apps/web/data/real-incidents.sql",
+  "sourceCount": 51,
   "redirects": [
     {
       "retiredCode": "INC-2024-0016",
@@ -51,6 +52,7 @@
     "The exported corpus contains only real published incidents. Demo rows are rejected rather than hidden by a toggle.",
     "controlCategories lists evidenced Cloud / CSPM, Endpoint / EDR, Network, Application, Identity / IAM, and Third-Party / Supply Chain labels. Cloud / CSPM covers stated cloud platforms, containers, object storage, cloud databases, and SaaS tenants. Incidents with no stated vector or surface stay empty.",
     "affectedIndividuals is a positive integer only when a cited report states a people count. Unstated counts stay null.",
-    "The published static observatory export is JPAC-only. Incidents with no JPAC market stay in apps/web/data/real-incidents.sql and are omitted from the JSON files. Public INC-YYYY-NNNN and RPT-YYYY-NNNN codes stay assigned from the full SQL corpus."
+    "The published static observatory export is JPAC-only. Incidents with no JPAC market stay in apps/web/data/real-incidents.sql and are omitted from the JSON files. Public INC-YYYY-NNNN and RPT-YYYY-NNNN codes stay assigned from the full SQL corpus.",
+    "sources.json lists configured crawl sources from sources/candidates.json, sources/health-check.json, and the recorded UMD CISSM dataset. Status is active, partial, or unavailable from the latest health check."
   ]
 }
