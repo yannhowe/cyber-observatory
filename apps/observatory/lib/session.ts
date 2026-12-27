@@ -92,6 +92,11 @@ function sameList(left: string[], right: string[]) {
   return left.length === right.length && left.every((value, index) => value === right[index]);
 }
 
+/** Clean home session: Spatial, JPAC, empty filters, and no open drawer or drill-down. */
+export function homeSession(): SessionState {
+  return defaultSession();
+}
+
 export function defaultSession(): SessionState {
   return {
     view: DEFAULT_VIEW,

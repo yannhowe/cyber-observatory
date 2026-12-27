@@ -43,6 +43,7 @@ register(
 
 const {
   defaultSession,
+  homeSession,
   parseSessionParams,
   sessionToParams,
 } = await import("./session.ts");
@@ -357,6 +358,79 @@ test("Graph deep-link round-trip: Japan country node, Bandai entity, then incide
   assert.equal(parseSessionParams(new URLSearchParams(history[2])).incidentId, "INC-2025-0222");
   assert.equal(parseSessionParams(new URLSearchParams(history[1])).groupKey, "id:umd-bandai-namco-filmworks-jp-d509f018");
   assert.equal(parseSessionParams(new URLSearchParams(history[0])).country, "JP");
+});
+
+test("header brand home reset clears filters, drawers, drill-down, and URL params", () => {
+  const busy = parseSessionParams(
+    new URLSearchParams(
+      "tab=graph&region=global&q=filmworks&location=JP&industry=Information&event=Mixed&severity=high&confidence=high&control=cloud-cspm&from=2025-01-01&to=2026-07-06&asOf=2026-07-06&playbackDate=2026-07-06&country=JP&entity=id:umd-bandai-namco-filmworks-jp-d509f018&incident=INC-2025-0222&bd=actors&slice=sankey:L:SG&st=Singapore&view=map&graph=top100&node=market:JP",
+    ),
+    defaultSession(),
+  );
+  assert.equal(busy.view, "graph");
+  assert.equal(busy.filters.region, "global");
+  assert.equal(busy.filters.query, "filmworks");
+  assert.deepEqual(busy.filters.markets, ["JP"]);
+  assert.deepEqual(busy.filters.sectors, ["Information"]);
+  assert.deepEqual(busy.filters.eventTypes, ["Mixed"]);
+  assert.deepEqual(busy.filters.severities, ["high"]);
+  assert.deepEqual(busy.filters.confidences, ["high"]);
+  assert.deepEqual(busy.filters.controlCategories, ["cloud-cspm"]);
+  assert.equal(busy.filters.from, "2025-01-01");
+  assert.equal(busy.filters.to, "2026-07-06");
+  assert.equal(busy.incidentId, "INC-2025-0222");
+  assert.equal(busy.country, "JP");
+  assert.equal(busy.groupKind, "company");
+  assert.equal(busy.groupKey, "id:umd-bandai-namco-filmworks-jp-d509f018");
+  assert.equal(busy.breakdown, "actors");
+  assert.equal(busy.slice, "sankey:L:SG");
+  assert.equal(busy.sliceTitle, "Singapore");
+  assert.equal(busy.node, "market:JP");
+
+  const home = homeSession();
+  assert.deepEqual(home, defaultSession());
+  assert.equal(home.view, "spatial");
+  assert.equal(home.spatial, "both");
+  assert.equal(home.filters.region, "jpac");
+  assert.equal(home.filters.query, "");
+  assert.deepEqual(home.filters.markets, []);
+  assert.deepEqual(home.filters.sectors, []);
+  assert.deepEqual(home.filters.eventTypes, []);
+  assert.deepEqual(home.filters.controlCategories, []);
+  assert.deepEqual(home.filters.severities, []);
+  assert.deepEqual(home.filters.confidences, []);
+  assert.equal(home.filters.from, "");
+  assert.equal(home.filters.to, "");
+  assert.equal(home.filters.asOf, "");
+  assert.equal(home.filters.playbackDate, "");
+  assert.equal(home.incidentId, "");
+  assert.equal(home.country, "");
+  assert.equal(home.groupKind, "");
+  assert.equal(home.groupKey, "");
+  assert.equal(home.slice, "");
+  assert.equal(home.sliceTitle, "");
+  assert.equal(home.breakdown, "countries");
+  assert.equal(home.node, "");
+  assert.equal(home.graph, "focused");
+  assert.equal(sessionToParams(home).toString(), "");
+  assert.deepEqual(parseSessionParams(new URLSearchParams(), defaultSession()), home);
+
+  const appSource = readFileSync(join(root, "../components/shell/ObservatoryApp.tsx"), "utf8");
+  const cssSource = readFileSync(join(root, "../app/globals.css"), "utf8");
+  assert.match(appSource, /className="brand"/);
+  assert.match(appSource, /aria-label="Return home and clear filters"/);
+  assert.match(appSource, /onClick=\{resetToHome\}/);
+  assert.match(appSource, /function resetToHome\(\)/);
+  assert.match(appSource, /commitSession\(homeSession\(\), "push"\)/);
+  assert.match(appSource, /<h1 className="reveal-heading">Open Directory of Cyber Incidents<\/h1>/);
+  assert.match(appSource, /Public evidence-backed record/);
+  assert.match(cssSource, /\.brand \{[\s\S]*cursor: pointer/);
+  assert.match(cssSource, /\.brand:focus-visible/);
+  assert.match(cssSource, /\.masthead \{[\s\S]*z-index: 60/);
+  assert.match(cssSource, /\.masthead \{[\s\S]*pointer-events: auto/);
+  assert.match(cssSource, /\[data-slot="sheet-overlay"\] \{[\s\S]*--masthead-height/);
+  assert.match(appSource, /--masthead-height/);
+  assert.match(appSource, /ref=\{mastheadRef\}/);
 });
 
 test("Breakdowns bar slice tokens restore control-category members", () => {

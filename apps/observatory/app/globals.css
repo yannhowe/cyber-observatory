@@ -237,12 +237,52 @@ select {
   border-bottom: 1px solid var(--line);
   background: var(--bg-raised);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03);
+  position: relative;
+  z-index: 60;
+  pointer-events: auto;
+}
+
+[data-slot="dialog-overlay"],
+[data-slot="dialog-content"],
+[data-slot="tooltip-content"] {
+  z-index: 70;
+}
+
+[data-slot="sheet-overlay"] {
+  top: var(--masthead-height, 0px);
+}
+
+[data-slot="sheet-content"][data-side="right"] {
+  top: var(--masthead-height, 0px);
+  height: calc(100% - var(--masthead-height, 0px));
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  margin: 0;
+  padding: 0.2rem 0.35rem 0.2rem 0;
+  border: 0;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.brand:hover .brand-copy h1,
+.brand:hover .brand-copy p {
+  color: var(--accent);
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.brand-copy {
+  display: block;
 }
 
 .brand h1 {
