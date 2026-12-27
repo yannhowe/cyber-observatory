@@ -9,6 +9,7 @@ import {
   incidentPointCollection,
   worldCollection,
 } from "./geo";
+import { hotspotCoreRadiusPx, SVG_HOTSPOT_ZOOM } from "./hotspot-scale";
 import { collectionPaths, projectLonLat } from "./svg-project";
 import "./spatial.css";
 
@@ -83,15 +84,16 @@ export default function SvgThreatMap({
           const [lon, lat] = feature.geometry.coordinates;
           const point = projectLonLat(lon, lat, WIDTH, HEIGHT);
           const code = String(feature.properties?.market ?? "");
+          const count = Number(feature.properties?.incidentCount ?? 1);
           return (
             <circle
               key={`hotspot-${code}-${index}`}
               cx={point.x}
               cy={point.y}
-              r={7}
-              fill="#c6a15b"
-              stroke="#1b2420"
-              strokeWidth={1.1}
+              r={hotspotCoreRadiusPx(count, SVG_HOTSPOT_ZOOM)}
+              fill={dark ? "#e0b85c" : "#b9842f"}
+              stroke={dark ? "#101612" : "#3a2a12"}
+              strokeWidth={1.6}
               className="svg-map-hotspot"
               onClick={() => {
                 if (code) onSelectMarket(code);

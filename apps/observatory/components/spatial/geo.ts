@@ -12,12 +12,6 @@ export type ResolvedPoint = {
   derived: boolean;
 };
 
-export type GlobePoint = ResolvedPoint & {
-  name: string;
-  severity: string;
-  sector: string;
-};
-
 export type MarketHotspot = {
   code: string;
   name: string;
@@ -41,10 +35,6 @@ export const JPAC_BOUNDS: [[number, number], [number, number]] = [
 
 export function mapBoundsForRegion(_region?: "jpac"): [[number, number], [number, number]] {
   return JPAC_BOUNDS;
-}
-
-export function globeHomeForRegion(_region?: "jpac") {
-  return { lat: 6, lng: 122, altitude: 1.72 };
 }
 
 function ringCentroid(ring: Position[]): { lon: number; lat: number; area: number } | null {
@@ -152,47 +142,6 @@ export function resolveIncidentPoints(incident: Incident, markets: Market[]): Re
       },
     ];
   });
-}
-
-export function globePoints(incidents: Incident[], markets: Market[]): GlobePoint[] {
-  return incidents.flatMap((incident) =>
-    resolveIncidentPoints(incident, markets).map((point) => ({
-      ...point,
-      name: incident.name,
-      severity: present(incident.severity),
-      sector: present(incident.sectors?.[0]),
-    })),
-  );
-}
-
-export type GlobeRing = {
-  lat: number;
-  lng: number;
-  kind: "hotspot" | "recent";
-};
-
-export function recentIncidentRings(
-  incidents: Incident[],
-  markets: Market[],
-  timeMs: number,
-  windowDays = 60,
-  cap = 18,
-): GlobeRing[] {
-  const asOf = timeMs || Date.parse(`${incidents.map((incident) => incident.occurredAt).filter(Boolean).sort().at(-1) ?? ""}T00:00:00Z`);
-  if (!asOf) return [];
-  const cutoff = asOf - windowDays * 86_400_000;
-  const recent = incidents
-    .filter((incident) => {
-      const stamp = Date.parse(`${incident.occurredAt}T00:00:00Z`);
-      return Number.isFinite(stamp) && stamp >= cutoff && stamp <= asOf;
-    })
-    .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt) || a.id.localeCompare(b.id))
-    .slice(0, cap);
-  return globePoints(recent, markets).map((point) => ({
-    lat: point.lat,
-    lng: point.lon,
-    kind: "recent" as const,
-  }));
 }
 
 export function marketHotspots(incidents: Incident[], markets: Market[]): MarketHotspot[] {

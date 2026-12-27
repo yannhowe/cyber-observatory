@@ -2,6 +2,13 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 28 December 2026 • Remove the 3D globe and keep the 2D map
+
+- Overview now shows only the compact 2D map above the Analytics charts. The Globe / Map switcher, 3D globe canvases, `globe.gl`, and Three.js globe code are removed. Unused `globe.gl`, `three`, and `@types/three` dependencies are dropped.
+- Country circle markers keep a square-root incident-count scale with a clearer min and max radius, contrasting stroke, and a larger hit target so dense JPAC clusters stay readable and tappable. The incident-count legend stays. Tapping a country still opens every matching incident in the drawer.
+- Legacy `view=globe`, `view=map`, and `spatial=globe|map` query params are ignored. Stored sessions drop the old spatial field. Shareable URLs no longer write globe or map mode.
+- Evidence standards, coverage, and the published JPAC corpus stay unchanged.
+
 ## 28 December 2026 • Graph cross-category relationship mapping
 
 - The relationship graph now draws weighted direct links between non-incident categories from co-occurrence on the visible incident records. Weight is the shared-incident count. Actor, organisation, sector, market, event type, control category, CVE, and technique nodes stay connected when Incident nodes are hidden.

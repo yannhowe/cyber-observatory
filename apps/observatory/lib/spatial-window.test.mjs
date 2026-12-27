@@ -26,19 +26,13 @@ test("From and Through date window keeps the manual slider and drops Play/Pause"
   assert.match(app, /stage-body" key=\{`\$\{view\}-\$\{filters\.region\}-\$\{filters\.sectors\.join\(\)\}-\$\{filters\.markets\.join\(\)\}`\}/);
 });
 
-test("globe and map keep their instances and refresh filtered GeoJSON in place", () => {
-  const globe = read("components/spatial/GlobeCanvas.tsx");
+test("the map keeps its instance and refreshes filtered GeoJSON in place", () => {
   const map = read("components/spatial/MapCanvas.tsx");
-  const globeView = read("components/spatial/GlobeView.tsx");
   const mapView = read("components/spatial/MapView.tsx");
-  assert.match(globe, /function syncGlobeData/);
-  assert.match(globe, /polygonsData\(globePolygonCollection/);
-  assert.match(globe, /pointsData\(points\)/);
-  assert.match(globe, /arcsData\(\[\]\)/);
-  assert.doesNotMatch(globe, /globeArcs|onArcClick|arcDashAnimateTime/);
-  assert.doesNotMatch(globe, /playing/);
-  assert.doesNotMatch(globeView, /hotspot or arc/);
-  assert.doesNotMatch(mapView, /hotspot or arc/);
+  const app = read("components/shell/ObservatoryApp.tsx");
+  assert.doesNotMatch(app, /GlobeView|GlobeCanvas/);
+  assert.match(app, /<MapView \{\.\.\.viz\} \/>/);
+  assert.doesNotMatch(mapView, /hotspot or arc|onSurface|Globe/);
   assert.match(map, /function syncMapSources/);
   assert.match(map, /\.setData\(enrichMarketCollection/);
   assert.match(map, /\.setData\(incidentPointCollection/);
@@ -46,8 +40,8 @@ test("globe and map keep their instances and refresh filtered GeoJSON in place",
   const syncMapData = map.slice(map.indexOf("const syncMapData"), map.indexOf("if (!map.isStyleLoaded()"));
   assert.match(syncMapData, /syncMapSources/);
   assert.doesNotMatch(syncMapData, /fitBounds|resize\(/);
-  assert.doesNotMatch(globeView, /midPlayback|spatial\.clock\.timeMs, playing/);
   assert.doesNotMatch(mapView, /midPlayback|spatial\.clock\.timeMs, playing/);
-  assert.match(globeView, /\[chrome\.bumpFocus, filters\.region\]/);
   assert.match(mapView, /\[chrome\.bumpFocus, filters\.region\]/);
+  assert.match(mapView, /CountLegend/);
+  assert.match(map, /hotspotCoreRadiusExpression/);
 });

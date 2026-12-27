@@ -88,7 +88,7 @@ GitHub Actions for this loop needs checkout, Node, and the Pages deploy token th
 - Required incident JSON fields include `id`, `name`, `markets`, `sectors`, `eventTypes`, `severity`, `confidence`, `occurredAt`, `summary`, `sources`, `taxonomy`, `actors`, `cves`, and `geo`.
 - `affectedIndividuals` is optional. It is a positive integer only when a cited report states a people count, otherwise null. `validate-data` rejects zero, negative, fractional, or non-numeric values.
 - `markets.json` covers the 27 JPAC markets: JP, KR, TW, HK, MO, CN, SG, MY, ID, TH, VN, PH, KH, LA, MM, BN, TL, AU, NZ, IN, PK, BD, LK, NP, MN, PG, FJ. A zero `incidentCount` means no exported incident is linked to that market. Treat that as a coverage gap. Non-JPAC markets stay out of the published static JSON.
-- `geo` uses market centroids for placement on the map and globe.
+- `geo` uses market centroids for placement on the map.
 - Public `apps/web` and `apps/observatory` pages list real incidents only. Demo rows stay out of the public views. CISA KEV, NVD and EPSS scores enrich only CVEs named on a real incident. Do not surface standalone unlinked CVE lists in the observatory UI.
 
 ### No fabricated coding
@@ -136,7 +136,7 @@ Also verify the rendered UI at 1440, 768, and 390 CSS pixels. Check the default 
 
 ## Working on `apps/observatory`
 
-Start from current `main`. It contains `apps/observatory`, the Pages workflow, the globe, the map, the graph, and the charts.
+Start from current `main`. It contains `apps/observatory`, the Pages workflow, the 2D map, the graph, and the charts.
 
 ```bash
 cd apps/observatory
@@ -154,7 +154,6 @@ The exporter reads `apps/web/data/real-incidents.sql` and prefers those publishe
 
 Viz mounts receive `data`, `filters`, `onSelect`, `timeMs`, and `playing`:
 
-- `components/spatial/GlobeView.tsx`
 - `components/spatial/MapView.tsx`
 - `components/graph/NetworkView.tsx`
 - `components/charts/AnalyticsView.tsx`

@@ -218,11 +218,11 @@ export default function MapCanvas({
         source: "hotspots",
         paint: {
           "circle-color": "#c6a15b",
-          "circle-opacity": 0.08,
+          "circle-opacity": 0.12,
           "circle-radius": hotspotHaloRadiusExpression(HOTSPOT_HALO_GAP) as never,
-          "circle-stroke-width": 1.35,
-          "circle-stroke-color": "#e0c07a",
-          "circle-stroke-opacity": 0.9,
+          "circle-stroke-width": 1.6,
+          "circle-stroke-color": theme === "light" ? "#8a6230" : "#f0d59a",
+          "circle-stroke-opacity": 0.95,
         },
       });
       map.addLayer({
@@ -230,11 +230,11 @@ export default function MapCanvas({
         type: "circle",
         source: "hotspots",
         paint: {
-          "circle-color": "#c6a15b",
-          "circle-opacity": 0.92,
+          "circle-color": theme === "light" ? "#b9842f" : "#e0b85c",
+          "circle-opacity": 0.94,
           "circle-radius": hotspotCoreRadiusExpression() as never,
-          "circle-stroke-width": 1.1,
-          "circle-stroke-color": "#1b2420",
+          "circle-stroke-width": 1.6,
+          "circle-stroke-color": theme === "light" ? "#3a2a12" : "#101612",
         },
       });
       map.addLayer({

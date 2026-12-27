@@ -8,7 +8,7 @@ export function HydrationSkeleton() {
           <div key={index} className="skeleton-block skeleton-kpi" style={{ animationDelay: `${index * 70}ms` }} />
         ))}
       </div>
-      <div className="skeleton-block skeleton-globe" />
+      <div className="skeleton-block skeleton-map" />
       <div className="skeleton-charts">
         <div className="skeleton-block skeleton-chart" />
         <div className="skeleton-block skeleton-chart" />
@@ -30,7 +30,7 @@ export function SpatialSkeleton({ label }: { label: string }) {
   return (
     <div className="spatial-fallback spatial-skeleton" aria-busy="true">
       <span className="telemetry">{label}</span>
-      <div className="skeleton-block skeleton-globe" />
+      <div className="skeleton-block skeleton-map" />
     </div>
   );
 }
