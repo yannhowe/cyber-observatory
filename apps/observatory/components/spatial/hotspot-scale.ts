@@ -1,12 +1,13 @@
 /** JPAC regional zoom sits near 3. Larger counts use a square-root scale. */
 export const HOTSPOT_COUNT_MAX = 129;
 export const HOTSPOT_ZOOM_STOPS = [2, 3.5, 5.5, 7.5] as const;
-export const HOTSPOT_MIN_RADIUS = [3.5, 4, 5.5, 7] as const;
-export const HOTSPOT_MAX_RADIUS = [12, 15, 17.5, 20] as const;
-export const HOTSPOT_HALO_GAP = 4;
+export const HOTSPOT_MIN_RADIUS = [6.5, 7.5, 9, 11] as const;
+export const HOTSPOT_MAX_RADIUS = [16, 18.5, 21, 24] as const;
+export const HOTSPOT_HALO_GAP = 4.5;
 export const HOTSPOT_HALO_PULSE_MIN = 3;
-export const HOTSPOT_HALO_PULSE_MAX = 5;
-export const HOTSPOT_HIT_RADIUS = [18, 20, 22, 24] as const;
+export const HOTSPOT_HALO_PULSE_MAX = 5.5;
+export const HOTSPOT_HIT_RADIUS = [16, 18, 20, 22] as const;
+export const SVG_HOTSPOT_ZOOM = 3.5;
 
 const COUNT_SQRT_MAX = Math.sqrt(HOTSPOT_COUNT_MAX);
 

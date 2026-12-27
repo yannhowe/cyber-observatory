@@ -5,7 +5,6 @@ import { LayoutDashboard, Moon, Search, Share2, Sun, Table2 } from "lucide-react
 import { AnalyticsView } from "@/components/charts/AnalyticsView";
 import { DirectoryView } from "@/components/directory/DirectoryView";
 import { NetworkView } from "@/components/graph/NetworkView";
-import { GlobeView } from "@/components/spatial/GlobeView";
 import { MapView } from "@/components/spatial/MapView";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -46,7 +45,6 @@ import {
   type HistoryMode,
 } from "@/lib/session";
 import { clampDateWindow, dateToMs, persistWindowBound } from "@/lib/time";
-import { probeWebGLContext } from "@/lib/webgl";
 import type {
   FilterState,
   GraphNode,
@@ -54,7 +52,6 @@ import type {
   ObservatoryData,
   PresetView,
   SessionState,
-  SpatialSurface,
   VizSelection,
 } from "@/lib/types";
 import { ActivityTicker } from "./ActivityTicker";
@@ -108,12 +105,9 @@ function ObservatoryShell() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [reduceMotion, setReduceMotion] = useState(false);
-  const [webglNotice, setWebglNotice] = useState(false);
   const historyMode = useRef<HistoryMode>("replace");
   const skipUrlWrite = useRef(false);
   const mastheadRef = useRef<HTMLElement>(null);
-  const webglFallbackApplied = useRef(false);
-  const webglNoticeDismissed = useRef(false);
   const scrollToAnalytics = useRef(false);
 
   const filters = withPlaybackClock(session.filters);
@@ -170,21 +164,6 @@ function ObservatoryShell() {
     writeSessionUrl(session, historyMode.current);
     historyMode.current = "replace";
   }, [session, hydrated]);
-
-  useEffect(() => {
-    if (!hydrated || webglFallbackApplied.current) return;
-    if (probeWebGLContext()) return;
-    webglFallbackApplied.current = true;
-    if (!webglNoticeDismissed.current) setWebglNotice(true);
-    commitSession((current) => (current.spatial === "map" ? current : { ...current, spatial: "map" }));
-  }, [hydrated]);
-
-  const handleGlobeWebGLFail = useCallback(() => {
-    if (!webglNoticeDismissed.current) setWebglNotice(true);
-    commitSession((current) =>
-      current.spatial === "globe" || current.spatial === "map" ? current : { ...current, spatial: "map" },
-    );
-  }, []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -526,8 +505,6 @@ function ObservatoryShell() {
   const shareUrl = typeof window === "undefined" ? "" : shareableUrl(session);
   const directoryCopy =
     "Public, evidence-backed JAPAC directory of real cyber incidents. Counts are published records, not attack rates.";
-  const showGlobe = session.spatial !== "map";
-  const showMap = session.spatial !== "globe";
 
   return (
     <div className={`shell${reduceMotion ? " reduce-motion" : ""}`}>
@@ -644,38 +621,7 @@ function ObservatoryShell() {
                       {filters.markets[0] ? ` · ${filters.markets[0]}` : " · JPAC"}
                     </p>
                   </div>
-                  {webglNotice ? (
-                    <div className="webgl-notice" role="status">
-                      <span>3D Globe requires WebGL. Showing the 2D Map.</span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          webglNoticeDismissed.current = true;
-                          setWebglNotice(false);
-                        }}
-                        aria-label="Dismiss WebGL notice"
-                      >
-                        Dismiss
-                      </button>
-                    </div>
-                  ) : null}
-                  {showGlobe ? (
-                    <div className="focal-stage">
-                      <GlobeView
-                        {...viz}
-                        surface={session.spatial}
-                        onSurface={(spatial: SpatialSurface) => patchSession({ spatial }, "push")}
-                        onWebGLFail={handleGlobeWebGLFail}
-                      />
-                    </div>
-                  ) : null}
-                  {showMap ? (
-                    <MapView
-                      {...viz}
-                      surface={session.spatial}
-                      onSurface={(spatial: SpatialSurface) => patchSession({ spatial }, "push")}
-                    />
-                  ) : null}
+                  <MapView {...viz} />
                 </section>
                 <section id="overview-analytics" className="overview-analytics">
                   <div className="readout reveal-stagger">

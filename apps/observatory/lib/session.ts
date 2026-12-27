@@ -11,7 +11,6 @@ import type {
   SankeyMode,
   SessionState,
   SortDirection,
-  SpatialSurface,
   StackMode,
 } from "./types";
 import { DEFAULT_VIEW, parseView } from "./view";
@@ -25,7 +24,6 @@ export const DEFAULT_SANKEY: SankeyMode = "country-industry-event";
 export const DEFAULT_BREAKDOWN: BreakdownMode = "countries";
 export const DEFAULT_GRAPH_SCOPE: GraphScope = "focused";
 export const DEFAULT_DIRECTORY_TAB: DirectoryTab = "incidents";
-export const DEFAULT_SPATIAL: SpatialSurface = "both";
 export const DEFAULT_GRAPH_TYPES = ["incident", "organisation", "sector", "market", "eventType", "controlCategory"];
 export const DEFAULT_DIRECTORY_SORT: Record<DirectoryTab, { column: string; direction: SortDirection }> = {
   incidents: { column: "date", direction: "desc" },
@@ -50,7 +48,6 @@ const SANKEY_MODES = new Set<SankeyMode>([
 ]);
 const GRAPH_SCOPES = new Set<GraphScope>(["focused", "top100", "all"]);
 const DIRECTORY_TABS = new Set<DirectoryTab>(["incidents", "companies", "adversaries", "reports"]);
-const SPATIAL_SURFACES = new Set<SpatialSurface>(["both", "globe", "map"]);
 const SORT_DIRECTIONS = new Set<SortDirection>(["asc", "desc"]);
 const GROUP_KINDS = new Set<DrawerGroupKind>(["company", "adversary", "sector", "event", "control"]);
 
@@ -79,13 +76,6 @@ function parseTab(params: URLSearchParams, fallback: PresetView): PresetView {
   return parseView(params.get("view"), fallback);
 }
 
-function parseSpatial(params: URLSearchParams, fallback: SpatialSurface): SpatialSurface {
-  const view = params.get("view");
-  if (view === "globe" || view === "map") return view;
-  if (params.has("spatial")) return oneOf(params.get("spatial"), SPATIAL_SURFACES, fallback);
-  return fallback;
-}
-
 function sameList(left: string[], right: string[]) {
   return left.length === right.length && left.every((value, index) => value === right[index]);
 }
@@ -100,7 +90,6 @@ export function defaultSession(): SessionState {
     view: DEFAULT_VIEW,
     filters: { ...EMPTY_FILTERS },
     incidentId: "",
-    spatial: DEFAULT_SPATIAL,
     stack: DEFAULT_STACK,
     sankey: DEFAULT_SANKEY,
     breakdown: DEFAULT_BREAKDOWN,
@@ -200,7 +189,6 @@ export function parseSessionParams(params: URLSearchParams, fallback = defaultSe
     view: parseTab(params, fallback.view),
     filters: withPlaybackClock(filters),
     incidentId: params.has("incident") ? (params.get("incident") ?? "").trim() : fallback.incidentId,
-    spatial: parseSpatial(params, fallback.spatial),
     stack: params.has("stack") ? oneOf(params.get("stack"), STACK_MODES, fallback.stack) : fallback.stack,
     sankey: params.has("sankey") ? oneOf(params.get("sankey"), SANKEY_MODES, fallback.sankey) : fallback.sankey,
     breakdown: params.has("bd") ? oneOf(params.get("bd"), BREAKDOWN_MODES, fallback.breakdown) : fallback.breakdown,
@@ -238,10 +226,6 @@ export function sessionToParams(session: SessionState) {
   const params = new URLSearchParams();
   const defaults = defaultSession();
   if (session.view !== DEFAULT_VIEW) params.set("view", session.view);
-  if (session.spatial === "globe" || session.spatial === "map") {
-    if (session.view === DEFAULT_VIEW) params.set("view", session.spatial);
-    else params.set("spatial", session.spatial);
-  }
   if (session.filters.query) params.set("q", session.filters.query);
   if (session.filters.markets.length) params.set("location", session.filters.markets.join(","));
   if (session.filters.sectors.length) params.set("industry", session.filters.sectors.join(","));
@@ -293,17 +277,19 @@ function withoutStoredDateWindow(session: SessionState): SessionState {
   };
 }
 
-function coerceStoredSession(parsed: Partial<SessionState>): SessionState {
+function coerceStoredSession(parsed: Partial<SessionState> & { spatial?: unknown }): SessionState {
   const base = defaultSession();
   const filters = { ...base.filters, ...(parsed.filters ?? {}) };
   delete (filters as FilterState & { severities?: unknown }).severities;
-  return {
+  const next = {
     ...base,
     ...parsed,
     filters,
     graphTypes: Array.isArray(parsed.graphTypes) ? parsed.graphTypes : base.graphTypes,
     breakdown: parsed.breakdown && BREAKDOWN_MODES.has(parsed.breakdown) ? parsed.breakdown : base.breakdown,
   };
+  delete (next as SessionState & { spatial?: unknown }).spatial;
+  return next;
 }
 
 function parseStoredSession(raw: string, dropDateWindow: boolean): SessionState {

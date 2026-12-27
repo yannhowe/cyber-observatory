@@ -2,7 +2,7 @@
 
 Prioritised remaining work for the static observatory and the reviewed regional corpus. Dates are 27 December 2026 unless noted. Agent rules are in `AGENTS.md`.
 
-`main` contains `apps/observatory`, the globe, the map, the graph, and the charts after [#2](https://github.com/yannhowe/cyber-observatory/pull/2), [#6](https://github.com/yannhowe/cyber-observatory/pull/6), and [#8](https://github.com/yannhowe/cyber-observatory/pull/8) merged. [#5](https://github.com/yannhowe/cyber-observatory/pull/5) also merged: official feeds were health-checked, metadata was stored, and 44 reviewed incidents were published. GitHub Pages source is GitHub Actions. https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. Hosted `ci / verify` and the Pages build use the static observatory export. Local `apps/web` still bootstraps PostgreSQL.
+`main` contains `apps/observatory`, the map, the graph, and the charts after [#2](https://github.com/yannhowe/cyber-observatory/pull/2), [#6](https://github.com/yannhowe/cyber-observatory/pull/6), and [#8](https://github.com/yannhowe/cyber-observatory/pull/8) merged. Overview now keeps the 2D map and no longer ships the 3D globe. [#5](https://github.com/yannhowe/cyber-observatory/pull/5) also merged: official feeds were health-checked, metadata was stored, and 44 reviewed incidents were published. GitHub Pages source is GitHub Actions. https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. Hosted `ci / verify` and the Pages build use the static observatory export. Local `apps/web` still bootstraps PostgreSQL.
 
 ## 1. Verify Pages after the graph, charts, and incident export
 

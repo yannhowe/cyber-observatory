@@ -195,10 +195,18 @@ test("legacy Spatial and Analytics params open Overview and graph stays Graph", 
   assert.equal(parseSessionParams(new URLSearchParams("tab=spatial")).view, "overview");
   assert.equal(parseSessionParams(new URLSearchParams("tab=graph")).view, "graph");
   assert.equal(parseSessionParams(new URLSearchParams("view=globe")).view, "overview");
-  assert.equal(parseSessionParams(new URLSearchParams("view=globe")).spatial, "globe");
-  assert.equal(parseSessionParams(new URLSearchParams("view=map")).spatial, "map");
+  assert.equal(parseSessionParams(new URLSearchParams("view=map")).view, "overview");
+  assert.equal(parseSessionParams(new URLSearchParams("spatial=globe")).view, "overview");
+  assert.equal("spatial" in parseSessionParams(new URLSearchParams("view=globe")), false);
+  assert.equal("spatial" in parseSessionParams(new URLSearchParams("spatial=map&view=graph")), false);
+  assert.equal(parseSessionParams(new URLSearchParams("spatial=globe&view=graph")).view, "graph");
+  assert.equal(sessionToParams(parseSessionParams(new URLSearchParams("view=globe"))).has("view"), false);
+  assert.equal(sessionToParams(parseSessionParams(new URLSearchParams("view=map"))).has("view"), false);
+  assert.equal(sessionToParams(parseSessionParams(new URLSearchParams("spatial=globe"))).has("spatial"), false);
   assert.match(sessionSource, /session\.view !== DEFAULT_VIEW/);
   assert.match(sessionSource, /params\.set\("view", session\.view\)/);
+  assert.doesNotMatch(sessionSource, /params\.set\("spatial"/);
+  assert.doesNotMatch(sessionSource, /view === "globe"/);
 });
 
 test("the shell keeps Overview, Graph, and Directory tabs and the flyout Record lens", async () => {
@@ -215,8 +223,10 @@ test("the shell keeps Overview, Graph, and Directory tabs and the flyout Record 
   assert.doesNotMatch(appSource, /label: "Record"/);
   assert.match(appSource, /view === "overview"/);
   assert.match(appSource, /id="overview-analytics"/);
-  assert.match(appSource, /GlobeView/);
+  assert.doesNotMatch(appSource, /GlobeView|GlobeCanvas|globe\.gl|3D Globe/);
   assert.match(appSource, /MapView/);
+  const toolbar = readFileSync(join(root, "../components/spatial/SpatialChrome.tsx"), "utf8");
+  assert.doesNotMatch(toolbar, /Globe and map|onSurface|"globe"|"map"/);
   assert.match(appSource, /AnalyticsView/);
   assert.match(appSource, /view-tabs-list/);
   assert.match(appSource, /view-tabs-trigger/);
@@ -247,7 +257,6 @@ test("serialize omits defaults and deserialize restores a full shareable view", 
   const session = {
     ...defaultSession(),
     view: "overview",
-    spatial: "map",
     stack: "industry",
     sankey: "country-industry-control",
     breakdown: "control-categories",
@@ -279,11 +288,12 @@ test("serialize omits defaults and deserialize restores a full shareable view", 
   };
   const params = sessionToParams(session);
   assert.equal(params.has("tab"), false);
-  assert.equal(params.get("view"), "map");
+  assert.equal(params.has("view"), false);
+  assert.equal(params.has("spatial"), false);
   assert.equal(params.has("stack"), true);
   const restored = parseSessionParams(params, defaultSession());
   assert.equal(restored.view, "overview");
-  assert.equal(restored.spatial, "map");
+  assert.equal("spatial" in restored, false);
   assert.equal(restored.stack, "industry");
   assert.equal(restored.sankey, "country-industry-control");
   assert.equal(restored.breakdown, "control-categories");
@@ -487,7 +497,7 @@ test("header brand home reset clears filters, drawers, drill-down, and URL param
   const home = homeSession();
   assert.deepEqual(home, defaultSession());
   assert.equal(home.view, "overview");
-  assert.equal(home.spatial, "both");
+  assert.equal("spatial" in home, false);
   assert.equal(home.filters.region, "jpac");
   assert.equal(home.filters.query, "");
   assert.deepEqual(home.filters.markets, []);

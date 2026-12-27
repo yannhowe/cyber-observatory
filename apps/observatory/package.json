@@ -7,14 +7,13 @@
     "dev": "npm run export-data && next dev --port 3001",
     "build": "npm run export-data && npm run validate-data && next build",
     "lint": "next lint",
-    "test": "npm run export-data && npm run validate-data && node --experimental-strip-types --test scripts/export-static-data.test.mjs scripts/validate-data.test.mjs scripts/crawl-sources.test.mjs scripts/taxonomy-normalize.test.mjs scripts/public-codes.test.mjs scripts/control-categories.test.mjs scripts/chart-model.test.mjs lib/session.test.mjs lib/region.test.mjs lib/spatial-window.test.mjs lib/date-window.test.mjs lib/ticker-feed.test.mjs lib/metrics.test.mjs components/spatial/hotspot-scale.test.mjs components/spatial/count-scale.test.mjs components/graph/graph-scope.test.mjs components/graph/graph-focus.test.mjs components/graph/graph-model.test.mjs lib/evidence.test.mjs lib/market-list.test.mjs lib/slice-list.test.mjs lib/directory.test.mjs lib/search.test.mjs lib/webgl.test.mjs lib/drawer-copy.test.mjs"
+    "test": "npm run export-data && npm run validate-data && node --experimental-strip-types --test scripts/export-static-data.test.mjs scripts/validate-data.test.mjs scripts/crawl-sources.test.mjs scripts/taxonomy-normalize.test.mjs scripts/public-codes.test.mjs scripts/control-categories.test.mjs scripts/chart-model.test.mjs lib/session.test.mjs lib/region.test.mjs lib/spatial-window.test.mjs lib/date-window.test.mjs lib/ticker-feed.test.mjs lib/metrics.test.mjs components/spatial/hotspot-scale.test.mjs components/spatial/hotspot-order.test.mjs components/spatial/count-scale.test.mjs components/graph/graph-scope.test.mjs components/graph/graph-focus.test.mjs components/graph/graph-model.test.mjs lib/evidence.test.mjs lib/market-list.test.mjs lib/slice-list.test.mjs lib/directory.test.mjs lib/search.test.mjs lib/webgl.test.mjs lib/drawer-copy.test.mjs"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",
     "cmdk": "1.1.1",
     "cn": "0.5.2",
     "echarts": "5.6.0",
-    "globe.gl": "2.46.2",
     "graphology": "0.26.0",
     "lucide-react": "0.561.0",
     "maplibre-gl": "6.23.1",
@@ -24,7 +23,6 @@
     "react-dom": "19.1.0",
     "shadcn": "4.24.1",
     "sigma": "3.0.2",
-    "three": "0.188.0",
     "tw-animate-css": "1.5.0"
   },
   "devDependencies": {
@@ -33,7 +31,6 @@
     "@types/node": "22.15.32",
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",
-    "@types/three": "0.188.0",
     "postcss": "8.5.6",
     "tailwindcss": "4.3.5",
     "typescript": "5.8.3"

@@ -4,20 +4,30 @@ import {
   HOTSPOT_HALO_PULSE_MAX,
   HOTSPOT_HALO_PULSE_MIN,
   HOTSPOT_HIT_RADIUS,
+  HOTSPOT_MAX_RADIUS,
+  HOTSPOT_MIN_RADIUS,
   hotspotCoreRadiusPx,
   hotspotHaloPulseGap,
   hotspotHaloRadiusExpression,
 } from "./hotspot-scale.ts";
 
-test("JPAC regional hotspot radii stay between about 4px and 15px", () => {
+test("JPAC regional hotspot radii stay clearly sized and grow with incident count", () => {
   const zoom = 3.5;
   const small = hotspotCoreRadiusPx(1, zoom);
   const malaysia = hotspotCoreRadiusPx(14, zoom);
+  const indonesia = hotspotCoreRadiusPx(20, zoom);
+  const singapore = hotspotCoreRadiusPx(60, zoom);
   const japan = hotspotCoreRadiusPx(129, zoom);
-  assert.ok(small >= 3.5 && small <= 4.5, `small radius ${small}`);
-  assert.ok(japan >= 14 && japan <= 15.5, `japan radius ${japan}`);
-  assert.ok(malaysia > small && malaysia < japan);
-  assert.ok(japan - malaysia > 2);
+  assert.ok(small >= 7 && small <= 8.2, `small radius ${small}`);
+  assert.ok(japan >= 17.5 && japan <= 19.2, `japan radius ${japan}`);
+  assert.ok(malaysia > small);
+  assert.ok(indonesia > malaysia);
+  assert.ok(singapore > indonesia);
+  assert.ok(japan > singapore);
+  assert.ok(singapore - malaysia > 2.5, "Singapore and Malaysia stay distinguishable");
+  assert.ok(singapore < 16, "Singapore stays compact enough for the JPAC cluster");
+  assert.equal(HOTSPOT_MIN_RADIUS[1], 7.5);
+  assert.equal(HOTSPOT_MAX_RADIUS[1], 18.5);
 });
 
 test("hotspot radii grow gently as zoom increases", () => {
@@ -27,7 +37,7 @@ test("hotspot radii grow gently as zoom increases", () => {
   assert.ok(closer - regional < 6);
 });
 
-test("halo pulse stays 3px to 5px beyond the core", () => {
+test("halo pulse stays 3px to 5.5px beyond the core", () => {
   assert.equal(hotspotHaloPulseGap(0), HOTSPOT_HALO_PULSE_MIN);
   assert.equal(hotspotHaloPulseGap(1), HOTSPOT_HALO_PULSE_MAX);
   assert.ok(HOTSPOT_HIT_RADIUS[1] >= 18);

@@ -3,33 +3,11 @@
 import { Button } from "@/components/ui/button";
 import type { Market } from "@/lib/types";
 
-export function SpatialToolbar({
-  onReset,
-  surface,
-  onSurface,
-}: {
-  onReset: () => void;
-  surface?: "both" | "globe" | "map";
-  onSurface?: (surface: "both" | "globe" | "map") => void;
-}) {
+export function SpatialToolbar({ onReset }: { onReset: () => void }) {
   return (
     <div className="spatial-toolbar">
       <p className="spatial-note">Published incidents by market. Empty coded fields stay empty.</p>
-      <div className="spatial-toggles" role="group" aria-label="Spatial view">
-        {onSurface
-          ? (["both", "globe", "map"] as const).map((value) => (
-              <Button
-                key={value}
-                type="button"
-                size="sm"
-                variant={surface === value ? "default" : "outline"}
-                aria-pressed={surface === value}
-                onClick={() => onSurface(value)}
-              >
-                {value === "both" ? "Globe and map" : value === "globe" ? "Globe" : "Map"}
-              </Button>
-            ))
-          : null}
+      <div className="spatial-toggles">
         <Button type="button" size="sm" variant="ghost" onClick={onReset}>
           Reset view
         </Button>

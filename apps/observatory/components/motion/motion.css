@@ -326,7 +326,7 @@
 
 .skeleton-kicker { height: 1.1rem; width: min(36rem, 80%); }
 .skeleton-kpi { height: 4.2rem; }
-.skeleton-globe { min-height: 16rem; }
+.skeleton-map { min-height: 12.5rem; }
 .skeleton-chart { min-height: 12rem; }
 .skeleton-readout,
 .skeleton-charts {

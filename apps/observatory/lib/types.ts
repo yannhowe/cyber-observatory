@@ -213,8 +213,6 @@ export type VizProps = {
 
 export type PresetView = "overview" | "graph" | "directory";
 
-export type SpatialSurface = "both" | "globe" | "map";
-
 export type StackMode = "country" | "industry";
 
 export type BreakdownMode = "countries" | "industries" | "attack-types" | "control-categories" | "actors";
@@ -235,7 +233,6 @@ export type SessionState = {
   view: PresetView;
   filters: FilterState;
   incidentId: string;
-  spatial: SpatialSurface;
   stack: StackMode;
   sankey: SankeyMode;
   breakdown: BreakdownMode;
