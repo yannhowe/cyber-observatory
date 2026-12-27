@@ -15,7 +15,7 @@ Wired UI:
 3. Use **Reset all filters** in the top filter bar. That restores JPAC, all industries, all JPAC locations, the full date window, and clears search and the other facets, including control category. Default date bounds stay out of the URL and out of `observatory-session-v2`.
 4. Use the shared time scrubber to move the window. Dragging the slider writes `to`, `asOf`, and `playbackDate`, and passes `timeMs` to the viz mounts. The default full window leaves `from` and `to` empty. The globe and map keep their camera while the filtered incident layers update.
 5. Use **Control category** in More filters. Incidents with no stated vector or surface stay Unclassified. Facet counts and Sankey flows follow the active JPAC or Global region.
-6. Click a ticker item, map mark, or incident row. The evidence drawer opens and shows the permanent `INC-YYYY-NNNN` code. The **Evidence** tab shows control-category chips, cited `RPT-YYYY-NNNN` reports, and the technical breakdown when public reports recorded one. The **Record** tab repeats cited fields and related incidents in the same industry, with **Copy shareable link**. Search and the shareable URL accept the public incident code.
+6. Click the current verified ticker headline, map mark, or incident row. The evidence drawer opens and shows the permanent `INC-YYYY-NNNN` code. The **Evidence** tab shows control-category chips, cited `RPT-YYYY-NNNN` reports, and the technical breakdown when public reports recorded one. The **Record** tab repeats cited fields and related incidents in the same industry, with **Copy shareable link**. Search and the shareable URL accept the public incident code. The ticker holds each headline for 4.5 seconds, then steps upward. Hover, keyboard focus, and pointer-down pause that motion.
 7. Open **Record** from the view nav to stay on the selected incident without the drawer.
 
 Record notes repeat the organisation, markets, date, industry, event type, status, summary, and cited publishers. They state when actor or taxonomy fields are empty. They do not invent techniques or vendors.
@@ -28,4 +28,5 @@ Record notes repeat the organisation, markets, date, industry, event type, statu
 - Globe, map, graph, and charts follow the same shell clock: `from`, `to`, `asOf`, and `playbackDate`. Empty `from`/`to` means the full exported date window.
 - Overview counts and charts use plain first-order counts of published incidents.
 - Event-type chips in the filter column wrap so full facet labels stay visible at 1440 and 390 CSS pixels.
-- `prefers-reduced-motion` stops ticker travel and stage transitions. The date window stays a manual slider.
+- The verified ticker shows one wrapped headline at a time. Long names stay fully visible at 1440 and 390 CSS pixels.
+- `prefers-reduced-motion` stops automatic ticker motion and stage transitions. The current ticker headline stays readable and tappable. The date window stays a manual slider.

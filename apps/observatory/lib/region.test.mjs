@@ -56,7 +56,5 @@ test("event chips wrap labels so facet text stays visible", () => {
   const ticker = readFileSync(join(root, "../components/shell/ActivityTicker.tsx"), "utf8");
   assert.match(css, /\.chip-row \.chip \{[\s\S]*white-space:\s*normal/);
   assert.match(rail, /className="chip"/);
-  assert.match(css, /animation:\s*ticker-scroll 42s linear infinite/);
-  assert.match(ticker, /concat\(items\)/);
   assert.doesNotMatch(ticker, /is-touch-paused/);
 });
