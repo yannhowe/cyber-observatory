@@ -438,6 +438,33 @@ kbd {
 .sev[data-level="medium"] i { background: var(--severity-medium); }
 .sev[data-level="low"] i { background: var(--severity-low); }
 
+.tech-breakdown h3,
+.tech-postmortems h3 {
+  margin: 0 0 0.4rem;
+}
+
+.tech-grid {
+  margin: 0.7rem 0 0;
+}
+
+.tech-grid dt {
+  color: var(--ink-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 0.55rem;
+}
+
+.tech-grid dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+}
+
+.tech-tags,
+.tech-postmortems {
+  margin-top: 0.9rem;
+}
+
 .citation,
 .source-card {
   border: 1px solid var(--line);

@@ -94,8 +94,48 @@ export function buildVisibleGraph(exported: GraphData, incidents: Incident[]): G
 
     for (const cve of incident.cves) {
       const id = `cve:${cve}`;
-      addNode(nodes, { id, type: "cve", label: cve, meta: { cve } });
+      const enrichment = incident.technicalDetails?.cveEnrichment?.find((row) => row.id === cve);
+      addNode(nodes, {
+        id,
+        type: "cve",
+        label: cve,
+        meta: {
+          cve,
+          vendor: enrichment?.vendor ?? "",
+          product: enrichment?.product ?? "",
+          cvssScore: enrichment?.cvssScore ?? null,
+          kevDate: enrichment?.kevDate ?? "",
+          epssScore: enrichment?.epssScore ?? null,
+        },
+      });
       addEdge(edges, seen, { source: incidentNode, target: id, type: "cve", weight: 1 });
+    }
+  }
+
+  const victims = new Map<string, string[]>();
+  for (const incident of incidents) {
+    for (const cve of incident.cves) {
+      const list = victims.get(cve) ?? [];
+      list.push(incident.id);
+      victims.set(cve, list);
+    }
+  }
+  for (const [cve, incidentIds] of victims) {
+    if (incidentIds.length < 2) continue;
+    const campaignId = `campaign:${cve}`;
+    addNode(nodes, {
+      id: campaignId,
+      type: "campaign",
+      label: `${cve} campaign`,
+      meta: { cve, victimCount: incidentIds.length },
+    });
+    for (const incidentId of incidentIds) {
+      addEdge(edges, seen, {
+        source: `incident:${incidentId}`,
+        target: campaignId,
+        type: "cve-campaign",
+        weight: incidentIds.length,
+      });
     }
   }
 

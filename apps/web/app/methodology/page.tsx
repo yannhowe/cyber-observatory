@@ -31,7 +31,7 @@ export default async function Methodology() {
       <p className="text-sm">Public pages cannot read the private source registry, so this table is populated only when the reporting role is used by methodology jobs. Current public gap labels follow.</p>
       <ul>{sources.map((row) => <li key={row.market}>{row.market}: {row.n}</li>)}</ul>
       <h2 className="text-lg mt-4" id="coverage">Coverage matrix</h2>
-      <p className="text-sm">Fixture months are local demo coverage. Live source checks do not turn unavailable sources into zero events. Metadata collection stores titles, URLs, sources and published times only.</p>
+      <p className="text-sm">Live source checks do not turn unavailable sources into zero events. Metadata collection stores titles, URLs, sources and published times only. Public pages list real disclosed incidents.</p>
       <table>
         <thead><tr><th>Market</th><th>Publisher</th><th>Health</th><th>Approval</th><th>Language</th></tr></thead>
         <tbody>

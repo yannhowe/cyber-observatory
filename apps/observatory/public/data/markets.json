@@ -2,13 +2,13 @@
   {
     "code": "SG",
     "name": "Singapore",
-    "incidentCount": 5,
+    "incidentCount": 8,
     "severityBreakdown": {
-      "critical": 0,
+      "critical": 1,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 5
+      "unspecified": 7
     },
     "lat": 1.3521,
     "lon": 103.8198

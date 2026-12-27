@@ -24,7 +24,7 @@ After those decisions, expand permitted coverage for the Philippines, Vietnam, a
 
 ## 3. Enrich verified actor, ATT&CK, CVE, and severity
 
-Published incidents on `main` leave actor, CVE, taxonomy, and severity-code fields empty unless a public report supports them. Fill those fields only from cited evidence. Actor nodes in the static graph appear only after actor fields are populated. Keep global vulnerability rows separate from regional incidents until a public report links them.
+The static exporter now reads every assertion insert and can publish evidenced severity, actors, CVEs, ATT&CK terms, and `technicalDetails`. Remaining gaps stay empty: no published incident report in this set named a CVE, and most incidents still have no named actor. Keep global vulnerability rows separate from regional incidents until a public report links them.
 
 ## 4. Add a strict validate-data script and an ingest runbook
 

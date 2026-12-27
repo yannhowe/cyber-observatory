@@ -4,15 +4,15 @@ The GitHub repository is public. Provide public reading without a login and a se
 
 Maintain the supplied documents as living specifications. Record changes in DECISIONS.md and CHANGELOG.md. Resolve routine engineering choices independently. Do not silently change public evidence standards, coverage, attribution, cost limits or release authority.
 
-Use migrations, typed contracts, deterministic tests and pinned dependencies. Include a reproducible offline demo with fictional names, example.org links and a persistent demo banner. Production must reject demo rows. Provide a single documented bootstrap command and a single verification command. Keep the build useful without paid APIs.
+Use migrations, typed contracts, deterministic tests and pinned dependencies. Public pages list real disclosed incidents only. Do not show fictional demo records, demo-mode toggles, or a demo banner. Provide a single documented bootstrap command and a single verification command. Keep the build useful without paid APIs.
 
 ## Current repository facts
 
 These facts describe `main` and the open work as of 27 December 2026. Recheck them before acting.
 
-- `main` serves the Next.js app in `apps/web` and the static observatory in `apps/observatory`. The hosted web copy reads `apps/web/data/observatory-snapshot.sql` and `apps/web/data/real-incidents.sql`. It publishes 44 real incidents and hides the fictional demo corpus. Local fixture tests keep the demo.
+- `main` serves the Next.js app in `apps/web` and the static observatory in `apps/observatory`. The hosted web copy reads `apps/web/data/observatory-snapshot.sql` and `apps/web/data/real-incidents.sql`. After this technical-details change the reviewed SQL holds 47 real incidents and hides the fictional demo corpus. Local fixture tests keep the demo.
 - [#2 Static Cyber Observatory shell for GitHub Pages](https://github.com/yannhowe/cyber-observatory/pull/2), [#6 Living globe and map for the static observatory](https://github.com/yannhowe/cyber-observatory/pull/6), [#8 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/8), and [#5 Add official regional feeds and reviewed public incidents](https://github.com/yannhowe/cyber-observatory/pull/5) are merged. `main` includes the shell, globe, map, graph, and charts, plus the 44-incident export.
-- GitHub Pages source is GitHub Actions (`build_type: workflow`). https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. The repository export on `main` has 44 incidents. Recheck the live `meta.json` after the latest `main` deploy.
+- GitHub Pages source is GitHub Actions (`build_type: workflow`). https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. The repository export on `main` has 44 incidents until this technical-details pull request merges. Recheck the live `meta.json` after the latest `main` deploy.
 - `.github/workflows/pages.yml` is on `main`. Pull-request Pages builds compile with `GITHUB_PAGES=1`. Deploy runs only from `main`. Those builds need no LLM API keys.
 - `ci / verify` fails on `main`. The Actions Postgres service binds host port 5432, then `./scripts/bootstrap.sh` starts Compose Postgres on the same port (`Bind for 0.0.0.0:5432 failed: port is already allocated`). Fixing that clash is listed in `NEXT.md`.
 - Prioritised remaining work is in `NEXT.md`.
@@ -84,11 +84,11 @@ GitHub Actions for this loop needs checkout, Node, and the Pages deploy token th
 - Required incident JSON fields include `id`, `name`, `markets`, `sectors`, `eventTypes`, `severity`, `confidence`, `occurredAt`, `summary`, `sources`, `taxonomy`, `actors`, `cves`, and `geo`.
 - `markets.json` covers the 13 observatory markets: SG, MY, TH, ID, PH, VN, TW, HK, KR, JP, AU, NZ, KH. A zero `incidentCount` means no exported incident is linked to that market. Treat that as a coverage gap.
 - `geo` uses market centroids for placement on the map and globe.
-- Production and hosted real-incident mode reject demo rows. Local fixture tests keep the fictional corpus, `example.org` links, and the demo banner.
+- Public `apps/web` and `apps/observatory` pages list real incidents only. Demo rows stay out of the public views. CISA KEV, NVD and EPSS scores enrich only CVEs named on a real incident. Do not surface standalone unlinked CVE lists in the observatory UI.
 
 ### No fabricated coding
 
-- Leave `actors`, `cves`, `taxonomy`, and `severity` empty when the SQL row has no evidenced value. The current export tests assert that those fields stay empty on the 44 published incidents.
+- Leave `actors`, `cves`, `taxonomy`, and `severity` empty when the SQL row has no evidenced value. The export tests now require the exporter to publish evidenced technical details, actors, and inferred ATT&CK labels, and to keep CVE fields empty until a public incident report names a CVE.
 - Add an actor only when a credible public source names one. Keep actor claims separate from assessed attribution.
 - Add a CVE only with regional evidence. A global KEV or NVD row is not a regional incident link.
 - Add an ATT&CK or other taxonomy term only from evidenced observation or a labelled inference. Never invent official equivalences.

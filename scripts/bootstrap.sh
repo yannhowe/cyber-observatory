@@ -20,7 +20,8 @@ export DATABASE_PUBLIC_URL="${DATABASE_PUBLIC_URL:-postgresql://sena_public:loca
 export DATABASE_COLLECTOR_URL="${DATABASE_COLLECTOR_URL:-postgresql://sena_collector:local-collector@127.0.0.1:5432/sena}"
 export DATABASE_REVIEWER_URL="${DATABASE_REVIEWER_URL:-postgresql://sena_reviewer:local-reviewer@127.0.0.1:5432/sena}"
 export DATABASE_REPORTING_URL="${DATABASE_REPORTING_URL:-postgresql://sena_reporting:local-reporting@127.0.0.1:5432/sena}"
-export SENA_ALLOW_DEMO=on
+export SENA_ALLOW_DEMO=off
+export SENA_REAL_INCIDENTS=1
 export SESSION_SECRET="${SESSION_SECRET:-local-bootstrap-session}"
 export OWNER_USERNAME="${OWNER_USERNAME:-owner}"
 export OWNER_PASSWORD="${OWNER_PASSWORD:-local-owner-fixture}"
@@ -45,6 +46,14 @@ if ! worker/.venv/bin/python scripts/import-taxonomy.py; then
 fi
 PYTHONPATH=worker SENA_WORKER_ONCE=1 worker/.venv/bin/python -m sena_worker.main
 node scripts/seed-acceptance.mjs
+node --input-type=module -e "
+import { readFileSync } from 'node:fs';
+import pg from 'pg';
+const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+await client.connect();
+await client.query(readFileSync('apps/web/data/real-incidents.sql', 'utf8'));
+await client.end();
+"
 node scripts/reports.mjs
 
 npm run build --prefix apps/web
@@ -62,4 +71,4 @@ for i in $(seq 1 40); do
   sleep 1
 done
 
-echo "SENA local demo is ready at http://127.0.0.1:3000"
+echo "SENA local observatory is ready at http://127.0.0.1:3000"

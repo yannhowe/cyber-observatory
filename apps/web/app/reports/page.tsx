@@ -1,11 +1,20 @@
-import { config } from "@/lib/config";
 import { publicQuery } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export default async function Reports() {
   const rows = await publicQuery<{ id: string; title: string; kind: string; status: string; period_start: string; body: string }>(
-    `SELECT id, title, kind, status, period_start::text, body FROM reports WHERE status IN ('published','corrected') ORDER BY period_start DESC, title`,
+    `SELECT r.id, r.title, r.kind, r.status, r.period_start::text, r.body
+     FROM reports r
+     WHERE r.status IN ('published','corrected')
+       AND EXISTS (
+         SELECT 1
+         FROM snapshots s
+         JOIN snapshot_members m ON m.snapshot_id = s.id
+         JOIN public_incidents i ON i.id = m.incident_id
+         WHERE s.report_id = r.id
+       )
+     ORDER BY r.period_start DESC, r.title`,
   );
   const members = await publicQuery<{ report_id: string; slug: string; incident_id: string }>(
     `SELECT r.id AS report_id, i.slug, i.id AS incident_id
@@ -18,7 +27,7 @@ export default async function Reports() {
   return (
     <div>
       <h1 className="text-2xl mb-2">Reports</h1>
-      {config.realPublic ? <p>No incident reports have been published from the real disclosures yet. The earlier demo reports are not shown.</p> : rows.map((row) => (
+      {rows.length === 0 ? <p>No incident reports have been published from the real disclosures yet.</p> : rows.map((row) => (
         <article key={row.id} className="border border-line p-3 mb-3">
           <h2 className="text-lg">{row.title}</h2>
           <p className="text-sm">{row.period_start} · {row.kind} · {row.status}</p>

@@ -12,7 +12,7 @@ fs.mkdirSync(currentDir, { recursive: true });
 const routes = [
   ["home", "/"],
   ["landscape", "/landscape?from=2026-03-01&to=2026-04-01&market=SG,MY"],
-  ["incident", "/incidents/harbourline-retail-2026"],
+  ["incident", "/incidents/dcs-card-centre-2026"],
   ["defence", "/defence"],
   ["vulnerabilities", "/vulnerabilities"],
   ["threats", "/threats"],
@@ -55,14 +55,14 @@ for (const viewport of [{ name: "desktop", width: 1280, height: 800 }, { name: "
 }
 
 const incident = await browser.newPage();
-await incident.goto(base + "/incidents/harbourline-retail-2026?lang=ja", { waitUntil: "networkidle" });
+await incident.goto(base + "/incidents/dcs-card-centre-2026?lang=ja", { waitUntil: "networkidle" });
 const text = await incident.innerText("body");
 if (!text.includes("Translation unavailable") && !text.includes("Machine translation")) failures.push("localisation fallback missing");
 await incident.close();
 
 try {
   const axe = await import("@axe-core/playwright");
-  for (const route of ["/", "/landscape?from=2026-03-01&to=2026-04-01&market=SG,MY", "/incidents/harbourline-retail-2026", "/defence", "/vulnerabilities", "/threats"]) {
+  for (const route of ["/", "/landscape?from=2026-03-01&to=2026-04-01&market=SG,MY", "/incidents/dcs-card-centre-2026", "/defence", "/vulnerabilities", "/threats"]) {
     const context = await browser.newContext();
     const page = await context.newPage();
     await page.goto(base + route, { waitUntil: "networkidle" });

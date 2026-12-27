@@ -50,8 +50,29 @@
         "title": "More government organisations, healthcare provider hit by cyber attacks",
         "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ report, 24 December 2026, Earth Sciences New Zealand confirmation",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "Earth Sciences New Zealand said potentially sensitive personal information may be involved and that it was still identifying affected people and organisations.",
+        "title": "More government organisations, healthcare provider hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "Earth Sciences New Zealand said potentially sensitive personal information may be involved and that it was still identifying affected people and organisations.",
+      "postMortems": []
+    }
   },
   {
     "id": "rhcnz-2026",
@@ -104,8 +125,40 @@
         "title": "Radiology group, aged care hit by cyber attacks",
         "url": "https://www.rnz.co.nz/news/crime-and-justice/3318287/radiology-group-aged-care-hit-by-cyber-attacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ report, 23 December 2026, RHCNZ patient email",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Patient administrative and booking information",
+        "title": "Radiology group, aged care hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/crime-and-justice/3318287/radiology-group-aged-care-hit-by-cyber-attacks",
+        "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ report, RHCNZ statement",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "RHCNZ said medical images, clinical reports and credit card details were not accessed.",
+        "title": "Radiology group, aged care hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/crime-and-justice/3318287/radiology-group-aged-care-hit-by-cyber-attacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Patient administrative and booking information"
+      ],
+      "impactNotes": "RHCNZ said medical images, clinical reports and credit card details were not accessed.",
+      "postMortems": []
+    }
   },
   {
     "id": "oceania-healthcare-2026",
@@ -158,8 +211,29 @@
         "title": "Radiology group, aged care hit by cyber attacks",
         "url": "https://www.rnz.co.nz/news/crime-and-justice/3318287/radiology-group-aged-care-hit-by-cyber-attacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ report, Oceania Healthcare letter",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "Oceania Healthcare said some residents personal information was accessed and that care and operations were not disrupted.",
+        "title": "Radiology group, aged care hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/crime-and-justice/3318287/radiology-group-aged-care-hit-by-cyber-attacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "Oceania Healthcare said some residents personal information was accessed and that care and operations were not disrupted.",
+      "postMortems": []
+    }
   },
   {
     "id": "fmg-2026",
@@ -212,8 +286,29 @@
         "title": "Rural insurer FMG hit by cyber attack",
         "url": "https://www.rnz.co.nz/news/business/3318894/rural-insurer-fmg-hit-by-cyber-attack",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ report, FMG statement",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "FMG said more than 13,000 files were compromised. Core insurance, banking and credit card systems were not accessed.",
+        "title": "Rural insurer FMG hit by cyber attack",
+        "url": "https://www.rnz.co.nz/news/business/3318894/rural-insurer-fmg-hit-by-cyber-attack",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "FMG said more than 13,000 files were compromised. Core insurance, banking and credit card systems were not accessed.",
+      "postMortems": []
+    }
   },
   {
     "id": "bpac-clinical-solutions-2026",
@@ -266,8 +361,31 @@
         "title": "More government organisations, healthcare provider hit by cyber attacks",
         "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ report, BPAC statement",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Clinical software services taken offline, then restored",
+        "title": "More government organisations, healthcare provider hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Clinical software services taken offline, then restored"
+      ],
+      "impactNotes": "",
+      "postMortems": []
+    }
   },
   {
     "id": "foodstuffs-nz-2026",
@@ -320,8 +438,31 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, Foodstuffs statement",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "New World, Pak n Save and Four Square customer websites",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "New World, Pak n Save and Four Square customer websites"
+      ],
+      "impactNotes": "",
+      "postMortems": []
+    }
   },
   {
     "id": "coastguard-nz-2026",
@@ -374,8 +515,49 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, Coastguard NZ statement of 25 December 2026",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "Database accessed through a third-party email platform",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      },
+      {
+        "locator": "Coastguard statement as reported by RNZ",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Coastguard database reached through a third-party email platform",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      },
+      {
+        "locator": "Coastguard public statements, 25 December 2026",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "Coastguard said no full credit card numbers were taken and that it was still confirming what other information was involved. Websites were taken offline as a precaution. On-water response was not affected. The Office of the Privacy Commissioner was notified. The email platform was not named.",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "Database accessed through a third-party email platform",
+      "attackVector": "Database accessed through a third-party email platform",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Coastguard database reached through a third-party email platform"
+      ],
+      "impactNotes": "Coastguard said no full credit card numbers were taken and that it was still confirming what other information was involved. Websites were taken offline as a precaution. On-water response was not affected. The Office of the Privacy Commissioner was notified. The email platform was not named.",
+      "postMortems": []
+    }
   },
   {
     "id": "woolworths-online-2026",
@@ -434,8 +616,31 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, Woolworths online shutdown",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Woolworths supermarket online shopping and Everyday Rewards services",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Woolworths supermarket online shopping and Everyday Rewards services"
+      ],
+      "impactNotes": "",
+      "postMortems": []
+    }
   },
   {
     "id": "taumata-arowai-2026",
@@ -488,8 +693,31 @@
         "title": "More government organisations, healthcare provider hit by cyber attacks",
         "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ report, 24 December 2026, Taumata Arowai statement",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Third-party system used by Taumata Arowai",
+        "title": "More government organisations, healthcare provider hit by cyber attacks",
+        "url": "https://www.rnz.co.nz/news/business/3340223/more-government-organisations-healthcare-provider-hit-by-cyber-attacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Third-party system used by Taumata Arowai"
+      ],
+      "impactNotes": "",
+      "postMortems": []
+    }
   },
   {
     "id": "maybank2u-2026",
@@ -542,8 +770,31 @@
         "title": "Maybank2u website to remain unavailable until 8am on Dec 26 as precaution amid cyber incidents",
         "url": "https://www.malaymail.com/news/money/2026/12/24/maybank2u-website-to-remain-unavailable-until-8am-on-dec-26-as-precaution-amid-cyber-incidents/248308",
         "publisher": "Malay Mail"
+      },
+      {
+        "locator": "Malay Mail report, Maybank announcement",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Maybank2u website",
+        "title": "Maybank2u website to remain unavailable until 8am on Dec 26 as precaution amid cyber incidents",
+        "url": "https://www.malaymail.com/news/money/2026/12/24/maybank2u-website-to-remain-unavailable-until-8am-on-dec-26-as-precaution-amid-cyber-incidents/248308",
+        "publisher": "Malay Mail"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Maybank2u website"
+      ],
+      "impactNotes": "",
+      "postMortems": []
+    }
   },
   {
     "id": "seremban-whatsapp-impersonation-2026",
@@ -597,7 +848,19 @@
         "url": "https://www.malaymail.com/news/malaysia/2026/12/24/seremban-mayor-lodges-three-police-reports-over-scam-using-his-photo-to-offer-council-projects/248370",
         "publisher": "Malay Mail"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
   },
   {
     "id": "shadowcloud-taiwan-2026",
@@ -622,7 +885,14 @@
         "publisher": "TWCERT/CC"
       }
     ],
-    "taxonomy": [],
+    "taxonomy": [
+      {
+        "type": "mitre-attack",
+        "id": "T1102",
+        "label": "Web Service",
+        "mode": "inferred"
+      }
+    ],
     "actors": [],
     "cves": [],
     "geo": [
@@ -650,8 +920,90 @@
         "title": "TWCERT/CC notified domestic organisations suspected of being affected by Operation ShadowCloud",
         "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html",
         "publisher": "TWCERT/CC"
+      },
+      {
+        "locator": "TWCERT/CC notice, 4 December 2026",
+        "stance": "support",
+        "predicate": "malware_family",
+        "value": "GitDoor",
+        "title": "TWCERT/CC notified domestic organisations suspected of being affected by Operation ShadowCloud",
+        "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html",
+        "publisher": "TWCERT/CC"
+      },
+      {
+        "locator": "TWCERT/CC notice",
+        "stance": "support",
+        "predicate": "attack_vector",
+        "value": "Long-running espionage using GitDoor and related backdoors",
+        "title": "TWCERT/CC notified domestic organisations suspected of being affected by Operation ShadowCloud",
+        "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html",
+        "publisher": "TWCERT/CC"
+      },
+      {
+        "locator": "TWCERT/CC notice",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Systems of Taiwan organisations suspected of being affected; names were not published",
+        "title": "TWCERT/CC notified domestic organisations suspected of being affected by Operation ShadowCloud",
+        "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html",
+        "publisher": "TWCERT/CC"
+      },
+      {
+        "locator": "TWCERT/CC notice, 4 December 2026",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "TWCERT/CC said Operation ShadowCloud aimed to steal data and that recovered command records do not by themselves prove data was taken. Attacker GitHub accounts and repositories were removed, but residual backdoors might remain. TWCERT/CC did not name an actor.",
+        "title": "TWCERT/CC notified domestic organisations suspected of being affected by Operation ShadowCloud",
+        "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html",
+        "publisher": "TWCERT/CC"
+      },
+      {
+        "locator": "Labelled inference from TWCERT/CC statement that attacker GitHub accounts and repositories were used and later removed",
+        "stance": "support",
+        "predicate": "mitre_technique",
+        "value": "T1102 Web Service",
+        "title": "TWCERT/CC notified domestic organisations suspected of being affected by Operation ShadowCloud",
+        "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html",
+        "publisher": "TWCERT/CC"
+      },
+      {
+        "locator": "TWCERT/CC notice, 4 December 2026",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "TWCERT/CC said it notified suspected Taiwan victims of Operation ShadowCloud, provided indicators of compromise, and warned that command records cannot prove data theft. Named organisations were not published.",
+        "title": "TWCERT/CC notified domestic organisations suspected of being affected by Operation ShadowCloud",
+        "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html",
+        "publisher": "TWCERT/CC"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "Long-running espionage using GitDoor and related backdoors",
+      "malwareFamily": "GitDoor",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [
+        {
+          "type": "mitre-attack",
+          "id": "T1102",
+          "label": "Web Service",
+          "mode": "inferred"
+        }
+      ],
+      "affectedSystems": [
+        "Systems of Taiwan organisations suspected of being affected; names were not published"
+      ],
+      "impactNotes": "TWCERT/CC said Operation ShadowCloud aimed to steal data and that recovered command records do not by themselves prove data was taken. Attacker GitHub accounts and repositories were removed, but residual backdoors might remain. TWCERT/CC did not name an actor.",
+      "postMortems": [
+        {
+          "title": "TWCERT/CC notified domestic organisations suspected of being affected by Operation ShadowCloud",
+          "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html",
+          "publisher": "TWCERT/CC",
+          "summary": "TWCERT/CC said it notified suspected Taiwan victims of Operation ShadowCloud, provided indicators of compromise, and warned that command records cannot prove data theft. Named organisations were not published."
+        }
+      ]
+    }
   },
   {
     "id": "nz-police-riod-2026",
@@ -704,8 +1056,40 @@
         "title": "Hackers retrieve information in attack on police system",
         "url": "https://www.rnz.co.nz/news/crime-and-justice/3372393/hackers-retrieve-information-in-attack-on-police-system",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ report, 27 December 2026, NZ Police statement",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Externally provided operational intelligence system",
+        "title": "Hackers retrieve information in attack on police system",
+        "url": "https://www.rnz.co.nz/news/crime-and-justice/3372393/hackers-retrieve-information-in-attack-on-police-system",
+        "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ report, NZ Police statement",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "Police said attackers retrieved some information from the externally provided system. Core operational systems were not affected.",
+        "title": "Hackers retrieve information in attack on police system",
+        "url": "https://www.rnz.co.nz/news/crime-and-justice/3372393/hackers-retrieve-information-in-attack-on-police-system",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Externally provided operational intelligence system"
+      ],
+      "impactNotes": "Police said attackers retrieved some information from the externally provided system. Core operational systems were not affected.",
+      "postMortems": []
+    }
   },
   {
     "id": "hellofresh-2026",
@@ -758,8 +1142,29 @@
         "title": "Investigation is ongoing: HelloFresh confirms cyberattack",
         "url": "https://www.rnz.co.nz/news/business/3372676/investigation-is-ongoing-hellofresh-confirms-cyberattack",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ report, HelloFresh confirmation",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "HelloFresh said some information was accessed and that customer passwords and full payment details were not compromised.",
+        "title": "Investigation is ongoing: HelloFresh confirms cyberattack",
+        "url": "https://www.rnz.co.nz/news/business/3372676/investigation-is-ongoing-hellofresh-confirms-cyberattack",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "HelloFresh said some information was accessed and that customer passwords and full payment details were not compromised.",
+      "postMortems": []
+    }
   },
   {
     "id": "kmart-yotpo-2026",
@@ -812,8 +1217,40 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, Kmart statement on the Yotpo breach",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Kmart customer information held on Yotpo systems",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, Kmart statement",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "Kmart said name, email address, order number and products purchased were accessed. Phone numbers, addresses, passwords, payment details and Kmart account information were not accessed.",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Kmart customer information held on Yotpo systems"
+      ],
+      "impactNotes": "Kmart said name, email address, order number and products purchased were accessed. Phone numbers, addresses, passwords, payment details and Kmart account information were not accessed.",
+      "postMortems": []
+    }
   },
   {
     "id": "skycity-omnihyper-2026",
@@ -866,8 +1303,40 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, SkyCity statement",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Gift-voucher provider OmniHyper systems",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, SkyCity statement",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "SkyCity said gift voucher codes and customer contact details were exposed. Payment card, bank, password and other financial information was not accessed.",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Gift-voucher provider OmniHyper systems"
+      ],
+      "impactNotes": "SkyCity said gift voucher codes and customer contact details were exposed. Payment card, bank, password and other financial information was not accessed.",
+      "postMortems": []
+    }
   },
   {
     "id": "heb-construction-2026",
@@ -920,8 +1389,40 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, HEB Construction email of 15 December 2026",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "External employee-management system",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, HEB Construction",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "HEB Construction said contact and payroll-related information was involved and that other HEB systems did not appear to be affected.",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "External employee-management system"
+      ],
+      "impactNotes": "HEB Construction said contact and payroll-related information was involved and that other HEB systems did not appear to be affected.",
+      "postMortems": []
+    }
   },
   {
     "id": "bunnings-2026",
@@ -945,9 +1446,21 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "title": "Bunnings cyber security incident",
+        "url": "https://www.bunnings.co.nz/help-centre/bunnings-cyber-security-incident",
+        "publisher": "Bunnings"
       }
     ],
-    "taxonomy": [],
+    "taxonomy": [
+      {
+        "type": "mitre-attack",
+        "id": "T1190",
+        "label": "Exploit Public-Facing Application",
+        "mode": "inferred"
+      }
+    ],
     "actors": [],
     "cves": [],
     "geo": [
@@ -980,8 +1493,99 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "Bunnings incident page, system vulnerability related to website and app accounts",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "System vulnerability related to accounts on Bunnings websites, apps and limited supplier systems",
+        "title": "Bunnings cyber security incident",
+        "url": "https://www.bunnings.co.nz/help-centre/bunnings-cyber-security-incident",
+        "publisher": "Bunnings"
+      },
+      {
+        "locator": "Bunnings incident page, updated 18 December 2026",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "System vulnerability related to accounts on Bunnings websites, apps and limited supplier systems",
+        "title": "Bunnings cyber security incident",
+        "url": "https://www.bunnings.co.nz/help-centre/bunnings-cyber-security-incident",
+        "publisher": "Bunnings"
+      },
+      {
+        "locator": "Bunnings notice, 10 December 2026",
+        "stance": "support",
+        "predicate": "attack_vector",
+        "value": "System vulnerability affecting account systems on Australian and New Zealand Bunnings sites and apps",
+        "title": "Bunnings cyber security incident",
+        "url": "https://www.bunnings.co.nz/help-centre/bunnings-cyber-security-incident",
+        "publisher": "Bunnings"
+      },
+      {
+        "locator": "Bunnings incident page",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Accounts on Bunnings.com.au, Bunnings.co.nz, Trade sites, Retail and PowerPass apps, limited supplier systems, and later e-commerce order platforms",
+        "title": "Bunnings cyber security incident",
+        "url": "https://www.bunnings.co.nz/help-centre/bunnings-cyber-security-incident",
+        "publisher": "Bunnings"
+      },
+      {
+        "locator": "Bunnings notices of 10 and 18 December 2026",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "Bunnings said about 70,000 customers and suppliers were affected. Names, email addresses and telephone numbers were accessed in the first notice; a later page said addresses and order information were also involved. Passwords, dates of birth and credit card details were not accessed. Bunnings said it notified OAIC, ASD and the New Zealand Privacy Commissioner, and that both incidents shared the same root cause.",
+        "title": "Bunnings cyber security incident",
+        "url": "https://www.bunnings.co.nz/help-centre/bunnings-cyber-security-incident",
+        "publisher": "Bunnings"
+      },
+      {
+        "locator": "Labelled inference from Bunnings statement that a system vulnerability related to website and app accounts was involved",
+        "stance": "support",
+        "predicate": "mitre_technique",
+        "value": "T1190 Exploit Public-Facing Application",
+        "title": "Bunnings cyber security incident",
+        "url": "https://www.bunnings.co.nz/help-centre/bunnings-cyber-security-incident",
+        "publisher": "Bunnings"
+      },
+      {
+        "locator": "Bunnings cyber security incident page",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "Bunnings said it identified and contained a data breach involving a system vulnerability, remediated the issue, and later identified further unauthorised access on e-commerce platforms linked by the same root cause. No CVE identifier was published.",
+        "title": "Bunnings cyber security incident",
+        "url": "https://www.bunnings.co.nz/help-centre/bunnings-cyber-security-incident",
+        "publisher": "Bunnings"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "System vulnerability related to accounts on Bunnings websites, apps and limited supplier systems",
+      "attackVector": "System vulnerability affecting account systems on Australian and New Zealand Bunnings sites and apps",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [
+        {
+          "type": "mitre-attack",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "mode": "inferred"
+        }
+      ],
+      "affectedSystems": [
+        "Accounts on Bunnings.com.au, Bunnings.co.nz, Trade sites, Retail and PowerPass apps, limited supplier systems, and later e-commerce order platforms"
+      ],
+      "impactNotes": "Bunnings said about 70,000 customers and suppliers were affected. Names, email addresses and telephone numbers were accessed in the first notice; a later page said addresses and order information were also involved. Passwords, dates of birth and credit card details were not accessed. Bunnings said it notified OAIC, ASD and the New Zealand Privacy Commissioner, and that both incidents shared the same root cause.",
+      "postMortems": [
+        {
+          "title": "Bunnings cyber security incident",
+          "url": "https://www.bunnings.co.nz/help-centre/bunnings-cyber-security-incident",
+          "publisher": "Bunnings",
+          "summary": "Bunnings said it identified and contained a data breach involving a system vulnerability, remediated the issue, and later identified further unauthorised access on e-commerce platforms linked by the same root cause. No CVE identifier was published."
+        }
+      ]
+    }
   },
   {
     "id": "doordash-2026",
@@ -1040,8 +1644,29 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, DoorDash statement",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "DoorDash said customer data including home addresses and contact details was accessed.",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "DoorDash said customer data including home addresses and contact details was accessed.",
+      "postMortems": []
+    }
   },
   {
     "id": "forest-and-bird-2026",
@@ -1094,8 +1719,29 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, Forest and Bird disclosure",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "Forest and Bird said names, phone numbers and email addresses were accessed, and that a smaller subset may have had payment card details, dates of birth and physical addresses taken.",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "Forest and Bird said names, phone numbers and email addresses were accessed, and that a smaller subset may have had payment card details, dates of birth and physical addresses taken.",
+      "postMortems": []
+    }
   },
   {
     "id": "flight-centre-2026",
@@ -1154,8 +1800,31 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, Flight Centre disclosure",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Third-party accommodation system used by Flight Centre",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Third-party accommodation system used by Flight Centre"
+      ],
+      "impactNotes": "",
+      "postMortems": []
+    }
   },
   {
     "id": "mfat-2026",
@@ -1208,8 +1877,29 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, MFAT statement",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "MFAT said contract information and bank details may have been compromised for some delivery partners.",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "MFAT said contract information and bank details may have been compromised for some delivery partners.",
+      "postMortems": []
+    }
   },
   {
     "id": "allied-media-2026",
@@ -1262,8 +1952,29 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, Allied Media subscriber notice",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "Allied Media told subscribers that bank account numbers may have been accessed.",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "Allied Media told subscribers that bank account numbers may have been accessed.",
+      "postMortems": []
+    }
   },
   {
     "id": "the-spinoff-2026",
@@ -1316,8 +2027,31 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, The Spinoff statement",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "The Spinoff user accounts",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "The Spinoff user accounts"
+      ],
+      "impactNotes": "",
+      "postMortems": []
+    }
   },
   {
     "id": "nzme-2026",
@@ -1370,8 +2104,31 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, NZME statement",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "NZME subscriber systems",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "NZME subscriber systems"
+      ],
+      "impactNotes": "",
+      "postMortems": []
+    }
   },
   {
     "id": "rnz-systems-2026",
@@ -1424,8 +2181,31 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, RNZ incident note",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Staff Wi-Fi, editorial systems and VPN",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Staff Wi-Fi, editorial systems and VPN"
+      ],
+      "impactNotes": "",
+      "postMortems": []
+    }
   },
   {
     "id": "manage-my-health-2025",
@@ -1447,11 +2227,30 @@
       {
         "title": "Privacy Commissioner findings on the Manage My Health cyber incident",
         "url": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/",
-        "publisher": "privacy.org.nz"
+        "publisher": "NZ Privacy Commissioner"
+      },
+      {
+        "title": "Inquiry into the cyber security breach affecting the Manage My Health Limited patient portal, Phase 1",
+        "url": "https://www.privacy.org.nz/assets/DOCUMENTS/Manage-My-Health/20260527-Manage-My-Health-Final-Phase-one-full-report-A1191346.pdf",
+        "publisher": "NZ Privacy Commissioner"
+      },
+      {
+        "title": "Inquiry into the cyber security breach affecting the Manage My Health Limited patient portal, Phase 2",
+        "url": "https://www.privacy.org.nz/assets/DOCUMENTS/Manage-My-Health/20261030-Office-of-the-Privacy-Commissioner-Final-Manage-My-Health-Phase-2-report-A1197696.pdf",
+        "publisher": "NZ Privacy Commissioner"
       }
     ],
-    "taxonomy": [],
-    "actors": [],
+    "taxonomy": [
+      {
+        "type": "mitre-attack",
+        "id": "T1078",
+        "label": "Valid Accounts",
+        "mode": "inferred"
+      }
+    ],
+    "actors": [
+      "Kazu"
+    ],
     "cves": [],
     "geo": [
       {
@@ -1477,9 +2276,100 @@
         "value": "December 2025 cybersecurity breach confirmed by the Privacy Commissioner",
         "title": "Privacy Commissioner findings on the Manage My Health cyber incident",
         "url": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/",
-        "publisher": "privacy.org.nz"
+        "publisher": "NZ Privacy Commissioner"
+      },
+      {
+        "locator": "OPC Phase 1 report: hackers known as Kazu",
+        "stance": "support",
+        "predicate": "actor",
+        "value": "Kazu",
+        "title": "Inquiry into the cyber security breach affecting the Manage My Health Limited patient portal, Phase 1",
+        "url": "https://www.privacy.org.nz/assets/DOCUMENTS/Manage-My-Health/20260527-Manage-My-Health-Final-Phase-one-full-report-A1191346.pdf",
+        "publisher": "NZ Privacy Commissioner"
+      },
+      {
+        "locator": "OPC Phase 1 report, stolen credentials",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "Stolen patient user credentials used to enter the portal",
+        "title": "Inquiry into the cyber security breach affecting the Manage My Health Limited patient portal, Phase 1",
+        "url": "https://www.privacy.org.nz/assets/DOCUMENTS/Manage-My-Health/20260527-Manage-My-Health-Final-Phase-one-full-report-A1191346.pdf",
+        "publisher": "NZ Privacy Commissioner"
+      },
+      {
+        "locator": "OPC Phase 1 report, security weakness",
+        "stance": "support",
+        "predicate": "attack_vector",
+        "value": "Stolen credentials then a security weakness that allowed access to other patient accounts",
+        "title": "Inquiry into the cyber security breach affecting the Manage My Health Limited patient portal, Phase 1",
+        "url": "https://www.privacy.org.nz/assets/DOCUMENTS/Manage-My-Health/20260527-Manage-My-Health-Final-Phase-one-full-report-A1191346.pdf",
+        "publisher": "NZ Privacy Commissioner"
+      },
+      {
+        "locator": "OPC Phase 1 report, stolen information module",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Manage My Health patient portal, My Health Documents module",
+        "title": "Inquiry into the cyber security breach affecting the Manage My Health Limited patient portal, Phase 1",
+        "url": "https://www.privacy.org.nz/assets/DOCUMENTS/Manage-My-Health/20260527-Manage-My-Health-Final-Phase-one-full-report-A1191346.pdf",
+        "publisher": "NZ Privacy Commissioner"
+      },
+      {
+        "locator": "OPC Phase 1 and Phase 2 inquiry findings",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "OPC said 99,416 patients were affected and that stolen documents were copied from the My Health Documents module. The inquiry said MFA was not enforced for end-user accounts at the time, and that detection and data-leak protections were ineffective. A later Phase 2 report examined account matching and dormant-account retention.",
+        "title": "Inquiry into the cyber security breach affecting the Manage My Health Limited patient portal, Phase 1",
+        "url": "https://www.privacy.org.nz/assets/DOCUMENTS/Manage-My-Health/20260527-Manage-My-Health-Final-Phase-one-full-report-A1191346.pdf",
+        "publisher": "NZ Privacy Commissioner"
+      },
+      {
+        "locator": "Labelled inference from OPC finding that valid stolen patient credentials were used",
+        "stance": "support",
+        "predicate": "mitre_technique",
+        "value": "T1078 Valid Accounts",
+        "title": "Inquiry into the cyber security breach affecting the Manage My Health Limited patient portal, Phase 1",
+        "url": "https://www.privacy.org.nz/assets/DOCUMENTS/Manage-My-Health/20260527-Manage-My-Health-Final-Phase-one-full-report-A1191346.pdf",
+        "publisher": "NZ Privacy Commissioner"
+      },
+      {
+        "locator": "OPC Manage My Health inquiry Phase 1 and Phase 2 reports",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "The Privacy Commissioner found that stolen patient credentials were used to enter the portal and then to copy documents from other patients accounts. Phase 1 found Manage My Health and Health NZ breached Health Information Privacy Code rule 5. Phase 2 examined how hospital information was imported into unmatched or dormant accounts.",
+        "title": "Inquiry into the cyber security breach affecting the Manage My Health Limited patient portal, Phase 1",
+        "url": "https://www.privacy.org.nz/assets/DOCUMENTS/Manage-My-Health/20260527-Manage-My-Health-Final-Phase-one-full-report-A1191346.pdf",
+        "publisher": "NZ Privacy Commissioner"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "Stolen patient user credentials used to enter the portal",
+      "attackVector": "Stolen credentials then a security weakness that allowed access to other patient accounts",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [
+        {
+          "type": "mitre-attack",
+          "id": "T1078",
+          "label": "Valid Accounts",
+          "mode": "inferred"
+        }
+      ],
+      "affectedSystems": [
+        "Manage My Health patient portal, My Health Documents module"
+      ],
+      "impactNotes": "OPC said 99,416 patients were affected and that stolen documents were copied from the My Health Documents module. The inquiry said MFA was not enforced for end-user accounts at the time, and that detection and data-leak protections were ineffective. A later Phase 2 report examined account matching and dormant-account retention.",
+      "postMortems": [
+        {
+          "title": "Inquiry into the cyber security breach affecting the Manage My Health Limited patient portal, Phase 1",
+          "url": "https://www.privacy.org.nz/assets/DOCUMENTS/Manage-My-Health/20260527-Manage-My-Health-Final-Phase-one-full-report-A1191346.pdf",
+          "publisher": "NZ Privacy Commissioner",
+          "summary": "The Privacy Commissioner found that stolen patient credentials were used to enter the portal and then to copy documents from other patients accounts. Phase 1 found Manage My Health and Health NZ breached Health Information Privacy Code rule 5. Phase 2 examined how hospital information was imported into unmatched or dormant accounts."
+        }
+      ]
+    }
   },
   {
     "id": "changi-airport-2026",
@@ -1502,6 +2392,11 @@
         "title": "Cybersecurity incident at Changi Airport",
         "url": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
         "publisher": "changiairport.com"
+      },
+      {
+        "title": "Statement on recent cybersecurity incident in aviation sector",
+        "url": "https://www.caas.gov.sg/resources/media-and-publication/newsroom/statement-on-recent-cybersecurity-incident-in-aviation-sector/",
+        "publisher": "CAAS"
       }
     ],
     "taxonomy": [],
@@ -1532,8 +2427,56 @@
         "title": "Cybersecurity incident at Changi Airport",
         "url": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
         "publisher": "changiairport.com"
+      },
+      {
+        "locator": "Changi Airport Group notice, 10 December 2026",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Cloud-based computing environment hosting support systems",
+        "title": "Cybersecurity incident at Changi Airport",
+        "url": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+        "publisher": "changiairport.com"
+      },
+      {
+        "locator": "CAG notices of 10 and 15 December 2026",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "CAG said personal data tied to flight bookings, including passport information of about 1.7 million passengers, was exfiltrated. Credit card and banking details were not compromised. Critical airport systems were not affected. A later update said extracted data related to flights completed before 1 August 2026 and did not contain image files.",
+        "title": "Cybersecurity incident at Changi Airport",
+        "url": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+        "publisher": "changiairport.com"
+      },
+      {
+        "locator": "CAAS statement, 10 December 2026, and CAG updates",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "CAAS said no critical airport systems were affected and flight operations continued. CAG said it was working with CSA, PDPC and CAAS. The public notices did not state the initial-access method.",
+        "title": "Statement on recent cybersecurity incident in aviation sector",
+        "url": "https://www.caas.gov.sg/resources/media-and-publication/newsroom/statement-on-recent-cybersecurity-incident-in-aviation-sector/",
+        "publisher": "CAAS"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Cloud-based computing environment hosting support systems"
+      ],
+      "impactNotes": "CAG said personal data tied to flight bookings, including passport information of about 1.7 million passengers, was exfiltrated. Credit card and banking details were not compromised. Critical airport systems were not affected. A later update said extracted data related to flights completed before 1 August 2026 and did not contain image files.",
+      "postMortems": [
+        {
+          "title": "Statement on recent cybersecurity incident in aviation sector",
+          "url": "https://www.caas.gov.sg/resources/media-and-publication/newsroom/statement-on-recent-cybersecurity-incident-in-aviation-sector/",
+          "publisher": "CAAS",
+          "summary": "CAAS said no critical airport systems were affected and flight operations continued. CAG said it was working with CSA, PDPC and CAAS. The public notices did not state the initial-access method."
+        }
+      ]
+    }
   },
   {
     "id": "uob-kay-hian-2026",
@@ -1586,8 +2529,40 @@
         "title": "Notice Regarding Cybersecurity Incident",
         "url": "https://uobkh.com.sg/en/3dec-cybersecurity",
         "publisher": "uobkh.com.sg"
+      },
+      {
+        "locator": "UOB Kay Hian notices of 3 and 22 December 2026",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Account-opening and e-statement services; trading systems reported as separate",
+        "title": "Notice Regarding Cybersecurity Incident",
+        "url": "https://uobkh.com.sg/en/3dec-cybersecurity",
+        "publisher": "uobkh.com.sg"
+      },
+      {
+        "locator": "UOB Kay Hian update, 22 December 2026",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "UOB Kay Hian said personal information from account-opening and e-statement services was exfiltrated and later said about 95,000 individuals may have been affected. The firm said there was no evidence login IDs, passwords or OTPs were compromised, and no evidence of unauthorised trading.",
+        "title": "Notice Regarding Cybersecurity Incident",
+        "url": "https://uobkh.com.sg/en/3dec-cybersecurity",
+        "publisher": "uobkh.com.sg"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Account-opening and e-statement services; trading systems reported as separate"
+      ],
+      "impactNotes": "UOB Kay Hian said personal information from account-opening and e-statement services was exfiltrated and later said about 95,000 individuals may have been affected. The firm said there was no evidence login IDs, passwords or OTPs were compromised, and no evidence of unauthorised trading.",
+      "postMortems": []
+    }
   },
   {
     "id": "nhg-health-crm-2026",
@@ -1640,8 +2615,74 @@
         "title": "Cybersecurity Incident Involving Customer Relationship Management System",
         "url": "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system",
         "publisher": "synapxe.sg"
+      },
+      {
+        "locator": "Synapxe and NHG Health joint statement, 24 December 2026",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "Application weakness associated with a vendor customer-experience survey service; a session key was misused",
+        "title": "Cybersecurity Incident Involving Customer Relationship Management System",
+        "url": "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system",
+        "publisher": "synapxe.sg"
+      },
+      {
+        "locator": "Synapxe preliminary findings",
+        "stance": "support",
+        "predicate": "attack_vector",
+        "value": "Unauthorised CRM access over three occasions in August and September 2026",
+        "title": "Cybersecurity Incident Involving Customer Relationship Management System",
+        "url": "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system",
+        "publisher": "synapxe.sg"
+      },
+      {
+        "locator": "Synapxe system description",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "NHG Health CRM hosted in an external cloud, separated from medical-record systems",
+        "title": "Cybersecurity Incident Involving Customer Relationship Management System",
+        "url": "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system",
+        "publisher": "synapxe.sg"
+      },
+      {
+        "locator": "Synapxe and NHG Health joint statement",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "About 1.1 million individuals had administrative personal information accessed, including names, contact details, NRIC numbers, age and administrative codes for chronic diseases. Medical records, credit card and banking details were not accessed. The precise cause was still under investigation. The incident was reported to CSA and PDPC.",
+        "title": "Cybersecurity Incident Involving Customer Relationship Management System",
+        "url": "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system",
+        "publisher": "synapxe.sg"
+      },
+      {
+        "locator": "Synapxe media release",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "Synapxe said unusual access patterns were found during a threat check on 22 December 2026 and that historical logs showed activity in August and September 2026. The affected account was disabled and surveys were taken offline.",
+        "title": "Cybersecurity Incident Involving Customer Relationship Management System",
+        "url": "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system",
+        "publisher": "synapxe.sg"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "Application weakness associated with a vendor customer-experience survey service; a session key was misused",
+      "attackVector": "Unauthorised CRM access over three occasions in August and September 2026",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "NHG Health CRM hosted in an external cloud, separated from medical-record systems"
+      ],
+      "impactNotes": "About 1.1 million individuals had administrative personal information accessed, including names, contact details, NRIC numbers, age and administrative codes for chronic diseases. Medical records, credit card and banking details were not accessed. The precise cause was still under investigation. The incident was reported to CSA and PDPC.",
+      "postMortems": [
+        {
+          "title": "Cybersecurity Incident Involving Customer Relationship Management System",
+          "url": "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system",
+          "publisher": "synapxe.sg",
+          "summary": "Synapxe said unusual access patterns were found during a threat check on 22 December 2026 and that historical logs showed activity in August and September 2026. The affected account was disabled and surveys were taken offline."
+        }
+      ]
+    }
   },
   {
     "id": "gmp-recruitment-2026",
@@ -1664,10 +2705,23 @@
       {
         "title": "Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd",
-        "publisher": "pdpc.gov.sg"
+        "publisher": "PDPC Singapore"
       }
     ],
-    "taxonomy": [],
+    "taxonomy": [
+      {
+        "type": "mitre-attack",
+        "id": "T1190",
+        "label": "Exploit Public-Facing Application",
+        "mode": "inferred"
+      },
+      {
+        "type": "mitre-attack",
+        "id": "T1486",
+        "label": "Data Encrypted for Impact",
+        "mode": "inferred"
+      }
+    ],
     "actors": [],
     "cves": [],
     "geo": [
@@ -1694,9 +2748,106 @@
         "value": "servers and backups encrypted; personal data likely exfiltrated",
         "title": "Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd",
-        "publisher": "pdpc.gov.sg"
+        "publisher": "PDPC Singapore"
+      },
+      {
+        "locator": "PDPC voluntary undertaking, GMP Recruitment, likely cause",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "Internet-accessible and incompletely patched firewall management interfaces, as stated by PDPC",
+        "title": "Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd",
+        "publisher": "PDPC Singapore"
+      },
+      {
+        "locator": "PDPC voluntary undertaking, GMP Recruitment incident sequence",
+        "stance": "support",
+        "predicate": "attack_vector",
+        "value": "Ransomware deployment after privilege escalation and cloud persistence",
+        "title": "Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd",
+        "publisher": "PDPC Singapore"
+      },
+      {
+        "locator": "PDPC voluntary undertaking, GMP ransomware encryption",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Organisation server and backup systems",
+        "title": "Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd",
+        "publisher": "PDPC Singapore"
+      },
+      {
+        "locator": "PDPC voluntary undertaking, GMP impact",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "PDPC said ransomware encrypted servers and backups on 30 March 2026, personal data of 2,889 candidates and employees was likely exfiltrated, and the data was offered for sale on a leak site. No ransomware family was named.",
+        "title": "Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd",
+        "publisher": "PDPC Singapore"
+      },
+      {
+        "locator": "Labelled inference from PDPC finding that firewall management interfaces were accessible from the internet and not fully patched",
+        "stance": "support",
+        "predicate": "mitre_technique",
+        "value": "T1190 Exploit Public-Facing Application",
+        "title": "Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd",
+        "publisher": "PDPC Singapore"
+      },
+      {
+        "locator": "Labelled inference from PDPC statement that ransomware encrypted servers and backups",
+        "stance": "support",
+        "predicate": "mitre_technique",
+        "value": "T1486 Data Encrypted for Impact",
+        "title": "Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd",
+        "publisher": "PDPC Singapore"
+      },
+      {
+        "locator": "PDPC voluntary undertaking by GMP Recruitment Services",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "PDPC said a threat actor had access at least five days before detection, registered attacker-controlled application permissions, escalated privileges and established cloud persistence, then deployed ransomware. The Commission said firewall management interfaces were internet-accessible and the firewall was not fully patched.",
+        "title": "Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd",
+        "publisher": "PDPC Singapore"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "Internet-accessible and incompletely patched firewall management interfaces, as stated by PDPC",
+      "attackVector": "Ransomware deployment after privilege escalation and cloud persistence",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [
+        {
+          "type": "mitre-attack",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "mode": "inferred"
+        },
+        {
+          "type": "mitre-attack",
+          "id": "T1486",
+          "label": "Data Encrypted for Impact",
+          "mode": "inferred"
+        }
+      ],
+      "affectedSystems": [
+        "Organisation server and backup systems"
+      ],
+      "impactNotes": "PDPC said ransomware encrypted servers and backups on 30 March 2026, personal data of 2,889 candidates and employees was likely exfiltrated, and the data was offered for sale on a leak site. No ransomware family was named.",
+      "postMortems": [
+        {
+          "title": "Voluntary Undertaking by GMP Recruitment Services (S) Pte Ltd",
+          "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd",
+          "publisher": "PDPC Singapore",
+          "summary": "PDPC said a threat actor had access at least five days before detection, registered attacker-controlled application permissions, escalated privileges and established cloud persistence, then deployed ransomware. The Commission said firewall management interfaces were internet-accessible and the firewall was not fully patched."
+        }
+      ]
+    }
   },
   {
     "id": "dcs-card-centre-2026",
@@ -1718,10 +2869,17 @@
       {
         "title": "Voluntary Undertaking by DCS Card Centre Pte Ltd",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd",
-        "publisher": "pdpc.gov.sg"
+        "publisher": "PDPC Singapore"
       }
     ],
-    "taxonomy": [],
+    "taxonomy": [
+      {
+        "type": "mitre-attack",
+        "id": "T1190",
+        "label": "Exploit Public-Facing Application",
+        "mode": "inferred"
+      }
+    ],
     "actors": [],
     "cves": [],
     "geo": [
@@ -1748,9 +2906,91 @@
         "value": "personal data of 22,076 individuals",
         "title": "Voluntary Undertaking by DCS Card Centre Pte Ltd",
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd",
-        "publisher": "pdpc.gov.sg"
+        "publisher": "PDPC Singapore"
+      },
+      {
+        "locator": "PDPC decision, DCS Card Centre publicly accessible API endpoints",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "Publicly accessible internal API endpoints after IP whitelisting was removed",
+        "title": "Voluntary Undertaking by DCS Card Centre Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd",
+        "publisher": "PDPC Singapore"
+      },
+      {
+        "locator": "PDPC voluntary undertaking, DCS Card Centre, 26 October 2026",
+        "stance": "support",
+        "predicate": "attack_vector",
+        "value": "Publicly accessible internal API endpoints after IP whitelisting was removed",
+        "title": "Voluntary Undertaking by DCS Card Centre Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd",
+        "publisher": "PDPC Singapore"
+      },
+      {
+        "locator": "PDPC voluntary undertaking, DCS Card Centre system description",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Credit Card Management System hosted in a virtual private cloud",
+        "title": "Voluntary Undertaking by DCS Card Centre Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd",
+        "publisher": "PDPC Singapore"
+      },
+      {
+        "locator": "PDPC voluntary undertaking, DCS Card Centre impact",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "PDPC said 22,076 individuals were affected. Data included names, addresses, identification numbers and contact details, with a smaller number of income information and full credit card numbers without CVV. The Commission said there was no evidence of public exposure or misuse.",
+        "title": "Voluntary Undertaking by DCS Card Centre Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd",
+        "publisher": "PDPC Singapore"
+      },
+      {
+        "locator": "Labelled inference from PDPC finding that internal API endpoints were publicly accessible",
+        "stance": "support",
+        "predicate": "mitre_technique",
+        "value": "T1190 Exploit Public-Facing Application",
+        "title": "Voluntary Undertaking by DCS Card Centre Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd",
+        "publisher": "PDPC Singapore"
+      },
+      {
+        "locator": "PDPC voluntary undertaking by DCS Card Centre Pte Ltd",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "PDPC said unknown threat actors accessed the system on 19 February 2026 by exploiting internal API endpoints that were publicly accessible after IP whitelisting was removed in December 2025. The Commission said the organisation later added WAF rules, encryption at rest, digital signing and MFA.",
+        "title": "Voluntary Undertaking by DCS Card Centre Pte Ltd",
+        "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd",
+        "publisher": "PDPC Singapore"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "Publicly accessible internal API endpoints after IP whitelisting was removed",
+      "attackVector": "Publicly accessible internal API endpoints after IP whitelisting was removed",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [
+        {
+          "type": "mitre-attack",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "mode": "inferred"
+        }
+      ],
+      "affectedSystems": [
+        "Credit Card Management System hosted in a virtual private cloud"
+      ],
+      "impactNotes": "PDPC said 22,076 individuals were affected. Data included names, addresses, identification numbers and contact details, with a smaller number of income information and full credit card numbers without CVV. The Commission said there was no evidence of public exposure or misuse.",
+      "postMortems": [
+        {
+          "title": "Voluntary Undertaking by DCS Card Centre Pte Ltd",
+          "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd",
+          "publisher": "PDPC Singapore",
+          "summary": "PDPC said unknown threat actors accessed the system on 19 February 2026 by exploiting internal API endpoints that were publicly accessible after IP whitelisting was removed in December 2025. The Commission said the organisation later added WAF rules, encryption at rest, digital signing and MFA."
+        }
+      ]
+    }
   },
   {
     "id": "petron-malaysia-fleet-2026",
@@ -1803,8 +3043,31 @@
         "title": "Cyberattack forces Petron to suspend fleet cards",
         "url": "https://www.nst.com.my/news/nation/2026/12/1597196/cyberattack-forces-petron-suspend-fleet-cards",
         "publisher": "nst.com.my"
+      },
+      {
+        "locator": "New Straits Times report, 11 December 2026",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Petron Malaysia Fleet Card system",
+        "title": "Cyberattack forces Petron to suspend fleet cards",
+        "url": "https://www.nst.com.my/news/nation/2026/12/1597196/cyberattack-forces-petron-suspend-fleet-cards",
+        "publisher": "nst.com.my"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Petron Malaysia Fleet Card system"
+      ],
+      "impactNotes": "",
+      "postMortems": []
+    }
   },
   {
     "id": "bdms-2026",
@@ -1857,8 +3120,29 @@
         "title": "BDMS statement on cyber incident",
         "url": "https://www.bdms.co.th/discover-bdms/news-events/bdms-statement-cyber-incident-2026/",
         "publisher": "bdms.co.th"
+      },
+      {
+        "locator": "BDMS statement, 6 December 2026",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "BDMS said patient names, telephone numbers, email addresses and home addresses may have been accessed, and that health records and financial data were not accessed.",
+        "title": "BDMS statement on cyber incident",
+        "url": "https://www.bdms.co.th/discover-bdms/news-events/bdms-statement-cyber-incident-2026/",
+        "publisher": "bdms.co.th"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "BDMS said patient names, telephone numbers, email addresses and home addresses may have been accessed, and that health records and financial data were not accessed.",
+      "postMortems": []
+    }
   },
   {
     "id": "archipelago-hotels-2026",
@@ -1911,8 +3195,31 @@
         "title": "A notice to our guests about a data security incident affecting our hotels in Southeast Asia",
         "url": "https://www.archipelagohotels.com/press/1547-a-notice-to-our-guests-about-a-data-security-incident-affecting-our-hotels-in-southeast-asia",
         "publisher": "archipelagohotels.com"
+      },
+      {
+        "locator": "Archipelago Hotels notice, 13 December 2026",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Reservation system of a technology provider for some Southeast Asian hotels",
+        "title": "A notice to our guests about a data security incident affecting our hotels in Southeast Asia",
+        "url": "https://www.archipelagohotels.com/press/1547-a-notice-to-our-guests-about-a-data-security-incident-affecting-our-hotels-in-southeast-asia",
+        "publisher": "archipelagohotels.com"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Reservation system of a technology provider for some Southeast Asian hotels"
+      ],
+      "impactNotes": "",
+      "postMortems": []
+    }
   },
   {
     "id": "eclass-2026",
@@ -1934,7 +3241,7 @@
       {
         "title": "eClass Cyberattack Exposes Data from Around 50 Schools",
         "url": "https://www.hkcert.org/blog/eclass-cyberattack-exposes-data-from-around-50-schools-hkcert-warns-schools-and-parents-of-targeted-phishing-attacks",
-        "publisher": "hkcert.org"
+        "publisher": "HKCERT"
       }
     ],
     "taxonomy": [],
@@ -1964,9 +3271,57 @@
         "value": "cloud services attacked; about 50 schools affected",
         "title": "eClass Cyberattack Exposes Data from Around 50 Schools",
         "url": "https://www.hkcert.org/blog/eclass-cyberattack-exposes-data-from-around-50-schools-hkcert-warns-schools-and-parents-of-targeted-phishing-attacks",
-        "publisher": "hkcert.org"
+        "publisher": "HKCERT"
+      },
+      {
+        "locator": "HKCERT blog, 16 December 2026",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "eClass cloud services used by Hong Kong schools",
+        "title": "eClass Cyberattack Exposes Data from Around 50 Schools",
+        "url": "https://www.hkcert.org/blog/eclass-cyberattack-exposes-data-from-around-50-schools-hkcert-warns-schools-and-parents-of-targeted-phishing-attacks",
+        "publisher": "HKCERT"
+      },
+      {
+        "locator": "HKCERT blog, 16 December 2026",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "HKCERT said eClass confirmed a malicious cyberattack on 14 December 2026 involving unauthorised access to data and affecting about 50 schools. The specific types, volume and scope of affected data had not been confirmed. HKCERT warned of follow-on phishing using school details.",
+        "title": "eClass Cyberattack Exposes Data from Around 50 Schools",
+        "url": "https://www.hkcert.org/blog/eclass-cyberattack-exposes-data-from-around-50-schools-hkcert-warns-schools-and-parents-of-targeted-phishing-attacks",
+        "publisher": "HKCERT"
+      },
+      {
+        "locator": "HKCERT blog on the eClass cyberattack",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "HKCERT published the eClass confirmation and recommended that schools review connected accounts, systems and third-party services. The blog did not name an actor, malware family or CVE.",
+        "title": "eClass Cyberattack Exposes Data from Around 50 Schools",
+        "url": "https://www.hkcert.org/blog/eclass-cyberattack-exposes-data-from-around-50-schools-hkcert-warns-schools-and-parents-of-targeted-phishing-attacks",
+        "publisher": "HKCERT"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "eClass cloud services used by Hong Kong schools"
+      ],
+      "impactNotes": "HKCERT said eClass confirmed a malicious cyberattack on 14 December 2026 involving unauthorised access to data and affecting about 50 schools. The specific types, volume and scope of affected data had not been confirmed. HKCERT warned of follow-on phishing using school details.",
+      "postMortems": [
+        {
+          "title": "eClass Cyberattack Exposes Data from Around 50 Schools",
+          "url": "https://www.hkcert.org/blog/eclass-cyberattack-exposes-data-from-around-50-schools-hkcert-warns-schools-and-parents-of-targeted-phishing-attacks",
+          "publisher": "HKCERT",
+          "summary": "HKCERT published the eClass confirmation and recommended that schools review connected accounts, systems and third-party services. The blog did not name an actor, malware family or CVE."
+        }
+      ]
+    }
   },
   {
     "id": "hkicpa-2026",
@@ -2019,8 +3374,40 @@
         "title": "HKICPA issues notification on data security incident",
         "url": "https://www.hkicpa.org.hk/en/News/News-Release/20261204_Data-Security-Incident",
         "publisher": "hkicpa.org.hk"
+      },
+      {
+        "locator": "HKICPA notice, 5 December 2026",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Some HKICPA systems confirmed breached",
+        "title": "HKICPA issues notification on data security incident",
+        "url": "https://www.hkicpa.org.hk/en/News/News-Release/20261204_Data-Security-Incident",
+        "publisher": "hkicpa.org.hk"
+      },
+      {
+        "locator": "HKICPA notice, 5 December 2026",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "HKICPA said data of around 110,000 current and former members and student members was accessed, including names, identity document numbers, addresses, telephone numbers and email addresses. PCPD and the Police were notified. The notice did not state the intrusion method.",
+        "title": "HKICPA issues notification on data security incident",
+        "url": "https://www.hkicpa.org.hk/en/News/News-Release/20261204_Data-Security-Incident",
+        "publisher": "hkicpa.org.hk"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Some HKICPA systems confirmed breached"
+      ],
+      "impactNotes": "HKICPA said data of around 110,000 current and former members and student members was accessed, including names, identity document numbers, addresses, telephone numbers and email addresses. PCPD and the Police were notified. The notice did not state the intrusion method.",
+      "postMortems": []
+    }
   },
   {
     "id": "dell-international-korea-2026",
@@ -2042,10 +3429,17 @@
       {
         "title": "PIPC sanctions Dell International for a personal-data leak",
         "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12759",
-        "publisher": "pipc.go.kr"
+        "publisher": "PIPC"
       }
     ],
-    "taxonomy": [],
+    "taxonomy": [
+      {
+        "type": "mitre-attack",
+        "id": "T1078",
+        "label": "Valid Accounts",
+        "mode": "inferred"
+      }
+    ],
     "actors": [],
     "cves": [],
     "geo": [
@@ -2072,9 +3466,91 @@
         "value": "warranty-related personal information of 16,420 people",
         "title": "PIPC sanctions Dell International for a personal-data leak",
         "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12759",
-        "publisher": "pipc.go.kr"
+        "publisher": "PIPC"
+      },
+      {
+        "locator": "PIPC press release, 24 December 2026, Dell International",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "Previously stolen portal accounts and accounts newly created through them",
+        "title": "PIPC sanctions Dell International for a personal-data leak",
+        "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12759",
+        "publisher": "PIPC"
+      },
+      {
+        "locator": "PIPC finding that API authorisation procedures were not established",
+        "stance": "support",
+        "predicate": "attack_vector",
+        "value": "Warranty-portal API called without proper authorisation checks",
+        "title": "PIPC sanctions Dell International for a personal-data leak",
+        "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12759",
+        "publisher": "PIPC"
+      },
+      {
+        "locator": "PIPC Dell International portal description",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Product-warranty and customer-support portal API",
+        "title": "PIPC sanctions Dell International for a personal-data leak",
+        "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12759",
+        "publisher": "PIPC"
+      },
+      {
+        "locator": "PIPC Dell International impact and detection findings",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "PIPC said warranty-related personal information of 16,420 people was viewed and downloaded, including names, addresses, order information and warranty information. The Commission said API traffic reached up to 100,000 times normal levels for more than a month without detection.",
+        "title": "PIPC sanctions Dell International for a personal-data leak",
+        "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12759",
+        "publisher": "PIPC"
+      },
+      {
+        "locator": "Labelled inference from PIPC finding that previously stolen portal accounts were used",
+        "stance": "support",
+        "predicate": "mitre_technique",
+        "value": "T1078 Valid Accounts",
+        "title": "PIPC sanctions Dell International for a personal-data leak",
+        "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12759",
+        "publisher": "PIPC"
+      },
+      {
+        "locator": "PIPC sanction notice for Dell International",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "PIPC said an unidentified party accessed the warranty portal from February 2024 using stolen and newly created accounts, then downloaded warranty data through an API that lacked authorisation checks. The Commission fined Dell International and ordered publication of the sanction.",
+        "title": "PIPC sanctions Dell International for a personal-data leak",
+        "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12759",
+        "publisher": "PIPC"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "Previously stolen portal accounts and accounts newly created through them",
+      "attackVector": "Warranty-portal API called without proper authorisation checks",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [
+        {
+          "type": "mitre-attack",
+          "id": "T1078",
+          "label": "Valid Accounts",
+          "mode": "inferred"
+        }
+      ],
+      "affectedSystems": [
+        "Product-warranty and customer-support portal API"
+      ],
+      "impactNotes": "PIPC said warranty-related personal information of 16,420 people was viewed and downloaded, including names, addresses, order information and warranty information. The Commission said API traffic reached up to 100,000 times normal levels for more than a month without detection.",
+      "postMortems": [
+        {
+          "title": "PIPC sanctions Dell International for a personal-data leak",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12759",
+          "publisher": "PIPC",
+          "summary": "PIPC said an unidentified party accessed the warranty portal from February 2024 using stolen and newly created accounts, then downloaded warranty data through an API that lacked authorisation checks. The Commission fined Dell International and ordered publication of the sanction."
+        }
+      ]
+    }
   },
   {
     "id": "icecream-media-2026",
@@ -2096,10 +3572,22 @@
       {
         "title": "PIPC sanctions Icecream Media for a personal-data leak",
         "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C010010000&nttId=12700",
-        "publisher": "pipc.go.kr"
+        "publisher": "PIPC"
+      },
+      {
+        "title": "The PIPC Sanctioned i-Scream Media Over Data Breach Affecting Elementary School Teachers",
+        "url": "https://pipc.go.kr/eng/user/ltn/new/noticeDetail.do?nttId=3218",
+        "publisher": "PIPC"
       }
     ],
-    "taxonomy": [],
+    "taxonomy": [
+      {
+        "type": "mitre-attack",
+        "id": "T1190",
+        "label": "Exploit Public-Facing Application",
+        "mode": "inferred"
+      }
+    ],
     "actors": [],
     "cves": [],
     "geo": [
@@ -2126,9 +3614,91 @@
         "value": "about 450,000 personal-information records",
         "title": "PIPC sanctions Icecream Media for a personal-data leak",
         "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C010010000&nttId=12700",
-        "publisher": "pipc.go.kr"
+        "publisher": "PIPC"
+      },
+      {
+        "locator": "PIPC English release, administrator page login",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "Login to the i-Scream S administrator page by unknown means",
+        "title": "The PIPC Sanctioned i-Scream Media Over Data Breach Affecting Elementary School Teachers",
+        "url": "https://pipc.go.kr/eng/user/ltn/new/noticeDetail.do?nttId=3218",
+        "publisher": "PIPC"
+      },
+      {
+        "locator": "PIPC finding that idx values were incremented and pages saved as HTML",
+        "stance": "support",
+        "predicate": "attack_vector",
+        "value": "Sequential member-identifier lookups on the administrator member-information function",
+        "title": "The PIPC Sanctioned i-Scream Media Over Data Breach Affecting Elementary School Teachers",
+        "url": "https://pipc.go.kr/eng/user/ltn/new/noticeDetail.do?nttId=3218",
+        "publisher": "PIPC"
+      },
+      {
+        "locator": "PIPC i-Scream Media technical description",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "i-Scream S administrator page and member-information lookup",
+        "title": "The PIPC Sanctioned i-Scream Media Over Data Breach Affecting Elementary School Teachers",
+        "url": "https://pipc.go.kr/eng/user/ltn/new/noticeDetail.do?nttId=3218",
+        "publisher": "PIPC"
+      },
+      {
+        "locator": "PIPC i-Scream Media impact and control findings",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "PIPC forensics found about 450,000 personal-information records leaked, including teacher identifiers and school affiliation details. The company learned of the leak after a KISA notice in March 2026. PIPC said external access to the administrator page was not adequately restricted and that access logs were not retained.",
+        "title": "The PIPC Sanctioned i-Scream Media Over Data Breach Affecting Elementary School Teachers",
+        "url": "https://pipc.go.kr/eng/user/ltn/new/noticeDetail.do?nttId=3218",
+        "publisher": "PIPC"
+      },
+      {
+        "locator": "Labelled inference from PIPC finding that the administrator page was not adequately restricted from external access",
+        "stance": "support",
+        "predicate": "mitre_technique",
+        "value": "T1190 Exploit Public-Facing Application",
+        "title": "The PIPC Sanctioned i-Scream Media Over Data Breach Affecting Elementary School Teachers",
+        "url": "https://pipc.go.kr/eng/user/ltn/new/noticeDetail.do?nttId=3218",
+        "publisher": "PIPC"
+      },
+      {
+        "locator": "PIPC sanction notice for i-Scream Media",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "PIPC said a hacker logged into the i-Scream S administrator page, incremented member identifiers, and saved lookup pages. KISA identified the leak while investigating another incident and notified the company in March 2026.",
+        "title": "The PIPC Sanctioned i-Scream Media Over Data Breach Affecting Elementary School Teachers",
+        "url": "https://pipc.go.kr/eng/user/ltn/new/noticeDetail.do?nttId=3218",
+        "publisher": "PIPC"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "Login to the i-Scream S administrator page by unknown means",
+      "attackVector": "Sequential member-identifier lookups on the administrator member-information function",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [
+        {
+          "type": "mitre-attack",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "mode": "inferred"
+        }
+      ],
+      "affectedSystems": [
+        "i-Scream S administrator page and member-information lookup"
+      ],
+      "impactNotes": "PIPC forensics found about 450,000 personal-information records leaked, including teacher identifiers and school affiliation details. The company learned of the leak after a KISA notice in March 2026. PIPC said external access to the administrator page was not adequately restricted and that access logs were not retained.",
+      "postMortems": [
+        {
+          "title": "The PIPC Sanctioned i-Scream Media Over Data Breach Affecting Elementary School Teachers",
+          "url": "https://pipc.go.kr/eng/user/ltn/new/noticeDetail.do?nttId=3218",
+          "publisher": "PIPC",
+          "summary": "PIPC said a hacker logged into the i-Scream S administrator page, incremented member identifiers, and saved lookup pages. KISA identified the leak while investigating another incident and notified the company in March 2026."
+        }
+      ]
+    }
   },
   {
     "id": "digital-agency-mynaportal-2026",
@@ -2150,7 +3720,7 @@
       {
         "title": "Online application systems using Mynaportal and possible personal data leakage",
         "url": "https://www.digital.go.jp/en/press/20261225_01",
-        "publisher": "digital.go.jp"
+        "publisher": "Digital Agency Japan"
       }
     ],
     "taxonomy": [],
@@ -2180,9 +3750,66 @@
         "value": "possible leakage of applicant personal data",
         "title": "Online application systems using Mynaportal and possible personal data leakage",
         "url": "https://www.digital.go.jp/en/press/20261225_01",
-        "publisher": "digital.go.jp"
+        "publisher": "Digital Agency Japan"
+      },
+      {
+        "locator": "Digital Agency notice, 25 December 2026",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "Unauthorised external access to online application systems; the access method was not stated",
+        "title": "Online application systems using Mynaportal and possible personal data leakage",
+        "url": "https://www.digital.go.jp/en/press/20261225_01",
+        "publisher": "Digital Agency Japan"
+      },
+      {
+        "locator": "Digital Agency notice",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Online application systems using Mynaportal and one-stop corporate incorporation services",
+        "title": "Online application systems using Mynaportal and possible personal data leakage",
+        "url": "https://www.digital.go.jp/en/press/20261225_01",
+        "publisher": "Digital Agency Japan"
+      },
+      {
+        "locator": "Digital Agency notice, 25 December 2026",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "Digital Agency said personal data of about 300,000 applicants may have leaked, including My Number data for about 9,000 people and account numbers for about 11,000. Related online services were suspended. The notice did not name a CVE or actor.",
+        "title": "Online application systems using Mynaportal and possible personal data leakage",
+        "url": "https://www.digital.go.jp/en/press/20261225_01",
+        "publisher": "Digital Agency Japan"
+      },
+      {
+        "locator": "Digital Agency notice, 25 December 2026",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "The Digital Agency said errors detected on 19 December 2026 led to confirmation of unauthorised access. Investigations were continuing and service restoration was aimed for January 2027.",
+        "title": "Online application systems using Mynaportal and possible personal data leakage",
+        "url": "https://www.digital.go.jp/en/press/20261225_01",
+        "publisher": "Digital Agency Japan"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "Unauthorised external access to online application systems; the access method was not stated",
+      "attackVector": "Unauthorised external access to online application systems; the access method was not stated",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Online application systems using Mynaportal and one-stop corporate incorporation services"
+      ],
+      "impactNotes": "Digital Agency said personal data of about 300,000 applicants may have leaked, including My Number data for about 9,000 people and account numbers for about 11,000. Related online services were suspended. The notice did not name a CVE or actor.",
+      "postMortems": [
+        {
+          "title": "Online application systems using Mynaportal and possible personal data leakage",
+          "url": "https://www.digital.go.jp/en/press/20261225_01",
+          "publisher": "Digital Agency Japan",
+          "summary": "The Digital Agency said errors detected on 19 December 2026 led to confirmation of unauthorised access. Investigations were continuing and service restoration was aimed for January 2027."
+        }
+      ]
+    }
   },
   {
     "id": "suntory-2026",
@@ -2235,8 +3862,56 @@
         "title": "Investigation Results Regarding the Personal Data Breach Caused by Unauthorized Access to an External Cloud Service",
         "url": "https://www.suntory.com/softdrink/note/detail/pdf/20261218_e.pdf",
         "publisher": "suntory.com"
+      },
+      {
+        "locator": "Suntory investigation results, 18 December 2026",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "External cloud service used by the Suntory Group",
+        "title": "Investigation Results Regarding the Personal Data Breach Caused by Unauthorized Access to an External Cloud Service",
+        "url": "https://www.suntory.com/softdrink/note/detail/pdf/20261218_e.pdf",
+        "publisher": "suntory.com"
+      },
+      {
+        "locator": "Suntory investigation results PDF",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "Suntory said files containing personal information were downloaded. The 18 December results listed employee, account, applicant and partner information and said payment card details were not included. The company said an external specialist found no other intrusion route and no backdoors.",
+        "title": "Investigation Results Regarding the Personal Data Breach Caused by Unauthorized Access to an External Cloud Service",
+        "url": "https://www.suntory.com/softdrink/note/detail/pdf/20261218_e.pdf",
+        "publisher": "suntory.com"
+      },
+      {
+        "locator": "Suntory investigation results, 18 December 2026",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "Suntory published investigation results on 18 December 2026 covering the scope of leaked personal data and recurrence measures, including stronger access management and authentication. The notice did not name a malware family or CVE.",
+        "title": "Investigation Results Regarding the Personal Data Breach Caused by Unauthorized Access to an External Cloud Service",
+        "url": "https://www.suntory.com/softdrink/note/detail/pdf/20261218_e.pdf",
+        "publisher": "suntory.com"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "External cloud service used by the Suntory Group"
+      ],
+      "impactNotes": "Suntory said files containing personal information were downloaded. The 18 December results listed employee, account, applicant and partner information and said payment card details were not included. The company said an external specialist found no other intrusion route and no backdoors.",
+      "postMortems": [
+        {
+          "title": "Investigation Results Regarding the Personal Data Breach Caused by Unauthorized Access to an External Cloud Service",
+          "url": "https://www.suntory.com/softdrink/note/detail/pdf/20261218_e.pdf",
+          "publisher": "suntory.com",
+          "summary": "Suntory published investigation results on 18 December 2026 covering the scope of leaked personal data and recurrence measures, including stronger access management and authentication. The notice did not name a malware family or CVE."
+        }
+      ]
+    }
   },
   {
     "id": "regis-healthcare-2026",
@@ -2289,8 +3964,40 @@
         "title": "Update on cyber security incident affecting Regis Healthcare",
         "url": "https://www.regis.com.au/newsroom-update-on-cyber-security-incident-affecting-regis-healthcare/",
         "publisher": "regis.com.au"
+      },
+      {
+        "locator": "Regis Healthcare update, 23 December 2026",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Information stores outside Regis core care, health, financial and identity systems",
+        "title": "Update on cyber security incident affecting Regis Healthcare",
+        "url": "https://www.regis.com.au/newsroom-update-on-cyber-security-incident-affecting-regis-healthcare/",
+        "publisher": "regis.com.au"
+      },
+      {
+        "locator": "Regis Healthcare update, 23 December 2026",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "Regis said an unauthorised third party downloaded some information covering residents, former and current staff, contractors and visitors, including some incident and complaint records. Core care systems were not accessed. Identity documents, TFNs and bank details were not affected. Regis notified the ACSC and OAIC.",
+        "title": "Update on cyber security incident affecting Regis Healthcare",
+        "url": "https://www.regis.com.au/newsroom-update-on-cyber-security-incident-affecting-regis-healthcare/",
+        "publisher": "regis.com.au"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "Information stores outside Regis core care, health, financial and identity systems"
+      ],
+      "impactNotes": "Regis said an unauthorised third party downloaded some information covering residents, former and current staff, contractors and visitors, including some incident and complaint records. Core care systems were not accessed. Identity documents, TFNs and bank details were not affected. Regis notified the ACSC and OAIC.",
+      "postMortems": []
+    }
   },
   {
     "id": "acnc-charity-portal-2026",
@@ -2312,7 +4019,7 @@
       {
         "title": "Unauthorised access to names and email addresses in 352 ACNC Charity Portal records",
         "url": "https://www.acnc.gov.au/media/news/unauthorised-access-names-and-email-addresses-352-acnc-charity-portal-records",
-        "publisher": "acnc.gov.au"
+        "publisher": "ACNC"
       }
     ],
     "taxonomy": [],
@@ -2342,9 +4049,50 @@
         "value": "names and email addresses for 352 records",
         "title": "Unauthorised access to names and email addresses in 352 ACNC Charity Portal records",
         "url": "https://www.acnc.gov.au/media/news/unauthorised-access-names-and-email-addresses-352-acnc-charity-portal-records",
-        "publisher": "acnc.gov.au"
+        "publisher": "ACNC"
+      },
+      {
+        "locator": "ACNC notice, 14 December 2026",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "Unauthorised access to Charity Portal login information through a third-party service provider",
+        "title": "Unauthorised access to names and email addresses in 352 ACNC Charity Portal records",
+        "url": "https://www.acnc.gov.au/media/news/unauthorised-access-names-and-email-addresses-352-acnc-charity-portal-records",
+        "publisher": "ACNC"
+      },
+      {
+        "locator": "ACNC notice",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "ACNC Charity Portal login records held through a third-party service provider",
+        "title": "Unauthorised access to names and email addresses in 352 ACNC Charity Portal records",
+        "url": "https://www.acnc.gov.au/media/news/unauthorised-access-names-and-email-addresses-352-acnc-charity-portal-records",
+        "publisher": "ACNC"
+      },
+      {
+        "locator": "ACNC notice, 14 December 2026",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "ACNC said first and last names and email addresses used to log in were accessed for 352 records between 2 and 5 December 2026. No other information was accessed, and ACNC said there was no evidence the information was copied or altered. OAIC was notified.",
+        "title": "Unauthorised access to names and email addresses in 352 ACNC Charity Portal records",
+        "url": "https://www.acnc.gov.au/media/news/unauthorised-access-names-and-email-addresses-352-acnc-charity-portal-records",
+        "publisher": "ACNC"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "Unauthorised access to Charity Portal login information through a third-party service provider",
+      "attackVector": "Unauthorised access to Charity Portal login information through a third-party service provider",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [
+        "ACNC Charity Portal login records held through a third-party service provider"
+      ],
+      "impactNotes": "ACNC said first and last names and email addresses used to log in were accessed for 352 records between 2 and 5 December 2026. No other information was accessed, and ACNC said there was no evidence the information was copied or altered. OAIC was notified.",
+      "postMortems": []
+    }
   },
   {
     "id": "david-jones-2026",
@@ -2397,7 +4145,476 @@
         "title": "New Zealand cybersecurity breaches: Tracking the hacks",
         "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
         "publisher": "RNZ"
+      },
+      {
+        "locator": "RNZ tracker, David Jones customer email",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "RNZ reported that David Jones told customers the incident affected names, contact details, dates of birth and historical purchase details.",
+        "title": "New Zealand cybersecurity breaches: Tracking the hacks",
+        "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+        "publisher": "RNZ"
       }
-    ]
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "RNZ reported that David Jones told customers the incident affected names, contact details, dates of birth and historical purchase details.",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "unc3886-singapore-telcos-2025",
+    "name": "Singapore major telecommunications operators",
+    "markets": [
+      "SG"
+    ],
+    "sectors": [
+      "telecommunications"
+    ],
+    "eventTypes": [
+      "suspected-intrusion"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2025-07-18",
+    "summary": "CSA and IMDA said UNC3886 targeted M1, SIMBA Telecom, Singtel and StarHub. They said the actor used a zero-day exploit to bypass a perimeter firewall in one instance and rootkits to maintain persistence, and that a small amount of network-related technical data was exfiltrated. They reported no evidence that customer records were accessed or that telecommunications services were disrupted.",
+    "sources": [
+      {
+        "title": "Largest multi-agency cyber operation mounted to counter UNC3886 threat to Singapore telecommunications sector",
+        "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/",
+        "publisher": "CSA Singapore"
+      },
+      {
+        "title": "Largest cyber operation mounted to counter UNC3886 threat",
+        "url": "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/largest-cyber-operation-mounted-to-counter-unc3886-threat",
+        "publisher": "IMDA"
+      }
+    ],
+    "taxonomy": [
+      {
+        "type": "mitre-attack",
+        "id": "T1190",
+        "label": "Exploit Public-Facing Application",
+        "mode": "inferred"
+      },
+      {
+        "type": "mitre-attack",
+        "id": "T1014",
+        "label": "Rootkit",
+        "mode": "inferred"
+      }
+    ],
+    "actors": [
+      "UNC3886"
+    ],
+    "cves": [],
+    "geo": [
+      {
+        "market": "SG",
+        "lat": 1.3521,
+        "lon": 103.8198
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "CSA and IMDA described a targeted APT campaign against all four major Singapore telcos.",
+    "organisations": [
+      {
+        "id": "singapore-telcos",
+        "name": "Singapore major telecommunications operators",
+        "sector": "telecommunications"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "CSA and IMDA joint report, 9 February 2026",
+        "stance": "support",
+        "predicate": "actor",
+        "value": "UNC3886",
+        "title": "Largest multi-agency cyber operation mounted to counter UNC3886 threat to Singapore telecommunications sector",
+        "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/",
+        "publisher": "CSA Singapore"
+      },
+      {
+        "locator": "CSA report, UNC3886 campaign example",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "Zero-day exploit used to bypass a perimeter firewall",
+        "title": "Largest multi-agency cyber operation mounted to counter UNC3886 threat to Singapore telecommunications sector",
+        "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/",
+        "publisher": "CSA Singapore"
+      },
+      {
+        "locator": "CSA report, tools and techniques",
+        "stance": "support",
+        "predicate": "attack_vector",
+        "value": "Zero-day firewall bypass and rootkits used for persistence and defence evasion",
+        "title": "Largest multi-agency cyber operation mounted to counter UNC3886 threat to Singapore telecommunications sector",
+        "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/",
+        "publisher": "CSA Singapore"
+      },
+      {
+        "locator": "CSA report, four major telcos targeted",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Networks of M1, SIMBA Telecom, Singtel and StarHub",
+        "title": "Largest multi-agency cyber operation mounted to counter UNC3886 threat to Singapore telecommunications sector",
+        "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/",
+        "publisher": "CSA Singapore"
+      },
+      {
+        "locator": "CSA report, impact findings",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "CSA said a small amount of network-related technical data was exfiltrated. There was limited access to some critical systems, no evidence customer records were accessed, and no evidence telecommunications services were disrupted. No CVE identifier was published for the zero-day.",
+        "title": "Largest multi-agency cyber operation mounted to counter UNC3886 threat to Singapore telecommunications sector",
+        "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/",
+        "publisher": "CSA Singapore"
+      },
+      {
+        "locator": "Labelled inference from CSA statement that a zero-day exploit bypassed a perimeter firewall",
+        "stance": "support",
+        "predicate": "mitre_technique",
+        "value": "T1190 Exploit Public-Facing Application",
+        "title": "Largest multi-agency cyber operation mounted to counter UNC3886 threat to Singapore telecommunications sector",
+        "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/",
+        "publisher": "CSA Singapore"
+      },
+      {
+        "locator": "Labelled inference from CSA statement that rootkits were used to maintain persistence",
+        "stance": "support",
+        "predicate": "mitre_technique",
+        "value": "T1014 Rootkit",
+        "title": "Largest multi-agency cyber operation mounted to counter UNC3886 threat to Singapore telecommunications sector",
+        "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/",
+        "publisher": "CSA Singapore"
+      },
+      {
+        "locator": "CSA press release, 9 February 2026",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "CSA and IMDA described Operation CYBER GUARDIAN, involving CSA, IMDA, GovTech and other agencies. They said UNC3886 targeted all four major Singapore telcos and that remediation closed access points. The published account did not name the zero-day CVE.",
+        "title": "Largest multi-agency cyber operation mounted to counter UNC3886 threat to Singapore telecommunications sector",
+        "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/",
+        "publisher": "CSA Singapore"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "Zero-day exploit used to bypass a perimeter firewall",
+      "attackVector": "Zero-day firewall bypass and rootkits used for persistence and defence evasion",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [
+        {
+          "type": "mitre-attack",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "mode": "inferred"
+        },
+        {
+          "type": "mitre-attack",
+          "id": "T1014",
+          "label": "Rootkit",
+          "mode": "inferred"
+        }
+      ],
+      "affectedSystems": [
+        "Networks of M1, SIMBA Telecom, Singtel and StarHub"
+      ],
+      "impactNotes": "CSA said a small amount of network-related technical data was exfiltrated. There was limited access to some critical systems, no evidence customer records were accessed, and no evidence telecommunications services were disrupted. No CVE identifier was published for the zero-day.",
+      "postMortems": [
+        {
+          "title": "Largest multi-agency cyber operation mounted to counter UNC3886 threat to Singapore telecommunications sector",
+          "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/",
+          "publisher": "CSA Singapore",
+          "summary": "CSA and IMDA described Operation CYBER GUARDIAN, involving CSA, IMDA, GovTech and other agencies. They said UNC3886 targeted all four major Singapore telcos and that remediation closed access points. The published account did not name the zero-day CVE."
+        }
+      ]
+    }
+  },
+  {
+    "id": "parking-sg-2026",
+    "name": "Parking.sg",
+    "markets": [
+      "SG"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "critical",
+    "confidence": "high",
+    "occurredAt": "2026-12-14",
+    "summary": "Open Government Products said that on 12 December 2026 a threat actor created an account through a misconfigured unused Auth0 login method and used a valid token to read Parking.sg admin APIs that checked only token validity. The team said 47,820 parking session records were retrieved, including vehicle numbers, parking times and amounts paid, and that names, NRIC numbers and card details were not accessed.",
+    "sources": [
+      {
+        "title": "Parking.sg security incident: How did it actually happen",
+        "url": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+        "publisher": "Open Government Products"
+      }
+    ],
+    "taxonomy": [
+      {
+        "type": "mitre-attack",
+        "id": "T1078",
+        "label": "Valid Accounts",
+        "mode": "inferred"
+      }
+    ],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "SG",
+        "lat": 1.3521,
+        "lon": 103.8198
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Open Government Products declared a highest-severity incident after unauthorised API access.",
+    "organisations": [
+      {
+        "id": "parking-sg",
+        "name": "Parking.sg",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "Open Government Products technical post-mortem, 15 December 2026",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "Misconfigured unused Auth0 passwordless login that allowed public sign-up",
+        "title": "Parking.sg security incident: How did it actually happen",
+        "url": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+        "publisher": "Open Government Products"
+      },
+      {
+        "locator": "OGP post-mortem, two access-control gaps",
+        "stance": "support",
+        "predicate": "attack_vector",
+        "value": "Self-registered account and valid JWT used against read-only APIs that checked only token validity",
+        "title": "Parking.sg security incident: How did it actually happen",
+        "url": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+        "publisher": "Open Government Products"
+      },
+      {
+        "locator": "OGP post-mortem, API authorisation gap",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "Parking.sg admin portal and six read-only API routes",
+        "title": "Parking.sg security incident: How did it actually happen",
+        "url": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+        "publisher": "Open Government Products"
+      },
+      {
+        "locator": "OGP post-mortem, impact",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "OGP said 47,820 parking session records were retrieved, covering vehicle numbers, car parks, times and amounts paid. Names, phone numbers, email addresses, NRIC or FIN numbers, and card details were not accessed. Motorist app use continued. The admin portal stayed offline pending review.",
+        "title": "Parking.sg security incident: How did it actually happen",
+        "url": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+        "publisher": "Open Government Products"
+      },
+      {
+        "locator": "OGP said it declared a highest-severity incident at 20:17 on 12 December 2026",
+        "stance": "support",
+        "predicate": "severity",
+        "value": "critical",
+        "title": "Parking.sg security incident: How did it actually happen",
+        "url": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+        "publisher": "Open Government Products"
+      },
+      {
+        "locator": "Labelled inference from OGP finding that the actor created an account and obtained a valid access token",
+        "stance": "support",
+        "predicate": "mitre_technique",
+        "value": "T1078 Valid Accounts",
+        "title": "Parking.sg security incident: How did it actually happen",
+        "url": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+        "publisher": "Open Government Products"
+      },
+      {
+        "locator": "OGP Parking.sg technical post-mortem",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "Open Government Products published a technical post-mortem covering the Auth0 sign-up gap, missing API authorisation checks, detection and containment times, and planned deny-by-default authorisation. No actor name or CVE was published.",
+        "title": "Parking.sg security incident: How did it actually happen",
+        "url": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+        "publisher": "Open Government Products"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "Misconfigured unused Auth0 passwordless login that allowed public sign-up",
+      "attackVector": "Self-registered account and valid JWT used against read-only APIs that checked only token validity",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [
+        {
+          "type": "mitre-attack",
+          "id": "T1078",
+          "label": "Valid Accounts",
+          "mode": "inferred"
+        }
+      ],
+      "affectedSystems": [
+        "Parking.sg admin portal and six read-only API routes"
+      ],
+      "impactNotes": "OGP said 47,820 parking session records were retrieved, covering vehicle numbers, car parks, times and amounts paid. Names, phone numbers, email addresses, NRIC or FIN numbers, and card details were not accessed. Motorist app use continued. The admin portal stayed offline pending review.",
+      "postMortems": [
+        {
+          "title": "Parking.sg security incident: How did it actually happen",
+          "url": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+          "publisher": "Open Government Products",
+          "summary": "Open Government Products published a technical post-mortem covering the Auth0 sign-up gap, missing API authorisation checks, detection and containment times, and planned deny-by-default authorisation. No actor name or CVE was published."
+        }
+      ]
+    }
+  },
+  {
+    "id": "litellm-singapore-government-2026",
+    "name": "Singapore Government agencies using LiteLLM",
+    "markets": [
+      "SG"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-09-10",
+    "summary": "MDDI said hackers used login details stolen in an earlier breach to add malicious code to LiteLLM software updates. GovTech scanning identified affected agencies. The ministry said only one user account supporting a small number of agencies was confirmed compromised, and that there was no evidence Government data, including personal data held by the Government, was stolen.",
+    "sources": [
+      {
+        "title": "MDDI response on LiteLLM supply chain attack and measures to prevent recurrence",
+        "url": "https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-government-and-commercial-data-compromised-in-litellm-supply-chain-attack-and-measures-to-prevent-recurrence/",
+        "publisher": "MDDI Singapore"
+      }
+    ],
+    "taxonomy": [
+      {
+        "type": "mitre-attack",
+        "id": "T1195",
+        "label": "Supply Chain Compromise",
+        "mode": "inferred"
+      }
+    ],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "SG",
+        "lat": 1.3521,
+        "lon": 103.8198
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "MDDI said a LiteLLM supply-chain compromise affected one government user account.",
+    "organisations": [
+      {
+        "id": "singapore-government-litellm",
+        "name": "Singapore Government agencies using LiteLLM",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "MDDI parliamentary reply, 10 September 2026",
+        "stance": "support",
+        "predicate": "initial_access",
+        "value": "Login details stolen in an earlier breach used to add malicious code to LiteLLM software updates",
+        "title": "MDDI response on LiteLLM supply chain attack and measures to prevent recurrence",
+        "url": "https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-government-and-commercial-data-compromised-in-litellm-supply-chain-attack-and-measures-to-prevent-recurrence/",
+        "publisher": "MDDI Singapore"
+      },
+      {
+        "locator": "MDDI reply",
+        "stance": "support",
+        "predicate": "attack_vector",
+        "value": "Software supply-chain compromise of LiteLLM updates",
+        "title": "MDDI response on LiteLLM supply chain attack and measures to prevent recurrence",
+        "url": "https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-government-and-commercial-data-compromised-in-litellm-supply-chain-attack-and-measures-to-prevent-recurrence/",
+        "publisher": "MDDI Singapore"
+      },
+      {
+        "locator": "MDDI reply, GovTech scanning",
+        "stance": "support",
+        "predicate": "affected_systems",
+        "value": "LiteLLM used by a small number of Singapore Government agencies; one user account confirmed compromised",
+        "title": "MDDI response on LiteLLM supply chain attack and measures to prevent recurrence",
+        "url": "https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-government-and-commercial-data-compromised-in-litellm-supply-chain-attack-and-measures-to-prevent-recurrence/",
+        "publisher": "MDDI Singapore"
+      },
+      {
+        "locator": "MDDI reply, 10 September 2026",
+        "stance": "support",
+        "predicate": "impact_notes",
+        "value": "MDDI said there was no evidence that any Government data, including personal data held by the Government, was stolen or compromised. Affected agencies changed login details and checked for unauthorised activity. SingCERT published an advisory.",
+        "title": "MDDI response on LiteLLM supply chain attack and measures to prevent recurrence",
+        "url": "https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-government-and-commercial-data-compromised-in-litellm-supply-chain-attack-and-measures-to-prevent-recurrence/",
+        "publisher": "MDDI Singapore"
+      },
+      {
+        "locator": "Labelled inference from MDDI statement that malicious code was added to LiteLLM software updates",
+        "stance": "support",
+        "predicate": "mitre_technique",
+        "value": "T1195 Supply Chain Compromise",
+        "title": "MDDI response on LiteLLM supply chain attack and measures to prevent recurrence",
+        "url": "https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-government-and-commercial-data-compromised-in-litellm-supply-chain-attack-and-measures-to-prevent-recurrence/",
+        "publisher": "MDDI Singapore"
+      },
+      {
+        "locator": "MDDI parliamentary reply on the LiteLLM supply chain attack",
+        "stance": "support",
+        "predicate": "postmortem",
+        "value": "MDDI told Parliament that GovTech scanning identified affected agencies, one user account was confirmed compromised, and no Government data theft was evidenced. The reply did not name a CVE.",
+        "title": "MDDI response on LiteLLM supply chain attack and measures to prevent recurrence",
+        "url": "https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-government-and-commercial-data-compromised-in-litellm-supply-chain-attack-and-measures-to-prevent-recurrence/",
+        "publisher": "MDDI Singapore"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "Login details stolen in an earlier breach used to add malicious code to LiteLLM software updates",
+      "attackVector": "Software supply-chain compromise of LiteLLM updates",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [
+        {
+          "type": "mitre-attack",
+          "id": "T1195",
+          "label": "Supply Chain Compromise",
+          "mode": "inferred"
+        }
+      ],
+      "affectedSystems": [
+        "LiteLLM used by a small number of Singapore Government agencies; one user account confirmed compromised"
+      ],
+      "impactNotes": "MDDI said there was no evidence that any Government data, including personal data held by the Government, was stolen or compromised. Affected agencies changed login details and checked for unauthorised activity. SingCERT published an advisory.",
+      "postMortems": [
+        {
+          "title": "MDDI response on LiteLLM supply chain attack and measures to prevent recurrence",
+          "url": "https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-government-and-commercial-data-compromised-in-litellm-supply-chain-attack-and-measures-to-prevent-recurrence/",
+          "publisher": "MDDI Singapore",
+          "summary": "MDDI told Parliament that GovTech scanning identified affected agencies, one user account was confirmed compromised, and no Government data theft was evidenced. The reply did not name a CVE."
+        }
+      ]
+    }
   }
 ]

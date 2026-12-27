@@ -2,10 +2,24 @@
   "granularity": "day",
   "buckets": [
     {
+      "date": "2025-07-18",
+      "count": 1,
+      "incidentIds": [
+        "unc3886-singapore-telcos-2025"
+      ]
+    },
+    {
       "date": "2026-05-27",
       "count": 1,
       "incidentIds": [
         "manage-my-health-2025"
+      ]
+    },
+    {
+      "date": "2026-09-10",
+      "count": 1,
+      "incidentIds": [
+        "litellm-singapore-government-2026"
       ]
     },
     {
@@ -101,9 +115,10 @@
     },
     {
       "date": "2026-12-14",
-      "count": 1,
+      "count": 2,
       "incidentIds": [
-        "acnc-charity-portal-2026"
+        "acnc-charity-portal-2026",
+        "parking-sg-2026"
       ]
     },
     {
