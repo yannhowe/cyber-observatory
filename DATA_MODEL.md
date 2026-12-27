@@ -5,16 +5,16 @@ Implement versioned migrations and rollback or forward-recovery steps. Use stabl
 | Tables | Key fields and relationships |
 |---|---|
 | markets, sources, source_markets | ISO market, language, publisher, canonical domain, permitted method, rights, approval, schedule, health |
-| fetch_runs, articles | source, HTTP status, cursor, canonical URL, original URL, title, original language, published and fetched times, content hash, syndication family. Unique article version by canonical URL and hash |
-| incidents, incident_versions | stable slug, current revision, event types, severity rationale, status, publication state, attack/discovery/first disclosure/ingestion dates, summary, revision reason. Unique incident and version number |
+| fetch_runs, articles | source, HTTP status, cursor, canonical URL, original URL, title, original language, published and fetched times, content hash, syndication family, permanent `public_code` (`RPT-YYYY-NNNN`). Unique article version by canonical URL and hash |
+| incidents, incident_versions | UUID primary key, stable slug, permanent `public_code` (`INC-YYYY-NNNN`), current revision, event types, severity rationale, status, publication state, attack/discovery/first disclosure/ingestion dates, summary, revision reason. Unique incident and version number |
 | organisations, aliases, incident_organisations, incident_markets | parent, alias locale, role, material impact evidence. Unique incident and market pair. Keep headquarters separate |
 | assertions, evidence | subject, predicate, typed value, unit, observed/inferred mode, status, article version, locator, support or contradiction, reviewer, valid interval. Many evidence links per assertion |
 | entities, edges | typed endpoints, relation, assertion or curated mapping reference, status, version. Cover actors, campaigns, products and technologies |
 | frameworks, terms, mappings, incident_terms | scheme, release, external ID, tactic context, source, rationale, capability, evidence. Unique term per release and ID |
 | vulnerabilities, score_history, incident_cves | CVE ID, CWE, vendor, product, advisory, CVSS version and vector, EPSS as-of and probability, KEV date, regional evidence |
-| reviews, merges, audit_events | decision, actor, reason, prior and new revision, redirect, undo information |
+| reviews, merges, audit_events, public_code_redirects | decision, actor, reason, prior and new revision, redirect, undo information. Retired public codes keep pointing at the surviving incident |
 | jobs, backfill_windows, usage_ledger | idempotency key, lease, attempt, market, date window, provider, model, cost reservation, actual cost |
-| reports, snapshots, snapshot_members, translations | period, filter JSON, metric version, as-of time, record revisions, citations, language, input hash, status |
+| reports, snapshots, snapshot_members, translations | period, filter JSON, metric version, as-of time, record revisions, citations, language, input hash, status, permanent report `public_code` |
 
 Store attack vector, actor attribution, affected products, cloud involvement, sector, record and person counts, financial loss with currency, operational impact, remediation, recovery and regulatory implications as individually evidenced facts. Support ranges, unknown values and conflicting accounts. Preserve historical score values. Do not persist full article text.
 

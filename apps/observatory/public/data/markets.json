@@ -114,13 +114,13 @@
   {
     "code": "KR",
     "name": "South Korea",
-    "incidentCount": 101,
+    "incidentCount": 100,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 101
+      "unspecified": 100
     },
     "lat": 35.9078,
     "lon": 127.7669
@@ -142,13 +142,13 @@
   {
     "code": "AU",
     "name": "Australia",
-    "incidentCount": 120,
+    "incidentCount": 118,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 120
+      "unspecified": 118
     },
     "lat": -25.2744,
     "lon": 133.7751

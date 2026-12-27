@@ -8,8 +8,8 @@ export async function GET(request: Request) {
   const filters = parseFilters(params);
   const rows = await incidentsFor(await scopedIds(filters));
   const csv = toCsv(
-    ["slug", "status", "disclosed_on", "summary", "scope", "generated", "attribution"],
-    rows.map((row) => [row.slug, row.status, row.disclosed_on, row.summary, `${filters.from}/${filters.to}`, new Date().toISOString(), "Yann Howe Kwan"]),
+    ["public_code", "slug", "status", "disclosed_on", "summary", "scope", "generated", "attribution"],
+    rows.map((row) => [row.public_code, row.slug, row.status, row.disclosed_on, row.summary, `${filters.from}/${filters.to}`, new Date().toISOString(), "Yann Howe Kwan"]),
   );
   return new Response(csv, {
     headers: {

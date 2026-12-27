@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { publicQuery } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -16,19 +16,41 @@ const LOCALES = [
   ["fil", "Filipino"],
 ] as const;
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const rows = await publicQuery<{ name: string }>(
-    `SELECT COALESCE(o.name, i.slug) AS name
+type IncidentRow = {
+  id: string;
+  slug: string;
+  public_code: string;
+  summary: string;
+  status: string;
+  disclosed_on: string;
+  current_revision: number;
+  title: string;
+};
+
+async function loadIncident(token: string) {
+  const incidents = await publicQuery<IncidentRow>(
+    `SELECT i.id, i.slug, i.public_code, i.summary, i.status, i.disclosed_on::text, i.current_revision, COALESCE(o.name, i.slug) AS title
      FROM public_incidents i
      LEFT JOIN incident_organisations io ON io.incident_id = i.id
      LEFT JOIN public_organisations o ON o.id = io.organisation_id
-     WHERE i.slug = $1`,
-    [slug],
+     WHERE i.slug = $1 OR i.public_code = $1`,
+    [token],
   );
+  if (incidents[0]) return incidents[0];
+  const redirects = await publicQuery<{ survivor_code: string; survivor_slug: string }>(
+    `SELECT survivor_code, survivor_slug FROM public_code_redirects WHERE retired_slug = $1 OR retired_code = $1`,
+    [token],
+  );
+  if (redirects[0]) redirect(`/incidents/${redirects[0].survivor_code || redirects[0].survivor_slug}`);
+  return null;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const incident = await loadIncident(slug);
   return {
-    title: `${rows[0]?.name || slug} · Open Directory of Cyber Incidents`,
-    alternates: { canonical: `https://example.org/incidents/${slug}` },
+    title: `${incident?.title || slug} · Open Directory of Cyber Incidents`,
+    alternates: { canonical: `https://example.org/incidents/${incident?.public_code || slug}` },
   };
 }
 
@@ -42,19 +64,12 @@ export default async function IncidentPage({
   const { slug } = await params;
   const query = await searchParams;
   const lang = typeof query.lang === "string" ? query.lang : "en";
-  const incidents = await publicQuery<{ id: string; slug: string; summary: string; status: string; disclosed_on: string; current_revision: number; title: string }>(
-    `SELECT i.id, i.slug, i.summary, i.status, i.disclosed_on::text, i.current_revision, COALESCE(o.name, i.slug) AS title
-     FROM public_incidents i
-     LEFT JOIN incident_organisations io ON io.incident_id = i.id
-     LEFT JOIN public_organisations o ON o.id = io.organisation_id
-     WHERE i.slug = $1`,
-    [slug],
-  );
-  const incident = incidents[0];
+  const incident = await loadIncident(slug);
   if (!incident) notFound();
+  const code = incident.public_code || incident.slug;
   const markets = await publicQuery<{ market: string }>(`SELECT market FROM public_incident_markets WHERE incident_id = $1`, [incident.id]);
-  const articles = await publicQuery<{ title: string; canonical_url: string; original_language: string; source_role: string; published_at: string | null }>(
-    `SELECT a.title, a.canonical_url, a.original_language, a.source_role, a.published_at::text
+  const articles = await publicQuery<{ public_code: string; title: string; canonical_url: string; original_language: string; source_role: string; published_at: string | null }>(
+    `SELECT a.public_code, a.title, a.canonical_url, a.original_language, a.source_role, a.published_at::text
      FROM public_incident_articles ia JOIN public_articles a ON a.id = ia.article_id
      WHERE ia.incident_id = $1
      ORDER BY a.published_at NULLS LAST, a.canonical_url`,
@@ -69,8 +84,8 @@ export default async function IncidentPage({
     `SELECT id, predicate, value_text, mode FROM public_assertions WHERE incident_id = $1 ORDER BY predicate`,
     [incident.id],
   );
-  const evidence = await publicQuery<{ assertion_id: string; predicate: string; locator: string; language: string; canonical_url: string; stance: string; title: string }>(
-    `SELECT s.id AS assertion_id, s.predicate, e.locator, e.language, a.canonical_url, e.stance, a.title
+  const evidence = await publicQuery<{ assertion_id: string; predicate: string; locator: string; language: string; canonical_url: string; stance: string; title: string; public_code: string }>(
+    `SELECT s.id AS assertion_id, s.predicate, e.locator, e.language, a.canonical_url, e.stance, a.title, a.public_code
      FROM public_evidence e
      JOIN public_assertions s ON s.id = e.assertion_id
      JOIN public_articles a ON a.id = e.article_id
@@ -85,12 +100,12 @@ export default async function IncidentPage({
   return (
     <article>
       <h1 className="text-2xl mb-2">{incident.title}</h1>
-      <p className="text-sm text-mist/80 mb-2">{incident.slug}</p>
+      <p className="text-sm text-mist/80 mb-2">{incident.public_code} · {incident.slug}</p>
       <p>{summary}</p>
       {lang !== "en" && !translated[0] && <p className="text-sm mt-2">Translation unavailable. Showing English.</p>}
       {translated[0] && <p className="text-sm mt-2">Machine translation · {translated[0].locale} · revision {incident.current_revision}</p>}
       <p className="text-sm mt-3 flex flex-wrap gap-2">
-        {LOCALES.map(([code, label]) => <a key={code} href={`/incidents/${slug}?lang=${code}`}>{label}</a>)}
+        {LOCALES.map(([locale, label]) => <a key={locale} href={`/incidents/${code}?lang=${locale}`}>{label}</a>)}
       </p>
       <p className="text-sm mt-3">Status {incident.status} · disclosed {incident.disclosed_on} · revision {incident.current_revision} · markets {markets.map((m) => m.market).join(", ")}</p>
       <h2 className="text-lg mt-5">Revision timeline</h2>
@@ -106,7 +121,7 @@ export default async function IncidentPage({
       <h2 className="text-lg mt-5">Original-language sources</h2>
       {articles.map((article) => (
         <div key={article.canonical_url} className="source-card">
-          <a href={article.canonical_url}>{article.title}</a>
+          <a href={article.canonical_url}>{article.public_code} · {article.title}</a>
           <p className="text-sm mt-1">{article.original_language} · {article.source_role} · {article.published_at?.slice(0, 10) || "date unknown"}</p>
         </div>
       ))}
@@ -116,7 +131,7 @@ export default async function IncidentPage({
           <p><strong>{row.predicate}</strong>: {row.value_text} ({row.mode})</p>
           <ul className="text-sm mt-1">
             {evidence.filter((item) => item.assertion_id === row.id).map((item) => (
-              <li key={item.canonical_url + item.locator}>{item.stance} · {item.language} · {item.locator} · <a href={item.canonical_url}>{item.title}</a></li>
+              <li key={item.canonical_url + item.locator}>{item.public_code} · {item.stance} · {item.language} · {item.locator} · <a href={item.canonical_url}>{item.title}</a></li>
             ))}
           </ul>
         </div>

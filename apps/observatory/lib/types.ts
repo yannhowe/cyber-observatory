@@ -2,6 +2,7 @@ export type SourceRef = {
   title: string;
   url: string;
   publisher: string;
+  reportCode: string;
 };
 
 export type TaxonomyRef = {
@@ -56,6 +57,7 @@ export type Citation = {
   title: string;
   url: string;
   publisher: string;
+  reportCode: string;
 };
 
 export type OrganisationRef = {
@@ -64,8 +66,19 @@ export type OrganisationRef = {
   sector: string;
 };
 
+export type PublicCodeRedirect = {
+  retiredCode: string;
+  retiredSlug: string;
+  kind: string;
+  survivorId: string;
+  survivorCode: string;
+  survivorSlug: string;
+  reason: string;
+};
+
 export type Incident = {
   id: string;
+  incidentCode: string;
   name: string;
   markets: string[];
   sectors: string[];
@@ -139,6 +152,7 @@ export type ObservatoryMeta = {
   schemaVersion: string;
   source: string;
   notes: string[];
+  redirects: PublicCodeRedirect[];
 };
 
 export type ObservatoryData = {

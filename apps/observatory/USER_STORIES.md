@@ -14,7 +14,7 @@ Wired UI:
 2. Set **Region**, **Industry**, and **Location**. Region defaults to **JPAC**. **Global** reveals every exported market. Those values write to `region`, `industry`, and `location` query params and to localStorage. An omitted `region` param means JPAC.
 3. Use **Reset all filters** in the top filter bar. That restores JPAC, all industries, all JPAC locations, the full date window, and clears search and the other facets. Default date bounds stay out of the URL and out of `observatory-session-v2`.
 4. Use the shared time scrubber to move the window. Playback writes `to`, `asOf`, and `playbackDate` only after the user drags or plays, and passes `timeMs` and `playing` to the viz mounts. The default full window leaves `from` and `to` empty.
-5. Click a ticker item, map mark, or incident row. The evidence drawer opens. The **Evidence** tab shows the technical breakdown when public reports recorded one. The **Record** tab repeats cited fields and related incidents in the same industry, with **Copy shareable link**.
+5. Click a ticker item, map mark, or incident row. The evidence drawer opens and shows the permanent `INC-YYYY-NNNN` code. The **Evidence** tab shows cited `RPT-YYYY-NNNN` reports and the technical breakdown when public reports recorded one. The **Record** tab repeats cited fields and related incidents in the same industry, with **Copy shareable link**. Search and the shareable URL accept the public incident code.
 6. Open **Record** from the view nav to stay on the selected incident without the drawer.
 
 Record notes repeat the organisation, markets, date, industry, event type, status, summary, and cited publishers. They state when actor or taxonomy fields are empty. They do not invent techniques or vendors.

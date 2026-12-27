@@ -113,9 +113,9 @@ export async function scopedIds(filters: Filters) {
 export async function incidentsFor(ids: string[]) {
   if (!ids.length) return [];
   return publicQuery<{
-    id: string; slug: string; status: string; disclosed_on: string; summary: string; event_types: string[]; current_revision: number;
+    id: string; slug: string; public_code: string; status: string; disclosed_on: string; summary: string; event_types: string[]; current_revision: number;
   }>(
-    `SELECT id, slug, status, disclosed_on::text, summary, event_types, current_revision
+    `SELECT id, slug, public_code, status, disclosed_on::text, summary, event_types, current_revision
      FROM public_incidents WHERE id = ANY($1::uuid[]) ORDER BY disclosed_on DESC, slug`,
     [ids],
   );

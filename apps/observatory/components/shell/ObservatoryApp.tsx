@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { findIncident, incidentLookupToken, redirectsFromMeta } from "@/lib/codes";
 import { loadObservatoryData } from "@/lib/data";
 import { applyFilters, dateBounds, EMPTY_FILTERS, uniqueSorted, withPlaybackClock } from "@/lib/filters";
 import { incidentInScope, regionAllowsMarket, visibleIncidentMarkets, visibleMarkets } from "@/lib/region";
@@ -98,7 +99,7 @@ export function ObservatoryApp() {
 
   useEffect(() => {
     if (!data || !session.incidentId) return;
-    setSelected(data.incidents.find((incident) => incident.id === session.incidentId) ?? null);
+    setSelected(findIncident(data.incidents, session.incidentId, redirectsFromMeta(data.meta)));
   }, [data, session.incidentId]);
 
   useEffect(() => {
@@ -169,13 +170,13 @@ export function ObservatoryApp() {
 
   function selectIncident(incident: Incident | null) {
     setSelected(incident);
-    patchSession({ incidentId: incident?.id ?? "" });
+    patchSession({ incidentId: incident ? incidentLookupToken(incident) : "" });
   }
 
   function onSelect(selection: VizSelection) {
     if (!data) return;
     if (selection.kind === "incident") {
-      selectIncident(data.incidents.find((incident) => incident.id === selection.id) ?? null);
+      selectIncident(findIncident(data.incidents, selection.id, redirectsFromMeta(data.meta)));
       return;
     }
     if (selection.kind === "market") {
@@ -185,7 +186,7 @@ export function ObservatoryApp() {
       return;
     }
     const incidentId = selection.id.replace(/^incident:/, "");
-    selectIncident(data.incidents.find((incident) => incident.id === incidentId) ?? null);
+    selectIncident(findIncident(data.incidents, incidentId, redirectsFromMeta(data.meta)));
   }
 
   if (error) {
@@ -375,7 +376,7 @@ export function ObservatoryApp() {
               <section className="panel brief-stage">
                 <div className="panel-head">
                   <h2>{briefIncident.name}</h2>
-                  <p>Incident record</p>
+                  <p className="telemetry">{briefIncident.incidentCode} · Incident record</p>
                 </div>
                 <div className="px-4 pb-4">
                   <AccountBrief
@@ -414,6 +415,7 @@ export function ObservatoryApp() {
                   <table className="incident-table">
                     <thead>
                       <tr>
+                        <th>Code</th>
                         <th>Incident</th>
                         <th>Location</th>
                         <th>Industry</th>
@@ -428,6 +430,7 @@ export function ObservatoryApp() {
                           aria-selected={selected?.id === incident.id}
                           onClick={() => selectIncident(incident)}
                         >
+                          <td className="telemetry">{incident.incidentCode}</td>
                           <td>{incident.name}</td>
                           <td>{incident.markets.join(", ")}</td>
                           <td>{incident.sectors.join(", ")}</td>

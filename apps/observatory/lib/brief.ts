@@ -16,7 +16,7 @@ export function talkingPoints(incident: Incident) {
   const events = incident.eventTypes.join(", ") || "an unrecorded event type";
   const sources = incident.sources.map((source) => source.publisher).filter(Boolean);
   const points = [
-    `${incident.name} is recorded in ${markets} on ${incident.occurredAt}.`,
+    `${incident.incidentCode}: ${incident.name} is recorded in ${markets} on ${incident.occurredAt}.`,
     `Industry: ${industry}. Event type: ${events}. Status: ${incident.status || "unrecorded"}.`,
     incident.summary,
   ];

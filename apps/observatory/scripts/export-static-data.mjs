@@ -7,6 +7,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { assignIncidentCodes, assignReportCodes } from "./public-codes.mjs";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(scriptDir, "../../..");
@@ -359,18 +360,40 @@ function loadRealCorpus() {
     canonicalUrl: row[2],
     title: row[4],
     publishedAt: row[6],
+    fetchedAt: row[9],
     isDemo: row[13],
   }));
   const incidents = parseInsertRows(sql, "incidents").map((row) => ({
     id: row[0],
     slug: row[1],
+    publicationState: row[3],
     status: row[4],
     disclosedOn: row[5],
+    attackOn: row[8],
     eventTypes: row[10] ?? [],
     severityRationale: row[11],
     summary: row[12],
     isDemo: row[13],
   }));
+  const redirects = parseInsertRows(sql, "public_code_redirects").map((row) => ({
+    retiredCode: row[0],
+    retiredSlug: row[1],
+    kind: row[2],
+    survivorId: row[3],
+    survivorCode: row[4],
+    survivorSlug: row[5],
+    reason: row[6],
+  }));
+  const incidentCodes = assignIncidentCodes(incidents);
+  const reportCodes = assignReportCodes(articles);
+  const incidentBySlug = new Map(incidents.map((incident) => [incident.slug, incident]));
+  const survivorByRetiredId = new Map();
+  for (const redirect of redirects) {
+    const retired = incidentBySlug.get(redirect.retiredSlug);
+    const survivor = incidentBySlug.get(redirect.survivorSlug);
+    if (retired && survivor) survivorByRetiredId.set(retired.id, survivor.id);
+  }
+  const remapIncidentId = (incidentId) => survivorByRetiredId.get(incidentId) || incidentId;
   const markets = parseInsertRows(sql, "incident_markets").map((row) => ({
     incidentId: row[0],
     market: row[1],
@@ -380,12 +403,12 @@ function loadRealCorpus() {
     organisationId: row[1],
   }));
   const incidentArticles = parseInsertRows(sql, "incident_articles").map((row) => ({
-    incidentId: row[0],
+    incidentId: remapIncidentId(row[0]),
     articleId: row[1],
   }));
   const assertions = parseInsertRows(sql, "assertions").map((row) => ({
     id: row[0],
-    incidentId: row[1],
+    incidentId: remapIncidentId(row[1]),
     predicate: row[2],
     value: row[3],
     mode: row[4],
@@ -408,6 +431,9 @@ function loadRealCorpus() {
     incidentArticles,
     assertions,
     evidence,
+    redirects,
+    incidentCodes,
+    reportCodes,
   };
 }
 
@@ -431,7 +457,7 @@ function assertRealCorpus({ sources, organisations, articles, incidents }) {
   }
 }
 
-function citationFor(row, assertion, article) {
+function citationFor(row, assertion, article, reportCodes) {
   return {
     locator: row.locator,
     stance: row.stance,
@@ -440,6 +466,7 @@ function citationFor(row, assertion, article) {
     title: article?.title ?? "",
     url: article?.canonicalUrl ?? "",
     publisher: publisherFor(article),
+    reportCode: article ? reportCodes.get(article.id) || "" : "",
   };
 }
 
@@ -500,7 +527,8 @@ function buildExport(corpus, catalog) {
     assertionsByIncident.set(assertion.incidentId, list);
   }
 
-  const incidents = corpus.incidents.map((incident) => {
+  const publishedIncidents = corpus.incidents.filter((incident) => incident.publicationState === "published");
+  const incidents = publishedIncidents.map((incident) => {
     const orgIds = corpus.incidentOrgs
       .filter((row) => row.incidentId === incident.id)
       .map((row) => row.organisationId);
@@ -508,21 +536,30 @@ function buildExport(corpus, catalog) {
     const marketCodes = corpus.markets
       .filter((row) => row.incidentId === incident.id)
       .map((row) => row.market);
-    const articleIds = corpus.incidentArticles
-      .filter((row) => row.incidentId === incident.id)
-      .map((row) => row.articleId);
-    const sources = articleIds
-      .map((id) => articleById.get(id))
-      .filter(Boolean)
-      .map((article) => ({
+    const articleIds = [
+      ...new Set(
+        corpus.incidentArticles.filter((row) => row.incidentId === incident.id).map((row) => row.articleId),
+      ),
+    ];
+    const sources = [];
+    const seenSourceUrls = new Set();
+    for (const id of articleIds) {
+      const article = articleById.get(id);
+      if (!article || seenSourceUrls.has(article.canonicalUrl)) continue;
+      seenSourceUrls.add(article.canonicalUrl);
+      sources.push({
         title: article.title,
         url: article.canonicalUrl,
         publisher: publisherFor(article),
-      }));
+        reportCode: corpus.reportCodes.get(article.id) || "",
+      });
+    }
     const incidentAssertions = assertionsByIncident.get(incident.id) ?? [];
     const citations = corpus.evidence
       .filter((row) => assertionById.get(row.assertionId)?.incidentId === incident.id)
-      .map((row) => citationFor(row, assertionById.get(row.assertionId), articleById.get(row.articleId)));
+      .map((row) =>
+        citationFor(row, assertionById.get(row.assertionId), articleById.get(row.articleId), corpus.reportCodes),
+      );
     const technicalDetails = technicalDetailsFor(incidentAssertions, evidenceByAssertion, articleById);
     const actors = unique(
       incidentAssertions.filter((row) => row.predicate === "actor").map((row) => String(row.value || "").trim()),
@@ -549,6 +586,7 @@ function buildExport(corpus, catalog) {
     const severity = SEVERITY_CODES.has(severityValue) ? severityValue : "";
     return {
       id: incident.slug,
+      incidentCode: corpus.incidentCodes.get(incident.id) || "",
       name: orgs[0]?.name ?? incident.slug,
       markets: marketCodes,
       sectors: [...new Set(orgs.map((org) => org.sector).filter(Boolean))],
@@ -620,7 +658,7 @@ function buildExport(corpus, catalog) {
       id: `incident:${incident.id}`,
       type: "incident",
       label: incident.name,
-      meta: { occurredAt: incident.occurredAt, eventTypes: incident.eventTypes },
+      meta: { occurredAt: incident.occurredAt, eventTypes: incident.eventTypes, incidentCode: incident.incidentCode },
     });
     for (const org of incident.organisations) {
       addNode({
@@ -773,9 +811,12 @@ function buildExport(corpus, catalog) {
     basePath: "/cyber-observatory",
     marketCount: markets.length,
     incidentCount: incidents.length,
-    schemaVersion: "1.1.0",
+    schemaVersion: "1.2.0",
     source: corpus.source,
+    redirects: corpus.redirects,
     notes: [
+      "incidentCode and reportCode are permanent public citations. Internal UUID primary keys stay unpublished.",
+      "Retired incident codes redirect to the surviving incident after a reviewed merge.",
       "Severity is empty when the source records do not code a severity value.",
       "Actors, CVEs, and taxonomy stay empty when those fields are not present.",
       "CISA KEV, NVD and EPSS scores enrich only CVEs named on a published incident.",
