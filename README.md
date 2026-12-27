@@ -8,11 +8,15 @@ Personal independent public directory maintained by Yann Howe Kwan. The publishe
 
 Region defaults to **JPAC**. **Global** reveals every exported market. Counts are published records, not attack rates.
 
-- **Overview** shows first-order counts, including unique victim organisations and reported affected individuals. Analytics include a monthly stacked breakdown by country or industry and a 3-mode Flow Sankey: Country → Industry → Event Type, Actor → Industry → Country, and Country → Industry → Control Category. After a Sankey node or band is tapped, **Back to overview** clears the slice.
-- **Map** shows a 3D globe and a 2D map with an incident-count choropleth. A market pill or map hotspot opens a flyout drawer listing the filtered incidents for that market.
-- **Incidents** is the incident table. **Record** opens the selected incident. **Graph** shows recorded relationships.
-- A manual **Window through** date slider filters the current view. **Reset all filters** restores JPAC and the full exported window.
+Shipped tabs on `main` are **Overview**, **Map**, **Record**, **Incidents**, and **Graph**.
+
+- **Overview** is the Analytics view. It shows first-order counts, including unique victim organisations and reported affected individuals, a monthly stacked breakdown by country or industry, and a 3-mode Flow Sankey: Country → Industry → Event Type, Actor → Industry → Country, and Country → Industry → Control Category. After a Sankey node or band is tapped, **Back to overview** clears the slice.
+- **Map** is the Spatial view: a 3D Globe and a 2D Map with an incident-count choropleth. A market pill or map hotspot opens a flyout drawer listing the filtered incidents for that market.
+- **Record** opens the selected incident. **Incidents** is the incident table. **Graph** shows recorded relationships.
+- **From** and **Through** date inputs sit with a dual-thumb slider and filter the current view. **Reset all filters** restores JPAC and the full exported window.
 - Permanent public IDs are `INC-YYYY-NNNN` for incidents and `RPT-YYYY-NNNN` for cited reports.
+
+A **Directory** tab is incoming in an open pull request and is not on the live site yet.
 
 Affected-individual counts appear only when a cited report states a people count. Empty actor, CVE, taxonomy, and severity fields stay empty.
 
