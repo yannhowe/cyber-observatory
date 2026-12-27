@@ -2,10 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-export type SpatialOverlay = "activity" | "severity" | "sector";
-
 export function useSpatialChrome() {
-  const [overlay, setOverlay] = useState<SpatialOverlay>("activity");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [reducedMotion, setReducedMotion] = useState(false);
   const [focusNonce, setFocusNonce] = useState(0);
@@ -28,8 +25,6 @@ export function useSpatialChrome() {
   }, []);
 
   return {
-    overlay,
-    setOverlay,
     theme,
     reducedMotion,
     focusNonce,
