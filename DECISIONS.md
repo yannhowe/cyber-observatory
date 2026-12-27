@@ -50,10 +50,10 @@
 - On 27 December 2026 the static observatory defaulted the directory view to JPAC so 137 country codes do not clutter the globe. Global remains available. The exported corpus is not deleted. A SENA preset was omitted to keep the region control to JPAC and Global.
 - Default date bounds stay empty in session state unless the visitor sets a range or moves the scrubber. The stored session key is `observatory-session-v2` so a stale Dec 2026 `from` in the old `observatory-session` value cannot hide the 2024–2026 window. **Reset all filters** on the main bar restores those defaults.
 - A lightweight validate-data check covers incident slugs, dates, URLs, and basic deduplication before the Pages build. The stricter SQL and JSON schema validator remains later work.
-- Hosted `ci / verify` installs Playwright Chromium so journey checks can run on GitHub Actions. The verify job uses `ubuntu-24.04` because Playwright 1.55 does not support the current `ubuntu-latest` Ubuntu 26.04 image.
+- Hosted `ci / verify` checks the static observatory export, `validate-data`, observatory tests, the Pages build, and the secret scan. It does not start PostgreSQL, Docker, or a container image scan.
 - `validate-data` accepts the current real-incident export, including UMD slugs that are not strict lowercase kebab-case.
 - `./scripts/bootstrap.sh` does not collect live metadata. Verify must not require `metadata_queue` rows after a clean bootstrap. Public pages list real incidents only.
-- Bootstrap inserts the cited publisher source rows before loading `real-incidents.sql`, because those source IDs come from earlier collection and are absent on a clean CI database.
+- Local `apps/web` bootstrap still inserts the cited publisher source rows before loading `real-incidents.sql`, because those source IDs come from earlier collection and are absent on a clean local database.
 - After pull request #15, that source preload also includes the VnExpress source cited by the expanded 946-incident corpus.
 - Visual regression baselines follow the Open Directory of Cyber Incidents UI from pull request #14 and use hosted `ubuntu-24.04` captures. They do not restore Cloud SE copy or fictional demo pages.
-- On 27 December 2026 Yann directed that the container scan keep recording HIGH and CRITICAL findings without failing `./scripts/scan.sh` or `ci / verify`. Secret scan, npm audit, and pip-audit stay unchanged.
+- On 27 December 2026 Yann directed that the published Pages site is static, so PostgreSQL, Docker, Compose, and the container scan are not required for hosted `ci / verify` or the Pages build. Local `apps/web` still uses PostgreSQL for the owner console, worker collection, and the non-snapshot local server.

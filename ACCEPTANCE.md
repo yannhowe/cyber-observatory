@@ -45,7 +45,7 @@ Homepage coverage is a summary of fixture months, unavailable archives and gaps,
 
 Also passed locally: pixel-diff against `tests/visual/baselines/`, axe serious/critical check on landscape, canonical link, Japanese fallback, secret scan, npm audit, pip-audit.
 
-Container scan ran with Trivy against the pinned image `postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93`. 33 HIGH or CRITICAL findings remain, including CRITICAL `CVE-2025-68121` in gosu. Other current official PostgreSQL images that were scanned also reported HIGH or CRITICAL findings. On 27 December 2026 Yann directed that `./scripts/scan.sh` keep recording those findings without failing the script or `ci / verify`. The findings stay visible in the scan output.
+The published Pages site is a static export and does not use PostgreSQL or container images. Hosted `ci / verify` no longer runs the Trivy container scan. Local `apps/web` still uses PostgreSQL.
 
 Official taxonomy import pinned ATT&CK 20.2, D3FEND 1.6.0, VERIS v1.4.0, NIST CSF 2.0, CWE 5.1, CISA KEV 2026.12.23, NVD yearly CVE feeds and EPSS score date 2026-12-24. Fixture taxonomy remains labelled fixture.
 

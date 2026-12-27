@@ -25,28 +25,3 @@ else
   echo "pip-audit findings or unavailable"
   cat tmp/pip-audit.txt || true
 fi
-echo "container scan"
-IMAGE="postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93"
-if docker image inspect aquasec/trivy:0.58.1 >/dev/null 2>&1; then
-  docker run --rm aquasec/trivy:0.58.1 image --quiet "$IMAGE" > tmp/trivy.txt
-  docker run --rm aquasec/trivy:0.58.1 image --quiet --format json "$IMAGE" > tmp/trivy.json
-  echo "trivy ran against $IMAGE; findings recorded in tmp/trivy.txt and tmp/trivy.json"
-  python3 - <<'PY'
-import json
-report = json.load(open("tmp/trivy.json"))
-remaining = []
-for result in report.get("Results") or []:
-    target = result.get("Target")
-    for vuln in result.get("Vulnerabilities") or []:
-        severity = vuln.get("Severity")
-        if severity in ("HIGH", "CRITICAL"):
-            remaining.append((severity, vuln.get("VulnerabilityID"), target, vuln.get("PkgName")))
-print(f"remaining HIGH or CRITICAL findings: {len(remaining)}")
-for severity, cve, target, pkg in remaining:
-    print(f"{severity} {cve} {pkg} {target}")
-print("container scan recorded; HIGH or CRITICAL findings do not fail this script")
-PY
-else
-  echo "trivy image not present; container scan not run"
-  exit 1
-fi

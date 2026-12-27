@@ -14,8 +14,8 @@ These facts describe `main` and the open work as of 27 December 2026. Recheck th
 - [#2 Static Cyber Observatory shell for GitHub Pages](https://github.com/yannhowe/cyber-observatory/pull/2), [#6 Living globe and map for the static observatory](https://github.com/yannhowe/cyber-observatory/pull/6), [#8 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/8), [#5 Add official regional feeds and reviewed public incidents](https://github.com/yannhowe/cyber-observatory/pull/5), and [#11 Export evidenced technical details and show only real incidents](https://github.com/yannhowe/cyber-observatory/pull/11) are merged. `main` includes the shell, globe, map, graph, charts, technical details, and the real-incident-only pages.
 - GitHub Pages source is GitHub Actions (`build_type: workflow`). https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. Recheck the live `meta.json` after the latest `main` deploy.
 - `.github/workflows/pages.yml` is on `main`. Pull-request Pages builds compile with `GITHUB_PAGES=1`. Deploy runs only from `main`. Those builds need no LLM API keys.
-- `./scripts/bootstrap.sh` reuses PostgreSQL already listening on port 5432, so hosted `ci / verify` can keep the Actions Postgres service without a second Compose bind.
-- A lightweight `validate-data` check covers incident slugs, dates, URLs, and basic deduplication. It runs in observatory tests, `./scripts/verify.sh`, and the Pages build. A stricter schema validator and ingest runbook remain in `NEXT.md`.
+- The published Pages site and hosted `ci / verify` read static JSON exported from `apps/web/data/real-incidents.sql`. They do not need PostgreSQL, Docker, or container images. Local `apps/web` still uses PostgreSQL unless `SENA_USE_SNAPSHOT=1`.
+- A lightweight `validate-data` check covers incident slugs, dates, URLs, and basic deduplication. It runs in observatory tests, `./scripts/verify.sh`, hosted `ci / verify`, and the Pages build. A stricter schema validator and ingest runbook remain in `NEXT.md`.
 - Prioritised remaining work is in `NEXT.md`.
 
 Do not change repository visibility. Do not republish any hosted copy unless Yann asks.
@@ -117,7 +117,7 @@ Local SENA app:
 ./scripts/verify.sh
 ```
 
-`./scripts/verify.sh` is the single documented verification command for `apps/web`. It also runs the lightweight observatory `validate-data` check. Hosted `ci / verify` reuses the Actions Postgres service already bound to port 5432.
+`./scripts/verify.sh` is the single documented verification command for local `apps/web`. It also runs the lightweight observatory `validate-data` check. Hosted `ci / verify` checks the static observatory and does not start PostgreSQL.
 
 Static observatory:
 

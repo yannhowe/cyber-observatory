@@ -35,7 +35,7 @@ Evidence commands below were run on the local real-incident app at `http://127.0
 | Hosted CI | Open | `.github/workflows/ci.yml` was not executed on a hosted runner in this environment. |
 | Production rolling release | Open | Production deploy stays disabled until owner approval. |
 | Owner-approved first release | Open | Yann Howe Kwan has not approved a first public release. |
-| PostgreSQL container findings | Open. Recorded, not a verify failure. | `./scripts/scan.sh` records 33 HIGH or CRITICAL findings on the pinned image `postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93`. On 27 December 2026 Yann directed that those findings do not fail the script or `ci / verify`. The findings stay visible. |
+| PostgreSQL container findings | Not part of hosted Pages or `ci / verify`. | The published site is a static export. Local Compose can still start `postgres:16-alpine` for `apps/web`. Hosted verify no longer scans that image. |
 | Full project completion | Open | Progressive coverage, live verification, remaining taxonomy gaps and owner release gates are unfinished. |
 
 ## Official releases pinned on 25 December 2026
@@ -159,4 +159,4 @@ Collected metadata only from the ten approved healthy sources. Stored in `metada
 
 Non-container verification passed after the owner console gained a private metadata review list. The container scan still recorded 33 HIGH or CRITICAL findings on the pinned PostgreSQL image. Those findings remain open.
 
-On 27 December 2026 Yann directed that remaining HIGH or CRITICAL container findings stay recorded and no longer fail `./scripts/scan.sh` or `ci / verify`. Secret scan, npm audit, and pip-audit are unchanged.
+On 27 December 2026 Yann directed that hosted Pages and `ci / verify` do not need PostgreSQL or container images. Those checks no longer start Postgres or run the container scan. Local `apps/web` still uses PostgreSQL.

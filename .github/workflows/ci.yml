@@ -4,32 +4,29 @@ on:
   pull_request:
 jobs:
   verify:
-    runs-on: ubuntu-24.04
-    services:
-      postgres:
-        image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
-        env:
-          POSTGRES_USER: sena_migrator
-          POSTGRES_PASSWORD: local-migrator
-          POSTGRES_DB: sena
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U sena_migrator -d sena"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/observatory
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+          cache: npm
+          cache-dependency-path: apps/observatory/package-lock.json
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: docker pull aquasec/trivy:0.58.1
-      - run: psql postgresql://sena_migrator:local-migrator@127.0.0.1:5432/sena -f db/init/01-roles.sql
-      - run: ./scripts/bootstrap.sh
-      - run: ./scripts/verify.sh
+      - run: npm test
+      - run: npm run build
+        env:
+          GITHUB_PAGES: "1"
+      - name: Secret scan
+        working-directory: .
+        run: |
+          mkdir -p tmp
+          if grep -RInE --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.venv --exclude-dir=.git --exclude-dir=tmp --exclude='*.png' 'AKIA[0-9A-Z]{16}|BEGIN (RSA |OPENSSH )?PRIVATE KEY|ghp_[A-Za-z0-9]{20,}' . > tmp/secret-scan.txt; then
+            echo "secret scan found matches"
+            cat tmp/secret-scan.txt
+            exit 1
+          fi
+          echo "secret scan pass"
