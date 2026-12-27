@@ -40,6 +40,6 @@ Local owner-console setup for `apps/web` is in `RUNBOOK.md`.
 
 ## Further notes
 
-Static-app notes are in `apps/observatory/README.md`. User stories are in `apps/observatory/USER_STORIES.md`. Collection and source rules are in `SOURCES.md` and `AGENTS.md`.
+Static-app notes are in `apps/observatory/README.md`. User stories are in `apps/observatory/USER_STORIES.md`. Collection and source rules are in `SOURCES.md` and `AGENTS.md`. Adding or updating reviewed incidents follows `INGEST.md`.
 
 Production activation, paid services, and live collection stay disabled until the owner approves them.

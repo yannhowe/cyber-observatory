@@ -15,7 +15,7 @@ These facts describe `main` and the open work as of 27 December 2026. Recheck th
 - GitHub Pages source is GitHub Actions (`build_type: workflow`). https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. Recheck the live `meta.json` after the latest `main` deploy.
 - `.github/workflows/pages.yml` is on `main`. Pull-request Pages builds compile with `GITHUB_PAGES=1`. Deploy runs only from `main`. Those builds need no LLM API keys.
 - The published Pages site and hosted `ci / verify` read static JSON exported from `apps/web/data/real-incidents.sql`. They do not need PostgreSQL, Docker, or container images. Local `apps/web` still uses PostgreSQL unless `SENA_USE_SNAPSHOT=1`.
-- A lightweight `validate-data` check covers incident slugs, dates, URLs, public codes, the confirmed UMD merges, and canonical event-type, sector, and actor vocabulary. It runs in observatory tests, `./scripts/verify.sh`, hosted `ci / verify`, and the Pages build. A stricter schema validator and ingest runbook remain in `NEXT.md`.
+- A lightweight `validate-data` check covers incident slugs, dates, URLs, public codes, the confirmed UMD merges, and canonical event-type, sector, and actor vocabulary. It runs in observatory tests, `./scripts/verify.sh`, hosted `ci / verify`, and the Pages build. The operator ingest runbook is `INGEST.md`. A stricter schema validator remains in `NEXT.md`.
 - Prioritised remaining work is in `NEXT.md`.
 
 Do not change repository visibility. Do not republish any hosted copy unless Yann asks.
@@ -42,7 +42,7 @@ The agent may not:
 
 ## End-to-end ingest and publish
 
-Use this loop for a Codex-driven update. Metadata collection does not publish an incident. A collected title becomes a public incident only after review against a public report.
+The step-by-step operator runbook, SQL template, public-code rules, and pull-request checklist are in `INGEST.md`. Use this loop for a Codex-driven update. Metadata collection does not publish an incident. A collected title becomes a public incident only after review against a public report.
 
 1. Read `SOURCES.md`, `sources/candidates.json`, and `sources/health-check.json`. Collect only approved, healthy sources. Prefer a documented RSS or Atom endpoint over a homepage scrape.
 2. Fetch with the existing safety limits: approved hosts, private-address blocking, redirect limits, robots.txt, size and time limits, no script execution, no external XML entities.

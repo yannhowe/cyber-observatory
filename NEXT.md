@@ -18,11 +18,11 @@ PH, VN, and KH now have published incidents. RansomLook claims stay `claimed` an
 
 The static exporter now reads every assertion insert and can publish evidenced severity, actors, CVEs, ATT&CK terms, and `technicalDetails`. Remaining gaps stay empty: no published incident report in this set named a CVE, and most incidents still have no named actor. Keep global vulnerability rows separate from regional incidents until a public report links them.
 
-## 4. Add a strict validate-data script and an ingest runbook
+## 4. Add a strict validate-data script
 
 `apps/observatory/scripts/validate-data.mjs` checks exported slugs, dates, HTTP(S) URLs, unique slugs, public codes, confirmed merges, the same-day incidents that must stay separate, `affectedIndividuals`, and canonical event-type, sector, and actor vocabulary. It accepts UMD slugs with mixed-case hash suffixes and consecutive hyphens. Repeated citation URLs are allowed when several evidence locators share one report. Observatory tests, `./scripts/verify.sh`, hosted `ci / verify`, and the Pages build run that check.
 
-A stricter validator for the reviewed SQL and the full exported JSON schema is still open, along with a Codex-driven ingest runbook: health check, metadata collection, review into `real-incidents.sql`, export, validate, observatory tests, Pages build with `GITHUB_PAGES=1`, and a pull request. GitHub Actions should keep deploying Pages on merge with zero LLM API keys.
+The Codex-driven ingest runbook is `INGEST.md`: health check, metadata collection, review into `real-incidents.sql`, export, validate, observatory tests, Pages build with `GITHUB_PAGES=1`, and a pull request. A stricter validator for the reviewed SQL and the full exported JSON schema is still open. GitHub Actions should keep deploying Pages on merge with zero LLM API keys.
 
 ## 5. Optional polish
 

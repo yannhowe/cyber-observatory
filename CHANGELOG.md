@@ -2,6 +2,12 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Incident ingest runbook
+
+- Added `INGEST.md` with source-check commands, public-code and vocabulary rules, a worked SQL template, export and validation commands, and a pull-request checklist.
+- Added `CLAUDE.md` as a short pointer to `AGENTS.md` and `INGEST.md`, and `prompts/ingest-jpac-incidents.md` as a ready-to-paste ingest prompt.
+- Linked the runbook from `AGENTS.md` and `README.md`. Evidence standards, coverage, and the 943-incident corpus stay unchanged.
+
 ## 27 December 2026 • Header brand returns home
 
 - Rebased onto `main` at `a3e4f94` after pull request #39. Monthly stacked-bar tooltip totals, canonical event-type, sector, and actor vocabulary, shareable URL state, Graph deep links, Analytics slice URLs, Breakdowns `bd=` tabs, and the lean chrome stay in place.
