@@ -2,7 +2,7 @@
 
 Prioritised remaining work for the static observatory and the reviewed regional corpus. Dates are 27 December 2026 unless noted. Agent rules are in `AGENTS.md`.
 
-`main` contains `apps/observatory`, the globe, the map, the graph, and the charts after [#2](https://github.com/yannhowe/cyber-observatory/pull/2), [#6](https://github.com/yannhowe/cyber-observatory/pull/6), and [#8](https://github.com/yannhowe/cyber-observatory/pull/8) merged. [#5](https://github.com/yannhowe/cyber-observatory/pull/5) also merged: official feeds were health-checked, metadata was stored, and 44 reviewed incidents were published. GitHub Pages source is GitHub Actions. https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. Hosted `ci / verify` currently fails because the Actions Postgres service and `./scripts/bootstrap.sh` both bind port 5432.
+`main` contains `apps/observatory`, the globe, the map, the graph, and the charts after [#2](https://github.com/yannhowe/cyber-observatory/pull/2), [#6](https://github.com/yannhowe/cyber-observatory/pull/6), and [#8](https://github.com/yannhowe/cyber-observatory/pull/8) merged. [#5](https://github.com/yannhowe/cyber-observatory/pull/5) also merged: official feeds were health-checked, metadata was stored, and 44 reviewed incidents were published. GitHub Pages source is GitHub Actions. https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. `./scripts/bootstrap.sh` reuses PostgreSQL already listening on port 5432, so hosted `ci / verify` can keep the Actions service without a second Compose bind.
 
 ## 1. Verify Pages after the graph, charts, and incident export
 
@@ -20,11 +20,10 @@ The static exporter now reads every assertion insert and can publish evidenced s
 
 ## 4. Add a strict validate-data script and an ingest runbook
 
-`main` has collection scripts and `./scripts/verify.sh` for the SENA app. `apps/observatory` adds export tests. There is no dedicated validate-data script yet.
+`apps/observatory/scripts/validate-data.mjs` now checks incident slugs, dates, HTTP(S) URLs, unique slugs, and duplicate source or citation URLs on the same incident. Observatory tests, `./scripts/verify.sh`, and the Pages build run that check.
 
-Add a strict validator for the reviewed SQL and the exported JSON schema, then document a Codex-driven ingest runbook: health check, metadata collection, review into `real-incidents.sql`, export, validate, observatory tests, Pages build with `GITHUB_PAGES=1`, and a pull request. GitHub Actions should keep deploying Pages on merge with zero LLM API keys.
+A stricter validator for the reviewed SQL and the full exported JSON schema is still open, along with a Codex-driven ingest runbook: health check, metadata collection, review into `real-incidents.sql`, export, validate, observatory tests, Pages build with `GITHUB_PAGES=1`, and a pull request. GitHub Actions should keep deploying Pages on merge with zero LLM API keys.
 
 ## 5. Optional polish
 
-- Consider shadcn/ui (Radix) for drawers, selects, dialogs, and the command palette while keeping the observatory look.
-- Fix the inherited Postgres 5432 CI clash so `ci / verify` can run. The Actions service maps `5432:5432`, and bootstrap then fails with `port is already allocated`.
+- Consider remaining visual and interaction polish for drawers, selects, dialogs, and the command palette while keeping the observatory look.

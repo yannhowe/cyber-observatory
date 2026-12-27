@@ -1,0 +1,69 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  isHttpUrl,
+  isIncidentDate,
+  isIncidentSlug,
+  validateIncidents,
+  validateIncidentsFile,
+} from "./validate-data.mjs";
+
+const incidentsPath = join(dirname(fileURLToPath(import.meta.url)), "../public/data/incidents.json");
+
+function incident(overrides = {}) {
+  return {
+    id: "example-org-2026",
+    occurredAt: "2026-12-17",
+    sources: [{ title: "Example", url: "https://example.org/incident", publisher: "Example" }],
+    citations: [{ url: "https://example.org/incident" }],
+    ...overrides,
+  };
+}
+
+test("exported observatory incidents pass the lightweight validator", () => {
+  assert.deepEqual(validateIncidentsFile(incidentsPath), []);
+});
+
+test("accepts kebab-case slugs, calendar dates, and http(s) URLs", () => {
+  assert.equal(isIncidentSlug("fmg-2026"), true);
+  assert.equal(isIncidentDate("2026-12-17"), true);
+  assert.equal(isHttpUrl("https://example.org/a"), true);
+  assert.deepEqual(validateIncidents([incident()]), []);
+});
+
+test("rejects invalid slugs, dates, and URLs", () => {
+  assert.equal(isIncidentSlug("FMG 2026"), false);
+  assert.equal(isIncidentDate("2026-02-31"), false);
+  assert.equal(isIncidentDate("17-12-2026"), false);
+  assert.equal(isHttpUrl("example.org/incident"), false);
+  assert.equal(isHttpUrl("javascript:alert(1)"), false);
+
+  const errors = validateIncidents([
+    incident({
+      id: "Bad Slug",
+      occurredAt: "2026-13-01",
+      sources: [{ url: "not-a-url" }],
+    }),
+  ]);
+  assert.ok(errors.some((error) => error.includes("invalid slug")));
+  assert.ok(errors.some((error) => error.includes("invalid date")));
+  assert.ok(errors.some((error) => error.includes("invalid source URL")));
+});
+
+test("rejects duplicate incident slugs and duplicate source URLs on one incident", () => {
+  const errors = validateIncidents([
+    incident(),
+    incident({ id: "example-org-2026", occurredAt: "2026-12-18" }),
+    incident({
+      id: "other-org-2026",
+      sources: [
+        { url: "https://example.org/shared" },
+        { url: "https://example.org/shared" },
+      ],
+    }),
+  ]);
+  assert.ok(errors.some((error) => error.includes("duplicate slug")));
+  assert.ok(errors.some((error) => error.includes("duplicate source URL")));
+});

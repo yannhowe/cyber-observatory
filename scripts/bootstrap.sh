@@ -3,7 +3,17 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+postgres_listening() {
+  if command -v pg_isready >/dev/null 2>&1; then
+    pg_isready -h 127.0.0.1 -p 5432 -t 2 >/dev/null 2>&1
+    return $?
+  fi
+  (exec 3<>/dev/tcp/127.0.0.1/5432) >/dev/null 2>&1
+}
+
+if postgres_listening; then
+  echo "PostgreSQL is already listening on 5432; reusing it" >&2
+elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
   docker compose up -d db
   for i in $(seq 1 40); do
     if docker compose exec -T db pg_isready -U sena_migrator -d sena >/dev/null 2>&1; then

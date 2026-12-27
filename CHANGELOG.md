@@ -166,6 +166,12 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Reviewed new real incidents from NPC Philippines, VnExpress, Phnom Penh Post, KFC Japan, Yonhap, and Herald Business, plus named RansomLook claims with status `claimed`. Skipped UMD organisation, market, and 30-day date matches, and dropped unnamed leak-site titles.
 - Re-exported `apps/observatory/public/data` from the combined SQL.
 
+## 27 December 2026 • CI Postgres reuse and incident validate-data
+
+- `./scripts/bootstrap.sh` reuses PostgreSQL already listening on port 5432, so GitHub Actions `ci / verify` can keep the service container without a second Compose bind.
+- Added a lightweight `validate-data` check for incident slugs, dates, HTTP(S) URLs, and basic deduplication. Observatory tests, `./scripts/verify.sh`, and the Pages build run it.
+- The real-incident corpus is unchanged.
+
 ## 27 December 2026 • Observatory shadcn upgrade
 
 - Rebased onto `main` at `907fb31`, which already contains the globe, map, Sigma graph, ECharts analytics, the 44-incident export, and the agent docs.
