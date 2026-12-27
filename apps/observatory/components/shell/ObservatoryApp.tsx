@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Moon, Search, Sun } from "lucide-react";
+import { LayoutDashboard, Moon, Search, Share2, Sun, Table2 } from "lucide-react";
 import { AnalyticsView } from "@/components/charts/AnalyticsView";
 import { DirectoryView } from "@/components/directory/DirectoryView";
 import { NetworkView } from "@/components/graph/NetworkView";
@@ -62,11 +62,10 @@ import { FilterRail, secondaryFilterCount } from "./FilterRail";
 import { GlobalFilters } from "./GlobalFilters";
 import { TimeScrubber } from "./TimeScrubber";
 
-const VIEWS: { id: PresetView; label: string }[] = [
-  { id: "spatial", label: "Spatial" },
-  { id: "analytics", label: "Analytics" },
-  { id: "graph", label: "Graph" },
-  { id: "directory", label: "Directory" },
+const VIEWS: { id: PresetView; label: string; icon: typeof LayoutDashboard }[] = [
+  { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "graph", label: "Graph", icon: Share2 },
+  { id: "directory", label: "Directory", icon: Table2 },
 ];
 
 function toggleValue(list: string[], value: string) {
@@ -111,6 +110,7 @@ function ObservatoryShell() {
   const mastheadRef = useRef<HTMLElement>(null);
   const webglFallbackApplied = useRef(false);
   const webglNoticeDismissed = useRef(false);
+  const scrollToAnalytics = useRef(false);
 
   const filters = withPlaybackClock(session.filters);
   const view = session.view;
@@ -126,6 +126,10 @@ function ObservatoryShell() {
   useEffect(() => {
     const storedTheme = window.localStorage.getItem("observatory-theme");
     if (storedTheme === "light" || storedTheme === "dark") setTheme(storedTheme);
+    const params = new URLSearchParams(window.location.search);
+    if ((params.get("tab") ?? params.get("view")) === "analytics") {
+      scrollToAnalytics.current = true;
+    }
     setSession(readInitialSession());
     setReduceMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     setHydrated(true);
@@ -194,6 +198,17 @@ function ObservatoryShell() {
   const affected = useMemo(() => reportedAffectedIndividuals(incidents), [incidents]);
   const bounds = useMemo(() => (data ? dateBounds(data.incidents) : { min: "", max: "" }), [data]);
   const timeMs = dateToMs(filters.to || bounds.max);
+
+  useEffect(() => {
+    if (!hydrated || !data || view !== "overview" || !scrollToAnalytics.current) return;
+    const frame = window.requestAnimationFrame(() => {
+      const node = document.getElementById("overview-analytics");
+      if (!node) return;
+      scrollToAnalytics.current = false;
+      node.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [data, hydrated, paletteOpen, reduceMotion, view]);
 
   useEffect(() => {
     const node = mastheadRef.current;
@@ -415,7 +430,7 @@ function ObservatoryShell() {
     commitSession(
       (current) => ({
         ...current,
-        view: "analytics",
+        view: "overview",
         incidentId: "",
         country: "",
         groupKind: "",
@@ -592,128 +607,130 @@ function ObservatoryShell() {
 
           <Tabs className="view-tabs" value={view} onValueChange={(next) => patchSession({ view: next as PresetView }, "push")}>
             <SlidingPills activeKey={view} className="view-tabs-pills">
-              <TabsList variant="line" aria-label="Preset views">
-                {VIEWS.map((item) => (
-                  <TabsTrigger key={item.id} value={item.id}>
-                    {item.label}
-                  </TabsTrigger>
-                ))}
+              <TabsList className="view-tabs-list" aria-label="Preset views">
+                {VIEWS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <TabsTrigger key={item.id} value={item.id} className="view-tabs-trigger">
+                      <Icon data-icon="inline-start" aria-hidden="true" />
+                      {item.label}
+                    </TabsTrigger>
+                  );
+                })}
               </TabsList>
             </SlidingPills>
           </Tabs>
 
           <div className="stage-body" key={`${view}-${filters.region}-${filters.sectors.join()}-${filters.markets.join()}`} data-empty-results={incidents.length === 0 ? "true" : "false"}>
-            {view === "spatial" && (
-              <section className="observatory-focal">
-                <div className="focal-copy">
-                  <p className="briefing">{directoryCopy}</p>
-                  <p className="muted telemetry">
-                    {incidents.length} incidents
-                    {filters.sectors[0] ? ` · ${filters.sectors[0]}` : ""}
-                    {filters.markets[0] ? ` · ${filters.markets[0]}` : " · JPAC"}
-                  </p>
-                </div>
-                {webglNotice ? (
-                  <div className="webgl-notice" role="status">
-                    <span>3D Globe requires WebGL. Showing the 2D Map.</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        webglNoticeDismissed.current = true;
-                        setWebglNotice(false);
-                      }}
-                      aria-label="Dismiss WebGL notice"
-                    >
-                      Dismiss
-                    </button>
+            {view === "overview" && (
+              <div className="overview-stack">
+                <section className="observatory-focal">
+                  <div className="focal-copy">
+                    <p className="briefing">{directoryCopy}</p>
+                    <p className="muted telemetry">
+                      {incidents.length} incidents
+                      {filters.sectors[0] ? ` · ${filters.sectors[0]}` : ""}
+                      {filters.markets[0] ? ` · ${filters.markets[0]}` : " · JPAC"}
+                    </p>
                   </div>
-                ) : null}
-                {showGlobe ? (
-                  <div className="focal-stage">
-                    <GlobeView
+                  {webglNotice ? (
+                    <div className="webgl-notice" role="status">
+                      <span>3D Globe requires WebGL. Showing the 2D Map.</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          webglNoticeDismissed.current = true;
+                          setWebglNotice(false);
+                        }}
+                        aria-label="Dismiss WebGL notice"
+                      >
+                        Dismiss
+                      </button>
+                    </div>
+                  ) : null}
+                  {showGlobe ? (
+                    <div className="focal-stage">
+                      <GlobeView
+                        {...viz}
+                        surface={session.spatial}
+                        onSurface={(spatial: SpatialSurface) => patchSession({ spatial }, "push")}
+                        onWebGLFail={handleGlobeWebGLFail}
+                      />
+                    </div>
+                  ) : null}
+                  {showMap ? (
+                    <MapView
                       {...viz}
                       surface={session.spatial}
                       onSurface={(spatial: SpatialSurface) => patchSession({ spatial }, "push")}
-                      onWebGLFail={handleGlobeWebGLFail}
                     />
-                  </div>
-                ) : null}
-                {showMap ? (
-                  <MapView
-                    {...viz}
-                    surface={session.spatial}
-                    onSurface={(spatial: SpatialSurface) => patchSession({ spatial }, "push")}
-                  />
-                ) : null}
-              </section>
-            )}
-
-            {view === "analytics" && (
-              <>
-                <p className="briefing">{directoryCopy}</p>
-                <div className="readout reveal-stagger">
-                  <TiltCard>
-                    <RollingNumber value={incidents.length} />
-                    <span>real incidents</span>
-                  </TiltCard>
-                  <TiltCard>
-                    <RollingNumber value={uniqueOrgs} />
-                    <span>unique victim organisations</span>
-                  </TiltCard>
-                  <TiltCard>
-                    {affected.reported ? (
-                      <RollingNumber value={affected.sum} grouped />
-                    ) : (
-                      <strong>—</strong>
-                    )}
-                    <span>reported affected individuals</span>
-                    <em>
-                      reported on {affected.reported} of {affected.total} incidents
-                    </em>
-                  </TiltCard>
-                  <TiltCard>
-                    <RollingNumber value={new Set(incidents.flatMap((incident) => visibleIncidentMarkets(incident.markets, filters))).size} />
-                    <span>markets with incidents</span>
-                  </TiltCard>
-                  <TiltCard>
-                    <RollingNumber value={new Set(incidents.flatMap((incident) => incident.sectors)).size} />
-                    <span>industries with incidents</span>
-                  </TiltCard>
-                  <TiltCard>
-                    <RollingNumber value={new Set(incidents.flatMap((incident) => incident.actors)).size} />
-                    <span>attributed actors</span>
-                  </TiltCard>
-                  <TiltCard>
-                    <RollingNumber value={new Set(incidents.flatMap((incident) => incident.taxonomy.map((term) => term.id))).size} />
-                    <span>ATT&amp;CK techniques</span>
-                  </TiltCard>
-                </div>
-                <section className="panel">
-                  <div className="panel-head">
-                    <h2 className="reveal-heading">Published incidents</h2>
-                  </div>
-                  <AnalyticsView
-                    {...viz}
-                    stackMode={session.stack}
-                    sankeyMode={session.sankey}
-                    breakdownMode={session.breakdown}
-                    includeUnclassified={session.unclassified}
-                    slice={session.slice}
-                    onStackMode={(stack) => patchSession({ stack }, "push")}
-                    onSankeyMode={(sankey) => patchSession({ sankey }, "push")}
-                    onBreakdownMode={(breakdown) => patchSession({ breakdown }, "push")}
-                    onUnclassified={(unclassified) => patchSession({ unclassified }, "push")}
-                    onSlice={(slice, title) =>
-                      patchSession(
-                        slice
-                          ? { slice, sliceTitle: title || session.sliceTitle, incidentId: "" }
-                          : { slice: "", sliceTitle: "", incidentId: "" },
-                        "push",
-                      )
-                    }
-                  />
+                  ) : null}
                 </section>
-              </>
+                <section id="overview-analytics" className="overview-analytics">
+                  <div className="readout reveal-stagger">
+                    <TiltCard>
+                      <RollingNumber value={incidents.length} />
+                      <span>real incidents</span>
+                    </TiltCard>
+                    <TiltCard>
+                      <RollingNumber value={uniqueOrgs} />
+                      <span>unique victim organisations</span>
+                    </TiltCard>
+                    <TiltCard>
+                      {affected.reported ? (
+                        <RollingNumber value={affected.sum} grouped />
+                      ) : (
+                        <strong>—</strong>
+                      )}
+                      <span>reported affected individuals</span>
+                      <em>
+                        reported on {affected.reported} of {affected.total} incidents
+                      </em>
+                    </TiltCard>
+                    <TiltCard>
+                      <RollingNumber value={new Set(incidents.flatMap((incident) => visibleIncidentMarkets(incident.markets, filters))).size} />
+                      <span>markets with incidents</span>
+                    </TiltCard>
+                    <TiltCard>
+                      <RollingNumber value={new Set(incidents.flatMap((incident) => incident.sectors)).size} />
+                      <span>industries with incidents</span>
+                    </TiltCard>
+                    <TiltCard>
+                      <RollingNumber value={new Set(incidents.flatMap((incident) => incident.actors)).size} />
+                      <span>attributed actors</span>
+                    </TiltCard>
+                    <TiltCard>
+                      <RollingNumber value={new Set(incidents.flatMap((incident) => incident.taxonomy.map((term) => term.id))).size} />
+                      <span>ATT&amp;CK techniques</span>
+                    </TiltCard>
+                  </div>
+                  <section className="panel">
+                    <div className="panel-head">
+                      <h2 className="reveal-heading">Published incidents</h2>
+                    </div>
+                    <AnalyticsView
+                      {...viz}
+                      stackMode={session.stack}
+                      sankeyMode={session.sankey}
+                      breakdownMode={session.breakdown}
+                      includeUnclassified={session.unclassified}
+                      slice={session.slice}
+                      onStackMode={(stack) => patchSession({ stack }, "push")}
+                      onSankeyMode={(sankey) => patchSession({ sankey }, "push")}
+                      onBreakdownMode={(breakdown) => patchSession({ breakdown }, "push")}
+                      onUnclassified={(unclassified) => patchSession({ unclassified }, "push")}
+                      onSlice={(slice, title) =>
+                        patchSession(
+                          slice
+                            ? { slice, sliceTitle: title || session.sliceTitle, incidentId: "" }
+                            : { slice: "", sliceTitle: "", incidentId: "" },
+                          "push",
+                        )
+                      }
+                    />
+                  </section>
+                </section>
+              </div>
             )}
 
             {view === "graph" && (
@@ -784,7 +801,12 @@ function ObservatoryShell() {
         incidents={incidents}
         onClose={() => setPaletteOpen(false)}
         onView={(next) => {
-          patchSession({ view: next }, "push");
+          if (next === "analytics") {
+            scrollToAnalytics.current = true;
+            patchSession({ view: "overview" }, "push");
+          } else {
+            patchSession({ view: next }, "push");
+          }
           setPaletteOpen(false);
         }}
         onIncident={(incident) => {

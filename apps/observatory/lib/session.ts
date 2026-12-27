@@ -76,9 +76,7 @@ function oneOf<T extends string>(value: string | null, allowed: Set<T>, fallback
 function parseTab(params: URLSearchParams, fallback: PresetView): PresetView {
   if (params.has("tab")) return parseView(params.get("tab"), fallback);
   if (!params.has("view")) return fallback;
-  const view = params.get("view");
-  if (view === "globe" || view === "map") return "spatial";
-  return parseView(view, fallback);
+  return parseView(params.get("view"), fallback);
 }
 
 function parseSpatial(params: URLSearchParams, fallback: SpatialSurface): SpatialSurface {
@@ -92,7 +90,7 @@ function sameList(left: string[], right: string[]) {
   return left.length === right.length && left.every((value, index) => value === right[index]);
 }
 
-/** Clean home session: Spatial, JPAC, empty filters, and no open drawer or drill-down. */
+/** Clean home session: Overview, JPAC, empty filters, and no open drawer or drill-down. */
 export function homeSession(): SessionState {
   return defaultSession();
 }
@@ -235,8 +233,11 @@ export function parseSessionParams(params: URLSearchParams, fallback = defaultSe
 export function sessionToParams(session: SessionState) {
   const params = new URLSearchParams();
   const defaults = defaultSession();
-  if (session.view !== DEFAULT_VIEW) params.set("tab", session.view);
-  if (session.spatial === "globe" || session.spatial === "map") params.set("view", session.spatial);
+  if (session.view !== DEFAULT_VIEW) params.set("view", session.view);
+  if (session.spatial === "globe" || session.spatial === "map") {
+    if (session.view === DEFAULT_VIEW) params.set("view", session.spatial);
+    else params.set("spatial", session.spatial);
+  }
   if (session.filters.query) params.set("q", session.filters.query);
   if (session.filters.markets.length) params.set("location", session.filters.markets.join(","));
   if (session.filters.sectors.length) params.set("industry", session.filters.sectors.join(","));

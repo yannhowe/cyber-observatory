@@ -24,7 +24,7 @@ export function CommandPalette({
   open: boolean;
   incidents: Incident[];
   onClose: () => void;
-  onView: (view: PresetView) => void;
+  onView: (view: PresetView | "analytics") => void;
   onIncident: (incident: Incident) => void;
   onClearFilters: () => void;
   onToggleTheme: () => void;
@@ -43,10 +43,10 @@ export function CommandPalette({
       <CommandList>
         <CommandEmpty className="command-empty-shake">No matching view or incident.</CommandEmpty>
         <CommandGroup heading="Views">
-          <CommandItem onSelect={() => onView("spatial")}>Spatial</CommandItem>
-          <CommandItem onSelect={() => onView("analytics")}>Analytics</CommandItem>
+          <CommandItem onSelect={() => onView("overview")}>Overview</CommandItem>
           <CommandItem onSelect={() => onView("graph")}>Graph</CommandItem>
           <CommandItem onSelect={() => onView("directory")}>Directory</CommandItem>
+          <CommandItem onSelect={() => onView("analytics")}>Analytics</CommandItem>
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Actions">

@@ -173,44 +173,62 @@ test("control=cloud-cspm restores the widened Cloud / CSPM counts from the regen
   assert.ok(jpacMatches.some((incident) => incident.incidentCode === "INC-2024-0029"));
 });
 
-test("legacy record view params fall back to Spatial and graph stays Graph", async () => {
+test("legacy Spatial and Analytics params open Overview and graph stays Graph", async () => {
   const sessionSource = readFileSync(join(root, "session.ts"), "utf8");
   assert.equal(parseView("graph"), "graph");
-  assert.equal(parseView("record"), "spatial");
-  assert.equal(parseView("brief"), "spatial");
+  assert.equal(parseView("record"), "overview");
+  assert.equal(parseView("brief"), "overview");
   assert.equal(parseView("explorer"), "directory");
   assert.equal(parseView("directory"), "directory");
-  assert.equal(parseView("map"), "spatial");
-  assert.equal(parseView("overview"), "analytics");
-  assert.equal(parseView("analytics"), "analytics");
-  assert.equal(DEFAULT_VIEW, "spatial");
+  assert.equal(parseView("map"), "overview");
+  assert.equal(parseView("overview"), "overview");
+  assert.equal(parseView("spatial"), "overview");
+  assert.equal(parseView("analytics"), "overview");
+  assert.equal(DEFAULT_VIEW, "overview");
   assert.equal(parseSessionParams(new URLSearchParams("view=graph")).view, "graph");
-  assert.equal(parseSessionParams(new URLSearchParams("view=record")).view, "spatial");
-  assert.equal(parseSessionParams(new URLSearchParams("tab=analytics")).view, "analytics");
+  assert.equal(parseSessionParams(new URLSearchParams("view=directory")).view, "directory");
+  assert.equal(parseSessionParams(new URLSearchParams("view=overview")).view, "overview");
+  assert.equal(parseSessionParams(new URLSearchParams("view=spatial")).view, "overview");
+  assert.equal(parseSessionParams(new URLSearchParams("view=analytics")).view, "overview");
+  assert.equal(parseSessionParams(new URLSearchParams("view=record")).view, "overview");
+  assert.equal(parseSessionParams(new URLSearchParams("tab=analytics")).view, "overview");
+  assert.equal(parseSessionParams(new URLSearchParams("tab=spatial")).view, "overview");
+  assert.equal(parseSessionParams(new URLSearchParams("tab=graph")).view, "graph");
+  assert.equal(parseSessionParams(new URLSearchParams("view=globe")).view, "overview");
   assert.equal(parseSessionParams(new URLSearchParams("view=globe")).spatial, "globe");
+  assert.equal(parseSessionParams(new URLSearchParams("view=map")).spatial, "map");
   assert.match(sessionSource, /session\.view !== DEFAULT_VIEW/);
-  assert.match(sessionSource, /params\.set\("tab", session\.view\)/);
+  assert.match(sessionSource, /params\.set\("view", session\.view\)/);
 });
 
-test("the shell keeps Spatial, Analytics, Graph, and Directory tabs and the flyout Record lens", async () => {
+test("the shell keeps Overview, Graph, and Directory tabs and the flyout Record lens", async () => {
   const appSource = readFileSync(join(root, "../components/shell/ObservatoryApp.tsx"), "utf8");
   const paletteSource = readFileSync(join(root, "../components/shell/CommandPalette.tsx"), "utf8");
   const drawerSource = readFileSync(join(root, "../components/shell/DetailDrawer.tsx"), "utf8");
   const graphSource = readFileSync(join(root, "../components/graph/NetworkView.tsx"), "utf8");
-  assert.match(appSource, /\{ id: "spatial", label: "Spatial" \}/);
-  assert.match(appSource, /\{ id: "analytics", label: "Analytics" \}/);
-  assert.match(appSource, /\{ id: "graph", label: "Graph" \}/);
-  assert.match(appSource, /\{ id: "directory", label: "Directory" \}/);
+  const cssSource = readFileSync(join(root, "../app/globals.css"), "utf8");
+  assert.match(appSource, /id: "overview", label: "Overview"/);
+  assert.match(appSource, /id: "graph", label: "Graph"/);
+  assert.match(appSource, /id: "directory", label: "Directory"/);
+  assert.doesNotMatch(appSource, /label: "Spatial"/);
+  assert.doesNotMatch(appSource, /label: "Analytics"/);
   assert.doesNotMatch(appSource, /label: "Record"/);
-  assert.match(appSource, /NetworkView/);
+  assert.match(appSource, /view === "overview"/);
+  assert.match(appSource, /id="overview-analytics"/);
   assert.match(appSource, /GlobeView/);
   assert.match(appSource, /MapView/);
+  assert.match(appSource, /AnalyticsView/);
+  assert.match(appSource, /view-tabs-list/);
+  assert.match(appSource, /view-tabs-trigger/);
+  assert.match(appSource, /NetworkView/);
   assert.match(appSource, /DetailDrawer/);
   assert.match(appSource, /DirectoryView/);
   assert.match(appSource, /popstate/);
   assert.match(appSource, /history\.pushState|writeSessionUrl\(session, historyMode/);
-  assert.match(paletteSource, /onView\("spatial"\)/);
+  assert.match(paletteSource, /onView\("overview"\)/);
   assert.match(paletteSource, /onView\("directory"\)/);
+  assert.match(cssSource, /\.view-tabs-list/);
+  assert.match(cssSource, /cursor: pointer/);
   assert.match(graphSource, /useState<GraphScope>\("focused"\)/);
   assert.match(graphSource, /Showing \{displayGraph\.nodes\.length\} of \{fullGraph\.nodes\.length\} nodes/);
   assert.match(graphSource, /Focused/);
@@ -222,7 +240,7 @@ test("the shell keeps Spatial, Analytics, Graph, and Directory tabs and the flyo
 test("serialize omits defaults and deserialize restores a full shareable view", () => {
   const session = {
     ...defaultSession(),
-    view: "analytics",
+    view: "overview",
     spatial: "map",
     stack: "industry",
     sankey: "country-industry-control",
@@ -254,11 +272,11 @@ test("serialize omits defaults and deserialize restores a full shareable view", 
     },
   };
   const params = sessionToParams(session);
-  assert.equal(params.get("tab"), "analytics");
+  assert.equal(params.has("tab"), false);
   assert.equal(params.get("view"), "map");
   assert.equal(params.has("stack"), true);
   const restored = parseSessionParams(params, defaultSession());
-  assert.equal(restored.view, "analytics");
+  assert.equal(restored.view, "overview");
   assert.equal(restored.spatial, "map");
   assert.equal(restored.stack, "industry");
   assert.equal(restored.sankey, "country-industry-control");
@@ -279,7 +297,7 @@ test("invalid params are ignored and defaults stay omitted", () => {
   const session = parseSessionParams(
     new URLSearchParams("tab=nope&stack=pie&sankey=other&bd=heatmap&graph=huge&from=not-a-date&unclassified=maybe"),
   );
-  assert.equal(session.view, "spatial");
+  assert.equal(session.view, "overview");
   assert.equal(session.stack, "country");
   assert.equal(session.sankey, "country-industry-event");
   assert.equal(session.breakdown, "countries");
@@ -302,6 +320,7 @@ test("Breakdowns tab URLs omit Countries and restore the other tabs", () => {
   const defaults = sessionToParams(defaultSession());
   assert.equal(defaults.has("bd"), false);
   const industries = parseSessionParams(new URLSearchParams("tab=analytics&bd=industries"), defaultSession());
+  assert.equal(industries.view, "overview");
   assert.equal(industries.breakdown, "industries");
   assert.equal(sessionToParams(industries).get("bd"), "industries");
   const attackTypes = parseSessionParams(new URLSearchParams("tab=analytics&bd=attack-types"));
@@ -320,7 +339,7 @@ test("Analytics slice URLs restore the slice token and title for the list drawer
     new URLSearchParams("tab=analytics&slice=sankey:L:SG&st=Singapore"),
     defaultSession(),
   );
-  assert.equal(session.view, "analytics");
+  assert.equal(session.view, "overview");
   assert.equal(session.slice, "sankey:L:SG");
   assert.equal(session.sliceTitle, "Singapore");
   assert.equal(session.incidentId, "");
@@ -357,7 +376,7 @@ test("Graph deep-link round-trip: Japan country node, Bandai entity, then incide
 
   const japanSession = graphExploreSession(japan, incidents);
   const japanParams = sessionToParams(japanSession);
-  assert.equal(japanParams.get("tab"), "graph");
+  assert.equal(japanParams.get("view"), "graph");
   assert.equal(japanParams.get("node"), "market:JP");
   assert.equal(japanParams.get("country"), "JP");
   assert.equal(japanParams.has("graph"), false);
@@ -369,7 +388,7 @@ test("Graph deep-link round-trip: Japan country node, Bandai entity, then incide
 
   const bandaiSession = applyGraphExplore(japanSession, bandai, incidents);
   const bandaiParams = sessionToParams(bandaiSession);
-  assert.equal(bandaiParams.get("tab"), "graph");
+  assert.equal(bandaiParams.get("view"), "graph");
   assert.equal(bandaiParams.get("node"), "organisation:umd-bandai-namco-filmworks-jp-d509f018");
   assert.equal(bandaiParams.get("entity"), "id:umd-bandai-namco-filmworks-jp-d509f018");
   assert.equal(bandaiParams.has("country"), false);
@@ -381,7 +400,7 @@ test("Graph deep-link round-trip: Japan country node, Bandai entity, then incide
 
   const incidentSession = applyGraphExplore(bandaiSession, incidentNode, incidents);
   const incidentParams = sessionToParams(incidentSession);
-  assert.equal(incidentParams.get("tab"), "graph");
+  assert.equal(incidentParams.get("view"), "graph");
   assert.equal(incidentParams.get("node"), incidentNode.id);
   assert.equal(incidentParams.get("incident"), "INC-2025-0222");
   const incidentRestored = parseSessionParams(incidentParams, defaultSession());
@@ -425,7 +444,7 @@ test("header brand home reset clears filters, drawers, drill-down, and URL param
 
   const home = homeSession();
   assert.deepEqual(home, defaultSession());
-  assert.equal(home.view, "spatial");
+  assert.equal(home.view, "overview");
   assert.equal(home.spatial, "both");
   assert.equal(home.filters.region, "jpac");
   assert.equal(home.filters.query, "");
