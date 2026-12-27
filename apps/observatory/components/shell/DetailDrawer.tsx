@@ -157,17 +157,17 @@ function MarketIncidentList({
   onSelectIncident: (incident: Incident) => void;
 }) {
   return (
-    <ul className="market-incident-list" aria-label={`${market.name} incidents`}>
+    <ul className="market-incident-list box-border w-full min-w-0 max-w-full" aria-label={`${market.name} incidents`}>
       {incidents.length === 0 && (
         <li>
           <p className="muted">No filtered incidents are recorded for this market.</p>
         </li>
       )}
       {incidents.map((incident) => (
-        <li key={incident.id}>
-          <button type="button" className="market-incident-row" onClick={() => onSelectIncident(incident)}>
-            <strong>{incident.name}</strong>
-            <span className="market-incident-badges">
+        <li key={incident.id} className="box-border w-full min-w-0 max-w-full">
+          <button type="button" className="market-incident-row box-border w-full min-w-0 max-w-full" onClick={() => onSelectIncident(incident)}>
+            <strong className="max-w-full break-words">{incident.name}</strong>
+            <span className="market-incident-badges flex w-full min-w-0 max-w-full flex-wrap">
               {incident.incidentCode ? <Badge variant="secondary">{incident.incidentCode}</Badge> : null}
               <Badge variant="outline">{formatDate(incident.occurredAt)}</Badge>
               {(incident.sectors.length ? incident.sectors : ["unrecorded industry"]).map((sector) => (
@@ -223,39 +223,39 @@ export function DetailDrawer({
         if (!open) onClose();
       }}
     >
-      <SheetContent side="right" className="w-full gap-0 sm:max-w-md">
-        <SheetHeader className="border-b border-[var(--line)]">
+      <SheetContent side="right" className="box-border w-full min-w-0 gap-0 overflow-x-hidden sm:max-w-md">
+        <SheetHeader className="min-w-0 max-w-full border-b border-[var(--line)]">
           {incident && market && (
             <Button type="button" variant="ghost" size="sm" className="market-back" onClick={onBackToMarket}>
               <ArrowLeft data-icon="inline-start" />
               {marketBackLabel(marketName, marketCount)}
             </Button>
           )}
-          <SheetTitle>{title}</SheetTitle>
-          <SheetDescription>
+          <SheetTitle className="min-w-0 max-w-full break-words pr-8">{title}</SheetTitle>
+          <SheetDescription className="min-w-0 max-w-full break-words pr-8">
             {showingList
               ? `Filtered published incidents for ${marketName}. ${marketIncidentCountLabel(marketCount)}.`
               : `${incident?.incidentCode ? `${incident.incidentCode} · ` : ""}Evidence and recorded fields for the selected incident.`}
           </SheetDescription>
         </SheetHeader>
         {showingList && market ? (
-          <ScrollArea className="h-[calc(100vh-8rem)] px-4 pb-6">
-            <div className="pt-3">
+          <ScrollArea className="drawer-scroll h-[calc(100vh-8rem)] w-full min-w-0 max-w-full px-4 pb-6">
+            <div className="box-border w-full min-w-0 max-w-full pt-3">
               <MarketIncidentList market={market} incidents={marketIncidents} onSelectIncident={onSelectMarketIncident} />
             </div>
           </ScrollArea>
         ) : incident ? (
-          <Tabs value={tab} onValueChange={(value) => setTab(value as "evidence" | "brief")} className="min-h-0 flex-1">
-            <TabsList variant="line" className="mx-4 mt-3" aria-label="Drawer lenses">
+          <Tabs value={tab} onValueChange={(value) => setTab(value as "evidence" | "brief")} className="min-h-0 min-w-0 w-full max-w-full flex-1">
+            <TabsList variant="line" className="mx-4 mt-3 max-w-[calc(100%-2rem)]" aria-label="Drawer lenses">
               <TabsTrigger value="evidence">Evidence</TabsTrigger>
               <TabsTrigger value="brief">Record</TabsTrigger>
             </TabsList>
-            <ScrollArea className={`px-4 pb-6 ${market ? "h-[calc(100vh-12rem)]" : "h-[calc(100vh-9.5rem)]"}`}>
-              <TabsContent value="evidence" className="pt-3">
-                <p className="muted telemetry">
+            <ScrollArea className={`drawer-scroll w-full min-w-0 max-w-full px-4 pb-6 ${market ? "h-[calc(100vh-12rem)]" : "h-[calc(100vh-9.5rem)]"}`}>
+              <TabsContent value="evidence" className="box-border min-w-0 max-w-full pt-3">
+                <p className="muted telemetry break-words">
                   {incident.incidentCode} · {incident.markets.join(", ")} · {formatDate(incident.occurredAt)} · {incident.status}
                 </p>
-                <p className="mt-3">{incident.summary}</p>
+                <p className="mt-3 break-words">{incident.summary}</p>
                 {typeof incident.affectedIndividuals === "number" && incident.affectedIndividuals > 0 ? (
                   <p className="mt-3">
                     Reported affected individuals: {formatCount(incident.affectedIndividuals)}
@@ -299,7 +299,7 @@ export function DetailDrawer({
                 <Separator className="my-4" />
                 <SourceArticles incident={incident} />
               </TabsContent>
-              <TabsContent value="brief" className="pt-3">
+              <TabsContent value="brief" className="box-border min-w-0 max-w-full pt-3">
                 <AccountBrief
                   incident={incident}
                   incidents={incidents}

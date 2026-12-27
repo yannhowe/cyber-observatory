@@ -2,6 +2,13 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Market flyout drawer width
+
+- Rebased onto `main` at `d4f89c3` after pull request #29. The From and Through date window, Flow card **Back to overview** control, **Showing X of Y incidents** note, existing Clear selection, and the updated root README stay in place.
+- The market flyout list and incident cards now stay inside the drawer inner width. The ScrollArea content wrapper no longer sizes to the unwrapped metadata pills, so card borders stay complete on every side.
+- Code, date, sector, and event-type pills wrap onto further lines. Long incident titles, domains, and source URLs wrap inside the same drawer, including the incident detail view.
+- Market list behaviour, Back to market, clickable sources, victim KPIs, the stepped ticker, map hotspots and legend, observatory transitions, the From and Through date window, and in-place globe/map `setData` stay in place.
+
 ## 27 December 2026 • Root README for the live Pages directory
 
 - The root `README.md` now links the live GitHub Pages site and describes the shipped Open Directory of Cyber Incidents UI on `main` using the live tab names: **Overview** (Analytics: monthly stack and 3-mode Flow Sankey with **Back to overview**), **Map** (Spatial: 3D Globe and 2D Map with incident-count choropleth and flyout drawer), **Record**, **Incidents**, and **Graph**. JPAC remains the default region, with a Global toggle. **From** and **Through** date-range controls, victim-organisation and affected-individual counts, and permanent `INC-YYYY-NNNN` / `RPT-YYYY-NNNN` codes are documented as live.
