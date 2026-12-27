@@ -83,3 +83,22 @@ test("allows repeated citation URLs when several evidence locators share one rep
     [],
   );
 });
+
+test("accepts optional public incident and report codes from the open codes export", () => {
+  assert.deepEqual(
+    validateIncidents([
+      incident({
+        incidentCode: "INC-2026-0203",
+        sources: [
+          {
+            title: "Example",
+            url: "https://example.org/incident",
+            publisher: "Example",
+            reportCode: "RPT-2026-0175",
+          },
+        ],
+      }),
+    ]),
+    [],
+  );
+});
