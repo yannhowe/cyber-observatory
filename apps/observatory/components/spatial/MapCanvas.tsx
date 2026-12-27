@@ -30,6 +30,8 @@ import {
   hotspotHitRadiusExpression,
 } from "./hotspot-scale";
 import { escapeHtml, joinPresent, present } from "./text";
+import { probeWebGLContext } from "@/lib/webgl";
+import SvgThreatMap from "./SvgThreatMap";
 import "./spatial.css";
 
 let persistedMap: MapLibreMap | null = null;
@@ -93,6 +95,7 @@ export default function MapCanvas({
   const selectIncidentRef = useRef(onSelectIncident);
   const selectMarketRef = useRef(onSelectMarket);
   const [styleReady, setStyleReady] = useState(false);
+  const [engine, setEngine] = useState<"pending" | "maplibre" | "svg">("pending");
 
   incidentsRef.current = incidents;
   marketsRef.current = markets;
@@ -100,6 +103,11 @@ export default function MapCanvas({
   selectMarketRef.current = onSelectMarket;
 
   useEffect(() => {
+    setEngine(probeWebGLContext() ? "maplibre" : "svg");
+  }, []);
+
+  useEffect(() => {
+    if (engine !== "maplibre") return;
     const host = hostRef.current;
     if (!host) return;
     setWorkerUrl(withBasePath("/maplibre/maplibre-gl-worker.mjs"));
@@ -132,15 +140,22 @@ export default function MapCanvas({
       persistedMap = null;
       persistedMapReady = false;
     }
-    const map = new MapLibreMap({
-      container: portal,
-      style: blankStyle(theme),
-      bounds: mapBoundsForRegion(),
-      fitBoundsOptions: { padding: { top: 36, bottom: 64, left: 28, right: 40 } },
-      attributionControl: false,
-      dragRotate: false,
-      pitchWithRotate: false,
-    });
+    let map: MapLibreMap;
+    try {
+      map = new MapLibreMap({
+        container: portal,
+        style: blankStyle(theme),
+        bounds: mapBoundsForRegion(),
+        fitBoundsOptions: { padding: { top: 36, bottom: 64, left: 28, right: 40 } },
+        attributionControl: false,
+        dragRotate: false,
+        pitchWithRotate: false,
+      });
+    } catch {
+      stopWatch();
+      setEngine("svg");
+      return;
+    }
     map.addControl(new NavigationControl({ showCompass: false }), "top-right");
     popupRef.current = new Popup({ closeButton: false, closeOnClick: false, offset: 10 });
     mapRef.current = map;
@@ -368,7 +383,7 @@ export default function MapCanvas({
       portal.style.visibility = "hidden";
       mapRef.current = persistedMap;
     };
-  }, [reducedMotion, theme]);
+  }, [engine, reducedMotion, theme]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -416,5 +431,18 @@ export default function MapCanvas({
     map.fitBounds(mapBoundsForRegion(), { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration });
   }, [focusNonce, markets, reducedMotion, selectedMarket]);
 
-  return <div ref={hostRef} className="spatial-canvas" data-spatial="map" />;
+  if (engine === "svg") {
+    return (
+      <SvgThreatMap
+        incidents={incidents}
+        markets={markets}
+        theme={theme}
+        selectedMarket={selectedMarket}
+        onSelectIncident={onSelectIncident}
+        onSelectMarket={onSelectMarket}
+      />
+    );
+  }
+
+  return <div ref={hostRef} className="spatial-canvas" data-spatial="map" data-map-engine={engine} />;
 }

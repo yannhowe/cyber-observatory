@@ -2,6 +2,12 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • WebGL globe fallback
+
+- Rebased onto `main` at `27468d6` after pull request #46. The Directory crawl-source catalog, JAPAC-only export, Severity-filter removal, the 1-second verified ticker, search token matching, and the 684-incident published corpus stay in place.
+- The 3D Globe now checks for a WebGL context before creating `THREE.WebGLRenderer` or mounting `globe.gl`. Renderer construction and `webglcontextlost` handling sit in try/catch, and a React error boundary keeps a missing, disabled, or failed context from reaching the Next.js error screen.
+- When WebGL is unavailable, Spatial opens on the 2D Map with a dismissible notice that the 3D Globe requires WebGL. Choosing Globe then shows an in-panel message and a **Switch to 2D Map** button. The 2D Map uses an SVG choropleth when MapLibre cannot start, and Graph uses a canvas renderer when Sigma cannot start. Analytics, Directory, filters, the evidence drawer, and the verified ticker stay available.
+
 ## 27 December 2026 • Directory crawl-source catalog
 
 - Rebased onto `main` at `4271e27` after pull request #45. The JAPAC-only export, Severity-filter removal, 1-second verified ticker, search token matching, ingest runbook, header brand home reset, monthly stacked-bar tooltip totals, canonical vocabulary, shareable URL state, and the lean chrome stay in place.

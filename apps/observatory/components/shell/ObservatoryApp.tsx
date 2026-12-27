@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Filter, Moon, Search, Sun } from "lucide-react";
 import { AnalyticsView } from "@/components/charts/AnalyticsView";
 import { DirectoryView } from "@/components/directory/DirectoryView";
@@ -44,6 +44,7 @@ import {
   type HistoryMode,
 } from "@/lib/session";
 import { clampDateWindow, dateToMs, persistWindowBound } from "@/lib/time";
+import { probeWebGLContext } from "@/lib/webgl";
 import type {
   FilterState,
   GraphNode,
@@ -104,9 +105,11 @@ function ObservatoryShell() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [webglNotice, setWebglNotice] = useState(false);
   const historyMode = useRef<HistoryMode>("replace");
   const skipUrlWrite = useRef(false);
   const mastheadRef = useRef<HTMLElement>(null);
+  const webglFallbackApplied = useRef(false);
 
   const filters = withPlaybackClock(session.filters);
   const view = session.view;
@@ -158,6 +161,21 @@ function ObservatoryShell() {
     writeSessionUrl(session, historyMode.current);
     historyMode.current = "replace";
   }, [session, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated || webglFallbackApplied.current) return;
+    if (probeWebGLContext()) return;
+    webglFallbackApplied.current = true;
+    setWebglNotice(true);
+    commitSession((current) => (current.spatial === "map" ? current : { ...current, spatial: "map" }));
+  }, [hydrated]);
+
+  const handleGlobeWebGLFail = useCallback(() => {
+    setWebglNotice(true);
+    commitSession((current) =>
+      current.spatial === "globe" || current.spatial === "map" ? current : { ...current, spatial: "map" },
+    );
+  }, []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -592,12 +610,21 @@ function ObservatoryShell() {
                     {filters.markets[0] ? ` · ${filters.markets[0]}` : " · JPAC"}
                   </p>
                 </div>
+                {webglNotice ? (
+                  <div className="webgl-notice" role="status">
+                    <span>3D Globe requires WebGL. Showing the 2D Map.</span>
+                    <button type="button" onClick={() => setWebglNotice(false)} aria-label="Dismiss WebGL notice">
+                      Dismiss
+                    </button>
+                  </div>
+                ) : null}
                 {showGlobe ? (
                   <div className="focal-stage">
                     <GlobeView
                       {...viz}
                       surface={session.spatial}
                       onSurface={(spatial: SpatialSurface) => patchSession({ spatial }, "push")}
+                      onWebGLFail={handleGlobeWebGLFail}
                     />
                   </div>
                 ) : null}

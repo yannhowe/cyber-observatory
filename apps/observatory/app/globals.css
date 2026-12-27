@@ -1107,6 +1107,29 @@ kbd {
   padding-bottom: 0.2rem;
 }
 
+.webgl-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.8rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+
+.webgl-notice button {
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--line);
+  min-height: 1.8rem;
+  padding: 0.15rem 0.5rem;
+  cursor: pointer;
+}
+
 .observatory-focal {
   display: grid;
   gap: 1rem;
