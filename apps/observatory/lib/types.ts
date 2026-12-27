@@ -198,7 +198,7 @@ export type VizProps = {
   playing: boolean;
 };
 
-export type PresetView = "overview" | "map" | "graph" | "explorer" | "brief" | "directory";
+export type PresetView = "spatial" | "analytics" | "graph" | "directory";
 
 export type SessionState = {
   view: PresetView;

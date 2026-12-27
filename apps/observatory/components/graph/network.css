@@ -11,6 +11,17 @@
   border-right: 1px solid var(--line);
 }
 
+.graph-scope-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.graph-showing {
+  color: var(--ink-muted);
+}
+
 .graph-toolbar,
 .graph-types,
 .graph-legend {

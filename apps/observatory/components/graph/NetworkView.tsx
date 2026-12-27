@@ -19,6 +19,7 @@ import {
   marketCode,
   relatedIncidents,
 } from "./graphModel";
+import { graphScopeLabel, sliceGraphByScope, type GraphScope } from "./graph-scope";
 import "./network.css";
 
 const SigmaCanvas = dynamic(() => import("./SigmaCanvas"), {
@@ -34,19 +35,22 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
   const [enabledTypes, setEnabledTypes] = useState<string[]>(defaultTypes);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
+  const [scope, setScope] = useState<GraphScope>("focused");
 
   const builtGraph = useMemo(() => buildVisibleGraph(data.graph, incidents), [data.graph, incidents]);
 
   const fullGraph = useMemo(() => filterByNodeTypes(builtGraph, enabledTypes), [builtGraph, enabledTypes]);
 
+  const scopedGraph = useMemo(() => sliceGraphByScope(fullGraph, scope), [fullGraph, scope]);
+
   const displayGraph = useMemo(() => {
-    if (!focusId) return fullGraph;
+    if (!focusId) return scopedGraph;
     if (builtGraph.nodes.some((node) => node.id === focusId)) {
       return egoNetwork(builtGraph, focusId, 1);
     }
-    if (!fullGraph.nodes.some((node) => node.id === focusId)) return fullGraph;
+    if (!fullGraph.nodes.some((node) => node.id === focusId)) return scopedGraph;
     return egoNetwork(fullGraph, focusId, 1);
-  }, [builtGraph, focusId, fullGraph]);
+  }, [builtGraph, focusId, fullGraph, scopedGraph]);
 
   const availableTypes = useMemo(
     () => [...new Set(buildVisibleGraph(data.graph, incidents).nodes.map((node) => node.type))],
@@ -113,6 +117,24 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
           >
             Clear focus
           </Button>
+          <div className="graph-scope-select" role="group" aria-label="Graph scope">
+            {(["focused", "top100", "all"] as const).map((value) => (
+              <Button
+                key={value}
+                type="button"
+                size="sm"
+                variant={scope === value ? "default" : "outline"}
+                aria-pressed={scope === value}
+                onClick={() => {
+                  setScope(value);
+                  setFocusId(null);
+                  setSelectedId(null);
+                }}
+              >
+                {graphScopeLabel(value)}
+              </Button>
+            ))}
+          </div>
         </div>
         <p className="graph-scope">
           Industry {industry.length ? industry.join(", ") : "all"} · Location {location} ·{" "}
@@ -174,9 +196,10 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
               {NODE_TYPE_LABELS[type] ?? type}
             </span>
           ))}
-          <span>
-            {displayGraph.nodes.length} nodes · {displayGraph.edges.length} links
-            {focusId ? " · ego network" : ""}
+          <span className="graph-showing">
+            Showing {displayGraph.nodes.length} of {fullGraph.nodes.length} nodes
+            {` · ${displayGraph.edges.length} links`}
+            {focusId ? " · ego network" : ` · ${graphScopeLabel(scope)}`}
           </span>
         </div>
       </div>
@@ -191,7 +214,7 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
           />
         ) : (
           <p className="muted">
-            Select a node to focus its neighbourhood. The default view hides source, actor, technique, and CVE nodes so the graph stays readable. Use the type filters to show actor nodes when the export records them. Selecting an incident still reveals its linked actor and technique nodes.
+            Select a node to focus its neighbourhood. The default Focused view keeps the highest-degree clusters and most recent linked incidents so labels stay readable. Top 100 and All expand the same filtered graph. Type filters still hide source, actor, technique, and CVE nodes until you turn them on.
           </p>
         )}
         <h3>List equivalent</h3>

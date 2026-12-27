@@ -7,9 +7,7 @@ import { DirectoryView } from "@/components/directory/DirectoryView";
 import { NetworkView } from "@/components/graph/NetworkView";
 import { GlobeView } from "@/components/spatial/GlobeView";
 import { MapView } from "@/components/spatial/MapView";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { HydrationSkeleton } from "@/components/motion/HydrationSkeleton";
@@ -19,7 +17,7 @@ import { SlidingPills } from "@/components/motion/SlidingPills";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { findIncident, incidentLookupToken, redirectsFromMeta } from "@/lib/codes";
 import { loadObservatoryData } from "@/lib/data";
-import { controlCategoryLabel, incidentControlCategories, UNCLASSIFIED_CONTROL } from "@/lib/controlCategories";
+import { UNCLASSIFIED_CONTROL } from "@/lib/controlCategories";
 import { applyFilters, dateBounds, EMPTY_FILTERS, uniqueSorted, withPlaybackClock } from "@/lib/filters";
 import { incidentsForActor, incidentsForOrganisation } from "@/lib/directory";
 import { incidentsForMarket } from "@/lib/market-list";
@@ -43,7 +41,6 @@ import type {
   SessionState,
   VizSelection,
 } from "@/lib/types";
-import { AccountBrief } from "./AccountBrief";
 import { ActivityTicker } from "./ActivityTicker";
 import { CommandPalette } from "./CommandPalette";
 import { DetailDrawer } from "./DetailDrawer";
@@ -52,36 +49,14 @@ import { GlobalFilters } from "./GlobalFilters";
 import { TimeScrubber } from "./TimeScrubber";
 
 const VIEWS: { id: PresetView; label: string }[] = [
-  { id: "overview", label: "Overview" },
-  { id: "map", label: "Map" },
-  { id: "brief", label: "Record" },
-  { id: "explorer", label: "Incidents" },
+  { id: "spatial", label: "Spatial" },
+  { id: "analytics", label: "Analytics" },
   { id: "graph", label: "Graph" },
   { id: "directory", label: "Directory" },
 ];
 
 function toggleValue(list: string[], value: string) {
   return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
-}
-
-function ControlCategoryChips({ categories }: { categories: string[] | undefined }) {
-  const recorded = incidentControlCategories(categories);
-  if (!recorded.length) {
-    return (
-      <span className="control-chip-row">
-        <Badge variant="outline">Unclassified</Badge>
-      </span>
-    );
-  }
-  return (
-    <span className="control-chip-row">
-      {recorded.map((id) => (
-        <Badge key={id} variant="outline">
-          {controlCategoryLabel(id)}
-        </Badge>
-      ))}
-    </span>
-  );
 }
 
 export function ObservatoryApp() {
@@ -311,7 +286,6 @@ function ObservatoryShell() {
 
   const viz = { data, filters, onSelect, timeMs, playing: false };
   const shareUrl = typeof window === "undefined" ? "" : shareableUrl(session);
-  const briefIncident = selected ?? incidents[0] ?? null;
   const directoryCopy =
     "Public, evidence-backed directory of real cyber incidents. Counts are published records, not attack rates.";
 
@@ -422,7 +396,7 @@ function ObservatoryShell() {
           </Tabs>
 
           <div className="stage-body" key={`${view}-${filters.region}-${filters.sectors.join()}-${filters.markets.join()}`} data-empty-results={incidents.length === 0 ? "true" : "false"}>
-            {view === "map" && (
+            {view === "spatial" && (
               <section className="observatory-focal">
                 <div className="focal-copy">
                   <p className="briefing">{directoryCopy}</p>
@@ -439,7 +413,7 @@ function ObservatoryShell() {
               </section>
             )}
 
-            {view === "overview" && (
+            {view === "analytics" && (
               <>
                 <p className="briefing">{directoryCopy}</p>
                 <div className="readout reveal-stagger">
@@ -489,30 +463,13 @@ function ObservatoryShell() {
               </>
             )}
 
-            {view === "brief" && briefIncident && (
-              <section className="panel brief-stage">
-                <div className="panel-head">
-                  <h2>{briefIncident.name}</h2>
-                  <p className="telemetry">{briefIncident.incidentCode} · Incident record</p>
-                </div>
-                <div className="px-4 pb-4">
-                  <AccountBrief
-                    incident={briefIncident}
-                    incidents={data.incidents}
-                    shareUrl={shareUrl}
-                    onSelectPeer={selectIncident}
-                  />
-                </div>
-              </section>
-            )}
-
             {view === "graph" && (
               <section className="panel">
                 <div className="panel-head">
                   <h2>Relationship graph</h2>
                   <p>
                     {data.incidents.some((incident) => incident.actors.length)
-                      ? "Actor nodes appear when a public source names an actor. The default view keeps those nodes hidden until you filter or focus an incident."
+                      ? "Actor nodes appear when a public source names an actor. The default Focused view keeps the highest-degree clusters and most recent linked incidents."
                       : "No actor attribution is present in the current export"}
                   </p>
                 </div>
@@ -530,55 +487,6 @@ function ObservatoryShell() {
               />
             )}
 
-            {view === "explorer" && (
-              <section className="panel">
-                <div className="panel-head">
-                  <h2 className="reveal-heading">Incident explorer</h2>
-                  <Badge variant="secondary" className="telemetry">
-                    <RollingNumber value={incidents.length} compact /> records
-                  </Badge>
-                </div>
-                {incidents.length === 0 && (
-                  <p className="muted empty-shake" style={{ padding: "0.9rem 1.1rem" }}>
-                    No incidents match the current filters.
-                  </p>
-                )}
-                <ScrollArea className="table-wrap">
-                  <table className="incident-table">
-                    <thead>
-                      <tr>
-                        <th>Code</th>
-                        <th>Incident</th>
-                        <th>Location</th>
-                        <th>Industry</th>
-                        <th>Type</th>
-                        <th>Control category</th>
-                        <th>Disclosed</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {incidents.map((incident) => (
-                        <tr
-                          key={incident.id}
-                          aria-selected={selected?.id === incident.id}
-                          onClick={() => selectIncident(incident)}
-                        >
-                          <td className="telemetry">{incident.incidentCode}</td>
-                          <td>{incident.name}</td>
-                          <td>{incident.markets.join(", ")}</td>
-                          <td>{incident.sectors.join(", ")}</td>
-                          <td>{incident.eventTypes.join(", ")}</td>
-                          <td>
-                            <ControlCategoryChips categories={incident.controlCategories} />
-                          </td>
-                          <td>{formatDate(incident.occurredAt)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </ScrollArea>
-              </section>
-            )}
           </div>
         </main>
       </div>
