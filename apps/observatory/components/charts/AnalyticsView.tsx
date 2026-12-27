@@ -6,18 +6,16 @@ import type { EChartsOption } from "echarts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { controlCategoryLabel } from "@/lib/controlCategories";
+import { controlCategoryLabel, UNCLASSIFIED_CONTROL } from "@/lib/controlCategories";
 import { dateBounds } from "@/lib/filters";
 import { formatDate } from "@/lib/format";
 import type { VizProps } from "@/lib/types";
 import {
   countBy,
-  hasTechniqueData,
   monthlyStacked,
   sankeyGraph,
   scopedCountryIncidents,
   scopedIncidents,
-  sectorTechniqueHeatmap,
   topMarks,
   uniqueCount,
   type CountMark,
@@ -31,6 +29,7 @@ import { ChartSkeleton } from "@/components/motion/HydrationSkeleton";
 import { RollingNumber } from "@/components/motion/RollingNumber";
 import { SlidingPills } from "@/components/motion/SlidingPills";
 import { TiltCard } from "@/components/motion/TiltCard";
+import { ChartInfo } from "./ChartInfo";
 import { industryValues, shellClock } from "./observatoryTime";
 import "./analytics.css";
 
@@ -40,6 +39,42 @@ const EChart = dynamic(() => import("./EChart"), {
 });
 
 const STACK_COLORS = ["#c9a45a", "#6f9a82", "#7d8fb3", "#d0893b", "#d06a52", "#8b7bb8", "#4f8f9a", "#b08968", "#8ea0ad"];
+
+type BreakdownMode = "countries" | "industries" | "attack-types" | "control-categories" | "actors";
+
+const BREAKDOWN_TABS: { id: BreakdownMode; label: string }[] = [
+  { id: "countries", label: "Countries" },
+  { id: "industries", label: "Industries" },
+  { id: "attack-types", label: "Attack types" },
+  { id: "control-categories", label: "Control categories" },
+  { id: "actors", label: "Attributed actors" },
+];
+
+function monthlyInfoCopy(mode: StackMode) {
+  return mode === "industry"
+    ? "Helps security leaders and analysts see when published incident volume spiked and which industry drove each wave."
+    : "Helps security leaders and analysts see when published incident volume spiked and which country drove each wave.";
+}
+
+function flowInfoCopy(mode: SankeyMode) {
+  if (mode === "actor-industry-country") {
+    return "Helps researchers and defenders trace how named actors, industries, and countries connect across multi-hop paths.";
+  }
+  if (mode === "country-industry-control") {
+    return "Helps researchers and defenders trace how countries, industries, and control gaps connect across multi-hop paths.";
+  }
+  return "Helps researchers and defenders trace how countries, industries, and attack types connect across multi-hop paths.";
+}
+
+function breakdownInfoCopy(mode: BreakdownMode) {
+  if (mode === "industries") return "Helps you quickly rank the top industries in the current filter window.";
+  if (mode === "attack-types") return "Helps you quickly rank the top attack types in the current filter window.";
+  if (mode === "control-categories") {
+    return "Helps you quickly rank the top control categories, including Unclassified and Cloud / CSPM, in the current filter window.";
+  }
+  if (mode === "actors") return "Helps you quickly rank the top named actors in the current filter window.";
+  return "Helps you quickly rank the top countries in the current filter window.";
+}
 
 function token(name: string, fallback: string) {
   if (typeof window === "undefined") return fallback;
@@ -60,6 +95,7 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
   const countryPeer = useMemo(() => scopedCountryIncidents(data.incidents, filters), [data.incidents, filters]);
   const [stackMode, setStackMode] = useState<StackMode>("country");
   const [sankeyMode, setSankeyMode] = useState<SankeyMode>("country-industry-event");
+  const [breakdownMode, setBreakdownMode] = useState<BreakdownMode>("countries");
   const [includeUnclassified, setIncludeUnclassified] = useState(true);
   const [brush, setBrush] = useState<string[] | null>(null);
   const [viewportWidth, setViewportWidth] = useState(1440);
@@ -93,21 +129,18 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
   const countries = useMemo(() => countBy(windowedCountryPeer, (incident) => incident.markets), [windowedCountryPeer]);
   const industries = useMemo(() => countBy(windowedPeer, (incident) => incident.sectors), [windowedPeer]);
   const attackTypes = useMemo(() => countBy(windowedPeer, (incident) => incident.eventTypes), [windowedPeer]);
-  const techniques = useMemo(
+  const controlCategories = useMemo(
     () =>
-      countBy(
-        windowedPeer,
-        (incident) => incident.taxonomy.map((term) => `${term.id} ${term.label}`.trim()),
-        "",
-      ).filter((mark) => mark.key),
+      countBy(windowedPeer, (incident) => {
+        const recorded = [...new Set((incident.controlCategories ?? []).map((value) => value.trim()).filter(Boolean))];
+        return recorded.length ? recorded : [UNCLASSIFIED_CONTROL];
+      }).map((mark) => ({ ...mark, label: controlCategoryLabel(mark.key) })),
     [windowedPeer],
   );
   const actors = useMemo(
     () => countBy(windowedPeer, (incident) => incident.actors, "").filter((mark) => mark.key),
     [windowedPeer],
   );
-  const heatmap = useMemo(() => sectorTechniqueHeatmap(windowedPeer), [windowedPeer]);
-  const techniquesPresent = hasTechniqueData(windowedPeer);
   const industry = industryValues(filters);
   const location = locationCaption(filters);
   const bounds = dateBounds(data.incidents);
@@ -146,35 +179,6 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
     },
     series: [{ type: "bar", data: marks.map((mark) => mark.count), itemStyle: { color }, barMaxWidth: 16 }],
   });
-
-  const heatmapOption = useMemo<EChartsOption>(() => {
-    const dataPoints = heatmap.cells.map((cell) => [
-      heatmap.techniques.findIndex((term) => term.id === cell.technique),
-      heatmap.sectors.indexOf(cell.sector),
-      cell.count,
-    ]);
-    return {
-      tooltip: {
-        formatter: (params: unknown) => {
-          const value = (params as { value: number[] }).value;
-          return `${heatmap.sectors[value[1]]} · ${heatmap.techniques[value[0]]?.label ?? ""}<br/>${value[2]} incidents`;
-        },
-      },
-      grid: { left: 92, right: 18, top: 12, bottom: 64 },
-      xAxis: { type: "category", data: heatmap.techniques.map((term) => term.label), axisLabel: { color: token("--ink-muted", "#9aaba0"), rotate: 28 } },
-      yAxis: { type: "category", data: heatmap.sectors, axisLabel: { color: token("--ink-muted", "#9aaba0") } },
-      visualMap: {
-        min: 0,
-        max: Math.max(1, ...heatmap.cells.map((cell) => cell.count)),
-        orient: "horizontal",
-        left: "center",
-        bottom: 0,
-        inRange: { color: [token("--bg-sunken", "#0c100e"), token("--severity-low", "#6f9a82"), token("--accent", "#c6a15b")] },
-        textStyle: { color: token("--ink-muted", "#9aaba0") },
-      },
-      series: [{ type: "heatmap", data: dataPoints, label: { show: true, color: token("--ink", "#e7eee8") } }],
-    };
-  }, [heatmap]);
 
   const marketsInPeer = uniqueCount(windowedPeer, (incident) => visibleIncidentMarkets(incident.markets, filters));
   const sectorsInPeer = uniqueCount(windowedPeer, (incident) => incident.sectors);
@@ -215,7 +219,10 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
       <article className="chart-block chart-block-primary">
         <div className="chart-block-head">
           <div>
-            <h3>Monthly incidents</h3>
+            <div className="chart-title-row">
+              <h3>Monthly incidents</h3>
+              <ChartInfo title="Monthly incidents" copy={monthlyInfoCopy(stackMode)} />
+            </div>
             <p>Month on the horizontal axis, published incident count on the vertical axis. Long-tail categories are grouped as Other.</p>
           </div>
           <Tabs value={stackMode} onValueChange={(value) => setStackMode(value as StackMode)}>
@@ -265,7 +272,10 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
       <article className="chart-block chart-block-sankey">
         <div className="chart-block-head">
           <div>
-            <h3>Flow</h3>
+            <div className="chart-title-row">
+              <h3>Flow</h3>
+              <ChartInfo title="Flow" copy={flowInfoCopy(sankeyMode)} />
+            </div>
             <p>
               First-order counts of published incidents. Long-tail countries, industries, actors, and event types fold into Other.
               {sankeyMode === "actor-industry-country"
@@ -357,55 +367,55 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
         )}
       </article>
 
-      <div className="chart-grid">
-        <BreakdownChart title="Top countries" marks={topMarks(countries)} color={token("--accent", "#c6a15b")} barOption={barOption} onSelect={openMembers} />
-        <BreakdownChart title="Top industries" marks={topMarks(industries)} color={token("--severity-low", "#6f9a82")} barOption={barOption} onSelect={openMembers} />
-        <BreakdownChart title="Attack types" marks={topMarks(attackTypes)} color={token("--chart-3", "#7d8fb3")} barOption={barOption} onSelect={openMembers} />
+      <article className="chart-block chart-block-breakdowns">
+        <div className="chart-block-head">
+          <div>
+            <div className="chart-title-row">
+              <h3>Breakdowns</h3>
+              <ChartInfo title="Breakdowns" copy={breakdownInfoCopy(breakdownMode)} />
+            </div>
+            <p>Ranked first-order counts of published incidents in the current window. Click a bar to open that slice list.</p>
+          </div>
+          <Tabs value={breakdownMode} onValueChange={(value) => setBreakdownMode(value as BreakdownMode)}>
+            <SlidingPills activeKey={breakdownMode}>
+              <TabsList aria-label="Breakdown ranking">
+                {BREAKDOWN_TABS.map((tab) => (
+                  <TabsTrigger key={tab.id} value={tab.id}>
+                    {tab.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </SlidingPills>
+          </Tabs>
+        </div>
         <BreakdownChart
-          title="MITRE ATT&CK techniques"
-          marks={topMarks(techniques)}
-          color={token("--chart-4", "#d0893b")}
+          title={BREAKDOWN_TABS.find((tab) => tab.id === breakdownMode)?.label ?? "Breakdowns"}
+          marks={
+            breakdownMode === "countries"
+              ? topMarks(countries)
+              : breakdownMode === "industries"
+                ? topMarks(industries)
+                : breakdownMode === "attack-types"
+                  ? topMarks(attackTypes)
+                  : breakdownMode === "control-categories"
+                    ? topMarks(controlCategories)
+                    : topMarks(actors)
+          }
+          color={
+            breakdownMode === "industries"
+              ? token("--severity-low", "#6f9a82")
+              : breakdownMode === "attack-types"
+                ? token("--chart-3", "#7d8fb3")
+                : token("--accent", "#c6a15b")
+          }
           barOption={barOption}
           onSelect={openMembers}
-          empty="No ATT&CK techniques are recorded on the current incidents. Techniques are not inferred for this chart."
+          empty={
+            breakdownMode === "actors"
+              ? "No actor is named on the current incidents."
+              : undefined
+          }
         />
-      </div>
-
-      <BreakdownChart
-        title="Attributed actors"
-        marks={topMarks(actors)}
-        color={token("--accent", "#c6a15b")}
-        barOption={barOption}
-        onSelect={openMembers}
-        empty="No actor is named on the current incidents."
-      />
-
-      <article className="chart-block">
-        <h3>Industry × technique</h3>
-        {techniquesPresent ? (
-          <>
-            <p>Each cell counts incidents with a documented taxonomy term. Empty mappings are omitted.</p>
-            <EChart
-              option={heatmapOption}
-              ariaLabel="Industry by technique heatmap"
-              height={340}
-              onEvents={{
-                click: (params) => {
-                  const value = params.value as number[] | undefined;
-                  if (!value) return;
-                  const cell = heatmap.cells.find(
-                    (item) => item.technique === heatmap.techniques[value[0]]?.id && item.sector === heatmap.sectors[value[1]],
-                  );
-                  if (cell) openMembers(cell.members, `${cell.sector} · ${cell.techniqueLabel}`);
-                },
-              }}
-            />
-          </>
-        ) : (
-          <p className="chart-empty">
-            No industry-by-technique heatmap: the current corpus has no documented ATT&CK or taxonomy links. Techniques are not inferred.
-          </p>
-        )}
       </article>
     </section>
   );
@@ -594,33 +604,29 @@ function BreakdownChart({
   onSelect: (members: string[], title: string) => void;
   empty?: string;
 }) {
+  if (!marks.length) {
+    return <p className="chart-empty">{empty || `No ${title.toLowerCase()} in the current window.`}</p>;
+  }
   return (
-    <article className="chart-block">
-      <h3>{title}</h3>
-      {marks.length ? (
-        <>
-          <EChart
-            option={barOption(marks, color)}
-            ariaLabel={`${title} counts`}
-            height={Math.max(180, marks.length * 28)}
-            onEvents={{
-              click: (params) => {
-                const mark = marks[params.dataIndex ?? -1];
-                if (mark) onSelect(mark.members, `${title} · ${mark.label}`);
-              },
-            }}
-          />
-          <ListEquivalent
-            title={title}
-            marks={marks}
-            onSelect={onSelect}
-            titleFor={(mark) => `${title} · ${mark.label}`}
-          />
-        </>
-      ) : (
-        <p className="chart-empty">{empty || `No ${title.toLowerCase()} in the current window.`}</p>
-      )}
-    </article>
+    <>
+      <EChart
+        option={barOption(marks, color)}
+        ariaLabel={`${title} counts`}
+        height={Math.max(180, marks.length * 28)}
+        onEvents={{
+          click: (params) => {
+            const mark = marks[params.dataIndex ?? -1];
+            if (mark) onSelect(mark.members, `${title} · ${mark.label}`);
+          },
+        }}
+      />
+      <ListEquivalent
+        title={title}
+        marks={marks}
+        onSelect={onSelect}
+        titleFor={(mark) => `${title} · ${mark.label}`}
+      />
+    </>
   );
 }
 

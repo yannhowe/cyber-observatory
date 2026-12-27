@@ -10,14 +10,6 @@ export type CountMark = {
   members: string[];
 };
 
-export type HeatCell = {
-  sector: string;
-  technique: string;
-  techniqueLabel: string;
-  count: number;
-  members: string[];
-};
-
 export type StackMode = "country" | "industry";
 
 export type StackedMonth = {
@@ -172,48 +164,6 @@ export function monthlyStacked(
   }
 
   return { months, categories, rows };
-}
-
-export function sectorTechniqueHeatmap(incidents: Incident[]) {
-  const sectors = new Set<string>();
-  const techniques = new Map<string, string>();
-  const cells = new Map<string, HeatCell>();
-
-  for (const incident of incidents) {
-    if (!incident.taxonomy.length) continue;
-    const incidentSectors = incident.sectors.length ? incident.sectors : ["unknown"];
-    for (const sector of incidentSectors) {
-      sectors.add(sector);
-      for (const term of incident.taxonomy) {
-        techniques.set(term.id, term.label || term.id);
-        const key = `${sector}||${term.id}`;
-        const current = cells.get(key) ?? {
-          sector,
-          technique: term.id,
-          techniqueLabel: term.label || term.id,
-          count: 0,
-          members: [],
-        };
-        if (!current.members.includes(incident.id)) {
-          current.members.push(incident.id);
-          current.count = current.members.length;
-        }
-        cells.set(key, current);
-      }
-    }
-  }
-
-  return {
-    sectors: [...sectors].sort(),
-    techniques: [...techniques.entries()]
-      .map(([id, label]) => ({ id, label }))
-      .sort((a, b) => a.id.localeCompare(b.id)),
-    cells: [...cells.values()],
-  };
-}
-
-export function hasTechniqueData(incidents: Incident[]) {
-  return incidents.some((incident) => incident.taxonomy.length > 0);
 }
 
 export type SankeyMode = "country-industry-event" | "actor-industry-country" | "country-industry-control";
