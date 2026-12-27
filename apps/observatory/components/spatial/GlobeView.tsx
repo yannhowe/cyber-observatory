@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo } from "react";
+import { visibleMarkets } from "@/lib/region";
 import type { VizProps } from "@/lib/types";
 import { SpatialMarketList, SpatialToolbar } from "./SpatialChrome";
 import { latestIncident, useSpatialIncidents } from "./shell-bridge";
@@ -17,6 +18,7 @@ export function GlobeView({ data, filters, onSelect, timeMs, playing }: VizProps
   const chrome = useSpatialChrome();
   const spatial = useSpatialIncidents(data, filters, timeMs, playing);
   const incidents = spatial.incidents;
+  const markets = useMemo(() => visibleMarkets(data.markets, filters), [data.markets, filters.region]);
   const counts = useMemo(() => {
     const next = new Map<string, number>();
     for (const incident of incidents) {
@@ -34,7 +36,7 @@ export function GlobeView({ data, filters, onSelect, timeMs, playing }: VizProps
 
   useEffect(() => {
     chrome.bumpFocus();
-  }, [chrome.bumpFocus, spatial.clock.playhead, spatial.clock.timeMs, playing]);
+  }, [chrome.bumpFocus, spatial.clock.playhead, spatial.clock.timeMs, playing, filters.region]);
 
   function openHotspot(code: string) {
     const incident = latestIncident(incidents, code);
@@ -58,13 +60,14 @@ export function GlobeView({ data, filters, onSelect, timeMs, playing }: VizProps
       <div className="spatial-stage">
         <GlobeCanvas
           incidents={incidents}
-          markets={data.markets}
+          markets={markets}
           overlay={chrome.overlay}
           theme={chrome.theme}
           reducedMotion={chrome.reducedMotion}
           selectedMarket={focusMarket}
           focusNonce={chrome.focusNonce}
           playing={playing}
+          region={filters.region}
           onSelectIncident={(id) => {
             onSelect({ kind: "incident", id });
             chrome.bumpFocus();
@@ -79,7 +82,7 @@ export function GlobeView({ data, filters, onSelect, timeMs, playing }: VizProps
           {playing ? " · playing" : ""}.
         </p>
         <SpatialMarketList
-          markets={data.markets}
+          markets={markets}
           counts={counts}
           selectedMarket={selectedMarket}
           onSelect={(code) => {

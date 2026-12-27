@@ -5,12 +5,14 @@ import { useMemo, useState } from "react";
 import type { EChartsOption } from "echarts";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { dateBounds } from "@/lib/filters";
 import { formatDate } from "@/lib/format";
 import type { VizProps } from "@/lib/types";
 import {
   countBy,
   hasTechniqueData,
   monthlyStacked,
+  scopedCountryIncidents,
   scopedIncidents,
   sectorTechniqueHeatmap,
   topMarks,
@@ -19,7 +21,8 @@ import {
   type StackMode,
   type StackedSeries,
 } from "./chartModel";
-import { industryValues, locationValues, shellClock } from "./observatoryTime";
+import { locationCaption, visibleIncidentMarkets } from "@/lib/region";
+import { industryValues, shellClock } from "./observatoryTime";
 import "./analytics.css";
 
 const EChart = dynamic(() => import("./EChart"), {
@@ -45,6 +48,7 @@ function axis() {
 export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizProps) {
   const clock = shellClock(filters, timeMs, playing);
   const peer = useMemo(() => scopedIncidents(data.incidents, filters), [data.incidents, filters]);
+  const countryPeer = useMemo(() => scopedCountryIncidents(data.incidents, filters), [data.incidents, filters]);
   const [stackMode, setStackMode] = useState<StackMode>("country");
   const [brush, setBrush] = useState<string[] | null>(null);
 
@@ -52,12 +56,20 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
     () => peer.filter((incident) => !brush || brush.includes(incident.id)),
     [brush, peer],
   );
+  const windowedCountryPeer = useMemo(
+    () => countryPeer.filter((incident) => !brush || brush.includes(incident.id)),
+    [brush, countryPeer],
+  );
 
   const stacked = useMemo(
-    () => monthlyStacked(windowedPeer, stackMode, { from: clock.from, to: clock.playhead || clock.to }),
-    [clock.from, clock.playhead, clock.to, stackMode, windowedPeer],
+    () =>
+      monthlyStacked(stackMode === "country" ? windowedCountryPeer : windowedPeer, stackMode, {
+        from: clock.from,
+        to: clock.playhead || clock.to,
+      }),
+    [clock.from, clock.playhead, clock.to, stackMode, windowedCountryPeer, windowedPeer],
   );
-  const countries = useMemo(() => countBy(windowedPeer, (incident) => incident.markets), [windowedPeer]);
+  const countries = useMemo(() => countBy(windowedCountryPeer, (incident) => incident.markets), [windowedCountryPeer]);
   const industries = useMemo(() => countBy(windowedPeer, (incident) => incident.sectors), [windowedPeer]);
   const attackTypes = useMemo(() => countBy(windowedPeer, (incident) => incident.eventTypes), [windowedPeer]);
   const techniques = useMemo(
@@ -76,7 +88,10 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
   const heatmap = useMemo(() => sectorTechniqueHeatmap(windowedPeer), [windowedPeer]);
   const techniquesPresent = hasTechniqueData(windowedPeer);
   const industry = industryValues(filters);
-  const location = locationValues(filters);
+  const location = locationCaption(filters);
+  const bounds = dateBounds(data.incidents);
+  const windowStart = clock.from || bounds.min;
+  const windowEnd = clock.playhead || bounds.max;
 
   const openMembers = (members: string[]) => {
     setBrush(members);
@@ -131,7 +146,7 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
     };
   }, [heatmap]);
 
-  const marketsInPeer = uniqueCount(windowedPeer, (incident) => incident.markets);
+  const marketsInPeer = uniqueCount(windowedPeer, (incident) => visibleIncidentMarkets(incident.markets, filters));
   const sectorsInPeer = uniqueCount(windowedPeer, (incident) => incident.sectors);
   const actorsInPeer = uniqueCount(windowedPeer, (incident) => incident.actors);
   const techniquesInPeer = uniqueCount(windowedPeer, (incident) => incident.taxonomy.map((term) => term.id));
@@ -147,8 +162,8 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
       <div className="analytics-toolbar">
         <div>
           <p>
-            Industry {industry.length ? industry.join(", ") : "all"}, location {location.length ? location.join(", ") : "all"}.
-            Window {clock.from ? formatDate(clock.from) : "start"} – {clock.playhead ? formatDate(clock.playhead) : "end"}
+            Industry {industry.length ? industry.join(", ") : "all"}, location {location}.
+            Window {windowStart ? formatDate(windowStart) : "start"} – {windowEnd ? formatDate(windowEnd) : "end"}
             {playing ? " · playing" : ""}. Counts are published incidents.
           </p>
         </div>

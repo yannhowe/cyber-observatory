@@ -55,7 +55,7 @@ export function FilterRail({
           onToggle={(value) => onToggle("severities", value)}
         />
         <Button type="button" variant="outline" className="mt-2" onClick={onClear}>
-          Clear filters
+          Reset all filters
         </Button>
       </ScrollArea>
     </aside>

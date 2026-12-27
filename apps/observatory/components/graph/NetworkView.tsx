@@ -7,7 +7,8 @@ import { Input } from "@/components/ui/input";
 import { formatDate } from "@/lib/format";
 import type { GraphNode, VizProps } from "@/lib/types";
 import { scopedIncidents } from "../charts/chartModel";
-import { industryValues, locationValues, shellClock } from "../charts/observatoryTime";
+import { locationCaption } from "@/lib/region";
+import { industryValues, shellClock } from "../charts/observatoryTime";
 import {
   NODE_COLORS,
   NODE_TYPE_LABELS,
@@ -53,7 +54,7 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
 
   const selected = displayGraph.nodes.find((node) => node.id === selectedId) ?? null;
   const industry = industryValues(filters);
-  const location = locationValues(filters);
+  const location = locationCaption(filters);
 
   const openEvidence = useCallback(
     (node: GraphNode) => {
@@ -114,7 +115,7 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
           </Button>
         </div>
         <p className="graph-scope">
-          Industry {industry.length ? industry.join(", ") : "all"} · Location {location.length ? location.join(", ") : "all"} ·{" "}
+          Industry {industry.length ? industry.join(", ") : "all"} · Location {location} ·{" "}
           {incidents.length} incidents through {clock.playhead ? formatDate(clock.playhead) : "the full span"}
           {playing ? " · playing" : ""}
         </p>

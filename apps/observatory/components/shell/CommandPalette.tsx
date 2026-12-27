@@ -50,7 +50,7 @@ export function CommandPalette({
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Actions">
-          <CommandItem onSelect={onClearFilters}>Clear filters</CommandItem>
+          <CommandItem onSelect={onClearFilters}>Reset all filters</CommandItem>
           <CommandItem onSelect={onToggleTheme}>Toggle light and dark theme</CommandItem>
         </CommandGroup>
         <CommandSeparator />

@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 import Globe, { type GlobeInstance } from "globe.gl";
 import { MeshPhongMaterial } from "three";
-import type { Incident, Market } from "@/lib/types";
+import type { Incident, Market, RegionScope } from "@/lib/types";
 import {
   globeArcs,
+  globeHomeForRegion,
   globePoints,
   marketHotspots,
   marketPosition,
@@ -31,6 +32,7 @@ type Props = {
   selectedMarket: string | null;
   focusNonce: number;
   playing: boolean;
+  region: RegionScope;
   onSelectIncident: (id: string) => void;
   onSelectMarket: (code: string) => void;
 };
@@ -44,6 +46,7 @@ export default function GlobeCanvas({
   selectedMarket,
   focusNonce,
   playing,
+  region,
   onSelectIncident,
   onSelectMarket,
 }: Props) {
@@ -125,7 +128,7 @@ export default function GlobeCanvas({
     controls.autoRotate = !reducedMotion && !playing;
     controls.autoRotateSpeed = 0.35;
     controls.enableDamping = !reducedMotion;
-    globe.pointOfView({ lat: 8, lng: 128, altitude: 1.85 }, 0);
+    globe.pointOfView(globeHomeForRegion(region), 0);
     globeRef.current = globe;
     persistedGlobe = globe;
     persistedGlobeTheme = theme;
@@ -157,11 +160,14 @@ export default function GlobeCanvas({
     const max = Math.max(1, ...hotspots.map((spot) => spot.incidentCount));
     const points = globePoints(incidents, markets);
     const arcs = globeArcs(incidents, markets);
-    const marketFeatures = marketsCollection.features.map((feature) => {
-      const code = String(feature.properties?.market ?? "");
-      const spot = hotspots.find((item) => item.code === code);
-      return { ...feature, properties: { ...feature.properties, ...spot } };
-    });
+    const allowed = new Set(markets.map((market) => market.code));
+    const marketFeatures = marketsCollection.features
+      .filter((feature) => allowed.has(String(feature.properties?.market ?? "")))
+      .map((feature) => {
+        const code = String(feature.properties?.market ?? "");
+        const spot = hotspots.find((item) => item.code === code);
+        return { ...feature, properties: { ...feature.properties, ...spot } };
+      });
 
     globe
       .polygonsData([...worldCollection.features, ...marketFeatures])
@@ -238,14 +244,14 @@ export default function GlobeCanvas({
     const globe = globeRef.current;
     if (!globe) return;
     if (!selectedMarket) {
-      globe.pointOfView({ lat: 8, lng: 128, altitude: 1.85 }, reducedMotion ? 0 : 700);
+      globe.pointOfView(globeHomeForRegion(region), reducedMotion ? 0 : 700);
       return;
     }
     const position = marketPosition(selectedMarket, markets);
     if (!position) return;
     globe.controls().autoRotate = false;
     globe.pointOfView({ lat: position.lat, lng: position.lon, altitude: 1.45 }, reducedMotion ? 0 : 900);
-  }, [focusNonce, markets, reducedMotion, selectedMarket]);
+  }, [focusNonce, markets, reducedMotion, region, selectedMarket]);
 
   return <div ref={hostRef} className="spatial-canvas" data-spatial="globe" />;
 }

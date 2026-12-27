@@ -1,5 +1,6 @@
 import type { FilterState, Incident } from "@/lib/types";
 import { applyFilters } from "@/lib/filters";
+import { visibleIncidentMarkets } from "@/lib/region";
 import { industryValues, locationValues } from "./observatoryTime";
 
 export type CountMark = {
@@ -47,6 +48,13 @@ export function scopedIncidents(incidents: Incident[], filters: FilterState) {
     industry,
     location,
   });
+}
+
+export function scopedCountryIncidents(incidents: Incident[], filters: FilterState) {
+  return scopedIncidents(incidents, filters).map((incident) => ({
+    ...incident,
+    markets: visibleIncidentMarkets(incident.markets, filters),
+  }));
 }
 
 export function countBy(

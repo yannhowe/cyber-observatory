@@ -13,6 +13,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { loadObservatoryData } from "@/lib/data";
 import { applyFilters, dateBounds, EMPTY_FILTERS, uniqueSorted, withPlaybackClock } from "@/lib/filters";
+import { incidentInScope, regionAllowsMarket, visibleIncidentMarkets, visibleMarkets } from "@/lib/region";
 import { formatDate } from "@/lib/format";
 import {
   defaultSession,
@@ -27,6 +28,7 @@ import type {
   Incident,
   ObservatoryData,
   PresetView,
+  RegionScope,
   SessionState,
   VizSelection,
 } from "@/lib/types";
@@ -89,18 +91,6 @@ export function ObservatoryApp() {
   }, []);
 
   useEffect(() => {
-    if (!data || !hydrated) return;
-    const bounds = dateBounds(data.incidents);
-    setSession((current) => ({
-      ...current,
-      filters: withPlaybackClock(current.filters, {
-        from: current.filters.from || bounds.min,
-        to: current.filters.to || bounds.max,
-      }),
-    }));
-  }, [data, hydrated]);
-
-  useEffect(() => {
     if (!hydrated) return;
     writeStoredSession(session);
     writeSessionUrl(session);
@@ -146,13 +136,16 @@ export function ObservatoryApp() {
     if (!data) {
       return { markets: [], sectors: [], eventTypes: [], severities: [] };
     }
+    const scoped = data.incidents.filter((incident) =>
+      incidentInScope(incident, { ...EMPTY_FILTERS, region: filters.region }),
+    );
     return {
-      markets: data.markets.map((market) => market.code),
-      sectors: uniqueSorted(data.incidents.flatMap((incident) => incident.sectors)),
-      eventTypes: uniqueSorted(data.incidents.flatMap((incident) => incident.eventTypes)),
-      severities: uniqueSorted(data.incidents.map((incident) => incident.severity || "unspecified")),
+      markets: visibleMarkets(data.markets, filters).map((market) => market.code),
+      sectors: uniqueSorted(scoped.flatMap((incident) => incident.sectors)),
+      eventTypes: uniqueSorted(scoped.flatMap((incident) => incident.eventTypes)),
+      severities: uniqueSorted(scoped.map((incident) => incident.severity || "unspecified")),
     };
-  }, [data]);
+  }, [data, filters.region]);
 
   function patchSession(patch: Partial<SessionState>) {
     setSession((current) => ({ ...current, ...patch }));
@@ -163,6 +156,15 @@ export function ObservatoryApp() {
       ...current,
       filters: withPlaybackClock({ ...current.filters, ...patch }),
     }));
+  }
+
+  function resetAllFilters() {
+    setPlaying(false);
+    setSelected(null);
+    patchSession({
+      filters: withPlaybackClock({ ...EMPTY_FILTERS }),
+      incidentId: "",
+    });
   }
 
   function selectIncident(incident: Incident | null) {
@@ -254,22 +256,29 @@ export function ObservatoryApp() {
           facets={facets}
           onQuery={(query) => patchFilters({ query })}
           onToggle={(key, value) => patchFilters({ [key]: toggleValue(filters[key], value) })}
-          onClear={() =>
-            patchSession({
-              filters: withPlaybackClock({ ...EMPTY_FILTERS, from: bounds.min, to: bounds.max }),
-              incidentId: "",
-            })
-          }
+          onClear={resetAllFilters}
         />
 
         <main className="stage">
           <GlobalFilters
             industries={facets.sectors}
-            markets={data.markets}
+            markets={visibleMarkets(data.markets, filters)}
             selectedIndustry={filters.sectors[0] ?? ""}
             selectedLocation={filters.markets[0] ?? ""}
+            region={filters.region}
             onIndustry={(value) => patchFilters({ sectors: value ? [value] : [], industry: value ? [value] : [] })}
             onLocation={(value) => patchFilters({ markets: value ? [value] : [], location: value ? [value] : [] })}
+            onRegion={(region: RegionScope) => {
+              const location = filters.markets.filter((code) => regionAllowsMarket(code, region));
+              const keepIncident = !selected || selected.markets.some((code) => regionAllowsMarket(code, region));
+              if (!keepIncident) setSelected(null);
+              setSession((current) => ({
+                ...current,
+                incidentId: keepIncident ? current.incidentId : "",
+                filters: withPlaybackClock({ ...current.filters, region, markets: location, location }),
+              }));
+            }}
+            onReset={resetAllFilters}
           />
 
           <TimeScrubber
@@ -281,7 +290,6 @@ export function ObservatoryApp() {
               setPlaying(false);
               patchFilters({
                 to: clampDate(to, bounds.min, bounds.max),
-                from: filters.from || bounds.min,
                 asOf: clampDate(to, bounds.min, bounds.max),
                 playbackDate: clampDate(to, bounds.min, bounds.max),
               });
@@ -291,7 +299,6 @@ export function ObservatoryApp() {
                 if (!current && (filters.to || bounds.max) >= bounds.max) {
                   patchFilters({
                     to: bounds.min,
-                    from: bounds.min,
                     asOf: bounds.min,
                     playbackDate: bounds.min,
                   });
@@ -311,7 +318,7 @@ export function ObservatoryApp() {
             </TabsList>
           </Tabs>
 
-          <div className="stage-body" key={`${view}-${filters.sectors.join()}-${filters.markets.join()}-${filters.to}`}>
+          <div className="stage-body" key={`${view}-${filters.region}-${filters.sectors.join()}-${filters.markets.join()}-${filters.to}`}>
             {view === "map" && (
               <section className="observatory-focal">
                 <div className="focal-copy">
@@ -319,7 +326,7 @@ export function ObservatoryApp() {
                   <p className="muted telemetry">
                     {incidents.length} incidents
                     {filters.sectors[0] ? ` · ${filters.sectors[0]}` : ""}
-                    {filters.markets[0] ? ` · ${filters.markets[0]}` : ""}
+                    {filters.markets[0] ? ` · ${filters.markets[0]}` : filters.region === "jpac" ? " · JPAC" : ""}
                   </p>
                 </div>
                 <div className="focal-stage">
@@ -338,7 +345,7 @@ export function ObservatoryApp() {
                     <span>real incidents</span>
                   </div>
                   <div>
-                    <strong>{new Set(incidents.flatMap((incident) => incident.markets)).size}</strong>
+                    <strong>{new Set(incidents.flatMap((incident) => visibleIncidentMarkets(incident.markets, filters))).size}</strong>
                     <span>markets with incidents</span>
                   </div>
                   <div>
@@ -357,7 +364,7 @@ export function ObservatoryApp() {
                 <section className="panel">
                   <div className="panel-head">
                     <h2>Published incidents</h2>
-                    <p className="telemetry">{data.meta.incidentCount} records exported · {formatDate(filters.from)} – {formatDate(filters.to)}</p>
+                    <p className="telemetry">{data.meta.incidentCount} records exported · {formatDate(filters.from || bounds.min)} – {formatDate(filters.to || bounds.max)}</p>
                   </div>
                   <AnalyticsView {...viz} />
                 </section>
@@ -443,7 +450,7 @@ export function ObservatoryApp() {
 
       <CommandPalette
         open={paletteOpen}
-        incidents={data.incidents}
+        incidents={incidents}
         onClose={() => setPaletteOpen(false)}
         onView={(next) => {
           patchSession({ view: next });
@@ -454,10 +461,7 @@ export function ObservatoryApp() {
           setPaletteOpen(false);
         }}
         onClearFilters={() => {
-          patchSession({
-            filters: withPlaybackClock({ ...EMPTY_FILTERS, from: bounds.min, to: bounds.max }),
-            incidentId: "",
-          });
+          resetAllFilters();
           setPaletteOpen(false);
         }}
         onToggleTheme={() => {

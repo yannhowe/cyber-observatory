@@ -60,6 +60,8 @@ Array covering the 13 observatory markets, followed by any additional country co
 
 A zero count means no exported incident is linked to that market. It is not a claim that no activity occurred.
 
+The static UI defaults to a JPAC region scope. That scope is a client filter. `markets.json` and `incidents.json` still export every reviewed market and incident.
+
 ## `graph.json`
 
 ```json
