@@ -4,14 +4,14 @@ import { degrees } from "./graphModel";
 const RING: Record<string, number> = {
   actor: 0.16,
   campaign: 0.24,
-  incident: 0.42,
-  organisation: 0.58,
-  sector: 0.7,
+  incident: 0.38,
+  organisation: 0.56,
+  sector: 0.72,
   taxonomy: 0.66,
   cve: 0.62,
-  eventType: 0.78,
-  market: 0.88,
-  source: 0.96,
+  eventType: 0.84,
+  market: 0.98,
+  source: 1.12,
 };
 
 export function layoutGraph(graph: GraphData): Map<string, { x: number; y: number }> {
