@@ -103,6 +103,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Extended the RSS parser to read RSS 1.0 `dc:date` values.
 - Published additional reviewed incidents with organisation sector and affected-market fields. A vulnerability alert was not treated as a local incident.
 - Left HTTP 403, HTTP 451, robots-unavailable and terms-restricted sources unavailable or partial. Did not bypass those controls.
+- Re-exported `apps/observatory/public/data` from the 44-incident `real-incidents.sql`. Actor, CVE, taxonomy and severity stay empty because the SQL has no evidenced codes for those fields.
 
 
 

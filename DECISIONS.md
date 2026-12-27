@@ -26,3 +26,4 @@
 - On 27 December 2026 Yann approved official regional feeds and a review of public disclosures into incidents. Collection stayed metadata-only. TWCERT/CC, CNA, Malay Mail and RNZ reuse terms still need an owner decision before any wider reuse; titles and outbound links stay in the same short-summary pattern as the existing incident pages.
 - PDPC terms restrict automated copying without permission, so the PDPC listing was not collected. Public PDPC decision pages were still reviewed as incident sources.
 - Reviewed incidents record organisation sector as industry and `incident_markets` as location. Actors, CVEs and ATT&CK terms are left empty unless a public report supports them.
+- The static observatory JSON in `apps/observatory/public/data` is re-exported from the reviewed `real-incidents.sql`. Actor, CVE, taxonomy and severity stay empty when that SQL has no evidenced codes.
