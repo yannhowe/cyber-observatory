@@ -2,6 +2,10 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Monthly stacked-bar tooltip total
+
+- Hovering a month on the Analytics stacked bar chart now shows a bold **Total: N incidents** row for that month, then the non-zero country or industry segments largest first. Country and Industry stack modes share the same tooltip. Click-to-open slice lists stay in place.
+
 ## 27 December 2026 • Canonical event-type and taxonomy vocabulary
 
 - Normalized exported event types, sectors, and actors so Graph and filters share one spelling. `Exploitation Of Application Server` folds to `Exploitation of Application Server`. `External Denial Of Service` and `External denial of service` fold to `External Denial of Service`. Semicolon compounds such as `Data Attack;Exploitation of Application Server` split into separate tags. Reviewed kebab-case slugs become Title Case (`data-breach` → `Data Breach`, `ransomware` → `Ransomware`). UMD `Disruptive` stays distinct from reviewed `Disruption`.

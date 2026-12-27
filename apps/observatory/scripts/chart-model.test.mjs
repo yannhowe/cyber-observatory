@@ -3,6 +3,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  formatStackedMonthTooltip,
+  stackedMonthTotal,
+  stackedTooltipSegments,
+} from "../components/charts/stackedTooltip.ts";
 
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), "../public/data");
 
@@ -65,6 +70,66 @@ test("monthly stacked counts stay first-order incident totals", () => {
       assert.equal(sum, expected, `${mode} ${month}`);
     }
   }
+});
+
+test("monthly stacked tooltip shows the month total and non-zero segments largest first", () => {
+  const stacked = {
+    months: ["2026-11", "2026-12"],
+    rows: [
+      {
+        month: "2026-11",
+        total: 9,
+        parts: { SG: { count: 4 }, JP: { count: 3 }, Other: { count: 2 }, AU: { count: 0 } },
+      },
+      {
+        month: "2026-12",
+        total: 5,
+        parts: { Healthcare: { count: 1 }, Finance: { count: 4 }, Other: { count: 0 } },
+      },
+    ],
+  };
+  const countryParams = [
+    { axisValue: "2026-11", seriesName: "AU", value: 0, marker: "<i></i>", dataIndex: 0 },
+    { axisValue: "2026-11", seriesName: "JP", value: 3, marker: "<i></i>", dataIndex: 0 },
+    { axisValue: "2026-11", seriesName: "Other", value: 2, marker: "<i></i>", dataIndex: 0 },
+    { axisValue: "2026-11", seriesName: "SG", value: 4, marker: "<i></i>", dataIndex: 0 },
+  ];
+  const industryParams = [
+    { axisValue: "2026-12", seriesName: "Healthcare", value: 1, marker: "<i></i>", dataIndex: 1 },
+    { axisValue: "2026-12", seriesName: "Other", value: 0, marker: "<i></i>", dataIndex: 1 },
+    { axisValue: "2026-12", seriesName: "Finance", value: 4, marker: "<i></i>", dataIndex: 1 },
+  ];
+
+  assert.equal(stackedMonthTotal(countryParams, stacked), 9);
+  assert.equal(stackedMonthTotal(industryParams, stacked), 5);
+  assert.deepEqual(
+    stackedTooltipSegments(countryParams).map((item) => item.name),
+    ["SG", "JP", "Other"],
+  );
+  assert.deepEqual(
+    stackedTooltipSegments(industryParams).map((item) => item.name),
+    ["Finance", "Healthcare"],
+  );
+
+  const countryHtml = formatStackedMonthTooltip(countryParams, stacked);
+  assert.match(countryHtml, /2026-11/);
+  assert.match(countryHtml, /<div[^>]*>Total: 9 incidents<\/div>/);
+  assert.match(countryHtml, /font-weight:700/);
+  assert.doesNotMatch(countryHtml, />AU</);
+  assert.ok(countryHtml.indexOf("SG") < countryHtml.indexOf("JP"));
+  assert.ok(countryHtml.indexOf("JP") < countryHtml.indexOf("Other"));
+
+  const industryHtml = formatStackedMonthTooltip(industryParams, stacked);
+  assert.match(industryHtml, /2026-12/);
+  assert.match(industryHtml, /Total: 5 incidents/);
+  assert.doesNotMatch(industryHtml, />Other</);
+  assert.ok(industryHtml.indexOf("Finance") < industryHtml.indexOf("Healthcare"));
+
+  const analytics = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../components/charts/AnalyticsView.tsx"), "utf8");
+  assert.match(analytics, /formatStackedMonthTooltip/);
+  assert.match(analytics, /formatter: \(params: unknown\) => formatStackedMonthTooltip\(params, stacked/);
+  assert.match(analytics, /openMembers/);
+  assert.match(analytics, /stack:\$\{month\?\.month\}:\$\{series\}/);
 });
 
 test("sankey flows stay first-order and fold long-tail labels into Other", () => {
