@@ -43,6 +43,14 @@ test("market selection opens a list instead of the first filtered incident", () 
   assert.match(drawer, /marketListTitle/);
   assert.match(drawer, /marketBackLabel/);
   assert.match(drawer, /onBackToMarket/);
+  assert.match(drawer, /market-incident-badges flex w-full min-w-0 max-w-full flex-wrap/);
+  assert.match(drawer, /market-incident-row box-border w-full min-w-0 max-w-full/);
+  assert.match(drawer, /break-words/);
+  const css = readFileSync(join(root, "../app/globals.css"), "utf8");
+  assert.match(css, /\[data-slot="sheet-content"\] \[data-slot="scroll-area-viewport"\] > div/);
+  assert.match(css, /display:\s*block\s*!important/);
+  assert.match(css, /\.market-incident-badges[\s\S]*flex-wrap:\s*wrap/);
+  assert.match(css, /\.market-incident-row[\s\S]*max-width:\s*100%/);
   assert.match(map, /onSelect\(\{ kind: "market", id: code \}\)/);
   assert.match(globe, /onSelect\(\{ kind: "market", id: code \}\)/);
   assert.match(map, /CountLegend/);
