@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
 import { cn } from "cn"
+import { commandTokenFilter } from "@/lib/search"
 
 import {
   Dialog,
@@ -19,6 +20,7 @@ import { SearchIcon, CheckIcon } from "lucide-react"
 
 function Command({
   className,
+  filter,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive>) {
   return (
@@ -28,6 +30,7 @@ function Command({
         "flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1 text-popover-foreground",
         className
       )}
+      filter={filter ?? commandTokenFilter}
       {...props}
     />
   )

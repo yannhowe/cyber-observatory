@@ -31,25 +31,36 @@ export function SearchField({
   }, [dissolving, value]);
 
   useEffect(() => {
+    return () => window.clearTimeout(timer.current);
+  }, []);
+
+  useEffect(() => {
     if (!invalid || reduced) return;
     setShake(true);
     const id = window.setTimeout(() => setShake(false), 420);
     return () => window.clearTimeout(id);
   }, [invalid, reduced, value]);
 
+  function cancelPendingClear() {
+    window.clearTimeout(timer.current);
+    timer.current = 0;
+  }
+
   function clear() {
     if (!draft && !value) return;
     if (reduced) {
+      cancelPendingClear();
       setDraft("");
       onChange("");
       return;
     }
     setDissolving(true);
-    window.clearTimeout(timer.current);
+    cancelPendingClear();
     timer.current = window.setTimeout(() => {
       setDraft("");
       onChange("");
       setDissolving(false);
+      timer.current = 0;
     }, 220);
   }
 
@@ -61,6 +72,7 @@ export function SearchField({
         aria-label={ariaLabel}
         placeholder={placeholder}
         onChange={(event) => {
+          cancelPendingClear();
           setDissolving(false);
           setDraft(event.target.value);
           onChange(event.target.value);
