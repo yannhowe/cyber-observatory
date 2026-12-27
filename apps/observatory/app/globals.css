@@ -373,6 +373,8 @@ kbd {
   border: 1px solid var(--line);
   background: var(--bg-raised);
   min-height: 22rem;
+  max-width: 100%;
+  min-width: 0;
   box-shadow: var(--shadow);
 }
 
@@ -485,6 +487,127 @@ kbd {
 .incident-table tbody tr:hover,
 .incident-table tbody tr[aria-selected="true"] {
   background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.directory-view {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.directory-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1.1rem 0.35rem;
+}
+
+.directory-tabs {
+  flex: 1 1 16rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.directory-tabs [data-slot="tabs-list"] {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.directory-toolbar .search-field {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.directory-exports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.directory-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.directory-table {
+  min-width: 52rem;
+}
+
+.directory-table td:nth-child(1),
+.directory-table td:nth-child(7) {
+  font-family: inherit;
+  font-size: inherit;
+  white-space: normal;
+}
+
+.directory-table td.telemetry,
+.directory-table th:first-child {
+  font-family: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.directory-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.directory-url {
+  display: inline-block;
+  max-width: 16rem;
+  overflow-wrap: anywhere;
+}
+
+.directory-cards {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 0.85rem 1rem;
+}
+
+.directory-card {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--bg-raised);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.directory-card-field {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.directory-card-field em {
+  color: var(--ink-muted);
+  font-size: 0.66rem;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.directory-card-field strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.directory-cards li + li {
+  margin-top: 0.55rem;
 }
 
 .sev {
@@ -971,12 +1094,49 @@ kbd {
     min-width: 0;
   }
 
-  .view-tabs [data-slot="tabs-list"] {
+  .view-tabs [data-slot="tabs-list"],
+  .directory-tabs [data-slot="tabs-list"] {
     flex-wrap: wrap;
-    height: auto;
+    height: auto !important;
+    min-height: 2rem;
     overflow: visible;
     justify-content: flex-start;
     row-gap: 0.2rem;
+  }
+
+  .view-tabs [data-slot="tabs-trigger"],
+  .directory-tabs [data-slot="tabs-trigger"] {
+    flex: 0 0 auto;
+    height: 2rem !important;
+  }
+
+  .view-tabs-pills,
+  .directory-tabs-pills {
+    display: flex;
+    width: 100%;
+  }
+
+  .directory-toolbar {
+    align-items: stretch;
+  }
+
+  .directory-tabs,
+  .directory-toolbar .search-field,
+  .directory-exports {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .directory-table-wrap {
+    display: none;
+  }
+
+  .directory-cards {
+    display: block;
+  }
+
+  .directory-url {
+    max-width: 100%;
   }
 
   .global-filters [data-slot="tabs-list"] {

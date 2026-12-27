@@ -5,7 +5,7 @@ import type { FilterState, PresetView, SessionState } from "./types";
 export const SESSION_KEY = "observatory-session-v2";
 export const LEGACY_SESSION_KEY = "observatory-session";
 
-const VIEWS: PresetView[] = ["overview", "map", "graph", "explorer", "brief"];
+const VIEWS: PresetView[] = ["overview", "map", "graph", "explorer", "brief", "directory"];
 
 function list(value: string | null) {
   if (!value) return [];

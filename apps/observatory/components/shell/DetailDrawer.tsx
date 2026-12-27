@@ -147,20 +147,22 @@ function SourceArticles({ incident }: { incident: Incident }) {
   );
 }
 
-function MarketIncidentList({
-  market,
+function IncidentFlyoutList({
+  label,
+  emptyLabel,
   incidents,
   onSelectIncident,
 }: {
-  market: Market;
+  label: string;
+  emptyLabel: string;
   incidents: Incident[];
   onSelectIncident: (incident: Incident) => void;
 }) {
   return (
-    <ul className="market-incident-list box-border w-full min-w-0 max-w-full" aria-label={`${market.name} incidents`}>
+    <ul className="market-incident-list box-border w-full min-w-0 max-w-full" aria-label={label}>
       {incidents.length === 0 && (
         <li>
-          <p className="muted">No filtered incidents are recorded for this market.</p>
+          <p className="muted">{emptyLabel}</p>
         </li>
       )}
       {incidents.map((incident) => (
@@ -192,6 +194,7 @@ export function DetailDrawer({
   incident,
   market,
   marketIncidents,
+  group = null,
   incidents,
   shareUrl,
   onClose,
@@ -202,6 +205,7 @@ export function DetailDrawer({
   incident: Incident | null;
   market: Market | null;
   marketIncidents: Incident[];
+  group?: { title: string; incidents: Incident[] } | null;
   incidents: Incident[];
   shareUrl: string;
   onClose: () => void;
@@ -210,9 +214,12 @@ export function DetailDrawer({
   onBackToMarket: () => void;
 }) {
   const [tab, setTab] = useState<"evidence" | "brief">("evidence");
-  const showingList = Boolean(market) && !incident;
-  const marketName = market?.name || market?.code || "";
-  const marketCount = marketIncidents.length;
+  const listName = group?.title || market?.name || market?.code || "";
+  const listIncidents = group ? group.incidents : marketIncidents;
+  const showingList = Boolean(group || market) && !incident;
+  const showingBack = Boolean(incident && (group || market));
+  const marketName = listName;
+  const marketCount = listIncidents.length;
   const title = showingList ? marketListTitle(marketName, marketCount) : incident?.name || "Incident";
   const severity = incident ? severityLabel(incident.severity) : "";
 
@@ -225,7 +232,7 @@ export function DetailDrawer({
     >
       <SheetContent side="right" className="box-border w-full min-w-0 gap-0 overflow-x-hidden sm:max-w-md">
         <SheetHeader className="min-w-0 max-w-full border-b border-[var(--line)]">
-          {incident && market && (
+          {showingBack && (
             <Button type="button" variant="ghost" size="sm" className="market-back" onClick={onBackToMarket}>
               <ArrowLeft data-icon="inline-start" />
               {marketBackLabel(marketName, marketCount)}
@@ -238,10 +245,15 @@ export function DetailDrawer({
               : `${incident?.incidentCode ? `${incident.incidentCode} · ` : ""}Evidence and recorded fields for the selected incident.`}
           </SheetDescription>
         </SheetHeader>
-        {showingList && market ? (
+        {showingList ? (
           <ScrollArea className="drawer-scroll h-[calc(100vh-8rem)] w-full min-w-0 max-w-full px-4 pb-6">
             <div className="box-border w-full min-w-0 max-w-full pt-3">
-              <MarketIncidentList market={market} incidents={marketIncidents} onSelectIncident={onSelectMarketIncident} />
+              <IncidentFlyoutList
+                label={`${marketName} incidents`}
+                emptyLabel={`No filtered incidents are recorded for ${marketName}.`}
+                incidents={listIncidents}
+                onSelectIncident={onSelectMarketIncident}
+              />
             </div>
           </ScrollArea>
         ) : incident ? (
@@ -250,7 +262,7 @@ export function DetailDrawer({
               <TabsTrigger value="evidence">Evidence</TabsTrigger>
               <TabsTrigger value="brief">Record</TabsTrigger>
             </TabsList>
-            <ScrollArea className={`drawer-scroll w-full min-w-0 max-w-full px-4 pb-6 ${market ? "h-[calc(100vh-12rem)]" : "h-[calc(100vh-9.5rem)]"}`}>
+            <ScrollArea className={`drawer-scroll w-full min-w-0 max-w-full px-4 pb-6 ${showingBack ? "h-[calc(100vh-12rem)]" : "h-[calc(100vh-9.5rem)]"}`}>
               <TabsContent value="evidence" className="box-border min-w-0 max-w-full pt-3">
                 <p className="muted telemetry break-words">
                   {incident.incidentCode} · {incident.markets.join(", ")} · {formatDate(incident.occurredAt)} · {incident.status}
