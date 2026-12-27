@@ -173,6 +173,8 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - After the Postgres clash was cleared, `tests/metadata-queue.test.mjs` failed because a clean bootstrap does not run live collection, so `metadata_queue` is empty. The test now treats an empty queue as valid and still checks collected titles when a later collection has filled the queue. Public pages stay on real incidents only.
 - `ci / verify` installs the Playwright Chromium browser before bootstrap, so `tests/journeys.mjs` can launch in GitHub Actions.
 - Synced the root `package-lock.json` with `apps/web` so `npm ci` records `@electric-sql/pglite@0.6.4`.
+- Rebased onto `main` at `5f29aa7`. `validate-data` accepts the 870-incident export, including UMD slugs with mixed-case hash suffixes and consecutive hyphens.
+- `ci / verify` runs on `ubuntu-24.04` so Playwright 1.55 can install Chromium. `ubuntu-latest` is currently Ubuntu 26.04, which that Playwright release does not support.
 - The real-incident corpus is unchanged.
 
 ## 27 December 2026 • Observatory shadcn upgrade

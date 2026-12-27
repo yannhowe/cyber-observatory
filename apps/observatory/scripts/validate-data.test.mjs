@@ -26,8 +26,10 @@ test("exported observatory incidents pass the lightweight validator", () => {
   assert.deepEqual(validateIncidentsFile(incidentsPath), []);
 });
 
-test("accepts kebab-case slugs, calendar dates, and http(s) URLs", () => {
+test("accepts incident slugs, calendar dates, and http(s) URLs", () => {
   assert.equal(isIncidentSlug("fmg-2026"), true);
+  assert.equal(isIncidentSlug("umd-updoc-2026-08-07-p4N8sK2v"), true);
+  assert.equal(isIncidentSlug("umd-staff-member-of-the-south-korean-president-yoon--2024-02-14-769a426e"), true);
   assert.equal(isIncidentDate("2026-12-17"), true);
   assert.equal(isHttpUrl("https://example.org/a"), true);
   assert.deepEqual(validateIncidents([incident()]), []);
