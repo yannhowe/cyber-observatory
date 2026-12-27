@@ -35,6 +35,7 @@ import { reportedAffectedIndividuals, uniqueVictimOrganisations } from "@/lib/me
 import {
   DEFAULT_DIRECTORY_SORT,
   defaultSession,
+  homeSession,
   readInitialSession,
   readSessionFromLocation,
   shareableUrl,
@@ -106,6 +107,7 @@ function ObservatoryShell() {
   const [reduceMotion, setReduceMotion] = useState(false);
   const historyMode = useRef<HistoryMode>("replace");
   const skipUrlWrite = useRef(false);
+  const mastheadRef = useRef<HTMLElement>(null);
 
   const filters = withPlaybackClock(session.filters);
   const view = session.view;
@@ -174,6 +176,22 @@ function ObservatoryShell() {
   const affected = useMemo(() => reportedAffectedIndividuals(incidents), [incidents]);
   const bounds = useMemo(() => (data ? dateBounds(data.incidents) : { min: "", max: "" }), [data]);
   const timeMs = dateToMs(filters.to || bounds.max);
+
+  useEffect(() => {
+    const node = mastheadRef.current;
+    if (!node) return;
+    const apply = () => {
+      document.documentElement.style.setProperty(
+        "--masthead-height",
+        `${Math.ceil(node.getBoundingClientRect().height)}px`,
+      );
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [data]);
+
   const selected = data && session.incidentId ? findIncident(data.incidents, session.incidentId, redirectsFromMeta(data.meta)) : null;
   const selectedMarket = session.country || null;
   const sliceIncidentIds = useMemo(() => {
@@ -276,6 +294,13 @@ function ObservatoryShell() {
       "push",
     );
     toast("Filters reset");
+  }
+
+  function resetToHome() {
+    setPaletteOpen(false);
+    setFiltersOpen(false);
+    commitSession(homeSession(), "push");
+    toast("Returned home");
   }
 
   function selectIncident(incident: Incident | null) {
@@ -463,14 +488,19 @@ function ObservatoryShell() {
 
   return (
     <div className={`shell${reduceMotion ? " reduce-motion" : ""}`}>
-      <header className="masthead">
-        <div className="brand">
+      <header className="masthead" ref={mastheadRef}>
+        <button
+          type="button"
+          className="brand"
+          onClick={resetToHome}
+          aria-label="Return home and clear filters"
+        >
           <span className="reticle" aria-hidden="true" />
-          <div>
+          <span className="brand-copy">
             <h1 className="reveal-heading">Open Directory of Cyber Incidents</h1>
             <p>Public evidence-backed record</p>
-          </div>
-        </div>
+          </span>
+        </button>
         <div className="mast-actions">
           <Button type="button" variant="outline" className="mobile-only" onClick={() => setFiltersOpen((open) => !open)}>
             <Filter data-icon="inline-start" /> Filters

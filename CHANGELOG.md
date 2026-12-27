@@ -2,6 +2,11 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Header brand returns home
+
+- Rebased onto `main` at `a3e4f94` after pull request #39. Monthly stacked-bar tooltip totals, canonical event-type, sector, and actor vocabulary, shareable URL state, Graph deep links, Analytics slice URLs, Breakdowns `bd=` tabs, and the lean chrome stay in place.
+- Clicking the header logo or title is now an accessible home control. It restores JPAC defaults, clears search and facets, closes any open incident, market, or Analytics slice drawer, clears Breakdowns `bd=` and Graph `country`/`entity`/`incident` drill-down, opens Spatial, and pushes a clean default URL so Back restores the prior state.
+
 ## 27 December 2026 • Monthly stacked-bar tooltip total
 
 - Hovering a month on the Analytics stacked bar chart now shows a bold **Total: N incidents** row for that month, then the non-zero country or industry segments largest first. Country and Industry stack modes share the same tooltip. Click-to-open slice lists stay in place.
