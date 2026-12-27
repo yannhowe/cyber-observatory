@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T08:06:15.935Z",
+  "generatedAt": "2026-12-27T08:21:32.592Z",
   "basePath": "/cyber-observatory",
   "marketCount": 137,
   "incidentCount": 943,
-  "schemaVersion": "1.2.0",
+  "schemaVersion": "1.3.0",
   "source": "apps/web/data/real-incidents.sql",
   "redirects": [
     {
@@ -48,6 +48,7 @@
     "confidence is derived from the published status field: confirmed=high, reported=medium, claimed=low.",
     "Claimed ransomware leak-site allegations stay distinct from confirmed breaches.",
     "UMD Cyber Events Database rows keep cited source URLs and named actors when the workbook provides them.",
-    "The exported corpus contains only real published incidents. Demo rows are rejected rather than hidden by a toggle."
+    "The exported corpus contains only real published incidents. Demo rows are rejected rather than hidden by a toggle.",
+    "controlCategories lists evidenced Cloud / CSPM, Endpoint / EDR, Network, Application, Identity / IAM, and Third-Party / Supply Chain labels. Incidents with no stated vector or surface stay empty."
   ]
 }
