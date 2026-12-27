@@ -45,6 +45,15 @@ test("control categories stay evidenced and leave silent records unclassified", 
   assert.ok(byId["kmart-yotpo-2026"].controlCategories.includes("third-party"));
   assert.ok(byId["suntory-2026"].controlCategories.includes("cloud-cspm"));
   assert.equal(byId["suntory-2026"].controlCategories.includes("endpoint-edr"), false);
+  assert.ok(byId["umd-ticketek-entertainment-group-2024-06-26-f1604c3d"].controlCategories.includes("cloud-cspm"));
+  assert.ok(byId["umd-canva-pty-ltd-2026-09-17-00ba7a05"].controlCategories.includes("cloud-cspm"));
+  assert.ok(byId["umd-nikkei-2026-10-05-a6284b93"].controlCategories.includes("cloud-cspm"));
+  assert.ok(byId["umd-nissui-logistics-corp-2026-10-08-247f5946"].controlCategories.includes("cloud-cspm"));
+  assert.ok(byId["umd-ibaraki-prefecture-2026-10-09-cbe8aa45"].controlCategories.includes("cloud-cspm"));
+  assert.equal(byId["umd-koa-glass-co-ltd-2026-05-26-k9m2q7v4"].controlCategories.includes("cloud-cspm"), false);
+  assert.equal(byId["umd-culines-2026-10-14-7445683e"].controlCategories.includes("cloud-cspm"), false);
+  assert.equal(byId["parking-sg-2026"].controlCategories.includes("cloud-cspm"), false);
+  assert.equal(byId["umd-somalia-e-visa-platform-2025-11-13-a3c8e19d"].controlCategories.includes("cloud-cspm"), false);
   assert.ok(byId["ransomlook-goodoc-20261226"].controlCategories.includes("endpoint-edr"));
   assert.ok(
     incidents.some(
@@ -81,5 +90,80 @@ test("classifier ignores negated or later-control wording", () => {
       citations: [],
       technicalDetails: { affectedSystems: [], initialAccess: "", attackVector: "", malwareFamily: "", ransomwareGroup: "", impactNotes: "" },
     }).includes("third-party"),
+  );
+});
+
+function classifySummary(summary) {
+  return classifyControlCategories({
+    summary,
+    eventTypes: ["data-breach"],
+    citations: [],
+    technicalDetails: {
+      affectedSystems: [],
+      initialAccess: "",
+      attackVector: "",
+      malwareFamily: "",
+      ransomwareGroup: "",
+      impactNotes: "",
+    },
+  });
+}
+
+test("cloud-cspm covers containers, storage, cloud databases, and SaaS misconfiguration", () => {
+  assert.ok(classifySummary("Attackers reached a misconfigured Kubernetes cluster and pulled secrets from the pods.").includes("cloud-cspm"));
+  assert.ok(classifySummary("The intrusion abused an exposed Docker API on the container runtime.").includes("cloud-cspm"));
+  assert.ok(classifySummary("Records were copied from a publicly accessible storage bucket.").includes("cloud-cspm"));
+  assert.ok(classifySummary("Customer files sat in unprotected object storage with no access control.").includes("cloud-cspm"));
+  assert.ok(classifySummary("An open Elasticsearch cluster leaked the indexed customer records.").includes("cloud-cspm"));
+  assert.ok(classifySummary("The MongoDB instance was reachable without authentication.").includes("cloud-cspm"));
+  assert.ok(classifySummary("Misconfigured Firebase rules exposed the production database.").includes("cloud-cspm"));
+  assert.ok(classifySummary("A Supabase project with public policies leaked user rows.").includes("cloud-cspm"));
+  assert.ok(classifySummary("Stolen credentials were used against a Snowflake warehouse.").includes("cloud-cspm"));
+  assert.ok(classifySummary("The Amazon RDS snapshot was shared publicly.").includes("cloud-cspm"));
+  assert.ok(classifySummary("Cosmos DB keys were found in a public repository.").includes("cloud-cspm"));
+  assert.ok(classifySummary("A BigQuery dataset was left readable by any authenticated user.").includes("cloud-cspm"));
+  assert.ok(classifySummary("The Heroku app stored production credentials in a public config var.").includes("cloud-cspm"));
+  assert.ok(classifySummary("A Vercel deployment exposed environment secrets.").includes("cloud-cspm"));
+  assert.ok(classifySummary("Attackers used a misconfigured SaaS tenant to export mailboxes.").includes("cloud-cspm"));
+  assert.ok(classifySummary("The Salesforce account was accessed through a connected vendor app.").includes("cloud-cspm"));
+  assert.ok(classifySummary("Outsiders logged into a Google Workspace account and read employee mail.").includes("cloud-cspm"));
+});
+
+test("cloud-cspm ignores generic on-prem web apps and non-cloud container wording", () => {
+  assert.equal(
+    classifySummary("Attackers exploited a SQL injection flaw in the organisation's public website and CMS portal.").includes("cloud-cspm"),
+    false,
+  );
+  assert.equal(
+    classifySummary("A Japanese glass-container manufacturer reported ransomware on internal servers.").includes("cloud-cspm"),
+    false,
+  );
+  assert.equal(
+    classifySummary("The container shipping line said extortionists claimed theft of EDI and manifest data.").includes("cloud-cspm"),
+    false,
+  );
+  assert.equal(
+    classifySummary("A threat actor created an account through a misconfigured unused Auth0 login method.").includes("cloud-cspm"),
+    false,
+  );
+  assert.equal(
+    classifySummary("The e-visa application server was hosted on a misconfigured shared cPanel environment.").includes("cloud-cspm"),
+    false,
+  );
+  assert.equal(
+    classifySummary("Campaign reporting noted Cloudflare Workers use for command-and-control.").includes("cloud-cspm"),
+    false,
+  );
+  assert.equal(
+    classifySummary("Spear-phishing used OneDrive-delivered ZIP files that dropped a backdoor.").includes("cloud-cspm"),
+    false,
+  );
+  assert.equal(
+    classifySummary("Backdoors used Discord, Slack, Microsoft 365 Outlook, and File.io for command-and-control.").includes("cloud-cspm"),
+    false,
+  );
+  assert.equal(
+    classifySummary("Files were taken from on-premises servers. Live cloud systems were unaffected.").includes("cloud-cspm"),
+    false,
   );
 });

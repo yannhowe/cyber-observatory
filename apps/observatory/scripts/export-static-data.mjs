@@ -852,7 +852,7 @@ function buildExport(corpus, catalog) {
       "Claimed ransomware leak-site allegations stay distinct from confirmed breaches.",
       "UMD Cyber Events Database rows keep cited source URLs and named actors when the workbook provides them.",
       "The exported corpus contains only real published incidents. Demo rows are rejected rather than hidden by a toggle.",
-      "controlCategories lists evidenced Cloud / CSPM, Endpoint / EDR, Network, Application, Identity / IAM, and Third-Party / Supply Chain labels. Incidents with no stated vector or surface stay empty.",
+      "controlCategories lists evidenced Cloud / CSPM, Endpoint / EDR, Network, Application, Identity / IAM, and Third-Party / Supply Chain labels. Cloud / CSPM covers stated cloud platforms, containers, object storage, cloud databases, and SaaS tenants. Incidents with no stated vector or surface stay empty.",
       "affectedIndividuals is a positive integer only when a cited report states a people count. Unstated counts stay null.",
     ],
   };

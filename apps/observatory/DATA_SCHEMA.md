@@ -30,7 +30,7 @@ Array of incident records.
 | `organisations` | `{id,name,sector}[]` | Linked organisations |
 | `citations` | object[] | Evidence locators with source URL and `reportCode` |
 | `technicalDetails` | object | Structured public technical breakdown |
-| `controlCategories` | string[] | Evidenced control labels: `cloud-cspm`, `endpoint-edr`, `network`, `application`, `identity-iam`, `third-party`. Empty when the summary, assertions, event types, and technical details state no vector or surface |
+| `controlCategories` | string[] | Evidenced control labels: `cloud-cspm`, `endpoint-edr`, `network`, `application`, `identity-iam`, `third-party`. `cloud-cspm` covers stated cloud platforms, containers, object storage, cloud databases, IaC, and SaaS or cloud-hosted tenants. Empty when the summary, assertions, event types, and technical details state no vector or surface |
 | `affectedIndividuals` | number \| null | Positive integer only when a cited report states a count of affected individuals, people, or customers. Null when unstated. Never estimated |
 | `affectedIndividualsNote` | string | Source qualifier for that count, such as `about 1.7 million passengers`. Empty when `affectedIndividuals` is null |
 
