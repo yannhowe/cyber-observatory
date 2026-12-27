@@ -9,7 +9,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { controlCategoryLabel, UNCLASSIFIED_CONTROL } from "@/lib/controlCategories";
 import { dateBounds } from "@/lib/filters";
 import { formatDate } from "@/lib/format";
-import type { VizProps } from "@/lib/types";
+import type { BreakdownMode, VizProps } from "@/lib/types";
 import {
   countBy,
   monthlyStacked,
@@ -25,6 +25,7 @@ import {
   type StackedSeries,
 } from "./chartModel";
 import { locationCaption, visibleIncidentMarkets } from "@/lib/region";
+import { resolveSliceMembers } from "@/lib/slice";
 import { ChartSkeleton } from "@/components/motion/HydrationSkeleton";
 import { RollingNumber } from "@/components/motion/RollingNumber";
 import { SlidingPills } from "@/components/motion/SlidingPills";
@@ -39,8 +40,6 @@ const EChart = dynamic(() => import("./EChart"), {
 });
 
 const STACK_COLORS = ["#c9a45a", "#6f9a82", "#7d8fb3", "#d0893b", "#d06a52", "#8b7bb8", "#4f8f9a", "#b08968", "#8ea0ad"];
-
-type BreakdownMode = "countries" | "industries" | "attack-types" | "control-categories" | "actors";
 
 const BREAKDOWN_TABS: { id: BreakdownMode; label: string }[] = [
   { id: "countries", label: "Countries" },
@@ -89,16 +88,51 @@ function axis() {
   };
 }
 
-export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizProps) {
+export function AnalyticsView({
+  data,
+  filters,
+  onSelect,
+  timeMs,
+  playing,
+  stackMode: stackModeProp,
+  sankeyMode: sankeyModeProp,
+  includeUnclassified: unclassifiedProp,
+  slice,
+  breakdownMode: breakdownModeProp,
+  onStackMode,
+  onSankeyMode,
+  onUnclassified,
+  onSlice,
+  onBreakdownMode,
+}: VizProps & {
+  stackMode?: StackMode;
+  sankeyMode?: SankeyMode;
+  includeUnclassified?: boolean;
+  slice?: string;
+  breakdownMode?: BreakdownMode;
+  onStackMode?: (mode: StackMode) => void;
+  onSankeyMode?: (mode: SankeyMode) => void;
+  onUnclassified?: (value: boolean) => void;
+  onSlice?: (slice: string, title?: string) => void;
+  onBreakdownMode?: (mode: BreakdownMode) => void;
+}) {
   const clock = shellClock(filters, timeMs, playing);
   const peer = useMemo(() => scopedIncidents(data.incidents, filters), [data.incidents, filters]);
   const countryPeer = useMemo(() => scopedCountryIncidents(data.incidents, filters), [data.incidents, filters]);
-  const [stackMode, setStackMode] = useState<StackMode>("country");
-  const [sankeyMode, setSankeyMode] = useState<SankeyMode>("country-industry-event");
-  const [breakdownMode, setBreakdownMode] = useState<BreakdownMode>("countries");
-  const [includeUnclassified, setIncludeUnclassified] = useState(true);
-  const [brush, setBrush] = useState<string[] | null>(null);
+  const [stackModeState, setStackModeState] = useState<StackMode>("country");
+  const [sankeyModeState, setSankeyModeState] = useState<SankeyMode>("country-industry-event");
+  const [breakdownModeState, setBreakdownModeState] = useState<BreakdownMode>("countries");
+  const [includeUnclassifiedState, setIncludeUnclassifiedState] = useState(true);
+  const [brushState, setBrushState] = useState<string[] | null>(null);
   const [viewportWidth, setViewportWidth] = useState(1440);
+  const stackMode = stackModeProp ?? stackModeState;
+  const sankeyMode = sankeyModeProp ?? sankeyModeState;
+  const breakdownMode = breakdownModeProp ?? breakdownModeState;
+  const includeUnclassified = unclassifiedProp ?? includeUnclassifiedState;
+  const setStackMode = onStackMode ?? setStackModeState;
+  const setSankeyMode = onSankeyMode ?? setSankeyModeState;
+  const setBreakdownMode = onBreakdownMode ?? setBreakdownModeState;
+  const setBrush = setBrushState;
 
   useEffect(() => {
     const update = () => setViewportWidth(window.innerWidth);
@@ -108,6 +142,21 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
   }, []);
 
   const narrow = viewportWidth <= 700;
+  const restoredBrush = useMemo(
+    () =>
+      slice
+        ? resolveSliceMembers(slice, data.incidents, filters, {
+            stack: stackMode,
+            sankey: sankeyMode,
+            unclassified: includeUnclassified,
+            from: clock.from,
+            to: clock.playhead || clock.to,
+            topN: narrow ? 4 : 8,
+          })
+        : null,
+    [clock.from, clock.playhead, clock.to, data.incidents, filters, includeUnclassified, narrow, sankeyMode, slice, stackMode],
+  );
+  const brush = slice ? (restoredBrush?.length ? restoredBrush : null) : brushState;
 
   const windowedPeer = useMemo(
     () => peer.filter((incident) => !brush || brush.includes(incident.id)),
@@ -147,10 +196,16 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
   const windowStart = clock.from || bounds.min;
   const windowEnd = clock.playhead || bounds.max;
 
-  const openMembers = (members: string[], title = "Selected slice") => {
+  const openMembers = (members: string[], title = "Selected slice", token = "") => {
     if (!members.length) return;
     setBrush(members);
-    onSelect({ kind: "group", title, incidentIds: members });
+    const sliceToken = token || `ids:${members.join(",")}`;
+    onSelect({ kind: "group", title, incidentIds: members, slice: sliceToken });
+  };
+
+  const clearBrush = () => {
+    setBrushState(null);
+    onSlice?.("");
   };
 
   const stackedOption = useMemo<EChartsOption>(
@@ -201,7 +256,7 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
             {playing ? " · playing" : ""}. Counts are published incidents.
           </p>
         </div>
-        <Button type="button" variant="outline" size="sm" onClick={() => setBrush(null)}>
+        <Button type="button" variant="outline" size="sm" onClick={clearBrush}>
           Clear selection
         </Button>
       </div>
@@ -245,7 +300,11 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
                 const series = stacked.categories[params.seriesIndex ?? -1];
                 const members = series ? month?.parts[series]?.members : month?.members;
                 if (members?.length) {
-                  openMembers(members, series ? `${month?.month} · ${series}` : month?.month || "Monthly incidents");
+                  openMembers(
+                    members,
+                    series ? `${month?.month} · ${series}` : month?.month || "Monthly incidents",
+                    series ? `stack:${month?.month}:${series}` : `month:${month?.month}`,
+                  );
                 }
               },
             }}
@@ -263,7 +322,7 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
               count: row.total,
               members: row.members,
             }))}
-            onSelect={(members, title) => openMembers(members, title)}
+            onSelect={(members, title) => openMembers(members, title, `month:${title}`)}
             titleFor={(mark) => mark.label}
           />
         </details>
@@ -302,7 +361,11 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
                 size="sm"
                 variant={includeUnclassified ? "default" : "outline"}
                 aria-pressed={includeUnclassified}
-                onClick={() => setIncludeUnclassified((current) => !current)}
+                onClick={() => {
+                  const next = !includeUnclassified;
+                  setIncludeUnclassifiedState(next);
+                  onUnclassified?.(next);
+                }}
               >
                 {includeUnclassified ? "Unclassified shown" : "Unclassified hidden"}
               </Button>
@@ -311,7 +374,7 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
         </div>
         {brush ? (
           <div className="sankey-brush-bar">
-            <Button type="button" onClick={() => setBrush(null)}>
+            <Button type="button" onClick={clearBrush}>
               Back to overview
             </Button>
             <Badge variant="outline" className="sankey-brush-note">
@@ -335,10 +398,12 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
                     openMembers(
                       data.members,
                       `${sankeySliceLabel(data.source, sankey, sankeyMode)} → ${sankeySliceLabel(data.target, sankey, sankeyMode)}`,
+                      `link:${data.source}|${data.target}`,
                     );
                     return;
                   }
-                  openMembers(data.members, sankeySliceLabel(params.name || data.name || "", sankey, sankeyMode));
+                  const nodeName = params.name || data.name || "";
+                  openMembers(data.members, sankeySliceLabel(nodeName, sankey, sankeyMode), nodeName ? `sankey:${nodeName}` : "");
                 },
               }}
             />
@@ -353,7 +418,12 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
                   count: link.value,
                   members: link.members,
                 }))}
-                onSelect={(members, title) => openMembers(members, title)}
+                onSelect={(members, title) => {
+                  const link = sankey.links.find(
+                    (item) => `${displaySankeyLabel(item.source, sankeyMode)} → ${displaySankeyLabel(item.target, sankeyMode)}` === title,
+                  );
+                  openMembers(members, title, link ? `link:${link.source}|${link.target}` : "");
+                }}
                 titleFor={(mark) => mark.label}
               />
             </details>
@@ -409,6 +479,13 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
                 : token("--accent", "#c6a15b")
           }
           barOption={barOption}
+          barKind={
+            breakdownMode === "attack-types"
+              ? "events"
+              : breakdownMode === "control-categories"
+                ? "control-categories"
+                : breakdownMode
+          }
           onSelect={openMembers}
           empty={
             breakdownMode === "actors"
@@ -523,7 +600,7 @@ function SankeyLegend({
 }: {
   graph: SankeyGraph;
   mode: SankeyMode;
-  onSelect: (members: string[], title: string) => void;
+  onSelect: (members: string[], title: string, token?: string) => void;
 }) {
   const columns = [
     { prefix: "L:", title: mode === "actor-industry-country" ? "Actor" : "Country" },
@@ -546,7 +623,7 @@ function SankeyLegend({
                 const colorIndex = graph.nodes.findIndex((item) => item.name === node.name);
                 return (
                   <li key={node.name}>
-                    <button type="button" onClick={() => onSelect(node.members, displaySankeyLabel(node.name, mode))}>
+                    <button type="button" onClick={() => onSelect(node.members, displaySankeyLabel(node.name, mode), `sankey:${node.name}`)}>
                       <i style={{ background: STACK_COLORS[colorIndex % STACK_COLORS.length] }} />
                       {displaySankeyLabel(node.name, mode, true)}: {node.members.length}
                     </button>
@@ -594,6 +671,7 @@ function BreakdownChart({
   marks,
   color,
   barOption,
+  barKind,
   onSelect,
   empty,
 }: {
@@ -601,7 +679,8 @@ function BreakdownChart({
   marks: CountMark[];
   color: string;
   barOption: (marks: CountMark[], color: string) => EChartsOption;
-  onSelect: (members: string[], title: string) => void;
+  barKind: string;
+  onSelect: (members: string[], title: string, token?: string) => void;
   empty?: string;
 }) {
   if (!marks.length) {
@@ -616,7 +695,7 @@ function BreakdownChart({
         onEvents={{
           click: (params) => {
             const mark = marks[params.dataIndex ?? -1];
-            if (mark) onSelect(mark.members, `${title} · ${mark.label}`);
+            if (mark) onSelect(mark.members, `${title} · ${mark.label}`, `bar:${barKind}:${mark.key}`);
           },
         }}
       />
@@ -625,6 +704,7 @@ function BreakdownChart({
         marks={marks}
         onSelect={onSelect}
         titleFor={(mark) => `${title} · ${mark.label}`}
+        tokenFor={(mark) => `bar:${barKind}:${mark.key}`}
       />
     </>
   );
@@ -644,17 +724,19 @@ function ListEquivalent({
   marks,
   onSelect,
   titleFor,
+  tokenFor,
 }: {
   title: string;
   marks: CountMark[];
-  onSelect: (members: string[], title: string) => void;
+  onSelect: (members: string[], title: string, token?: string) => void;
   titleFor: (mark: CountMark) => string;
+  tokenFor?: (mark: CountMark) => string;
 }) {
   return (
     <ol className="chart-list" aria-label={`${title} list equivalent`}>
       {marks.map((mark) => (
         <li key={mark.key}>
-          <button type="button" onClick={() => onSelect(mark.members, titleFor(mark))}>
+          <button type="button" onClick={() => onSelect(mark.members, titleFor(mark), tokenFor?.(mark))}>
             {mark.label}: {mark.count}
           </button>
         </li>

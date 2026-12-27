@@ -1,4 +1,4 @@
-import jpacMarkets from "./jpac-markets.json";
+import jpacMarkets from "./jpac-markets.json" with { type: "json" };
 import type { FilterState, Incident, Market, RegionScope } from "./types";
 
 export const JPAC_MARKET_CODES: readonly string[] = jpacMarkets;

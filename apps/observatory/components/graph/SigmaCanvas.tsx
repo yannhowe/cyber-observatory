@@ -177,6 +177,13 @@ export default function SigmaCanvas({ graph, selectedId, query, highlightIds, on
       model.setNodeAttribute(node, "forceLabel", selected);
     });
     renderer.refresh();
+    if (!selectedId || !model.hasNode(selectedId)) return;
+    const attrs = model.getNodeAttributes(selectedId);
+    const camera = renderer.getCamera();
+    camera.animate(
+      { x: Number(attrs.x) || 0, y: Number(attrs.y) || 0, ratio: Math.min(camera.ratio || 1, 0.55) },
+      { duration: reducedMotion() ? 0 : 380 },
+    );
   }, [graph, selectedId]);
 
   return <div ref={containerRef} className="graph-canvas" role="img" aria-label="Relationship graph" />;

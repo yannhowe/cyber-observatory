@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Filter, Moon, Search, Sun } from "lucide-react";
 import { AnalyticsView } from "@/components/charts/AnalyticsView";
 import { DirectoryView } from "@/components/directory/DirectoryView";
@@ -20,25 +20,39 @@ import { loadObservatoryData } from "@/lib/data";
 import { UNCLASSIFIED_CONTROL } from "@/lib/controlCategories";
 import { applyFilters, dateBounds, EMPTY_FILTERS, uniqueSorted, withPlaybackClock } from "@/lib/filters";
 import { incidentsForActor, incidentsForOrganisation } from "@/lib/directory";
+import {
+  actorNameForKey,
+  applyGraphExplore,
+  companyNameForKey,
+  incidentsForEventType,
+  incidentsForSector,
+  nodeIdForDrawer,
+} from "@/lib/graph-url";
 import { incidentsForIds, incidentsForMarket } from "@/lib/market-list";
+import { resolveSliceMembers } from "@/lib/slice";
 import { incidentInScope, regionAllowsMarket, visibleIncidentMarkets, visibleMarkets } from "@/lib/region";
 import { formatDate } from "@/lib/format";
 import { reportedAffectedIndividuals, uniqueVictimOrganisations } from "@/lib/metrics";
 import {
+  DEFAULT_DIRECTORY_SORT,
   defaultSession,
   readInitialSession,
+  readSessionFromLocation,
   shareableUrl,
   writeSessionUrl,
   writeStoredSession,
+  type HistoryMode,
 } from "@/lib/session";
 import { clampDateWindow, dateToMs, persistWindowBound } from "@/lib/time";
 import type {
   FilterState,
+  GraphNode,
   Incident,
   ObservatoryData,
   PresetView,
   RegionScope,
   SessionState,
+  SpatialSurface,
   VizSelection,
 } from "@/lib/types";
 import { ActivityTicker } from "./ActivityTicker";
@@ -59,6 +73,20 @@ function toggleValue(list: string[], value: string) {
   return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 }
 
+function drawerGroupIncidents(incidents: Incident[], session: SessionState) {
+  if (session.groupKind === "company") return incidentsForOrganisation(incidents, session.groupKey);
+  if (session.groupKind === "adversary") return incidentsForActor(incidents, session.groupKey);
+  if (session.groupKind === "sector") return incidentsForSector(incidents, session.groupKey);
+  if (session.groupKind === "event") return incidentsForEventType(incidents, session.groupKey);
+  return [];
+}
+
+function drawerGroupTitle(incidents: Incident[], session: SessionState) {
+  if (session.groupKind === "company") return companyNameForKey(incidents, session.groupKey);
+  if (session.groupKind === "adversary") return actorNameForKey(incidents, session.groupKey);
+  return session.groupKey;
+}
+
 export function ObservatoryApp() {
   return (
     <MotionProvider>
@@ -73,20 +101,23 @@ function ObservatoryShell() {
   const [error, setError] = useState("");
   const [session, setSession] = useState<SessionState>(defaultSession);
   const [hydrated, setHydrated] = useState(false);
-  const [selected, setSelected] = useState<Incident | null>(null);
-  const [selectedMarket, setSelectedMarket] = useState<string | null>(null);
-  const [selectedGroup, setSelectedGroup] = useState<
-    | { kind: "company" | "adversary"; key: string; name: string }
-    | { kind: "slice"; title: string; subtitle?: string; incidentIds: string[] }
-    | null
-  >(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [reduceMotion, setReduceMotion] = useState(false);
+  const historyMode = useRef<HistoryMode>("replace");
+  const skipUrlWrite = useRef(false);
 
   const filters = withPlaybackClock(session.filters);
   const view = session.view;
+
+  function commitSession(
+    next: SessionState | ((current: SessionState) => SessionState),
+    mode: HistoryMode = "replace",
+  ) {
+    historyMode.current = mode;
+    setSession(next);
+  }
 
   useEffect(() => {
     const storedTheme = window.localStorage.getItem("observatory-theme");
@@ -94,6 +125,12 @@ function ObservatoryShell() {
     setSession(readInitialSession());
     setReduceMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     setHydrated(true);
+    const onPop = () => {
+      skipUrlWrite.current = true;
+      setSession(readSessionFromLocation());
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
   }, []);
 
   useEffect(() => {
@@ -114,13 +151,13 @@ function ObservatoryShell() {
   useEffect(() => {
     if (!hydrated) return;
     writeStoredSession(session);
-    writeSessionUrl(session);
+    if (skipUrlWrite.current) {
+      skipUrlWrite.current = false;
+      return;
+    }
+    writeSessionUrl(session, historyMode.current);
+    historyMode.current = "replace";
   }, [session, hydrated]);
-
-  useEffect(() => {
-    if (!data || !session.incidentId) return;
-    setSelected(findIncident(data.incidents, session.incidentId, redirectsFromMeta(data.meta)));
-  }, [data, session.incidentId]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -138,6 +175,31 @@ function ObservatoryShell() {
   const affected = useMemo(() => reportedAffectedIndividuals(incidents), [incidents]);
   const bounds = useMemo(() => (data ? dateBounds(data.incidents) : { min: "", max: "" }), [data]);
   const timeMs = dateToMs(filters.to || bounds.max);
+  const selected = data && session.incidentId ? findIncident(data.incidents, session.incidentId, redirectsFromMeta(data.meta)) : null;
+  const selectedMarket = session.country || null;
+  const sliceIncidentIds = useMemo(() => {
+    if (!data || !session.slice) return [];
+    return (
+      resolveSliceMembers(session.slice, data.incidents, filters, {
+        stack: session.stack,
+        sankey: session.sankey,
+        unclassified: session.unclassified,
+        from: filters.from,
+        to: filters.to,
+      }) ?? []
+    );
+  }, [data, filters, session.sankey, session.slice, session.stack, session.unclassified]);
+  const selectedGroup = session.slice
+    ? {
+        kind: "slice" as const,
+        title: session.sliceTitle || "Selected slice",
+        subtitle: "Published incidents in this chart slice.",
+        incidentIds: sliceIncidentIds,
+      }
+    : session.groupKind && session.groupKey
+      ? { kind: session.groupKind, key: session.groupKey, name: data ? drawerGroupTitle(data.incidents, session) : session.groupKey }
+      : null;
+  const graphNodeId = session.node || (data ? nodeIdForDrawer(session, data.incidents) : "");
 
   useEffect(() => {
     if (!data || !bounds.min || !bounds.max) return;
@@ -187,83 +249,174 @@ function ObservatoryShell() {
     };
   }, [data, filters.region]);
 
-  function patchSession(patch: Partial<SessionState>) {
-    setSession((current) => ({ ...current, ...patch }));
+  function patchSession(patch: Partial<SessionState>, mode: HistoryMode = "replace") {
+    commitSession((current) => ({ ...current, ...patch }), mode);
   }
 
   function patchFilters(patch: Partial<FilterState>) {
-    setSession((current) => ({
+    commitSession((current) => ({
       ...current,
       filters: withPlaybackClock({ ...current.filters, ...patch }),
     }));
   }
 
   function resetAllFilters() {
-    setSelected(null);
-    setSelectedMarket(null);
-    setSelectedGroup(null);
-    patchSession({
-      filters: withPlaybackClock({ ...EMPTY_FILTERS }),
-      incidentId: "",
-    });
+    commitSession(
+      (current) => ({
+        ...current,
+        filters: withPlaybackClock({ ...EMPTY_FILTERS }),
+        incidentId: "",
+        country: "",
+        groupKind: "",
+        groupKey: "",
+        slice: "",
+        sliceTitle: "",
+        node: "",
+        lens: "evidence",
+      }),
+      "push",
+    );
     toast("Filters reset");
   }
 
   function selectIncident(incident: Incident | null) {
-    setSelected(incident);
-    if (!incident) {
-      setSelectedMarket(null);
-      setSelectedGroup(null);
-    } else {
-      setSelectedMarket((current) => (current && incident.markets.includes(current) ? current : null));
-      setSelectedGroup(null);
-    }
-    patchSession({ incidentId: incident ? incidentLookupToken(incident) : "" });
+    commitSession((current) => {
+      if (!incident) {
+        return {
+          ...current,
+          incidentId: "",
+          country: "",
+          groupKind: "",
+          groupKey: "",
+          node: current.view === "graph" ? "" : current.node,
+          lens: "evidence",
+        };
+      }
+      const keepCountry = Boolean(current.country && incident.markets.includes(current.country));
+      const keepGroup = Boolean(current.groupKind && current.groupKey && drawerGroupIncidents([incident], current).length);
+      return {
+        ...current,
+        incidentId: incidentLookupToken(incident),
+        country: keepCountry ? current.country : "",
+        groupKind: keepGroup ? current.groupKind : "",
+        groupKey: keepGroup ? current.groupKey : "",
+        node: current.view === "graph" ? `incident:${incident.id}` : current.node,
+        lens: "evidence",
+      };
+    }, "push");
   }
 
   function selectListedIncident(incident: Incident) {
-    setSelected(incident);
-    patchSession({ incidentId: incidentLookupToken(incident) });
+    commitSession(
+      (current) => ({
+        ...current,
+        incidentId: incidentLookupToken(incident),
+        node: current.view === "graph" ? `incident:${incident.id}` : current.node,
+        lens: "evidence",
+      }),
+      "push",
+    );
   }
 
   function selectMarket(code: string) {
-    setSelected(null);
-    setSelectedMarket(code);
-    setSelectedGroup(null);
-    patchSession({ incidentId: "" });
+    commitSession(
+      (current) => ({
+        ...current,
+        incidentId: "",
+        country: code,
+        groupKind: "",
+        groupKey: "",
+        slice: "",
+        sliceTitle: "",
+        node: current.view === "graph" ? `market:${code}` : current.node,
+        lens: "evidence",
+      }),
+      "push",
+    );
   }
 
   function selectCompany(key: string, name: string) {
-    setSelected(null);
-    setSelectedMarket(null);
-    setSelectedGroup({ kind: "company", key, name });
-    patchSession({ incidentId: "" });
+    commitSession(
+      (current) => ({
+        ...current,
+        incidentId: "",
+        country: "",
+        groupKind: "company",
+        groupKey: key,
+        slice: "",
+        sliceTitle: "",
+        node: current.view === "graph" ? (key.startsWith("id:") ? `organisation:${key.slice(3)}` : current.node) : current.node,
+        lens: "evidence",
+      }),
+      "push",
+    );
+    void name;
   }
 
   function selectAdversary(key: string, name: string) {
-    setSelected(null);
-    setSelectedMarket(null);
-    setSelectedGroup({ kind: "adversary", key, name });
-    patchSession({ incidentId: "" });
+    commitSession(
+      (current) => ({
+        ...current,
+        incidentId: "",
+        country: "",
+        groupKind: "adversary",
+        groupKey: key,
+        slice: "",
+        sliceTitle: "",
+        node: current.view === "graph" ? `actor:${name}` : current.node,
+        lens: "evidence",
+      }),
+      "push",
+    );
   }
 
-  function selectSlice(title: string, incidentIds: string[], subtitle?: string) {
-    setSelected(null);
-    setSelectedMarket(null);
-    setSelectedGroup({ kind: "slice", title, subtitle, incidentIds });
-    patchSession({ incidentId: "" });
+  function selectSlice(title: string, incidentIds: string[], subtitle?: string, sliceToken?: string) {
+    commitSession(
+      (current) => ({
+        ...current,
+        view: "analytics",
+        incidentId: "",
+        country: "",
+        groupKind: "",
+        groupKey: "",
+        slice: sliceToken || (incidentIds.length ? `ids:${incidentIds.join(",")}` : current.slice),
+        sliceTitle: title,
+        lens: "evidence",
+      }),
+      "push",
+    );
+    void subtitle;
   }
 
   function backToList() {
-    setSelected(null);
-    patchSession({ incidentId: "" });
+    commitSession((current) => {
+      const restored = {
+        ...current,
+        incidentId: "",
+        lens: "evidence" as const,
+      };
+      return {
+        ...restored,
+        node: current.view === "graph" ? nodeIdForDrawer({ ...restored, node: "" }, data?.incidents ?? []) : current.node,
+      };
+    }, "push");
   }
 
   function closeDrawer() {
-    setSelected(null);
-    setSelectedMarket(null);
-    setSelectedGroup(null);
-    patchSession({ incidentId: "" });
+    commitSession(
+      (current) => ({
+        ...current,
+        incidentId: "",
+        country: "",
+        groupKind: "",
+        groupKey: "",
+        slice: "",
+        sliceTitle: "",
+        node: current.view === "graph" ? "" : current.node,
+        lens: "evidence",
+      }),
+      "push",
+    );
   }
 
   function onSelect(selection: VizSelection) {
@@ -277,11 +430,16 @@ function ObservatoryShell() {
       return;
     }
     if (selection.kind === "group") {
-      selectSlice(selection.title, selection.incidentIds, selection.subtitle);
+      selectSlice(selection.title, selection.incidentIds, selection.subtitle, selection.slice);
       return;
     }
     const incidentId = selection.id.replace(/^incident:/, "");
     selectIncident(findIncident(data.incidents, incidentId, redirectsFromMeta(data.meta)));
+  }
+
+  function exploreGraphNode(node: GraphNode | null) {
+    if (!data) return;
+    commitSession((current) => applyGraphExplore(current, node, data.incidents), "push");
   }
 
   if (error) {
@@ -301,6 +459,8 @@ function ObservatoryShell() {
   const shareUrl = typeof window === "undefined" ? "" : shareableUrl(session);
   const directoryCopy =
     "Public, evidence-backed directory of real cyber incidents. Counts are published records, not attack rates.";
+  const showGlobe = session.spatial !== "map";
+  const showMap = session.spatial !== "globe";
 
   return (
     <div className={`shell${reduceMotion ? " reduce-motion" : ""}`}>
@@ -365,14 +525,19 @@ function ObservatoryShell() {
               const keepIncident = !selected || selected.markets.some((code) => regionAllowsMarket(code, region));
               const keepMarket = !selectedMarket || regionAllowsMarket(selectedMarket, region);
               const keepGroup = selectedGroup?.kind !== "slice";
-              if (!keepIncident) setSelected(null);
-              if (!keepMarket) setSelectedMarket(null);
-              if (!keepIncident || !keepGroup) setSelectedGroup(null);
-              setSession((current) => ({
-                ...current,
-                incidentId: keepIncident ? current.incidentId : "",
-                filters: withPlaybackClock({ ...current.filters, region, markets: location, location }),
-              }));
+              commitSession(
+                (current) => ({
+                  ...current,
+                  incidentId: keepIncident ? current.incidentId : "",
+                  country: keepMarket ? current.country : "",
+                  groupKind: keepIncident && keepGroup ? current.groupKind : "",
+                  groupKey: keepIncident && keepGroup ? current.groupKey : "",
+                  slice: keepGroup ? current.slice : "",
+                  sliceTitle: keepGroup ? current.sliceTitle : "",
+                  filters: withPlaybackClock({ ...current.filters, region, markets: location, location }),
+                }),
+                "replace",
+              );
             }}
             onReset={resetAllFilters}
           />
@@ -397,7 +562,7 @@ function ObservatoryShell() {
             }}
           />
 
-          <Tabs className="view-tabs" value={view} onValueChange={(next) => patchSession({ view: next as PresetView })}>
+          <Tabs className="view-tabs" value={view} onValueChange={(next) => patchSession({ view: next as PresetView }, "push")}>
             <SlidingPills activeKey={view} className="view-tabs-pills">
               <TabsList variant="line" aria-label="Preset views">
                 {VIEWS.map((item) => (
@@ -420,10 +585,22 @@ function ObservatoryShell() {
                     {filters.markets[0] ? ` · ${filters.markets[0]}` : filters.region === "jpac" ? " · JPAC" : ""}
                   </p>
                 </div>
-                <div className="focal-stage">
-                  <GlobeView {...viz} />
-                </div>
-                <MapView {...viz} />
+                {showGlobe ? (
+                  <div className="focal-stage">
+                    <GlobeView
+                      {...viz}
+                      surface={session.spatial}
+                      onSurface={(spatial: SpatialSurface) => patchSession({ spatial }, "push")}
+                    />
+                  </div>
+                ) : null}
+                {showMap ? (
+                  <MapView
+                    {...viz}
+                    surface={session.spatial}
+                    onSurface={(spatial: SpatialSurface) => patchSession({ spatial }, "push")}
+                  />
+                ) : null}
               </section>
             )}
 
@@ -472,7 +649,26 @@ function ObservatoryShell() {
                     <h2 className="reveal-heading">Published incidents</h2>
                     <p className="telemetry">{data.meta.incidentCount} records exported · {formatDate(filters.from || bounds.min)} – {formatDate(filters.to || bounds.max)}</p>
                   </div>
-                  <AnalyticsView {...viz} />
+                  <AnalyticsView
+                    {...viz}
+                    stackMode={session.stack}
+                    sankeyMode={session.sankey}
+                    breakdownMode={session.breakdown}
+                    includeUnclassified={session.unclassified}
+                    slice={session.slice}
+                    onStackMode={(stack) => patchSession({ stack }, "push")}
+                    onSankeyMode={(sankey) => patchSession({ sankey }, "push")}
+                    onBreakdownMode={(breakdown) => patchSession({ breakdown }, "push")}
+                    onUnclassified={(unclassified) => patchSession({ unclassified }, "push")}
+                    onSlice={(slice, title) =>
+                      patchSession(
+                        slice
+                          ? { slice, sliceTitle: title || session.sliceTitle, incidentId: "" }
+                          : { slice: "", sliceTitle: "", incidentId: "" },
+                        "push",
+                      )
+                    }
+                  />
                 </section>
               </>
             )}
@@ -487,7 +683,22 @@ function ObservatoryShell() {
                       : "No actor attribution is present in the current export"}
                   </p>
                 </div>
-                <NetworkView {...viz} />
+                <NetworkView
+                  {...viz}
+                  scope={session.graph}
+                  selectedNodeId={graphNodeId}
+                  graphQuery={session.graphQuery}
+                  enabledTypes={session.graphTypes}
+                  onScopeChange={(graph) =>
+                    patchSession({ graph, node: "", incidentId: "", country: "", groupKind: "", groupKey: "" }, "push")
+                  }
+                  onQueryChange={(graphQuery) => patchSession({ graphQuery })}
+                  onTypesChange={(graphTypes) => patchSession({ graphTypes }, "push")}
+                  onNodeExplore={exploreGraphNode}
+                  onClearFocus={() =>
+                    patchSession({ node: "", incidentId: "", country: "", groupKind: "", groupKey: "" }, "push")
+                  }
+                />
               </section>
             )}
 
@@ -498,6 +709,21 @@ function ObservatoryShell() {
                 onSelectIncident={selectIncident}
                 onSelectCompany={selectCompany}
                 onSelectAdversary={selectAdversary}
+                tab={session.directoryTab}
+                query={session.directoryQuery}
+                sort={{ column: session.directorySort, direction: session.directoryDir }}
+                onTabChange={(directoryTab) =>
+                  patchSession(
+                    {
+                      directoryTab,
+                      directorySort: DEFAULT_DIRECTORY_SORT[directoryTab].column,
+                      directoryDir: DEFAULT_DIRECTORY_SORT[directoryTab].direction,
+                    },
+                    "push",
+                  )
+                }
+                onQueryChange={(directoryQuery) => patchSession({ directoryQuery })}
+                onSortChange={(sort) => patchSession({ directorySort: sort.column, directoryDir: sort.direction }, "push")}
               />
             )}
 
@@ -514,7 +740,7 @@ function ObservatoryShell() {
         incidents={incidents}
         onClose={() => setPaletteOpen(false)}
         onView={(next) => {
-          patchSession({ view: next });
+          patchSession({ view: next }, "push");
           setPaletteOpen(false);
         }}
         onIncident={(incident) => {
@@ -557,15 +783,14 @@ function ObservatoryShell() {
                   }
                 : {
                     title: selectedGroup.name,
-                    incidents:
-                      selectedGroup.kind === "company"
-                        ? incidentsForOrganisation(incidents, selectedGroup.key)
-                        : incidentsForActor(incidents, selectedGroup.key),
+                    incidents: drawerGroupIncidents(incidents, session),
                   }
               : null
           }
           incidents={data.incidents}
           shareUrl={shareUrl}
+          lens={session.lens}
+          onLensChange={(lens) => patchSession({ lens }, "push")}
           onClose={closeDrawer}
           onSelectPeer={selectIncident}
           onSelectMarketIncident={selectListedIncident}

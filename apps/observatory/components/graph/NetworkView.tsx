@@ -1,12 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SearchField } from "@/components/motion/SearchField";
 import { SpatialSkeleton } from "@/components/motion/HydrationSkeleton";
 import { formatDate } from "@/lib/format";
-import type { GraphNode, VizProps } from "@/lib/types";
+import { DEFAULT_GRAPH_TYPES } from "@/lib/session";
+import type { GraphNode, GraphScope, VizProps } from "@/lib/types";
 import { scopedIncidents } from "../charts/chartModel";
 import { locationCaption } from "@/lib/region";
 import { industryValues, shellClock } from "../charts/observatoryTime";
@@ -19,7 +20,7 @@ import {
   marketCode,
   relatedIncidents,
 } from "./graphModel";
-import { graphScopeLabel, sliceGraphByScope, type GraphScope } from "./graph-scope";
+import { graphScopeLabel, sliceGraphByScope } from "./graph-scope";
 import "./network.css";
 
 const SigmaCanvas = dynamic(() => import("./SigmaCanvas"), {
@@ -27,15 +28,57 @@ const SigmaCanvas = dynamic(() => import("./SigmaCanvas"), {
   loading: () => <SpatialSkeleton label="Loading relationship graph…" />,
 });
 
-export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizProps) {
+export function NetworkView({
+  data,
+  filters,
+  onSelect,
+  timeMs,
+  playing,
+  scope: scopeProp,
+  selectedNodeId,
+  graphQuery,
+  enabledTypes: enabledTypesProp,
+  onScopeChange,
+  onQueryChange,
+  onTypesChange,
+  onNodeExplore,
+  onClearFocus,
+}: VizProps & {
+  scope?: GraphScope;
+  selectedNodeId?: string;
+  graphQuery?: string;
+  enabledTypes?: string[];
+  onScopeChange?: (scope: GraphScope) => void;
+  onQueryChange?: (query: string) => void;
+  onTypesChange?: (types: string[]) => void;
+  onNodeExplore?: (node: GraphNode | null) => void;
+  onClearFocus?: () => void;
+}) {
   const clock = shellClock(filters, timeMs, playing);
   const incidents = useMemo(() => scopedIncidents(data.incidents, filters), [data.incidents, filters]);
-  const defaultTypes = ["incident", "organisation", "sector", "market", "eventType"];
-  const [query, setQuery] = useState("");
-  const [enabledTypes, setEnabledTypes] = useState<string[]>(defaultTypes);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const defaultTypes = DEFAULT_GRAPH_TYPES;
+  const [queryState, setQueryState] = useState("");
+  const [enabledTypesState, setEnabledTypesState] = useState<string[]>(defaultTypes);
+  const [selectedIdState, setSelectedIdState] = useState<string | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
-  const [scope, setScope] = useState<GraphScope>("focused");
+  const [scopeState, setScopeState] = useState<GraphScope>("focused");
+  const query = graphQuery ?? queryState;
+  const enabledTypes = enabledTypesProp ?? enabledTypesState;
+  const selectedId = selectedNodeId !== undefined ? selectedNodeId || null : selectedIdState;
+  const scope = scopeProp ?? scopeState;
+  const setQuery = onQueryChange ?? setQueryState;
+  const setScope = onScopeChange ?? setScopeState;
+  function setEnabledTypes(next: string[] | ((current: string[]) => string[])) {
+    const value = typeof next === "function" ? next(enabledTypes) : next;
+    if (onTypesChange) onTypesChange(value);
+    else setEnabledTypesState(value);
+  }
+
+  useEffect(() => {
+    if (selectedNodeId === undefined) return;
+    setFocusId(selectedNodeId || null);
+    setSelectedIdState(selectedNodeId || null);
+  }, [selectedNodeId]);
 
   const builtGraph = useMemo(() => buildVisibleGraph(data.graph, incidents), [data.graph, incidents]);
 
@@ -81,14 +124,22 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
 
   const onCanvasSelect = useCallback(
     (id: string | null) => {
-      setSelectedId(id);
-      if (!id) return;
-      const node = fullGraph.nodes.find((item) => item.id === id);
+      if (selectedNodeId === undefined) setSelectedIdState(id);
+      if (!id) {
+        setFocusId(null);
+        onNodeExplore?.(null);
+        return;
+      }
+      const node =
+        fullGraph.nodes.find((item) => item.id === id) ??
+        builtGraph.nodes.find((item) => item.id === id) ??
+        displayGraph.nodes.find((item) => item.id === id);
       if (!node) return;
       setFocusId(id);
-      openEvidence(node);
+      if (onNodeExplore) onNodeExplore(node);
+      else openEvidence(node);
     },
-    [fullGraph.nodes, openEvidence],
+    [builtGraph.nodes, displayGraph.nodes, fullGraph.nodes, onNodeExplore, openEvidence, selectedNodeId],
   );
 
   return (
@@ -112,7 +163,8 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
             size="sm"
             onClick={() => {
               setFocusId(null);
-              setSelectedId(null);
+              setSelectedIdState(null);
+              onClearFocus?.();
             }}
           >
             Clear focus
@@ -128,7 +180,8 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
                 onClick={() => {
                   setScope(value);
                   setFocusId(null);
-                  setSelectedId(null);
+                  setSelectedIdState(null);
+                  onClearFocus?.();
                 }}
               >
                 {graphScopeLabel(value)}

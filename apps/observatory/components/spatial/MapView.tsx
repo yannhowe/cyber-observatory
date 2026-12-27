@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo } from "react";
 import { visibleMarkets } from "@/lib/region";
-import type { VizProps } from "@/lib/types";
+import type { SpatialSurface, VizProps } from "@/lib/types";
 import { CountLegend } from "./CountLegend";
 import { SpatialMarketList, SpatialToolbar } from "./SpatialChrome";
 import { useSpatialIncidents } from "./shell-bridge";
@@ -16,7 +16,15 @@ const MapCanvas = dynamic(() => import("./MapCanvas"), {
   loading: () => <SpatialSkeleton label="Loading map…" />,
 });
 
-export function MapView({ data, filters, onSelect, timeMs, playing }: VizProps) {
+export function MapView({
+  data,
+  filters,
+  onSelect,
+  timeMs,
+  playing,
+  surface = "both",
+  onSurface,
+}: VizProps & { surface?: SpatialSurface; onSurface?: (surface: SpatialSurface) => void }) {
   const chrome = useSpatialChrome();
   const spatial = useSpatialIncidents(data, filters, timeMs, playing);
   const incidents = spatial.incidents;
@@ -53,7 +61,7 @@ export function MapView({ data, filters, onSelect, timeMs, playing }: VizProps) 
       data-from={spatial.clock.from}
       data-to={spatial.clock.to}
     >
-      <SpatialToolbar onReset={chrome.bumpFocus} />
+      <SpatialToolbar onReset={chrome.bumpFocus} surface={surface} onSurface={onSurface} />
       <div className="spatial-stage">
         <MapCanvas
           incidents={incidents}

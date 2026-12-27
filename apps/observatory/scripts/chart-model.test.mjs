@@ -142,7 +142,8 @@ test("overview analytics no longer publish velocity or sparkline widgets", () =>
   assert.match(analytics, /chart-block-sankey/);
   assert.match(analytics, /Back to overview/);
   assert.match(analytics, /Showing \{windowedPeer\.length\} of \{peer\.length\} incidents/);
-  assert.match(analytics, /onClick=\{\(\) => setBrush\(null\)\}/);
+  assert.match(analytics, /onClick=\{clearBrush\}/);
+  assert.match(analytics, /Back to overview/);
   const directory = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../components/directory/DirectoryView.tsx"), "utf8");
   assert.match(shell, /Published incidents/);
   assert.match(directory, /Control category/);
@@ -174,7 +175,7 @@ test("analytics publishes three chart blocks and drops sparse ATT&CK charts", ()
   assert.match(analytics, /controlCategoryLabel\(mark\.key\)/);
   assert.match(analytics, /UNCLASSIFIED_CONTROL/);
   assert.match(analytics, /openMembers/);
-  assert.match(analytics, /if \(mark\) onSelect\(mark\.members, `\$\{title\} · \$\{mark\.label\}`\)/);
+  assert.match(analytics, /if \(mark\) onSelect\(mark\.members, `\$\{title\} · \$\{mark\.label\}`/);
   assert.match(analytics, /kind: "group"/);
   assert.match(analytics, /incidentIds: members/);
   assert.match(analytics, /<ChartInfo title="Monthly incidents"/);

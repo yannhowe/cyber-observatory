@@ -197,6 +197,8 @@ export function DetailDrawer({
   group = null,
   incidents,
   shareUrl,
+  lens = "evidence",
+  onLensChange,
   onClose,
   onSelectPeer,
   onSelectMarketIncident,
@@ -208,12 +210,16 @@ export function DetailDrawer({
   group?: { title: string; subtitle?: string; incidents: Incident[] } | null;
   incidents: Incident[];
   shareUrl: string;
+  lens?: "evidence" | "brief";
+  onLensChange?: (lens: "evidence" | "brief") => void;
   onClose: () => void;
   onSelectPeer: (incident: Incident) => void;
   onSelectMarketIncident: (incident: Incident) => void;
   onBackToMarket: () => void;
 }) {
-  const [tab, setTab] = useState<"evidence" | "brief">("evidence");
+  const [tabState, setTabState] = useState<"evidence" | "brief">("evidence");
+  const tab = onLensChange ? lens : tabState;
+  const setTab = onLensChange ?? setTabState;
   const listName = group?.title || market?.name || market?.code || "";
   const listIncidents = group ? group.incidents : marketIncidents;
   const showingList = Boolean(group || market) && !incident;

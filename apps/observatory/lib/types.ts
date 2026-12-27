@@ -187,7 +187,7 @@ export type FilterState = {
 
 export type VizSelection =
   | { kind: "incident" | "market" | "node"; id: string }
-  | { kind: "group"; title: string; subtitle?: string; incidentIds: string[] };
+  | { kind: "group"; title: string; subtitle?: string; incidentIds: string[]; slice?: string };
 
 export type VizProps = {
   data: ObservatoryData;
@@ -199,8 +199,45 @@ export type VizProps = {
 
 export type PresetView = "spatial" | "analytics" | "graph" | "directory";
 
+export type SpatialSurface = "both" | "globe" | "map";
+
+export type StackMode = "country" | "industry";
+
+export type BreakdownMode = "countries" | "industries" | "attack-types" | "control-categories" | "actors";
+
+export type SankeyMode = "country-industry-event" | "actor-industry-country" | "country-industry-control";
+
+export type GraphScope = "focused" | "top100" | "all";
+
+export type DirectoryTab = "incidents" | "companies" | "adversaries" | "reports";
+
+export type SortDirection = "asc" | "desc";
+
+export type DrawerLens = "evidence" | "brief";
+
+export type DrawerGroupKind = "company" | "adversary" | "sector" | "event";
+
 export type SessionState = {
   view: PresetView;
   filters: FilterState;
   incidentId: string;
+  spatial: SpatialSurface;
+  stack: StackMode;
+  sankey: SankeyMode;
+  breakdown: BreakdownMode;
+  unclassified: boolean;
+  slice: string;
+  sliceTitle: string;
+  graph: GraphScope;
+  node: string;
+  graphQuery: string;
+  graphTypes: string[];
+  directoryTab: DirectoryTab;
+  directoryQuery: string;
+  directorySort: string;
+  directoryDir: SortDirection;
+  country: string;
+  groupKind: DrawerGroupKind | "";
+  groupKey: string;
+  lens: DrawerLens;
 };
