@@ -146,7 +146,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Added Overview counts for unique victim organisations and reported affected individuals. Unique organisations use normalised organisation id, falling back to name. Affected individuals are summed only from incidents whose cited reports state a people count, with a caption of how many incidents in the current selection reported a figure. Those counts follow the active JPAC or Global region and the other filters.
 - Backfilled `affectedIndividuals` from stored summaries, impact notes, and official notices only where a people count was explicit. Record counts, account counts, mixed people-and-organisation notices, and unstated figures stay null.
 - The evidence drawer and incident record show the figure when present. `validate-data` requires `affectedIndividuals` to be null, omitted, or a positive integer.
-- Event-type filter chips keep the wrap from `main`, so full facet labels stay visible at 1440 and 390. The verified ticker stays the scrolling ticker from `main`.
+- Event-type filter chips keep the wrap from `main`, so full facet labels stay visible at 1440 and 390. The verified ticker stays the upward stepped feed from `main`.
 
 ## 27 December 2026 • Directory rebase onto the 946-incident corpus
 
