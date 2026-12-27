@@ -147,11 +147,12 @@ export function DetailDrawer({
               </p>
               <p className="mt-3">{incident.summary}</p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className="sev" data-level={severity}>
-                  <i />
-                  Severity {severity}
-                </Badge>
-                <Badge variant="secondary">Confidence {incident.confidence || "unspecified"}</Badge>
+                {incident.severity ? (
+                  <Badge variant="outline" className="sev" data-level={severity}>
+                    <i />
+                    Severity {severity}
+                  </Badge>
+                ) : null}
                 {incident.actors.map((actor) => (
                   <Badge key={actor} variant="outline">
                     Actor {actor}

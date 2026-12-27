@@ -36,3 +36,5 @@ Those values sync to `industry` and `location` query params and to localStorage.
 User stories are in `USER_STORIES.md`.
 
 The shell uses shadcn/ui with Radix primitives: Command for Cmd/Ctrl+K, Sheet for the evidence and account-brief drawer, combobox filters for Industry and Location, Tabs for lenses and views, and Slider for playback. Industry and Location still write `industry` and `location` query params and localStorage.
+
+Overview charts use first-order counts of published incidents. The monthly stacked chart groups by country or industry, folds long-tail categories into Other, and follows the active filters.

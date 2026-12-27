@@ -28,7 +28,7 @@ Wired UI:
 
 1. Choose **Customer Exposure** in the lens tabs. Overview opens and the global baseline is selected.
 2. Filter by **Industry** and **Location**. The shareable URL keeps those filters.
-3. Read the overview counts and disclosure list. Counts are published records, not attack rates.
+3. Read the overview counts, monthly stacked chart, and first-order breakdowns. Counts are published records, not attack rates.
 4. Open an incident to read the summary and public citations. The account brief uses customer wording and repeats that the brief is not an exposure score.
 
 ## Shared rules

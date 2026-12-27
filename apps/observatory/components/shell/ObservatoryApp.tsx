@@ -146,14 +146,13 @@ export function ObservatoryApp() {
 
   const facets = useMemo(() => {
     if (!data) {
-      return { markets: [], sectors: [], eventTypes: [], severities: [], confidences: [] };
+      return { markets: [], sectors: [], eventTypes: [], severities: [] };
     }
     return {
       markets: data.markets.map((market) => market.code),
       sectors: uniqueSorted(data.incidents.flatMap((incident) => incident.sectors)),
       eventTypes: uniqueSorted(data.incidents.flatMap((incident) => incident.eventTypes)),
       severities: uniqueSorted(data.incidents.map((incident) => incident.severity || "unspecified")),
-      confidences: uniqueSorted(data.incidents.map((incident) => incident.confidence || "unspecified")),
     };
   }, [data]);
 
@@ -358,23 +357,29 @@ export function ObservatoryApp() {
                 <div className="readout">
                   <div>
                     <strong>{incidents.length}</strong>
-                    <span>incidents in window</span>
+                    <span>real incidents</span>
                   </div>
                   <div>
                     <strong>{new Set(incidents.flatMap((incident) => incident.markets)).size}</strong>
-                    <span>locations with records</span>
+                    <span>markets with incidents</span>
                   </div>
                   <div>
-                    <strong>
-                      {formatDate(filters.from)} – {formatDate(filters.to)}
-                    </strong>
-                    <span>time window</span>
+                    <strong>{new Set(incidents.flatMap((incident) => incident.sectors)).size}</strong>
+                    <span>industries with incidents</span>
+                  </div>
+                  <div>
+                    <strong>{new Set(incidents.flatMap((incident) => incident.actors)).size}</strong>
+                    <span>attributed actors</span>
+                  </div>
+                  <div>
+                    <strong>{new Set(incidents.flatMap((incident) => incident.taxonomy.map((term) => term.id))).size}</strong>
+                    <span>ATT&amp;CK techniques</span>
                   </div>
                 </div>
                 <section className="panel">
                   <div className="panel-head">
-                    <h2>Disclosure velocity</h2>
-                    <p className="telemetry">{data.meta.incidentCount} records exported</p>
+                    <h2>Published incidents</h2>
+                    <p className="telemetry">{data.meta.incidentCount} records exported · {formatDate(filters.from)} – {formatDate(filters.to)}</p>
                   </div>
                   <AnalyticsView {...viz} />
                 </section>

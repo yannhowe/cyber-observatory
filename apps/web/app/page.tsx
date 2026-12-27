@@ -78,7 +78,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
       </section>
       <section>
         <h2 className="text-lg mb-2">Methodology</h2>
-        <p className="text-sm"><Link href="/methodology">Read counting rules, known-vector share, coverage gaps and the correction route.</Link></p>
+        <p className="text-sm"><Link href="/methodology">Read counting rules, coverage gaps and the correction route.</Link></p>
       </section>
     </div>
   );

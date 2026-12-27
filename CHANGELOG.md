@@ -135,6 +135,12 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Re-exported `apps/observatory/public/data` from the expanded SQL while keeping the `technicalDetails` export: 47 incidents on current `main`, 870 after the UMD slice. Cambodia remains at zero exported incidents for this window.
 - The published corpus stays real incidents only. When the hosted copy loads real incidents it deletes leftover demo snapshot rows. The Pages export rejects demo or fictional rows. A duplicate UMD workbook row for KT Skylife was kept once. One UMD row that the workbook itself marked as not a discrete event was left out.
 
+## 27 December 2026 • Dashboard counts only
+
+- Removed incident-velocity, disclosure-velocity, sparkline, severity/confidence distribution, baseline-contrast, known-vector share, and previous-window widgets from the public observatory and web views.
+- Replaced those trend views with one monthly stacked chart of real incidents, with Stacked by Country and Stacked by Industry toggles. Long-tail categories fold into Other. Active filters still apply.
+- Remaining overview cards report first-order counts: real incidents, markets, industries, attributed actors, and recorded ATT&CK techniques.
+
 ## 27 December 2026 • Demo corpus removed
 
 - Removed remaining fictional demo incidents, organisations, articles, fixture sources and `CVE-2026-0001` from the snapshot, local seed and bootstrap publication path.
