@@ -172,6 +172,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Added a lightweight `validate-data` check for incident slugs, dates, HTTP(S) URLs, and basic deduplication. Observatory tests, `./scripts/verify.sh`, and the Pages build run it. Repeated citation URLs are allowed because several evidence locators can share one report.
 - After the Postgres clash was cleared, `tests/metadata-queue.test.mjs` failed because a clean bootstrap does not run live collection, so `metadata_queue` is empty. The test now treats an empty queue as valid and still checks collected titles when a later collection has filled the queue. Public pages stay on real incidents only.
 - `ci / verify` installs the Playwright Chromium browser before bootstrap, so `tests/journeys.mjs` can launch in GitHub Actions.
+- Synced the root `package-lock.json` with `apps/web` so `npm ci` records `@electric-sql/pglite@0.6.4`.
 - The real-incident corpus is unchanged.
 
 ## 27 December 2026 • Observatory shadcn upgrade
