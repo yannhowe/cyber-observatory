@@ -79,6 +79,31 @@ test("export reads later assertion inserts and publishes evidenced technical fie
   assert.ok(incidents.filter((incident) => incident.technicalDetails.postMortems.length > 0).length >= 8);
 });
 
+test("canonical event types keep Bank Indonesia on the shared Denial of Service hub", () => {
+  const incidents = read("incidents.json");
+  const graph = read("graph.json");
+  const bank = incidents.find((incident) => incident.incidentCode === "INC-2025-0064");
+  const square = incidents.find((incident) => incident.id === "umd-square-enix-2025-03-26-a1d2f3b4");
+  assert.ok(bank);
+  assert.deepEqual(bank.eventTypes, ["Disruptive", "External Denial of Service"]);
+  assert.deepEqual(square.eventTypes, ["Disruptive", "External Denial of Service"]);
+  assert.equal(
+    incidents.some((incident) => incident.eventTypes.includes("External Denial Of Service")),
+    false,
+  );
+  const denial = incidents.filter((incident) => incident.eventTypes.includes("External Denial of Service"));
+  assert.ok(denial.length > 2);
+  assert.ok(denial.some((incident) => incident.incidentCode === "INC-2025-0064"));
+  assert.ok(denial.some((incident) => incident.id === square.id));
+  assert.equal(graph.nodes.some((node) => node.id === "event:External Denial Of Service"), false);
+  const linked = graph.edges
+    .filter((edge) => edge.target === "event:External Denial of Service")
+    .map((edge) => edge.source);
+  assert.equal(linked.length, denial.length);
+  assert.ok(linked.includes("incident:umd-bank-indonesia-2025-03-19-a1c3e5b7"));
+  assert.ok(linked.includes("incident:umd-square-enix-2025-03-26-a1d2f3b4"));
+});
+
 test("affectedIndividuals is populated only from explicit cited people counts", () => {
   const incidents = read("incidents.json");
   const dcs = incidents.find((incident) => incident.id === "dcs-card-centre-2026");

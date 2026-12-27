@@ -7,10 +7,10 @@
       "NZ"
     ],
     "sectors": [
-      "research"
+      "Research"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -40,7 +40,7 @@
       {
         "id": "earth-sciences-nz",
         "name": "Earth Sciences New Zealand",
-        "sector": "research"
+        "sector": "Research"
       }
     ],
     "citations": [
@@ -89,10 +89,10 @@
       "NZ"
     ],
     "sectors": [
-      "healthcare"
+      "Healthcare"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -122,7 +122,7 @@
       {
         "id": "rhcnz",
         "name": "RHCNZ",
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     ],
     "citations": [
@@ -183,10 +183,10 @@
       "NZ"
     ],
     "sectors": [
-      "healthcare"
+      "Healthcare"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -216,7 +216,7 @@
       {
         "id": "oceania-healthcare",
         "name": "Oceania Healthcare",
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     ],
     "citations": [
@@ -265,10 +265,10 @@
       "NZ"
     ],
     "sectors": [
-      "insurance"
+      "Insurance"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -298,7 +298,7 @@
       {
         "id": "fmg",
         "name": "FMG",
-        "sector": "insurance"
+        "sector": "Insurance"
       }
     ],
     "citations": [
@@ -347,10 +347,10 @@
       "NZ"
     ],
     "sectors": [
-      "healthcare"
+      "Healthcare"
     ],
     "eventTypes": [
-      "disruption"
+      "Disruption"
     ],
     "severity": "",
     "confidence": "high",
@@ -380,7 +380,7 @@
       {
         "id": "bpac-clinical-solutions",
         "name": "BPAC Clinical Solutions",
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     ],
     "citations": [
@@ -431,10 +431,10 @@
       "NZ"
     ],
     "sectors": [
-      "retail"
+      "Retail"
     ],
     "eventTypes": [
-      "disruption"
+      "Disruption"
     ],
     "severity": "",
     "confidence": "high",
@@ -464,7 +464,7 @@
       {
         "id": "foodstuffs-nz",
         "name": "Foodstuffs",
-        "sector": "retail"
+        "sector": "Retail"
       }
     ],
     "citations": [
@@ -517,10 +517,10 @@
       "NZ"
     ],
     "sectors": [
-      "nonprofit"
+      "Nonprofit"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -550,7 +550,7 @@
       {
         "id": "coastguard-nz",
         "name": "Coastguard NZ",
-        "sector": "nonprofit"
+        "sector": "Nonprofit"
       }
     ],
     "citations": [
@@ -624,10 +624,10 @@
       "AU"
     ],
     "sectors": [
-      "retail"
+      "Retail"
     ],
     "eventTypes": [
-      "disruption"
+      "Disruption"
     ],
     "severity": "",
     "confidence": "high",
@@ -662,7 +662,7 @@
       {
         "id": "woolworths",
         "name": "Woolworths",
-        "sector": "retail"
+        "sector": "Retail"
       }
     ],
     "citations": [
@@ -713,10 +713,10 @@
       "NZ"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -746,7 +746,7 @@
       {
         "id": "taumata-arowai",
         "name": "Taumata Arowai",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -799,10 +799,10 @@
       "MY"
     ],
     "sectors": [
-      "banking"
+      "Banking"
     ],
     "eventTypes": [
-      "disruption"
+      "Disruption"
     ],
     "severity": "",
     "confidence": "high",
@@ -832,7 +832,7 @@
       {
         "id": "maybank",
         "name": "Maybank",
-        "sector": "banking"
+        "sector": "Banking"
       }
     ],
     "citations": [
@@ -885,10 +885,10 @@
       "MY"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "impersonation"
+      "Impersonation"
     ],
     "severity": "",
     "confidence": "medium",
@@ -918,7 +918,7 @@
       {
         "id": "seremban-city-council",
         "name": "Seremban City Council",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -957,10 +957,10 @@
       "TW"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "suspected-intrusion"
+      "Suspected Intrusion"
     ],
     "severity": "",
     "confidence": "medium",
@@ -997,7 +997,7 @@
       {
         "id": "twcert-notified-organisations",
         "name": "Organisations notified by TWCERT/CC",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -1114,10 +1114,10 @@
       "NZ"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -1147,7 +1147,7 @@
       {
         "id": "nz-police",
         "name": "NZ Police",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -1210,10 +1210,10 @@
       "NZ"
     ],
     "sectors": [
-      "food"
+      "Food"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -1243,7 +1243,7 @@
       {
         "id": "hellofresh",
         "name": "HelloFresh",
-        "sector": "food"
+        "sector": "Food"
       }
     ],
     "citations": [
@@ -1292,10 +1292,10 @@
       "NZ"
     ],
     "sectors": [
-      "retail"
+      "Retail"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -1325,7 +1325,7 @@
       {
         "id": "kmart-nz",
         "name": "Kmart",
-        "sector": "retail"
+        "sector": "Retail"
       }
     ],
     "citations": [
@@ -1388,10 +1388,10 @@
       "NZ"
     ],
     "sectors": [
-      "hospitality"
+      "Hospitality"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -1421,7 +1421,7 @@
       {
         "id": "skycity",
         "name": "SkyCity",
-        "sector": "hospitality"
+        "sector": "Hospitality"
       }
     ],
     "citations": [
@@ -1484,10 +1484,10 @@
       "NZ"
     ],
     "sectors": [
-      "construction"
+      "Construction"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -1517,7 +1517,7 @@
       {
         "id": "heb-construction",
         "name": "HEB Construction",
-        "sector": "construction"
+        "sector": "Construction"
       }
     ],
     "citations": [
@@ -1581,10 +1581,10 @@
       "AU"
     ],
     "sectors": [
-      "retail"
+      "Retail"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -1632,7 +1632,7 @@
       {
         "id": "bunnings",
         "name": "Bunnings",
-        "sector": "retail"
+        "sector": "Retail"
       }
     ],
     "citations": [
@@ -1780,10 +1780,10 @@
       "AU"
     ],
     "sectors": [
-      "food"
+      "Food"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -1818,7 +1818,7 @@
       {
         "id": "doordash",
         "name": "DoorDash",
-        "sector": "food"
+        "sector": "Food"
       }
     ],
     "citations": [
@@ -1867,10 +1867,10 @@
       "NZ"
     ],
     "sectors": [
-      "nonprofit"
+      "Nonprofit"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -1900,7 +1900,7 @@
       {
         "id": "forest-and-bird",
         "name": "Forest & Bird",
-        "sector": "nonprofit"
+        "sector": "Nonprofit"
       }
     ],
     "citations": [
@@ -1950,10 +1950,10 @@
       "NZ"
     ],
     "sectors": [
-      "travel"
+      "Travel"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -1988,7 +1988,7 @@
       {
         "id": "flight-centre",
         "name": "Flight Centre",
-        "sector": "travel"
+        "sector": "Travel"
       }
     ],
     "citations": [
@@ -2041,10 +2041,10 @@
       "NZ"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -2074,7 +2074,7 @@
       {
         "id": "mfat",
         "name": "Ministry of Foreign Affairs and Trade",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -2123,10 +2123,10 @@
       "NZ"
     ],
     "sectors": [
-      "media"
+      "Media"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -2156,7 +2156,7 @@
       {
         "id": "allied-media",
         "name": "Allied Media",
-        "sector": "media"
+        "sector": "Media"
       }
     ],
     "citations": [
@@ -2205,10 +2205,10 @@
       "NZ"
     ],
     "sectors": [
-      "media"
+      "Media"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -2238,7 +2238,7 @@
       {
         "id": "the-spinoff",
         "name": "The Spinoff",
-        "sector": "media"
+        "sector": "Media"
       }
     ],
     "citations": [
@@ -2289,10 +2289,10 @@
       "NZ"
     ],
     "sectors": [
-      "media"
+      "Media"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -2322,7 +2322,7 @@
       {
         "id": "nzme",
         "name": "NZME",
-        "sector": "media"
+        "sector": "Media"
       }
     ],
     "citations": [
@@ -2373,10 +2373,10 @@
       "NZ"
     ],
     "sectors": [
-      "media"
+      "Media"
     ],
     "eventTypes": [
-      "disruption"
+      "Disruption"
     ],
     "severity": "",
     "confidence": "high",
@@ -2406,7 +2406,7 @@
       {
         "id": "rnz",
         "name": "RNZ",
-        "sector": "media"
+        "sector": "Media"
       }
     ],
     "citations": [
@@ -2459,10 +2459,10 @@
       "NZ"
     ],
     "sectors": [
-      "healthcare"
+      "Healthcare"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -2513,7 +2513,7 @@
       {
         "id": "manage-my-health",
         "name": "Manage My Health",
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     ],
     "citations": [
@@ -2661,10 +2661,10 @@
       "SG"
     ],
     "sectors": [
-      "aviation"
+      "Aviation"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -2700,7 +2700,7 @@
       {
         "id": "changi-airport-group",
         "name": "Changi Airport Group",
-        "sector": "aviation"
+        "sector": "Aviation"
       }
     ],
     "citations": [
@@ -2800,10 +2800,10 @@
       "SG"
     ],
     "sectors": [
-      "banking"
+      "Banking"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -2833,7 +2833,7 @@
       {
         "id": "uob-kay-hian",
         "name": "UOB Kay Hian",
-        "sector": "banking"
+        "sector": "Banking"
       }
     ],
     "citations": [
@@ -2914,10 +2914,10 @@
       "SG"
     ],
     "sectors": [
-      "healthcare"
+      "Healthcare"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -2947,7 +2947,7 @@
       {
         "id": "nhg-health",
         "name": "NHG Health",
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     ],
     "citations": [
@@ -3069,11 +3069,11 @@
       "SG"
     ],
     "sectors": [
-      "professional-services"
+      "Professional Services"
     ],
     "eventTypes": [
-      "ransomware",
-      "data-breach"
+      "Ransomware",
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -3116,7 +3116,7 @@
       {
         "id": "gmp-recruitment",
         "name": "GMP Recruitment Services",
-        "sector": "professional-services"
+        "sector": "Professional Services"
       }
     ],
     "citations": [
@@ -3271,10 +3271,10 @@
       "SG"
     ],
     "sectors": [
-      "banking"
+      "Banking"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -3311,7 +3311,7 @@
       {
         "id": "dcs-card-centre",
         "name": "DCS Card Centre",
-        "sector": "banking"
+        "sector": "Banking"
       }
     ],
     "citations": [
@@ -3449,10 +3449,10 @@
       "MY"
     ],
     "sectors": [
-      "energy"
+      "Energy"
     ],
     "eventTypes": [
-      "disruption"
+      "Disruption"
     ],
     "severity": "",
     "confidence": "medium",
@@ -3482,7 +3482,7 @@
       {
         "id": "petron-malaysia",
         "name": "Petron Malaysia",
-        "sector": "energy"
+        "sector": "Energy"
       }
     ],
     "citations": [
@@ -3533,10 +3533,10 @@
       "TH"
     ],
     "sectors": [
-      "healthcare"
+      "Healthcare"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -3566,7 +3566,7 @@
       {
         "id": "bdms",
         "name": "Bangkok Dusit Medical Services",
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     ],
     "citations": [
@@ -3615,10 +3615,10 @@
       "ID"
     ],
     "sectors": [
-      "hospitality"
+      "Hospitality"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -3648,7 +3648,7 @@
       {
         "id": "archipelago-hotels",
         "name": "Archipelago Hotels",
-        "sector": "hospitality"
+        "sector": "Hospitality"
       }
     ],
     "citations": [
@@ -3701,10 +3701,10 @@
       "HK"
     ],
     "sectors": [
-      "education"
+      "Education"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -3734,7 +3734,7 @@
       {
         "id": "eclass",
         "name": "eClass",
-        "sector": "education"
+        "sector": "Education"
       }
     ],
     "citations": [
@@ -3814,10 +3814,10 @@
       "HK"
     ],
     "sectors": [
-      "professional-services"
+      "Professional Services"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -3847,7 +3847,7 @@
       {
         "id": "hkicpa",
         "name": "Hong Kong Institute of Certified Public Accountants",
-        "sector": "professional-services"
+        "sector": "Professional Services"
       }
     ],
     "citations": [
@@ -3928,10 +3928,10 @@
       "KR"
     ],
     "sectors": [
-      "technology"
+      "Technology"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -3968,7 +3968,7 @@
       {
         "id": "dell-international-korea",
         "name": "Dell International",
-        "sector": "technology"
+        "sector": "Technology"
       }
     ],
     "citations": [
@@ -4105,10 +4105,10 @@
       "KR"
     ],
     "sectors": [
-      "education"
+      "Education"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -4151,7 +4151,7 @@
       {
         "id": "icecream-media",
         "name": "Icecream Media",
-        "sector": "education"
+        "sector": "Education"
       }
     ],
     "citations": [
@@ -4268,10 +4268,10 @@
       "JP"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -4301,7 +4301,7 @@
       {
         "id": "digital-agency-japan",
         "name": "Digital Agency",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -4411,10 +4411,10 @@
       "JP"
     ],
     "sectors": [
-      "food"
+      "Food"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -4444,7 +4444,7 @@
       {
         "id": "suntory",
         "name": "Suntory Group",
-        "sector": "food"
+        "sector": "Food"
       }
     ],
     "citations": [
@@ -4525,10 +4525,10 @@
       "AU"
     ],
     "sectors": [
-      "healthcare"
+      "Healthcare"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -4558,7 +4558,7 @@
       {
         "id": "regis-healthcare",
         "name": "Regis Healthcare",
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     ],
     "citations": [
@@ -4619,10 +4619,10 @@
       "AU"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -4652,7 +4652,7 @@
       {
         "id": "acnc",
         "name": "Australian Charities and Not-for-profits Commission",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -4727,10 +4727,10 @@
       "AU"
     ],
     "sectors": [
-      "retail"
+      "Retail"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -4760,7 +4760,7 @@
       {
         "id": "david-jones",
         "name": "David Jones",
-        "sector": "retail"
+        "sector": "Retail"
       }
     ],
     "citations": [
@@ -4809,10 +4809,10 @@
       "SG"
     ],
     "sectors": [
-      "telecommunications"
+      "Telecommunications"
     ],
     "eventTypes": [
-      "suspected-intrusion"
+      "Suspected Intrusion"
     ],
     "severity": "",
     "confidence": "high",
@@ -4863,7 +4863,7 @@
       {
         "id": "singapore-telcos",
         "name": "Singapore major telecommunications operators",
-        "sector": "telecommunications"
+        "sector": "Telecommunications"
       }
     ],
     "citations": [
@@ -4997,10 +4997,10 @@
       "SG"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "critical",
     "confidence": "high",
@@ -5037,7 +5037,7 @@
       {
         "id": "parking-sg",
         "name": "Parking.sg",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -5155,10 +5155,10 @@
       "SG"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -5195,7 +5195,7 @@
       {
         "id": "singapore-government-litellm",
         "name": "Singapore Government agencies using LiteLLM",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -6294,7 +6294,7 @@
       {
         "id": "umd-ad-rem-lt-0f794fb2",
         "name": "AD REM",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -6923,7 +6923,7 @@
       {
         "id": "umd-unknown-organization-in-thailand-th-8f36f4a7",
         "name": "Unknown organization in Thailand",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -7999,7 +7999,7 @@
       {
         "id": "umd-multiple-organizations-in-japan-jp-a8a27d8a",
         "name": "Multiple organizations in Japan",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -8329,7 +8329,7 @@
       {
         "id": "umd-multiple-organizations-in-south-korea-kr-e42ed1f4",
         "name": "Multiple organizations in South Korea",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -8648,7 +8648,7 @@
       {
         "id": "umd-organizations-in-japan-jp-896d3fe8",
         "name": "Organizations in Japan",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -8903,7 +8903,7 @@
       {
         "id": "umd-undisclosed-singapore-based-firm-sg-eab9baa9",
         "name": "Undisclosed Singapore-based firm",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -11716,7 +11716,7 @@
       {
         "id": "umd-1-899-victims-in-singapore-sg-2721ce29",
         "name": "1,899 victims in Singapore",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -13259,7 +13259,7 @@
       {
         "id": "umd-individuals-in-south-korea-kr-cb56d795",
         "name": "Individuals in South Korea",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -13406,7 +13406,7 @@
       {
         "id": "umd-dozens-of-austrian-websites-at-8c0cc9f9",
         "name": "Dozens of Austrian websites",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -14312,7 +14312,7 @@
       {
         "id": "umd-japanese-logistics-and-shipbuilding-firms-and-ot-jp-44ee0e75",
         "name": "Japanese logistics and shipbuilding firms, and other government and political organizations",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -14581,7 +14581,7 @@
       {
         "id": "umd-cyprus-critical-infrastructure-and-government-we-cy-262e4ecc",
         "name": "Cyprus’ critical infrastructure and government websites",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -14752,7 +14752,7 @@
       {
         "id": "umd-government-websites-and-private-companies-in-sou-kr-297c7ade",
         "name": "Government Websites and Private Companies in South Korea",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -15063,7 +15063,7 @@
       "UG"
     ],
     "sectors": [
-      "Finance and insurance"
+      "Finance and Insurance"
     ],
     "eventTypes": [
       "Exploitive",
@@ -15099,7 +15099,7 @@
       {
         "id": "umd-bank-of-uganda-ug-007c724d",
         "name": "Bank of Uganda",
-        "sector": "Finance and insurance"
+        "sector": "Finance and Insurance"
       }
     ],
     "citations": [
@@ -15452,7 +15452,7 @@
       {
         "id": "umd-individuals-in-south-korea-kr-cb56d795",
         "name": "Individuals in South Korea",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -16852,7 +16852,7 @@
       {
         "id": "umd-organizations-businesses-and-individuals-in-japa-jp-f230c9c5",
         "name": "Organizations, businesses, and individuals in Japan",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -18049,7 +18049,7 @@
       {
         "id": "umd-embassies-lawyers-government-backed-banks-and-th-kg-d3a27c47",
         "name": "Embassies, lawyers, government-backed banks, and think tanks in Kyrgyzstan",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -18134,7 +18134,7 @@
       {
         "id": "umd-embassies-lawyers-government-backed-banks-and-th-tm-396984c7",
         "name": "Embassies, lawyers, government-backed banks, and think tanks in Turkmenistan",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -18304,7 +18304,7 @@
       {
         "id": "umd-multiple-organizations-in-south-korea-kr-e42ed1f4",
         "name": "Multiple organizations in South Korea",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -18818,7 +18818,7 @@
       {
         "id": "umd-organizations-in-myanmar-mm-e50ba1ad",
         "name": "Organizations in Myanmar",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -19799,7 +19799,7 @@
       "JP"
     ],
     "sectors": [
-      "Health Care And Social Assistance"
+      "Health Care and Social Assistance"
     ],
     "eventTypes": [
       "Mixed"
@@ -19834,7 +19834,7 @@
       {
         "id": "umd-utsunomiya-central-clinic-jp-2ad48774",
         "name": "Utsunomiya Central Clinic",
-        "sector": "Health Care And Social Assistance"
+        "sector": "Health Care and Social Assistance"
       }
     ],
     "citations": [
@@ -19887,7 +19887,7 @@
     ],
     "eventTypes": [
       "Exploitive",
-      "Exploitation Of Application Server"
+      "Exploitation of Application Server"
     ],
     "severity": "",
     "confidence": "medium",
@@ -20038,7 +20038,7 @@
     "eventTypes": [
       "Mixed",
       "Data Attack",
-      "Exploitation Of Application Server"
+      "Exploitation of Application Server"
     ],
     "severity": "",
     "confidence": "medium",
@@ -20114,7 +20114,7 @@
     ],
     "eventTypes": [
       "Exploitive",
-      "Exploitation Of Application Server"
+      "Exploitation of Application Server"
     ],
     "severity": "",
     "confidence": "medium",
@@ -20185,11 +20185,11 @@
       "ID"
     ],
     "sectors": [
-      "Finance And Insurance"
+      "Finance and Insurance"
     ],
     "eventTypes": [
       "Disruptive",
-      "External Denial Of Service"
+      "External Denial of Service"
     ],
     "severity": "",
     "confidence": "medium",
@@ -20219,7 +20219,7 @@
       {
         "id": "umd-bank-indonesia-id-0f2dadf7",
         "name": "Bank Indonesia",
-        "sector": "Finance And Insurance"
+        "sector": "Finance and Insurance"
       }
     ],
     "citations": [
@@ -20264,7 +20264,7 @@
     ],
     "eventTypes": [
       "Exploitive",
-      "Exploitation Of Application Server"
+      "Exploitation of Application Server"
     ],
     "severity": "",
     "confidence": "medium",
@@ -20416,7 +20416,7 @@
     ],
     "eventTypes": [
       "Exploitive",
-      "Exploitation Of Application Server"
+      "Exploitation of Application Server"
     ],
     "severity": "",
     "confidence": "medium",
@@ -20491,7 +20491,7 @@
     ],
     "eventTypes": [
       "Disruptive",
-      "External Denial Of Service"
+      "External Denial of Service"
     ],
     "severity": "",
     "confidence": "medium",
@@ -20567,7 +20567,7 @@
     "eventTypes": [
       "Mixed",
       "Data Attack",
-      "Exploitation Of Application Server"
+      "Exploitation of Application Server"
     ],
     "severity": "",
     "confidence": "medium",
@@ -20654,7 +20654,7 @@
     ],
     "eventTypes": [
       "Exploitive",
-      "Exploitation Of Application Server"
+      "Exploitation of Application Server"
     ],
     "severity": "",
     "confidence": "medium",
@@ -20729,7 +20729,7 @@
     ],
     "eventTypes": [
       "Exploitive",
-      "Exploitation Of Application Server"
+      "Exploitation of Application Server"
     ],
     "severity": "",
     "confidence": "medium",
@@ -20877,7 +20877,7 @@
     ],
     "eventTypes": [
       "Exploitive",
-      "Exploitation Of Application Server"
+      "Exploitation of Application Server"
     ],
     "severity": "",
     "confidence": "medium",
@@ -22152,7 +22152,7 @@
       {
         "id": "umd-at-least-one-individual-in-singapore-sg-4a250921",
         "name": "At least one individual in Singapore",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -25631,7 +25631,7 @@
       {
         "id": "umd-defense-and-critical-infrastructure-entities-in--am-7a928094",
         "name": "Defense and critical-infrastructure entities in Armenia",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -25717,7 +25717,7 @@
       {
         "id": "umd-defense-and-critical-infrastructure-entities-in--kz-8a3c0e93",
         "name": "Defense and critical-infrastructure entities in Kazakhstan",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -28875,7 +28875,7 @@
       {
         "id": "umd-cancer-patient-in-charity-livestream-ar-f33df332",
         "name": "Cancer patient in charity livestream",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -29172,7 +29172,7 @@
     ],
     "taxonomy": [],
     "actors": [
-      "DireWolf"
+      "Direwolf"
     ],
     "cves": [],
     "geo": [
@@ -29206,7 +29206,7 @@
         "locator": "UMD Cyber Events Database actor field for slug 0ebbb0cf06e21876",
         "stance": "support",
         "predicate": "actor",
-        "value": "DireWolf",
+        "value": "Direwolf",
         "title": "Legal Practice Board of Western Australia",
         "url": "https://databreaches.net/2025/10/02/legal-practice-board-of-western-australia-begins-notifying-data-breach-victims/",
         "publisher": "databreaches.net",
@@ -30780,7 +30780,7 @@
     ],
     "eventTypes": [
       "Exploitive",
-      "Exploitation Of Application Server"
+      "Exploitation of Application Server"
     ],
     "severity": "",
     "confidence": "medium",
@@ -30867,7 +30867,7 @@
     ],
     "eventTypes": [
       "Exploitive",
-      "Exploitation Of Application Server"
+      "Exploitation of Application Server"
     ],
     "severity": "",
     "confidence": "medium",
@@ -30942,7 +30942,7 @@
     ],
     "eventTypes": [
       "Exploitive",
-      "Exploitation Of Application Server"
+      "Exploitation of Application Server"
     ],
     "severity": "",
     "confidence": "medium",
@@ -31896,7 +31896,7 @@
       {
         "id": "umd-gen-digital-kr-11031a49",
         "name": "Gen Digital",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -32081,7 +32081,7 @@
       {
         "id": "umd-kakaotalk-account-of-a-south-korea-based-counsel-kr-e3d56dac",
         "name": "KakaoTalk account of a South Korea–based counselor",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -32506,7 +32506,7 @@
       {
         "id": "umd-undisclosed-kyrgyzstan-organization-kg-8052194b",
         "name": "Undisclosed Kyrgyzstan organization",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -32591,7 +32591,7 @@
       {
         "id": "umd-undisclosed-uzbekistan-organization-uz-e5284d15",
         "name": "Undisclosed Uzbekistan organization",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -32924,7 +32924,7 @@
     ],
     "taxonomy": [],
     "actors": [
-      "HappyGoLuckyPH"
+      "Happy Go Lucky PH"
     ],
     "cves": [],
     "geo": [
@@ -32958,7 +32958,7 @@
         "locator": "UMD Cyber Events Database actor field for slug n4f7k2p9x1c3v8d6",
         "stance": "support",
         "predicate": "actor",
-        "value": "HappyGoLuckyPH",
+        "value": "Happy Go Lucky PH",
         "title": "Department of the Interior and Local Government (DILG)",
         "url": "https://databreaches.net/2025/11/23/ph-department-of-the-interior-and-local-government-to-probe-alleged-data-breach-by-hackers/",
         "publisher": "databreaches.net",
@@ -33773,7 +33773,7 @@
       {
         "id": "umd-at-least-one-iraqi-organization-iq-0a7277f4",
         "name": "At least one Iraqi organization",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -34301,7 +34301,7 @@
       {
         "id": "umd-at-least-one-pt-taspen-customer-id-412091da",
         "name": "At least one PT Taspen customer",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -34701,7 +34701,7 @@
     ],
     "eventTypes": [
       "Disruptive",
-      "External denial of service"
+      "External Denial of Service"
     ],
     "severity": "",
     "confidence": "medium",
@@ -36165,7 +36165,7 @@
       {
         "id": "umd-at-least-one-jordanian-activist-jo-0e55d9a2",
         "name": "At least one Jordanian activist",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -37000,7 +37000,7 @@
       {
         "id": "umd-an-undisclosed-critical-infrastructure-company-i-dj-9c13cddd",
         "name": "An undisclosed critical infrastructure company in Djibouti",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -37087,7 +37087,7 @@
       {
         "id": "umd-an-undisclosed-critical-infrastructure-company-i-et-fd77bc44",
         "name": "An undisclosed critical infrastructure company in Ethiopia",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -37530,7 +37530,7 @@
       {
         "id": "umd-an-undisclosed-critical-infrastructure-company-i-na-8502c14b",
         "name": "An undisclosed critical infrastructure company in Namibia",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -37617,7 +37617,7 @@
       {
         "id": "umd-an-undisclosed-critical-infrastructure-company-i-ne-28cd5c50",
         "name": "An undisclosed critical infrastructure company in Niger",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -37704,7 +37704,7 @@
       {
         "id": "umd-an-undisclosed-critical-infrastructure-company-i-ng-6f2be0ec",
         "name": "An undisclosed critical infrastructure company in Nigeria",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -38325,7 +38325,7 @@
       {
         "id": "umd-an-undisclosed-critical-infrastructure-company-i-zm-91c70ec6",
         "name": "An undisclosed critical infrastructure company in Zambia",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -38905,7 +38905,8 @@
     ],
     "eventTypes": [
       "Mixed",
-      "Data Attack;Exploitation of Application Server"
+      "Data Attack",
+      "Exploitation of Application Server"
     ],
     "severity": "",
     "confidence": "medium",
@@ -38966,7 +38967,8 @@
     "affectedIndividualsNote": "",
     "controlCategories": [
       "endpoint-edr",
-      "network"
+      "network",
+      "application"
     ]
   },
   {
@@ -39246,7 +39248,7 @@
       {
         "id": "umd-local-entities-in-the-cayman-islands-malicious-p-ky-21aa75c1",
         "name": "Local entities in the Cayman Islands (malicious PDF campaign)",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -40056,7 +40058,7 @@
       {
         "id": "umd-at-least-one-undisclosed-organization-in-banglad-bd-10776002",
         "name": "At least one undisclosed organization in Bangladesh",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -40138,7 +40140,7 @@
       {
         "id": "umd-at-least-one-undisclosed-pakistani-organization-pk-65b28a04",
         "name": "At least one undisclosed Pakistani organization",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -40469,7 +40471,7 @@
       {
         "id": "umd-at-least-one-kakaotalk-user-kr-df5f06b0",
         "name": "At least one KakaoTalk user",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -41471,7 +41473,7 @@
       {
         "id": "umd-undisclosed-australian-organization-au-a0626972",
         "name": "Undisclosed Australian organization",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -43523,7 +43525,7 @@
       {
         "id": "umd-individual-filipino-pensioner-ph-024d7080",
         "name": "Individual Filipino pensioner",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -47711,7 +47713,7 @@
     ],
     "taxonomy": [],
     "actors": [
-      "Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, NullSec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta"
+      "Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, Nullsec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta"
     ],
     "cves": [],
     "geo": [
@@ -47745,7 +47747,7 @@
         "locator": "UMD Cyber Events Database actor field for slug vr7yg8786tclj58i",
         "stance": "support",
         "predicate": "actor",
-        "value": "Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, NullSec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta",
+        "value": "Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, Nullsec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta",
         "title": "House of Representatives of the Philippines",
         "url": "https://mb.com.ph/2026/06/14/house-of-representatives-website-defaced-dict-activates-cybersecurity-response",
         "publisher": "mb.com.ph",
@@ -48559,7 +48561,7 @@
       {
         "id": "umd-undisclosed-australian-critical-infrastructure-o-au-e4c04175",
         "name": "Undisclosed Australian critical infrastructure operator",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -49940,7 +49942,7 @@
     ],
     "taxonomy": [],
     "actors": [
-      "Bytetobreach"
+      "ByteToBreach"
     ],
     "cves": [],
     "geo": [
@@ -49974,7 +49976,7 @@
         "locator": "UMD Cyber Events Database actor field for slug e462b9c7d15a803f",
         "stance": "support",
         "predicate": "actor",
-        "value": "Bytetobreach",
+        "value": "ByteToBreach",
         "title": "Olpha",
         "url": "https://therecord.media/latvia-state-owned-foresty-company-lvm-ransomware",
         "publisher": "therecord.media",
@@ -50989,7 +50991,7 @@
       {
         "id": "umd-undisclosed-operators-of-at-least-10-ukrainian-w-ua-330e70c3",
         "name": "Undisclosed operators of at least 10 Ukrainian websites and infected device users",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -51901,7 +51903,7 @@
       {
         "id": "umd-undisclosed-south-korean-small-website-owner-or--kr-56c9c3b3",
         "name": "Undisclosed South Korean small website owner or operator",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -52049,7 +52051,7 @@
       {
         "id": "umd-undisclosed-south-korean-organization-infected-t-kr-42231653",
         "name": "Undisclosed South Korean organization infected through an AnySign4PC watering hole",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -55436,7 +55438,7 @@
       {
         "id": "umd-undisclosed-south-korean-automotive-and-media-or-kr-e91eafb4",
         "name": "Undisclosed South Korean automotive and media organizations",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -55997,7 +55999,7 @@
       {
         "id": "umd-at-least-one-singapore-cryptocurrency-user-sg-b8aacf5e",
         "name": "At least one Singapore cryptocurrency user",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -56162,7 +56164,7 @@
       {
         "id": "umd-undisclosed-russian-companies-ru-a3bb6908",
         "name": "Undisclosed Russian companies",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -57107,7 +57109,7 @@
       {
         "id": "umd-undisclosed-singapore-company-sg-215b4022",
         "name": "Undisclosed Singapore company",
-        "sector": null
+        "sector": ""
       }
     ],
     "citations": [
@@ -64466,7 +64468,7 @@
     ],
     "taxonomy": [],
     "actors": [
-      "Settra"
+      "SETTRA"
     ],
     "cves": [],
     "geo": [
@@ -64500,7 +64502,7 @@
         "locator": "UMD Cyber Events Database actor field for slug 9d4a7f12f18cd071",
         "stance": "support",
         "predicate": "actor",
-        "value": "Settra",
+        "value": "SETTRA",
         "title": "Marvinpac",
         "url": "https://databreach.com/breach/marvin-2026",
         "publisher": "databreach.com",
@@ -65568,7 +65570,7 @@
     ],
     "taxonomy": [],
     "actors": [
-      "bytetobreach"
+      "ByteToBreach"
     ],
     "cves": [],
     "geo": [
@@ -65602,7 +65604,7 @@
         "locator": "UMD Cyber Events Database actor field for slug 73deb82dc194d500",
         "stance": "support",
         "predicate": "actor",
-        "value": "bytetobreach",
+        "value": "ByteToBreach",
         "title": "NSW Health",
         "url": "https://www.theepochtimes.com/world/nsw-health-server-hacked-dental-scheme-data-stolen-6117897",
         "publisher": "theepochtimes.com",
@@ -66241,7 +66243,7 @@
     ],
     "taxonomy": [],
     "actors": [
-      "NullSec Philippines"
+      "Nullsec Philippines"
     ],
     "cves": [],
     "geo": [
@@ -66275,7 +66277,7 @@
         "locator": "UMD Cyber Events Database actor field for slug b339c3f0f93fbe34",
         "stance": "support",
         "predicate": "actor",
-        "value": "NullSec Philippines",
+        "value": "Nullsec Philippines",
         "title": "Luzviminda Construction and Development Corp.",
         "url": "https://newsbytes.ph/2026/11/06/npc-checking-data-leaks-following-nov-5-cyberattack-reports/",
         "publisher": "newsbytes.ph",
@@ -72284,7 +72286,7 @@
     ],
     "taxonomy": [],
     "actors": [
-      "BrainCipher"
+      "Brain Cipher"
     ],
     "cves": [],
     "geo": [
@@ -72318,7 +72320,7 @@
         "locator": "UMD Cyber Events Database actor field for slug b97753ec296c253f",
         "stance": "support",
         "predicate": "actor",
-        "value": "BrainCipher",
+        "value": "Brain Cipher",
         "title": "MegaStar Financial",
         "url": "https://databreach.com/breach/megastarfinancial-com-2026",
         "publisher": "databreach.com",
@@ -73753,10 +73755,10 @@
       "PH"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -73786,7 +73788,7 @@
       {
         "id": "pcgg",
         "name": "Presidential Commission on Good Government",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -73825,10 +73827,10 @@
       "PH"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -73858,7 +73860,7 @@
       {
         "id": "dict-ph",
         "name": "Department of Information and Communications Technology",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -73897,10 +73899,10 @@
       "PH"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -73930,7 +73932,7 @@
       {
         "id": "pagcor",
         "name": "Philippine Amusement and Gaming Corporation",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -73969,10 +73971,10 @@
       "PH"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74002,7 +74004,7 @@
       {
         "id": "doj-oadr",
         "name": "Department of Justice Office for Alternative Dispute Resolution",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -74041,10 +74043,10 @@
       "PH"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74074,7 +74076,7 @@
       {
         "id": "pcg-ph",
         "name": "Philippine Coast Guard",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -74113,10 +74115,10 @@
       "PH"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74146,7 +74148,7 @@
       {
         "id": "dti-ph",
         "name": "Department of Trade and Industry",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -74185,10 +74187,10 @@
       "PH"
     ],
     "sectors": [
-      "research"
+      "Research"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74218,7 +74220,7 @@
       {
         "id": "phivolcs",
         "name": "DOST-PHIVOLCS",
-        "sector": "research"
+        "sector": "Research"
       }
     ],
     "citations": [
@@ -74257,10 +74259,10 @@
       "PH"
     ],
     "sectors": [
-      "education"
+      "Education"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74290,7 +74292,7 @@
       {
         "id": "neust",
         "name": "Nueva Ecija University of Science and Technology",
-        "sector": "education"
+        "sector": "Education"
       }
     ],
     "citations": [
@@ -74329,10 +74331,10 @@
       "PH"
     ],
     "sectors": [
-      "education"
+      "Education"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74362,7 +74364,7 @@
       {
         "id": "ucn-ph",
         "name": "University of Camarines Norte",
-        "sector": "education"
+        "sector": "Education"
       }
     ],
     "citations": [
@@ -74401,10 +74403,10 @@
       "PH"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74434,7 +74436,7 @@
       {
         "id": "dilg-ouso",
         "name": "DILG Office of the Undersecretary for Operations",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -74473,10 +74475,10 @@
       "PH"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74506,7 +74508,7 @@
       {
         "id": "bjmp",
         "name": "Bureau of Jail Management and Penology",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -74545,10 +74547,10 @@
       "PH"
     ],
     "sectors": [
-      "healthcare"
+      "Healthcare"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74578,7 +74580,7 @@
       {
         "id": "doh-caraga",
         "name": "DOH Center for Health Development Caraga",
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     ],
     "citations": [
@@ -74617,10 +74619,10 @@
       "PH"
     ],
     "sectors": [
-      "education"
+      "Education"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74650,7 +74652,7 @@
       {
         "id": "lnu-ph",
         "name": "Leyte Normal University",
-        "sector": "education"
+        "sector": "Education"
       }
     ],
     "citations": [
@@ -74689,10 +74691,10 @@
       "PH"
     ],
     "sectors": [
-      "healthcare"
+      "Healthcare"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74722,7 +74724,7 @@
       {
         "id": "up-pgh",
         "name": "University of the Philippines Philippine General Hospital",
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     ],
     "citations": [
@@ -74761,10 +74763,10 @@
       "PH"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74794,7 +74796,7 @@
       {
         "id": "da-ph",
         "name": "Department of Agriculture",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -74833,10 +74835,10 @@
       "PH"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74866,7 +74868,7 @@
       {
         "id": "psa-ph",
         "name": "Philippine Statistics Authority",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -74905,10 +74907,10 @@
       "PH"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "suspected-breach"
+      "Suspected Breach"
     ],
     "severity": "",
     "confidence": "medium",
@@ -74938,7 +74940,7 @@
       {
         "id": "omb-ph",
         "name": "Office of the Ombudsman",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -74977,10 +74979,10 @@
       "VN"
     ],
     "sectors": [
-      "healthcare"
+      "Healthcare"
     ],
     "eventTypes": [
-      "disruption"
+      "Disruption"
     ],
     "severity": "",
     "confidence": "high",
@@ -75010,7 +75012,7 @@
       {
         "id": "nguyen-tri-phuong-hospital",
         "name": "Nguyen Tri Phuong Hospital",
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     ],
     "citations": [
@@ -75051,10 +75053,10 @@
       "KH"
     ],
     "sectors": [
-      "banking"
+      "Banking"
     ],
     "eventTypes": [
-      "unauthorised-transfer"
+      "Unauthorised Transfer"
     ],
     "severity": "",
     "confidence": "high",
@@ -75084,7 +75086,7 @@
       {
         "id": "national-bank-of-cambodia-notified-banks",
         "name": "Banks identified by the National Bank of Cambodia",
-        "sector": "banking"
+        "sector": "Banking"
       }
     ],
     "citations": [
@@ -75123,10 +75125,10 @@
       "JP"
     ],
     "sectors": [
-      "food"
+      "Food"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -75156,7 +75158,7 @@
       {
         "id": "kfc-japan",
         "name": "KFC Japan",
-        "sector": "food"
+        "sector": "Food"
       }
     ],
     "citations": [
@@ -75218,10 +75220,10 @@
       "KR"
     ],
     "sectors": [
-      "government"
+      "Government"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -75251,7 +75253,7 @@
       {
         "id": "korea-customs-service",
         "name": "Korea Customs Service",
-        "sector": "government"
+        "sector": "Government"
       }
     ],
     "citations": [
@@ -75312,10 +75314,10 @@
       "KR"
     ],
     "sectors": [
-      "healthcare"
+      "Healthcare"
     ],
     "eventTypes": [
-      "data-breach"
+      "Data Breach"
     ],
     "severity": "",
     "confidence": "high",
@@ -75345,7 +75347,7 @@
       {
         "id": "seoul-national-university-hospital",
         "name": "Seoul National University Hospital",
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     ],
     "citations": [
@@ -75386,10 +75388,10 @@
       "KR"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -75419,7 +75421,7 @@
       {
         "id": "claimed-goodoc-kr",
         "name": "굿닥",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -75460,10 +75462,10 @@
       "KR"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -75493,7 +75495,7 @@
       {
         "id": "claimed-law-firm-hyun-kr",
         "name": "법무법인(유한) 현",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -75534,10 +75536,10 @@
       "KR"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -75567,7 +75569,7 @@
       {
         "id": "claimed-shinyoung-kr",
         "name": "신영",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -75608,10 +75610,10 @@
       "TH"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -75641,7 +75643,7 @@
       {
         "id": "claimed-cpm-agriculture-co-th",
         "name": "cpm-agriculture.co.th",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -75682,10 +75684,10 @@
       "JP"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -75715,7 +75717,7 @@
       {
         "id": "claimed-kokensha-jp",
         "name": "kokensha.jp",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -75756,10 +75758,10 @@
       "SG"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -75789,7 +75791,7 @@
       {
         "id": "claimed-bp-sinopec-com-sg",
         "name": "bp-sinopec.com.sg",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -75830,10 +75832,10 @@
       "TW"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -75863,7 +75865,7 @@
       {
         "id": "claimed-durq-com-tw",
         "name": "durq.com.tw",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -75904,10 +75906,10 @@
       "TW"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -75937,7 +75939,7 @@
       {
         "id": "claimed-esmt-https-www-esmt-com-tw-en",
         "name": "ESMT (https://www.esmt.com.tw/en)",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -75978,10 +75980,10 @@
       "ID"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76011,7 +76013,7 @@
       {
         "id": "claimed-aw-indonesia",
         "name": "AW Indonesia",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -76052,10 +76054,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76085,7 +76087,7 @@
       {
         "id": "claimed-tonkin-com-au",
         "name": "tonkin.com.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -76126,10 +76128,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76159,7 +76161,7 @@
       {
         "id": "claimed-uq-edu-au",
         "name": "uq.edu.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -76200,10 +76202,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76233,7 +76235,7 @@
       {
         "id": "claimed-wehi-edu-au",
         "name": "wehi.edu.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -76274,10 +76276,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76307,7 +76309,7 @@
       {
         "id": "claimed-matchworks-com-au",
         "name": "matchworks.com.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -76348,10 +76350,10 @@
       "NZ"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76381,7 +76383,7 @@
       {
         "id": "claimed-metlifecare-co-nz",
         "name": "metlifecare.co.nz",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -76422,10 +76424,10 @@
       "NZ"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76455,7 +76457,7 @@
       {
         "id": "claimed-niwa-co-nz",
         "name": "niwa.co.nz",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -76496,10 +76498,10 @@
       "PH"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76529,7 +76531,7 @@
       {
         "id": "claimed-pepsi-cola-products-philippines-inc-pcppi",
         "name": "Pepsi-Cola Products Philippines, Inc. (PCPPI)",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -76570,10 +76572,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76603,7 +76605,7 @@
       {
         "id": "claimed-legalaid-nsw-gov-au",
         "name": "legalaid.nsw.gov.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -76644,10 +76646,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76677,7 +76679,7 @@
       {
         "id": "claimed-metrofin-com-au",
         "name": "metrofin.com.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -76718,10 +76720,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76751,7 +76753,7 @@
       {
         "id": "claimed-muh-org-au",
         "name": "muh.org.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -76792,10 +76794,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76825,7 +76827,7 @@
       {
         "id": "claimed-hearing-com-au",
         "name": "hearing.com.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -76866,10 +76868,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76899,7 +76901,7 @@
       {
         "id": "claimed-bom-gov-au",
         "name": "bom.gov.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -76940,10 +76942,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -76973,7 +76975,7 @@
       {
         "id": "claimed-r-f-property-australia",
         "name": "R&F Property Australia",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77014,10 +77016,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -77047,7 +77049,7 @@
       {
         "id": "claimed-warrigal-com-au",
         "name": "warrigal.com.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77088,10 +77090,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -77121,7 +77123,7 @@
       {
         "id": "claimed-amanaliving-com-au",
         "name": "amanaliving.com.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77162,10 +77164,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -77195,7 +77197,7 @@
       {
         "id": "claimed-cgw-com-au",
         "name": "cgw.com.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77236,10 +77238,10 @@
       "KR"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -77269,7 +77271,7 @@
       {
         "id": "claimed-cgn-korea-holdings-co-ltd",
         "name": "CGN Korea Holdings Co., Ltd.",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77310,10 +77312,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -77343,7 +77345,7 @@
       {
         "id": "claimed-forhealth-group-australia",
         "name": "ForHealth Group Australia",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77384,10 +77386,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -77417,7 +77419,7 @@
       {
         "id": "claimed-cabrini-health-australia",
         "name": "Cabrini Health Australia",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77458,10 +77460,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -77491,7 +77493,7 @@
       {
         "id": "claimed-mind-australia",
         "name": "Mind Australia",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77532,10 +77534,10 @@
       "MY"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -77565,7 +77567,7 @@
       {
         "id": "claimed-mandom-malaysia-sdn-bhd",
         "name": "Mandom (Malaysia) Sdn. Bhd",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77606,10 +77608,10 @@
       "TW"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -77639,7 +77641,7 @@
       {
         "id": "claimed-cypress-com-tw",
         "name": "cypress.com.tw",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77680,10 +77682,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -77713,7 +77715,7 @@
       {
         "id": "claimed-progas-com-au",
         "name": "progas.com.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77754,10 +77756,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -77787,7 +77789,7 @@
       {
         "id": "claimed-pascongroup-com-au",
         "name": "pascongroup.com.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77828,10 +77830,10 @@
       "ID"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -77861,7 +77863,7 @@
       {
         "id": "claimed-starwood-furniture-indonesia",
         "name": "Starwood Furniture Indonesia",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77902,10 +77904,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -77935,7 +77937,7 @@
       {
         "id": "claimed-obriengroupaustralia-com-au",
         "name": "obriengroupaustralia.com.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -77976,10 +77978,10 @@
       "PH"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78009,7 +78011,7 @@
       {
         "id": "claimed-tiic-com-ph",
         "name": "tiic.com.ph",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -78050,10 +78052,10 @@
       "SG"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78083,7 +78085,7 @@
       {
         "id": "claimed-santak-com-sg",
         "name": "santak.com.sg",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -78124,10 +78126,10 @@
       "JP"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78157,7 +78159,7 @@
       {
         "id": "claimed-wakao-co-jp",
         "name": "wakao.co.jp",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -78198,10 +78200,10 @@
       "VN"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78231,7 +78233,7 @@
       {
         "id": "claimed-cih-com-vn",
         "name": "cih.com.vn",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -78272,10 +78274,10 @@
       "TW"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78305,7 +78307,7 @@
       {
         "id": "claimed-asia-fm-taiwan-inc-leaks",
         "name": "ASIA FM Taiwan Inc leaks",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -78346,10 +78348,10 @@
       "MY"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78379,7 +78381,7 @@
       {
         "id": "claimed-ministry-of-health-malaysia",
         "name": "Ministry of Health Malaysia",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -78420,10 +78422,10 @@
       "MY"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78453,7 +78455,7 @@
       {
         "id": "claimed-kayaku-safety-systems-malaysia-sdn-bhd",
         "name": "Kayaku Safety Systems Malaysia Sdn Bhd",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -78494,10 +78496,10 @@
       "ID"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78527,7 +78529,7 @@
       {
         "id": "claimed-pt-fiber-networks-indonesia-altosdlp-surveillanc",
         "name": "PT. Fiber Networks Indonesia (AltosDLP surveillance platform, fiber.net.id)",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -78568,10 +78570,10 @@
       "MY"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78601,7 +78603,7 @@
       {
         "id": "claimed-pah-com-my",
         "name": "pah.com.my",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -78642,10 +78644,10 @@
       "TH"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78675,7 +78677,7 @@
       {
         "id": "claimed-toyokiki-thailand-com",
         "name": "toyokiki-thailand.com",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -78716,10 +78718,10 @@
       "HK"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78749,7 +78751,7 @@
       {
         "id": "claimed-beam-society-ibeam-platform-www-ibeam-hk",
         "name": "BEAM Society (iBeam platform, www.ibeam.hk)",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -78790,10 +78792,10 @@
       "TH"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78823,7 +78825,7 @@
       {
         "id": "claimed-millimed-thailand-i-herb",
         "name": "Millimed Thailand (i-HERB)",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -78864,10 +78866,10 @@
       "TH"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78897,7 +78899,7 @@
       {
         "id": "claimed-hong-bao-group-lovelywines-co-th",
         "name": "HONG BAO GROUP (lovelywines.co.th)",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -78938,10 +78940,10 @@
       "VN"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -78971,7 +78973,7 @@
       {
         "id": "claimed-tds-tech-tdstech-com-vn",
         "name": "TDS Tech (tdstech.com.vn)",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -79012,10 +79014,10 @@
       "TH"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -79045,7 +79047,7 @@
       {
         "id": "claimed-unic-technology-thailand-co-ltd",
         "name": "UNIC Technology (Thailand) Co., Ltd",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -79086,10 +79088,10 @@
       "HK"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -79119,7 +79121,7 @@
       {
         "id": "claimed-www-tasteofasia-com-hk",
         "name": "www.tasteofasia.com.hk",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -79160,10 +79162,10 @@
       "TH"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -79193,7 +79195,7 @@
       {
         "id": "claimed-starmark-co-th",
         "name": "starmark.co.th",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -79234,10 +79236,10 @@
       "AU"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -79267,7 +79269,7 @@
       {
         "id": "claimed-prospecthillcamberwell-com-au",
         "name": "prospecthillcamberwell.com.au",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [
@@ -79308,10 +79310,10 @@
       "ID"
     ],
     "sectors": [
-      "unspecified"
+      "Unspecified"
     ],
     "eventTypes": [
-      "ransomware"
+      "Ransomware"
     ],
     "severity": "",
     "confidence": "low",
@@ -79341,7 +79343,7 @@
       {
         "id": "claimed-synergy-co-id",
         "name": "synergy.co.id",
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     ],
     "citations": [

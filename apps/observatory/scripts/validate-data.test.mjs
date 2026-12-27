@@ -135,6 +135,45 @@ test("affectedIndividuals rejects zero, negatives, fractions, and strings", () =
   assert.equal(isAffectedIndividuals("22076"), false);
 });
 
+test("rejects event-type casing duplicates, kebab slugs, unsplit semicolons, whitespace, and repeated tags", () => {
+  const casing = validateIncidents([
+    incident({ eventTypes: ["External Denial of Service"] }),
+    incident({
+      id: "other-org-2026",
+      incidentCode: "INC-2026-0002",
+      eventTypes: ["External Denial Of Service"],
+    }),
+  ]);
+  assert.match(casing.join("\n"), /case-insensitive or punctuation duplicate/);
+
+  const kebab = validateIncidents([incident({ eventTypes: ["data-breach"] })]);
+  assert.match(kebab.join("\n"), /kebab-case or lowercase slug/);
+
+  const compound = validateIncidents([
+    incident({ eventTypes: ["Data Attack;Exploitation of Application Server"] }),
+  ]);
+  assert.match(compound.join("\n"), /unsplit semicolon/);
+
+  const whitespace = validateIncidents([incident({ eventTypes: [" Data Attack"] })]);
+  assert.match(whitespace.join("\n"), /leading or trailing whitespace/);
+
+  const repeated = validateIncidents([incident({ eventTypes: ["Data Attack", "Data Attack"] })]);
+  assert.match(repeated.join("\n"), /duplicate eventTypes tag/);
+
+  assert.deepEqual(
+    validateIncidents([
+      incident({
+        eventTypes: ["Disruptive", "External Denial of Service"],
+        sectors: ["Finance and Insurance"],
+        actors: ["ByteToBreach"],
+        markets: ["ID"],
+        controlCategories: ["network"],
+      }),
+    ]),
+    [],
+  );
+});
+
 test("validate-data requires affectedIndividuals to be null, omitted, or a positive integer", () => {
   assert.deepEqual(validateIncidents([incident({ affectedIndividuals: 22076 })]), []);
   assert.deepEqual(validateIncidents([incident({ affectedIndividuals: null })]), []);

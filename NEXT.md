@@ -20,7 +20,7 @@ The static exporter now reads every assertion insert and can publish evidenced s
 
 ## 4. Add a strict validate-data script and an ingest runbook
 
-`apps/observatory/scripts/validate-data.mjs` checks exported slugs, dates, HTTP(S) URLs, unique slugs, public codes, confirmed merges, the same-day incidents that must stay separate, and `affectedIndividuals`. It accepts UMD slugs with mixed-case hash suffixes and consecutive hyphens. Repeated citation URLs are allowed when several evidence locators share one report. Observatory tests, `./scripts/verify.sh`, hosted `ci / verify`, and the Pages build run that check.
+`apps/observatory/scripts/validate-data.mjs` checks exported slugs, dates, HTTP(S) URLs, unique slugs, public codes, confirmed merges, the same-day incidents that must stay separate, `affectedIndividuals`, and canonical event-type, sector, and actor vocabulary. It accepts UMD slugs with mixed-case hash suffixes and consecutive hyphens. Repeated citation URLs are allowed when several evidence locators share one report. Observatory tests, `./scripts/verify.sh`, hosted `ci / verify`, and the Pages build run that check.
 
 A stricter validator for the reviewed SQL and the full exported JSON schema is still open, along with a Codex-driven ingest runbook: health check, metadata collection, review into `real-incidents.sql`, export, validate, observatory tests, Pages build with `GITHUB_PAGES=1`, and a pull request. GitHub Actions should keep deploying Pages on merge with zero LLM API keys.
 

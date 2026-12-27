@@ -21,6 +21,8 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 SQL_PATH = ROOT / "apps/web/data/real-incidents.sql"
 SLICE_PATH = ROOT / "sources/umd-cyber-events-2024-2026-slice.json"
+TAXONOMY_MAPS = json.loads((ROOT / "apps/observatory/scripts/taxonomy-maps.json").read_text())
+SMALL_WORDS = {"of", "and", "the", "for", "in", "on", "to"}
 DEFAULT_XLSX = Path("/tmp/umd-ced/Cyber-Events-Database.xlsx")
 WORKBOOK_URL = (
     "https://gotech.umd.edu/sites/default/files/2026-12/"
@@ -514,32 +516,99 @@ def parse_day(value) -> str:
     return match.group(1) if match else ""
 
 
+def fold_label(value: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[-_]+", " ", (value or "").strip())).strip().lower()
+
+
+def fold_actor(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", (value or "").strip().lower())
+
+
+def title_case_label(value: str) -> str:
+    words = [word for word in fold_label(value).split(" ") if word]
+    out = []
+    for index, word in enumerate(words):
+        if index > 0 and word in SMALL_WORDS:
+            out.append(word)
+        else:
+            out.append(word[:1].upper() + word[1:])
+    return " ".join(out)
+
+
+def normalize_event_type(value: str) -> str:
+    folded = fold_label(value)
+    if not folded:
+        return ""
+    return TAXONOMY_MAPS["eventTypes"].get(folded) or title_case_label(value)
+
+
+def normalize_sector(value: str) -> str:
+    trimmed = re.sub(r"\s+", " ", (value or "").strip())
+    if not trimmed:
+        return ""
+    folded = fold_label(trimmed)
+    if folded in TAXONOMY_MAPS["sectors"]:
+        return TAXONOMY_MAPS["sectors"][folded]
+    if trimmed == trimmed.lower() or re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", trimmed):
+        return title_case_label(trimmed)
+    titled = title_case_label(trimmed)
+    if fold_label(titled) == folded and titled != trimmed and re.search(r" Of | And | The ", trimmed):
+        return titled
+    return trimmed
+
+
+ACTOR_PHRASE_REPLACEMENTS = (
+    ("NullSec Philippines", "Nullsec Philippines"),
+    ("HappyGoLuckyPH", "Happy Go Lucky PH"),
+    ("BrainCipher", "Brain Cipher"),
+    ("Bytetobreach", "ByteToBreach"),
+    ("bytetobreach", "ByteToBreach"),
+    ("DireWolf", "Direwolf"),
+    ("Settra", "SETTRA"),
+)
+
+
+def normalize_actor(value: str) -> str:
+    trimmed = re.sub(r"\s+", " ", (value or "").strip())
+    if not trimmed:
+        return ""
+    exact = TAXONOMY_MAPS["actors"].get(fold_actor(trimmed)) or TAXONOMY_MAPS["actors"].get(fold_label(trimmed))
+    if exact:
+        return exact
+    out = trimmed
+    for source, target in ACTOR_PHRASE_REPLACEMENTS:
+        out = out.replace(source, target)
+    return out
+
+
 def actor_names(raw: str) -> list[str]:
     if not raw:
         return []
     parts = [part.strip() for part in raw.split(";") if part.strip()]
     names = []
     for part in parts:
-        if part.lower() not in EMPTY_TOKENS and part not in names:
-            names.append(part)
+        label = normalize_actor(part)
+        if label.lower() not in EMPTY_TOKENS and label not in names:
+            names.append(label)
     return names
 
 
 def event_types(event_type: str, subtype: str) -> list[str]:
     values = []
-    for item in [event_type, *re.split(r"\s*,\s*", subtype or "")]:
-        label = item.strip()
-        if not label or label.lower() in EMPTY_TOKENS:
-            continue
-        if label not in values:
-            values.append(label)
+    for item in [event_type, *re.split(r"\s*[,;]\s*", subtype or "")]:
+        for piece in re.split(r"\s*;\s*", item or ""):
+            label = normalize_event_type(piece)
+            if not label or label.lower() in EMPTY_TOKENS:
+                continue
+            if label not in values:
+                values.append(label)
     return values
 
 
 def industry_label(raw: str) -> str:
     if not raw or raw.lower() in EMPTY_TOKENS:
         return ""
-    return re.sub(r"\s+", " ", raw).strip()
+    return normalize_sector(raw)
 
 
 def norm_org(name: str) -> str:

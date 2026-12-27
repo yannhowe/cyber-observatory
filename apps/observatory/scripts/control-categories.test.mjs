@@ -68,7 +68,7 @@ test("classifier ignores negated or later-control wording", () => {
   assert.deepEqual(
     classifyControlCategories({
       summary: "The organisation confirmed unauthorised access to its data.",
-      eventTypes: ["data-breach"],
+      eventTypes: ["Data Breach"],
       citations: [],
       technicalDetails: { affectedSystems: [], initialAccess: "", attackVector: "", malwareFamily: "", ransomwareGroup: "", impactNotes: "" },
     }),
@@ -77,7 +77,7 @@ test("classifier ignores negated or later-control wording", () => {
   assert.deepEqual(
     classifyControlCategories({
       summary: "Files were taken from on-premises servers. Live cloud systems were unaffected.",
-      eventTypes: ["data-breach"],
+      eventTypes: ["Data Breach"],
       citations: [],
       technicalDetails: { affectedSystems: [], initialAccess: "", attackVector: "", malwareFamily: "", ransomwareGroup: "", impactNotes: "The notice did not name a malware family or CVE." },
     }),
@@ -86,7 +86,7 @@ test("classifier ignores negated or later-control wording", () => {
   assert.ok(
     classifyControlCategories({
       summary: "A third-party email platform was used to reach the database.",
-      eventTypes: ["data-breach"],
+      eventTypes: ["Data Breach"],
       citations: [],
       technicalDetails: { affectedSystems: [], initialAccess: "", attackVector: "", malwareFamily: "", ransomwareGroup: "", impactNotes: "" },
     }).includes("third-party"),
@@ -96,7 +96,7 @@ test("classifier ignores negated or later-control wording", () => {
 function classifySummary(summary) {
   return classifyControlCategories({
     summary,
-    eventTypes: ["data-breach"],
+    eventTypes: ["Data Breach"],
     citations: [],
     technicalDetails: {
       affectedSystems: [],

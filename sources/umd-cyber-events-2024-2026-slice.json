@@ -2214,7 +2214,7 @@
       "actors": [
         "Waste"
       ],
-      "industry": "Finance and insurance",
+      "industry": "Finance and Insurance",
       "event_types": [
         "Exploitive",
         "Exploitation of Application Server"
@@ -3199,7 +3199,7 @@
       "actors": [
         "Qilin"
       ],
-      "industry": "Health Care And Social Assistance",
+      "industry": "Health Care and Social Assistance",
       "event_types": [
         "Mixed"
       ],
@@ -3217,7 +3217,7 @@
       "industry": "Information",
       "event_types": [
         "Exploitive",
-        "Exploitation Of Application Server"
+        "Exploitation of Application Server"
       ],
       "source_url": "https://www.securityweek.com/18000-organizations-impacted-by-ntt-com-data-breach/",
       "sena": true
@@ -3250,7 +3250,7 @@
       "event_types": [
         "Mixed",
         "Data Attack",
-        "Exploitation Of Application Server"
+        "Exploitation of Application Server"
       ],
       "source_url": "https://www.cyberdaily.au/security/11845-brydens-lawyers-suffers-alleged-600-gigabyte-data-breach-following-ransomware-attack",
       "sena": true
@@ -3266,7 +3266,7 @@
       "industry": "Information",
       "event_types": [
         "Exploitive",
-        "Exploitation Of Application Server"
+        "Exploitation of Application Server"
       ],
       "source_url": "https://www.bleepingcomputer.com/news/security/blockchain-gaming-platform-wemix-hacked-to-steal-61-million/",
       "sena": true
@@ -3279,10 +3279,10 @@
       "event_date": "2025-03-19",
       "reported_date": "2025-03-19",
       "actors": [],
-      "industry": "Finance And Insurance",
+      "industry": "Finance and Insurance",
       "event_types": [
         "Disruptive",
-        "External Denial Of Service"
+        "External Denial of Service"
       ],
       "source_url": "https://finansial.bisnis.com/read/20250319/11/1862969/sistem-penukaran-uang-pintar-bi-sempat-eror-bank-indonesia-sebut-ada-hacker-ddos",
       "sena": true
@@ -3298,7 +3298,7 @@
       "industry": "Retail Trade",
       "event_types": [
         "Exploitive",
-        "Exploitation Of Application Server"
+        "Exploitation of Application Server"
       ],
       "source_url": "https://www.nzherald.co.nz/business/farmers-and-whitcoulls-owner-james-pascoe-group-sends-data-breach-notification-to-privacy-commissioner/OKFMJB6FGFEKXME7HFNJLZTSPM/",
       "sena": true
@@ -3330,7 +3330,7 @@
       "industry": "Public Administration",
       "event_types": [
         "Exploitive",
-        "Exploitation Of Application Server"
+        "Exploitation of Application Server"
       ],
       "source_url": "https://www.brisbanetimes.com.au/national/nsw/at-least-9000-court-documents-exposed-in-major-data-breach-20250326-p5lmto.html",
       "sena": true
@@ -3346,7 +3346,7 @@
       "industry": "Information",
       "event_types": [
         "Disruptive",
-        "External Denial Of Service"
+        "External Denial of Service"
       ],
       "source_url": "https://gamerant.com/final-fantasy-14-7-2-update-ddos-attacks/",
       "sena": true
@@ -3365,7 +3365,7 @@
       "event_types": [
         "Mixed",
         "Data Attack",
-        "Exploitation Of Application Server"
+        "Exploitation of Application Server"
       ],
       "source_url": "https://www.miragenews.com/notre-dame-australia-cyber-breach-hits-tax-1433810/",
       "sena": true
@@ -3381,7 +3381,7 @@
       "industry": "Retail Trade",
       "event_types": [
         "Exploitive",
-        "Exploitation Of Application Server"
+        "Exploitation of Application Server"
       ],
       "source_url": "https://www.thestandard.com.hk/section-news/section/4/271391/Fashion-firm-found-at-fault-for-data-breach",
       "sena": true
@@ -3397,7 +3397,7 @@
       "industry": "Public Administration",
       "event_types": [
         "Exploitive",
-        "Exploitation Of Application Server"
+        "Exploitation of Application Server"
       ],
       "source_url": "https://www.hcamag.com/nz/specialisation/employment-law/health-nz-confirms-data-breach-affecting-staff-in-lower-north-island/530253",
       "sena": true
@@ -3429,7 +3429,7 @@
       "industry": "Professional, Scientific, and Technical Services",
       "event_types": [
         "Exploitive",
-        "Exploitation Of Application Server"
+        "Exploitation of Application Server"
       ],
       "source_url": "https://databreaches.net/2025/03/31/hk-data-breach-of-128000-due-to-system-fix-and-neglect/",
       "sena": true
@@ -5145,7 +5145,7 @@
       "event_date": "2025-10-02",
       "reported_date": "2025-10-02",
       "actors": [
-        "DireWolf"
+        "Direwolf"
       ],
       "industry": "Public Administration",
       "event_types": [
@@ -5490,7 +5490,7 @@
       "industry": "Finance and Insurance",
       "event_types": [
         "Exploitive",
-        "Exploitation Of Application Server"
+        "Exploitation of Application Server"
       ],
       "source_url": "https://www.subrayado.com.uy/ciberdelincuentes-atacaron-al-bhu-crypto24-libero-datos-usuarios-la-institucion-y-exigian-pagos-n990094",
       "sena": false
@@ -5506,7 +5506,7 @@
       "industry": "Manufacturing",
       "event_types": [
         "Exploitive",
-        "Exploitation Of Application Server"
+        "Exploitation of Application Server"
       ],
       "source_url": "https://www.fool.com.au/2025/10/14/ansell-reports-data-breach-october-2025-update/",
       "sena": true
@@ -5522,7 +5522,7 @@
       "industry": "Transportation and Warehousing",
       "event_types": [
         "Exploitive",
-        "Exploitation Of Application Server"
+        "Exploitation of Application Server"
       ],
       "source_url": "https://www.marketscreener.com/news/vietnam-airlines-says-internal-it-systems-were-not-affected-during-data-breach-ce7d5adeda8aff22",
       "sena": true
@@ -5918,7 +5918,7 @@
       "event_date": "2025-11-23",
       "reported_date": "2025-11-23",
       "actors": [
-        "HappyGoLuckyPH"
+        "Happy Go Lucky PH"
       ],
       "industry": "Public Administration",
       "event_types": [
@@ -6286,7 +6286,7 @@
       "industry": "Information",
       "event_types": [
         "Disruptive",
-        "External denial of service"
+        "External Denial of Service"
       ],
       "source_url": "https://www.thegamer.com/final-fantasy-14-savage-ddos-attacks/",
       "sena": true
@@ -7151,7 +7151,8 @@
       "industry": "Health Care and Social Assistance",
       "event_types": [
         "Mixed",
-        "Data Attack;Exploitation of Application Server"
+        "Data Attack",
+        "Exploitation of Application Server"
       ],
       "source_url": "https://www.tribunnews.com/internasional/7792042/rumah-sakit-musashi-kosugi-jepang-diserang-ransomware-pelaku-tuntut-tebusan-rp1647-triliun",
       "sena": true
@@ -8967,7 +8968,7 @@
       "event_date": "2026-06-13",
       "reported_date": "2026-06-14",
       "actors": [
-        "Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, NullSec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta"
+        "Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, Nullsec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta"
       ],
       "industry": "Public Administration",
       "event_types": [
@@ -9416,7 +9417,7 @@
       "event_date": "2026-07-03",
       "reported_date": "2026-07-09",
       "actors": [
-        "Bytetobreach"
+        "ByteToBreach"
       ],
       "industry": "Manufacturing",
       "event_types": [
@@ -12376,7 +12377,7 @@
       "event_date": "2026-10-30",
       "reported_date": "2026-10-30",
       "actors": [
-        "Settra"
+        "SETTRA"
       ],
       "industry": "Administrative and Support and Waste Management and Remediation Services",
       "event_types": [
@@ -12606,7 +12607,7 @@
       "event_date": "2026-10-29",
       "reported_date": "2026-11-04",
       "actors": [
-        "bytetobreach"
+        "ByteToBreach"
       ],
       "industry": "Health Care and Social Assistance",
       "event_types": [
@@ -12742,7 +12743,7 @@
       "event_date": "2026-11-05",
       "reported_date": "2026-11-06",
       "actors": [
-        "NullSec Philippines"
+        "Nullsec Philippines"
       ],
       "industry": "Educational Services",
       "event_types": [
@@ -13986,7 +13987,7 @@
       "event_date": "2026-11-04",
       "reported_date": "2026-11-27",
       "actors": [
-        "BrainCipher"
+        "Brain Cipher"
       ],
       "industry": "Finance and Insurance",
       "event_types": [

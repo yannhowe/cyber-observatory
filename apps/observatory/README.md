@@ -17,7 +17,7 @@ Serve the export with the base path in front of `out/`. Every JSON and `_next` a
 
 ## Data
 
-`scripts/export-static-data.mjs` writes `public/data/*.json` from `apps/web/data/real-incidents.sql`. The exporter reads every SQL insert for assertions and evidence, then fills severity, actors, CVEs, ATT&CK taxonomy, `technicalDetails`, `controlCategories`, and `affectedIndividuals` only from those evidenced rows. `affectedIndividuals` stays null unless a cited report states a people count. Each incident carries a permanent `incidentCode`, and each cited report carries a `reportCode`. Schema notes are in `DATA_SCHEMA.md`. `npm run validate-data` checks slugs, dates, URLs, public codes, the reviewed merges, and `affectedIndividuals`.
+`scripts/export-static-data.mjs` writes `public/data/*.json` from `apps/web/data/real-incidents.sql`. The exporter reads every SQL insert for assertions and evidence, then fills severity, actors, CVEs, ATT&CK taxonomy, `technicalDetails`, `controlCategories`, and `affectedIndividuals` only from those evidenced rows. Event types, sectors, and actors are canonicalized by `scripts/taxonomy-normalize.mjs`. `affectedIndividuals` stays null unless a cited report states a people count. Each incident carries a permanent `incidentCode`, and each cited report carries a `reportCode`. Schema notes are in `DATA_SCHEMA.md`. `npm run validate-data` checks slugs, dates, URLs, public codes, the reviewed merges, `affectedIndividuals`, and canonical taxonomy vocabulary.
 
 ## Viz mounts
 

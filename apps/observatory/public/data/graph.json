@@ -1240,7 +1240,7 @@
       "meta": {
         "occurredAt": "2026-12-17",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0511"
       }
@@ -1250,13 +1250,13 @@
       "type": "organisation",
       "label": "Earth Sciences New Zealand",
       "meta": {
-        "sector": "research"
+        "sector": "Research"
       }
     },
     {
-      "id": "event:data-breach",
+      "id": "event:Data Breach",
       "type": "eventType",
-      "label": "data-breach",
+      "label": "Data Breach",
       "meta": {}
     },
     {
@@ -1274,7 +1274,7 @@
       "meta": {
         "occurredAt": "2026-12-22",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0522"
       }
@@ -1284,7 +1284,7 @@
       "type": "organisation",
       "label": "RHCNZ",
       "meta": {
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     },
     {
@@ -1294,7 +1294,7 @@
       "meta": {
         "occurredAt": "2026-12-18",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0512"
       }
@@ -1304,7 +1304,7 @@
       "type": "organisation",
       "label": "Oceania Healthcare",
       "meta": {
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     },
     {
@@ -1314,7 +1314,7 @@
       "meta": {
         "occurredAt": "2026-12-23",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0524"
       }
@@ -1324,7 +1324,7 @@
       "type": "organisation",
       "label": "FMG",
       "meta": {
-        "sector": "insurance"
+        "sector": "Insurance"
       }
     },
     {
@@ -1334,7 +1334,7 @@
       "meta": {
         "occurredAt": "2026-12-22",
         "eventTypes": [
-          "disruption"
+          "Disruption"
         ],
         "incidentCode": "INC-2026-0520"
       }
@@ -1344,13 +1344,13 @@
       "type": "organisation",
       "label": "BPAC Clinical Solutions",
       "meta": {
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     },
     {
-      "id": "event:disruption",
+      "id": "event:Disruption",
       "type": "eventType",
-      "label": "disruption",
+      "label": "Disruption",
       "meta": {}
     },
     {
@@ -1360,7 +1360,7 @@
       "meta": {
         "occurredAt": "2026-12-24",
         "eventTypes": [
-          "disruption"
+          "Disruption"
         ],
         "incidentCode": "INC-2026-0528"
       }
@@ -1370,7 +1370,7 @@
       "type": "organisation",
       "label": "Foodstuffs",
       "meta": {
-        "sector": "retail"
+        "sector": "Retail"
       }
     },
     {
@@ -1380,7 +1380,7 @@
       "meta": {
         "occurredAt": "2026-12-25",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0532"
       }
@@ -1390,7 +1390,7 @@
       "type": "organisation",
       "label": "Coastguard NZ",
       "meta": {
-        "sector": "nonprofit"
+        "sector": "Nonprofit"
       }
     },
     {
@@ -1400,7 +1400,7 @@
       "meta": {
         "occurredAt": "2026-12-08",
         "eventTypes": [
-          "disruption"
+          "Disruption"
         ],
         "incidentCode": "INC-2026-0490"
       }
@@ -1410,7 +1410,7 @@
       "type": "organisation",
       "label": "Woolworths",
       "meta": {
-        "sector": "retail"
+        "sector": "Retail"
       }
     },
     {
@@ -1420,7 +1420,7 @@
       "meta": {
         "occurredAt": "2026-12-22",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0523"
       }
@@ -1430,13 +1430,13 @@
       "type": "organisation",
       "label": "Taumata Arowai",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
-      "id": "event:suspected-breach",
+      "id": "event:Suspected Breach",
       "type": "eventType",
-      "label": "suspected-breach",
+      "label": "Suspected Breach",
       "meta": {}
     },
     {
@@ -1446,7 +1446,7 @@
       "meta": {
         "occurredAt": "2026-12-24",
         "eventTypes": [
-          "disruption"
+          "Disruption"
         ],
         "incidentCode": "INC-2026-0529"
       }
@@ -1456,7 +1456,7 @@
       "type": "organisation",
       "label": "Maybank",
       "meta": {
-        "sector": "banking"
+        "sector": "Banking"
       }
     },
     {
@@ -1474,7 +1474,7 @@
       "meta": {
         "occurredAt": "2026-12-24",
         "eventTypes": [
-          "impersonation"
+          "Impersonation"
         ],
         "incidentCode": "INC-2026-0530"
       }
@@ -1484,13 +1484,13 @@
       "type": "organisation",
       "label": "Seremban City Council",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
-      "id": "event:impersonation",
+      "id": "event:Impersonation",
       "type": "eventType",
-      "label": "impersonation",
+      "label": "Impersonation",
       "meta": {}
     },
     {
@@ -1500,7 +1500,7 @@
       "meta": {
         "occurredAt": "2026-12-04",
         "eventTypes": [
-          "suspected-intrusion"
+          "Suspected Intrusion"
         ],
         "incidentCode": "INC-2026-0485"
       }
@@ -1510,13 +1510,13 @@
       "type": "organisation",
       "label": "Organisations notified by TWCERT/CC",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
-      "id": "event:suspected-intrusion",
+      "id": "event:Suspected Intrusion",
       "type": "eventType",
-      "label": "suspected-intrusion",
+      "label": "Suspected Intrusion",
       "meta": {}
     },
     {
@@ -1544,7 +1544,7 @@
       "meta": {
         "occurredAt": "2026-12-27",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0548"
       }
@@ -1554,7 +1554,7 @@
       "type": "organisation",
       "label": "NZ Police",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -1564,7 +1564,7 @@
       "meta": {
         "occurredAt": "2026-12-27",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0545"
       }
@@ -1574,7 +1574,7 @@
       "type": "organisation",
       "label": "HelloFresh",
       "meta": {
-        "sector": "food"
+        "sector": "Food"
       }
     },
     {
@@ -1584,7 +1584,7 @@
       "meta": {
         "occurredAt": "2026-12-27",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0546"
       }
@@ -1594,7 +1594,7 @@
       "type": "organisation",
       "label": "Kmart",
       "meta": {
-        "sector": "retail"
+        "sector": "Retail"
       }
     },
     {
@@ -1604,7 +1604,7 @@
       "meta": {
         "occurredAt": "2026-12-27",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0549"
       }
@@ -1614,7 +1614,7 @@
       "type": "organisation",
       "label": "SkyCity",
       "meta": {
-        "sector": "hospitality"
+        "sector": "Hospitality"
       }
     },
     {
@@ -1624,7 +1624,7 @@
       "meta": {
         "occurredAt": "2026-12-15",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0501"
       }
@@ -1634,7 +1634,7 @@
       "type": "organisation",
       "label": "HEB Construction",
       "meta": {
-        "sector": "construction"
+        "sector": "Construction"
       }
     },
     {
@@ -1644,7 +1644,7 @@
       "meta": {
         "occurredAt": "2026-12-27",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0543"
       }
@@ -1654,7 +1654,7 @@
       "type": "organisation",
       "label": "Bunnings",
       "meta": {
-        "sector": "retail"
+        "sector": "Retail"
       }
     },
     {
@@ -1682,7 +1682,7 @@
       "meta": {
         "occurredAt": "2026-12-27",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0544"
       }
@@ -1692,7 +1692,7 @@
       "type": "organisation",
       "label": "DoorDash",
       "meta": {
-        "sector": "food"
+        "sector": "Food"
       }
     },
     {
@@ -1702,7 +1702,7 @@
       "meta": {
         "occurredAt": "2026-11-01",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0358"
       }
@@ -1712,7 +1712,7 @@
       "type": "organisation",
       "label": "Forest & Bird",
       "meta": {
-        "sector": "nonprofit"
+        "sector": "Nonprofit"
       }
     },
     {
@@ -1722,7 +1722,7 @@
       "meta": {
         "occurredAt": "2026-11-01",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0357"
       }
@@ -1732,7 +1732,7 @@
       "type": "organisation",
       "label": "Flight Centre",
       "meta": {
-        "sector": "travel"
+        "sector": "Travel"
       }
     },
     {
@@ -1742,7 +1742,7 @@
       "meta": {
         "occurredAt": "2026-11-01",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0359"
       }
@@ -1752,7 +1752,7 @@
       "type": "organisation",
       "label": "Ministry of Foreign Affairs and Trade",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -1762,7 +1762,7 @@
       "meta": {
         "occurredAt": "2026-11-01",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0356"
       }
@@ -1772,7 +1772,7 @@
       "type": "organisation",
       "label": "Allied Media",
       "meta": {
-        "sector": "media"
+        "sector": "Media"
       }
     },
     {
@@ -1782,7 +1782,7 @@
       "meta": {
         "occurredAt": "2026-11-01",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0363"
       }
@@ -1792,7 +1792,7 @@
       "type": "organisation",
       "label": "The Spinoff",
       "meta": {
-        "sector": "media"
+        "sector": "Media"
       }
     },
     {
@@ -1802,7 +1802,7 @@
       "meta": {
         "occurredAt": "2026-11-01",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0360"
       }
@@ -1812,7 +1812,7 @@
       "type": "organisation",
       "label": "NZME",
       "meta": {
-        "sector": "media"
+        "sector": "Media"
       }
     },
     {
@@ -1822,7 +1822,7 @@
       "meta": {
         "occurredAt": "2026-11-01",
         "eventTypes": [
-          "disruption"
+          "Disruption"
         ],
         "incidentCode": "INC-2026-0362"
       }
@@ -1832,7 +1832,7 @@
       "type": "organisation",
       "label": "RNZ",
       "meta": {
-        "sector": "media"
+        "sector": "Media"
       }
     },
     {
@@ -1842,7 +1842,7 @@
       "meta": {
         "occurredAt": "2026-05-27",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0136"
       }
@@ -1852,7 +1852,7 @@
       "type": "organisation",
       "label": "Manage My Health",
       "meta": {
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     },
     {
@@ -1888,7 +1888,7 @@
       "meta": {
         "occurredAt": "2026-12-10",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0491"
       }
@@ -1898,7 +1898,7 @@
       "type": "organisation",
       "label": "Changi Airport Group",
       "meta": {
-        "sector": "aviation"
+        "sector": "Aviation"
       }
     },
     {
@@ -1924,7 +1924,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0481"
       }
@@ -1934,7 +1934,7 @@
       "type": "organisation",
       "label": "UOB Kay Hian",
       "meta": {
-        "sector": "banking"
+        "sector": "Banking"
       }
     },
     {
@@ -1952,7 +1952,7 @@
       "meta": {
         "occurredAt": "2026-12-24",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0212"
       }
@@ -1962,7 +1962,7 @@
       "type": "organisation",
       "label": "NHG Health",
       "meta": {
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     },
     {
@@ -1980,8 +1980,8 @@
       "meta": {
         "occurredAt": "2026-11-25",
         "eventTypes": [
-          "ransomware",
-          "data-breach"
+          "Ransomware",
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0077"
       }
@@ -1991,13 +1991,13 @@
       "type": "organisation",
       "label": "GMP Recruitment Services",
       "meta": {
-        "sector": "professional-services"
+        "sector": "Professional Services"
       }
     },
     {
-      "id": "event:ransomware",
+      "id": "event:Ransomware",
       "type": "eventType",
-      "label": "ransomware",
+      "label": "Ransomware",
       "meta": {}
     },
     {
@@ -2025,7 +2025,7 @@
       "meta": {
         "occurredAt": "2026-10-26",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0048"
       }
@@ -2035,7 +2035,7 @@
       "type": "organisation",
       "label": "DCS Card Centre",
       "meta": {
-        "sector": "banking"
+        "sector": "Banking"
       }
     },
     {
@@ -2045,7 +2045,7 @@
       "meta": {
         "occurredAt": "2026-12-11",
         "eventTypes": [
-          "disruption"
+          "Disruption"
         ],
         "incidentCode": "INC-2026-0496"
       }
@@ -2055,7 +2055,7 @@
       "type": "organisation",
       "label": "Petron Malaysia",
       "meta": {
-        "sector": "energy"
+        "sector": "Energy"
       }
     },
     {
@@ -2073,7 +2073,7 @@
       "meta": {
         "occurredAt": "2026-12-06",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0487"
       }
@@ -2083,7 +2083,7 @@
       "type": "organisation",
       "label": "Bangkok Dusit Medical Services",
       "meta": {
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     },
     {
@@ -2101,7 +2101,7 @@
       "meta": {
         "occurredAt": "2026-12-13",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0495"
       }
@@ -2111,7 +2111,7 @@
       "type": "organisation",
       "label": "Archipelago Hotels",
       "meta": {
-        "sector": "hospitality"
+        "sector": "Hospitality"
       }
     },
     {
@@ -2129,7 +2129,7 @@
       "meta": {
         "occurredAt": "2026-12-16",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0500"
       }
@@ -2139,7 +2139,7 @@
       "type": "organisation",
       "label": "eClass",
       "meta": {
-        "sector": "education"
+        "sector": "Education"
       }
     },
     {
@@ -2157,7 +2157,7 @@
       "meta": {
         "occurredAt": "2026-12-05",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0486"
       }
@@ -2167,7 +2167,7 @@
       "type": "organisation",
       "label": "Hong Kong Institute of Certified Public Accountants",
       "meta": {
-        "sector": "professional-services"
+        "sector": "Professional Services"
       }
     },
     {
@@ -2185,7 +2185,7 @@
       "meta": {
         "occurredAt": "2026-12-24",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2024-0036"
       }
@@ -2195,7 +2195,7 @@
       "type": "organisation",
       "label": "Dell International",
       "meta": {
-        "sector": "technology"
+        "sector": "Technology"
       }
     },
     {
@@ -2213,7 +2213,7 @@
       "meta": {
         "occurredAt": "2026-12-10",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2025-0117"
       }
@@ -2223,7 +2223,7 @@
       "type": "organisation",
       "label": "Icecream Media",
       "meta": {
-        "sector": "education"
+        "sector": "Education"
       }
     },
     {
@@ -2233,7 +2233,7 @@
       "meta": {
         "occurredAt": "2026-12-25",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0533"
       }
@@ -2243,7 +2243,7 @@
       "type": "organisation",
       "label": "Digital Agency",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -2261,7 +2261,7 @@
       "meta": {
         "occurredAt": "2026-11-02",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0368"
       }
@@ -2271,7 +2271,7 @@
       "type": "organisation",
       "label": "Suntory Group",
       "meta": {
-        "sector": "food"
+        "sector": "Food"
       }
     },
     {
@@ -2289,7 +2289,7 @@
       "meta": {
         "occurredAt": "2026-12-23",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0526"
       }
@@ -2299,7 +2299,7 @@
       "type": "organisation",
       "label": "Regis Healthcare",
       "meta": {
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     },
     {
@@ -2317,7 +2317,7 @@
       "meta": {
         "occurredAt": "2026-12-14",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0464"
       }
@@ -2327,7 +2327,7 @@
       "type": "organisation",
       "label": "Australian Charities and Not-for-profits Commission",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -2345,7 +2345,7 @@
       "meta": {
         "occurredAt": "2026-12-17",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0510"
       }
@@ -2355,7 +2355,7 @@
       "type": "organisation",
       "label": "David Jones",
       "meta": {
-        "sector": "retail"
+        "sector": "Retail"
       }
     },
     {
@@ -2365,7 +2365,7 @@
       "meta": {
         "occurredAt": "2025-07-18",
         "eventTypes": [
-          "suspected-intrusion"
+          "Suspected Intrusion"
         ],
         "incidentCode": "INC-2025-0137"
       }
@@ -2375,7 +2375,7 @@
       "type": "organisation",
       "label": "Singapore major telecommunications operators",
       "meta": {
-        "sector": "telecommunications"
+        "sector": "Telecommunications"
       }
     },
     {
@@ -2419,7 +2419,7 @@
       "meta": {
         "occurredAt": "2026-12-14",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0497"
       }
@@ -2429,7 +2429,7 @@
       "type": "organisation",
       "label": "Parking.sg",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -2447,7 +2447,7 @@
       "meta": {
         "occurredAt": "2026-09-10",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0249"
       }
@@ -2457,7 +2457,7 @@
       "type": "organisation",
       "label": "Singapore Government agencies using LiteLLM",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -2858,7 +2858,7 @@
       "type": "organisation",
       "label": "AD REM",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -3060,7 +3060,7 @@
       "type": "organisation",
       "label": "Unknown organization in Thailand",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -3395,7 +3395,7 @@
       "type": "organisation",
       "label": "Multiple organizations in Japan",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -3509,7 +3509,7 @@
       "type": "organisation",
       "label": "Multiple organizations in South Korea",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -3614,7 +3614,7 @@
       "type": "organisation",
       "label": "Organizations in Japan",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -3685,7 +3685,7 @@
       "type": "organisation",
       "label": "Undisclosed Singapore-based firm",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -4571,7 +4571,7 @@
       "type": "organisation",
       "label": "1,899 victims in Singapore",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -5039,7 +5039,7 @@
       "type": "organisation",
       "label": "Individuals in South Korea",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -5088,7 +5088,7 @@
       "type": "organisation",
       "label": "Dozens of Austrian websites",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -5380,7 +5380,7 @@
       "type": "organisation",
       "label": "Japanese logistics and shipbuilding firms, and other government and political organizations",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -5451,7 +5451,7 @@
       "type": "organisation",
       "label": "Cyprus’ critical infrastructure and government websites",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -5509,7 +5509,7 @@
       "type": "organisation",
       "label": "Government Websites and Private Companies in South Korea",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -5608,7 +5608,7 @@
       "type": "organisation",
       "label": "Bank of Uganda",
       "meta": {
-        "sector": "Finance and insurance"
+        "sector": "Finance and Insurance"
       }
     },
     {
@@ -6136,7 +6136,7 @@
       "type": "organisation",
       "label": "Organizations, businesses, and individuals in Japan",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -6528,7 +6528,7 @@
       "type": "organisation",
       "label": "Embassies, lawyers, government-backed banks, and think tanks in Kyrgyzstan",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -6557,7 +6557,7 @@
       "type": "organisation",
       "label": "Embassies, lawyers, government-backed banks, and think tanks in Turkmenistan",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -6774,7 +6774,7 @@
       "type": "organisation",
       "label": "Organizations in Myanmar",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -7092,7 +7092,7 @@
       "type": "organisation",
       "label": "Utsunomiya Central Clinic",
       "meta": {
-        "sector": "Health Care And Social Assistance"
+        "sector": "Health Care and Social Assistance"
       }
     },
     {
@@ -7103,7 +7103,7 @@
         "occurredAt": "2025-03-07",
         "eventTypes": [
           "Exploitive",
-          "Exploitation Of Application Server"
+          "Exploitation of Application Server"
         ],
         "incidentCode": "INC-2025-0038"
       }
@@ -7115,12 +7115,6 @@
       "meta": {
         "sector": "Information"
       }
-    },
-    {
-      "id": "event:Exploitation Of Application Server",
-      "type": "eventType",
-      "label": "Exploitation Of Application Server",
-      "meta": {}
     },
     {
       "id": "incident:umd-incruit-2025-03-11-z5c1v8m3",
@@ -7160,7 +7154,7 @@
         "eventTypes": [
           "Mixed",
           "Data Attack",
-          "Exploitation Of Application Server"
+          "Exploitation of Application Server"
         ],
         "incidentCode": "INC-2025-0054"
       }
@@ -7181,7 +7175,7 @@
         "occurredAt": "2025-03-18",
         "eventTypes": [
           "Exploitive",
-          "Exploitation Of Application Server"
+          "Exploitation of Application Server"
         ],
         "incidentCode": "INC-2025-0055"
       }
@@ -7202,7 +7196,7 @@
         "occurredAt": "2025-03-19",
         "eventTypes": [
           "Disruptive",
-          "External Denial Of Service"
+          "External Denial of Service"
         ],
         "incidentCode": "INC-2025-0064"
       }
@@ -7212,14 +7206,8 @@
       "type": "organisation",
       "label": "Bank Indonesia",
       "meta": {
-        "sector": "Finance And Insurance"
+        "sector": "Finance and Insurance"
       }
-    },
-    {
-      "id": "event:External Denial Of Service",
-      "type": "eventType",
-      "label": "External Denial Of Service",
-      "meta": {}
     },
     {
       "id": "source:finansial.bisnis.com",
@@ -7237,7 +7225,7 @@
         "occurredAt": "2025-03-19",
         "eventTypes": [
           "Exploitive",
-          "Exploitation Of Application Server"
+          "Exploitation of Application Server"
         ],
         "incidentCode": "INC-2025-0065"
       }
@@ -7295,7 +7283,7 @@
         "occurredAt": "2025-03-26",
         "eventTypes": [
           "Exploitive",
-          "Exploitation Of Application Server"
+          "Exploitation of Application Server"
         ],
         "incidentCode": "INC-2025-0067"
       }
@@ -7324,7 +7312,7 @@
         "occurredAt": "2025-03-26",
         "eventTypes": [
           "Disruptive",
-          "External Denial Of Service"
+          "External Denial of Service"
         ],
         "incidentCode": "INC-2025-0068"
       }
@@ -7354,7 +7342,7 @@
         "eventTypes": [
           "Mixed",
           "Data Attack",
-          "Exploitation Of Application Server"
+          "Exploitation of Application Server"
         ],
         "incidentCode": "INC-2025-0037"
       }
@@ -7391,7 +7379,7 @@
         "occurredAt": "2025-03-27",
         "eventTypes": [
           "Exploitive",
-          "Exploitation Of Application Server"
+          "Exploitation of Application Server"
         ],
         "incidentCode": "INC-2024-0008"
       }
@@ -7420,7 +7408,7 @@
         "occurredAt": "2025-03-27",
         "eventTypes": [
           "Exploitive",
-          "Exploitation Of Application Server"
+          "Exploitation of Application Server"
         ],
         "incidentCode": "INC-2025-0069"
       }
@@ -7478,7 +7466,7 @@
         "occurredAt": "2025-03-31",
         "eventTypes": [
           "Exploitive",
-          "Exploitation Of Application Server"
+          "Exploitation of Application Server"
         ],
         "incidentCode": "INC-2025-0072"
       }
@@ -7844,7 +7832,7 @@
       "type": "organisation",
       "label": "At least one individual in Singapore",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -8950,7 +8938,7 @@
       "type": "organisation",
       "label": "Defense and critical-infrastructure entities in Armenia",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -8979,7 +8967,7 @@
       "type": "organisation",
       "label": "Defense and critical-infrastructure entities in Kazakhstan",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -9966,7 +9954,7 @@
       "type": "organisation",
       "label": "Cancer patient in charity livestream",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -10070,11 +10058,11 @@
       }
     },
     {
-      "id": "actor:DireWolf",
+      "id": "actor:Direwolf",
       "type": "actor",
-      "label": "DireWolf",
+      "label": "Direwolf",
       "meta": {
-        "actor": "DireWolf"
+        "actor": "Direwolf"
       }
     },
     {
@@ -10543,7 +10531,7 @@
         "occurredAt": "2025-10-13",
         "eventTypes": [
           "Exploitive",
-          "Exploitation Of Application Server"
+          "Exploitation of Application Server"
         ],
         "incidentCode": "INC-2025-0184"
       }
@@ -10572,7 +10560,7 @@
         "occurredAt": "2025-10-14",
         "eventTypes": [
           "Exploitive",
-          "Exploitation Of Application Server"
+          "Exploitation of Application Server"
         ],
         "incidentCode": "INC-2025-0185"
       }
@@ -10593,7 +10581,7 @@
         "occurredAt": "2025-10-14",
         "eventTypes": [
           "Exploitive",
-          "Exploitation Of Application Server"
+          "Exploitation of Application Server"
         ],
         "incidentCode": "INC-2025-0186"
       }
@@ -10882,7 +10870,7 @@
       "type": "organisation",
       "label": "Gen Digital",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -10925,7 +10913,7 @@
       "type": "organisation",
       "label": "KakaoTalk account of a South Korea–based counselor",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -11063,7 +11051,7 @@
       "type": "organisation",
       "label": "Undisclosed Kyrgyzstan organization",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -11092,7 +11080,7 @@
       "type": "organisation",
       "label": "Undisclosed Uzbekistan organization",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -11181,11 +11169,11 @@
       }
     },
     {
-      "id": "actor:HappyGoLuckyPH",
+      "id": "actor:Happy Go Lucky PH",
       "type": "actor",
-      "label": "HappyGoLuckyPH",
+      "label": "Happy Go Lucky PH",
       "meta": {
-        "actor": "HappyGoLuckyPH"
+        "actor": "Happy Go Lucky PH"
       }
     },
     {
@@ -11443,7 +11431,7 @@
       "type": "organisation",
       "label": "At least one Iraqi organization",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -11602,7 +11590,7 @@
       "type": "organisation",
       "label": "At least one PT Taspen customer",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -11721,7 +11709,7 @@
         "occurredAt": "2026-01-06",
         "eventTypes": [
           "Disruptive",
-          "External denial of service"
+          "External Denial of Service"
         ],
         "incidentCode": "INC-2026-0009"
       }
@@ -11733,12 +11721,6 @@
       "meta": {
         "sector": "Information"
       }
-    },
-    {
-      "id": "event:External denial of service",
-      "type": "eventType",
-      "label": "External denial of service",
-      "meta": {}
     },
     {
       "id": "source:thegamer.com",
@@ -12135,7 +12117,7 @@
       "type": "organisation",
       "label": "At least one Jordanian activist",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -12391,7 +12373,7 @@
       "type": "organisation",
       "label": "An undisclosed critical infrastructure company in Djibouti",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -12412,7 +12394,7 @@
       "type": "organisation",
       "label": "An undisclosed critical infrastructure company in Ethiopia",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -12517,7 +12499,7 @@
       "type": "organisation",
       "label": "An undisclosed critical infrastructure company in Namibia",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -12538,7 +12520,7 @@
       "type": "organisation",
       "label": "An undisclosed critical infrastructure company in Niger",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -12559,7 +12541,7 @@
       "type": "organisation",
       "label": "An undisclosed critical infrastructure company in Nigeria",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -12706,7 +12688,7 @@
       "type": "organisation",
       "label": "An undisclosed critical infrastructure company in Zambia",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -12851,7 +12833,8 @@
         "occurredAt": "2026-02-13",
         "eventTypes": [
           "Mixed",
-          "Data Attack;Exploitation of Application Server"
+          "Data Attack",
+          "Exploitation of Application Server"
         ],
         "incidentCode": "INC-2026-0036"
       }
@@ -12863,12 +12846,6 @@
       "meta": {
         "sector": "Health Care and Social Assistance"
       }
-    },
-    {
-      "id": "event:Data Attack;Exploitation of Application Server",
-      "type": "eventType",
-      "label": "Data Attack;Exploitation of Application Server",
-      "meta": {}
     },
     {
       "id": "source:tribunnews.com",
@@ -12975,7 +12952,7 @@
       "type": "organisation",
       "label": "Local entities in the Cayman Islands (malicious PDF campaign)",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -13225,7 +13202,7 @@
       "type": "organisation",
       "label": "At least one undisclosed organization in Bangladesh",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -13253,7 +13230,7 @@
       "type": "organisation",
       "label": "At least one undisclosed Pakistani organization",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -13369,7 +13346,7 @@
       "type": "organisation",
       "label": "At least one KakaoTalk user",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -13701,7 +13678,7 @@
       "type": "organisation",
       "label": "Undisclosed Australian organization",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -14360,7 +14337,7 @@
       "type": "organisation",
       "label": "Individual Filipino pensioner",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -15665,11 +15642,11 @@
       }
     },
     {
-      "id": "actor:Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, NullSec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta",
+      "id": "actor:Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, Nullsec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta",
       "type": "actor",
-      "label": "Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, NullSec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta",
+      "label": "Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, Nullsec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta",
       "meta": {
-        "actor": "Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, NullSec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta"
+        "actor": "Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, Nullsec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta"
       }
     },
     {
@@ -15918,7 +15895,7 @@
       "type": "organisation",
       "label": "Undisclosed Australian critical infrastructure operator",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -16313,14 +16290,6 @@
       }
     },
     {
-      "id": "actor:Bytetobreach",
-      "type": "actor",
-      "label": "Bytetobreach",
-      "meta": {
-        "actor": "Bytetobreach"
-      }
-    },
-    {
       "id": "incident:umd-balochistan-police-2026-07-10-c8d10f7a",
       "type": "incident",
       "label": "Balochistan Police",
@@ -16637,7 +16606,7 @@
       "type": "organisation",
       "label": "Undisclosed operators of at least 10 Ukrainian websites and infected device users",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -16942,7 +16911,7 @@
       "type": "organisation",
       "label": "Undisclosed South Korean small website owner or operator",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -16984,7 +16953,7 @@
       "type": "organisation",
       "label": "Undisclosed South Korean organization infected through an AnySign4PC watering hole",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -17324,14 +17293,6 @@
       "label": "Chat Jurídico",
       "meta": {
         "sector": "Information"
-      }
-    },
-    {
-      "id": "actor:Direwolf",
-      "type": "actor",
-      "label": "Direwolf",
-      "meta": {
-        "actor": "Direwolf"
       }
     },
     {
@@ -18045,7 +18006,7 @@
       "type": "organisation",
       "label": "Undisclosed South Korean automotive and media organizations",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -18200,7 +18161,7 @@
       "type": "organisation",
       "label": "At least one Singapore cryptocurrency user",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -18259,7 +18220,7 @@
       "type": "organisation",
       "label": "Undisclosed Russian companies",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -18602,7 +18563,7 @@
       "type": "organisation",
       "label": "Undisclosed Singapore company",
       "meta": {
-        "sector": null
+        "sector": ""
       }
     },
     {
@@ -20803,14 +20764,6 @@
       }
     },
     {
-      "id": "actor:Settra",
-      "type": "actor",
-      "label": "Settra",
-      "meta": {
-        "actor": "Settra"
-      }
-    },
-    {
       "id": "incident:umd-ministry-of-foreign-affairs-of-japan-2026-10-30-7697ddb8",
       "type": "incident",
       "label": "Ministry of Foreign Affairs of Japan",
@@ -21174,14 +21127,6 @@
       }
     },
     {
-      "id": "actor:bytetobreach",
-      "type": "actor",
-      "label": "bytetobreach",
-      "meta": {
-        "actor": "bytetobreach"
-      }
-    },
-    {
       "id": "incident:umd-le-centre-national-de-l-expertise-hospitali-re-c-2026-11-04-6d278b13",
       "type": "incident",
       "label": "Le Centre National de l'Expertise Hospitalière (CNEH)",
@@ -21363,14 +21308,6 @@
       "label": "Alliance Graduate School",
       "meta": {
         "sector": "Educational Services"
-      }
-    },
-    {
-      "id": "actor:NullSec Philippines",
-      "type": "actor",
-      "label": "NullSec Philippines",
-      "meta": {
-        "actor": "NullSec Philippines"
       }
     },
     {
@@ -21953,14 +21890,6 @@
       "label": "Bureau of Internal Revenue (BIR)",
       "meta": {
         "sector": "Public Administration"
-      }
-    },
-    {
-      "id": "actor:Happy Go Lucky PH",
-      "type": "actor",
-      "label": "Happy Go Lucky PH",
-      "meta": {
-        "actor": "Happy Go Lucky PH"
       }
     },
     {
@@ -23249,14 +23178,6 @@
       }
     },
     {
-      "id": "actor:BrainCipher",
-      "type": "actor",
-      "label": "BrainCipher",
-      "meta": {
-        "actor": "BrainCipher"
-      }
-    },
-    {
       "id": "incident:umd-octopus-cards-limited-2026-11-28-604ff6c7",
       "type": "incident",
       "label": "Octopus Cards Limited",
@@ -23689,7 +23610,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0477"
       }
@@ -23699,7 +23620,7 @@
       "type": "organisation",
       "label": "Presidential Commission on Good Government",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -23717,7 +23638,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0467"
       }
@@ -23727,7 +23648,7 @@
       "type": "organisation",
       "label": "Department of Information and Communications Technology",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -23737,7 +23658,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0475"
       }
@@ -23747,7 +23668,7 @@
       "type": "organisation",
       "label": "Philippine Amusement and Gaming Corporation",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -23757,7 +23678,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0470"
       }
@@ -23767,7 +23688,7 @@
       "type": "organisation",
       "label": "Department of Justice Office for Alternative Dispute Resolution",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -23777,7 +23698,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0476"
       }
@@ -23787,7 +23708,7 @@
       "type": "organisation",
       "label": "Philippine Coast Guard",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -23797,7 +23718,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0471"
       }
@@ -23807,7 +23728,7 @@
       "type": "organisation",
       "label": "Department of Trade and Industry",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -23817,7 +23738,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0478"
       }
@@ -23827,7 +23748,7 @@
       "type": "organisation",
       "label": "DOST-PHIVOLCS",
       "meta": {
-        "sector": "research"
+        "sector": "Research"
       }
     },
     {
@@ -23837,7 +23758,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0473"
       }
@@ -23847,7 +23768,7 @@
       "type": "organisation",
       "label": "Nueva Ecija University of Science and Technology",
       "meta": {
-        "sector": "education"
+        "sector": "Education"
       }
     },
     {
@@ -23857,7 +23778,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0480"
       }
@@ -23867,7 +23788,7 @@
       "type": "organisation",
       "label": "University of Camarines Norte",
       "meta": {
-        "sector": "education"
+        "sector": "Education"
       }
     },
     {
@@ -23877,7 +23798,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0468"
       }
@@ -23887,7 +23808,7 @@
       "type": "organisation",
       "label": "DILG Office of the Undersecretary for Operations",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -23897,7 +23818,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0465"
       }
@@ -23907,7 +23828,7 @@
       "type": "organisation",
       "label": "Bureau of Jail Management and Penology",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -23917,7 +23838,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0469"
       }
@@ -23927,7 +23848,7 @@
       "type": "organisation",
       "label": "DOH Center for Health Development Caraga",
       "meta": {
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     },
     {
@@ -23937,7 +23858,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0472"
       }
@@ -23947,7 +23868,7 @@
       "type": "organisation",
       "label": "Leyte Normal University",
       "meta": {
-        "sector": "education"
+        "sector": "Education"
       }
     },
     {
@@ -23957,7 +23878,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0482"
       }
@@ -23967,7 +23888,7 @@
       "type": "organisation",
       "label": "University of the Philippines Philippine General Hospital",
       "meta": {
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     },
     {
@@ -23977,7 +23898,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0466"
       }
@@ -23987,7 +23908,7 @@
       "type": "organisation",
       "label": "Department of Agriculture",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -23997,7 +23918,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0479"
       }
@@ -24007,7 +23928,7 @@
       "type": "organisation",
       "label": "Philippine Statistics Authority",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -24017,7 +23938,7 @@
       "meta": {
         "occurredAt": "2026-12-03",
         "eventTypes": [
-          "suspected-breach"
+          "Suspected Breach"
         ],
         "incidentCode": "INC-2026-0474"
       }
@@ -24027,7 +23948,7 @@
       "type": "organisation",
       "label": "Office of the Ombudsman",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -24037,7 +23958,7 @@
       "meta": {
         "occurredAt": "2026-12-27",
         "eventTypes": [
-          "disruption"
+          "Disruption"
         ],
         "incidentCode": "INC-2026-0547"
       }
@@ -24047,7 +23968,7 @@
       "type": "organisation",
       "label": "Nguyen Tri Phuong Hospital",
       "meta": {
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     },
     {
@@ -24065,7 +23986,7 @@
       "meta": {
         "occurredAt": "2026-12-24",
         "eventTypes": [
-          "unauthorised-transfer"
+          "Unauthorised Transfer"
         ],
         "incidentCode": "INC-2026-0527"
       }
@@ -24075,13 +23996,13 @@
       "type": "organisation",
       "label": "Banks identified by the National Bank of Cambodia",
       "meta": {
-        "sector": "banking"
+        "sector": "Banking"
       }
     },
     {
-      "id": "event:unauthorised-transfer",
+      "id": "event:Unauthorised Transfer",
       "type": "eventType",
-      "label": "unauthorised-transfer",
+      "label": "Unauthorised Transfer",
       "meta": {}
     },
     {
@@ -24099,7 +24020,7 @@
       "meta": {
         "occurredAt": "2026-12-23",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0525"
       }
@@ -24109,7 +24030,7 @@
       "type": "organisation",
       "label": "KFC Japan",
       "meta": {
-        "sector": "food"
+        "sector": "Food"
       }
     },
     {
@@ -24127,7 +24048,7 @@
       "meta": {
         "occurredAt": "2026-12-25",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0534"
       }
@@ -24137,7 +24058,7 @@
       "type": "organisation",
       "label": "Korea Customs Service",
       "meta": {
-        "sector": "government"
+        "sector": "Government"
       }
     },
     {
@@ -24155,7 +24076,7 @@
       "meta": {
         "occurredAt": "2026-12-24",
         "eventTypes": [
-          "data-breach"
+          "Data Breach"
         ],
         "incidentCode": "INC-2026-0531"
       }
@@ -24165,7 +24086,7 @@
       "type": "organisation",
       "label": "Seoul National University Hospital",
       "meta": {
-        "sector": "healthcare"
+        "sector": "Healthcare"
       }
     },
     {
@@ -24175,7 +24096,7 @@
       "meta": {
         "occurredAt": "2026-12-26",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0539"
       }
@@ -24185,7 +24106,7 @@
       "type": "organisation",
       "label": "굿닥",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24203,7 +24124,7 @@
       "meta": {
         "occurredAt": "2026-12-26",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0541"
       }
@@ -24213,7 +24134,7 @@
       "type": "organisation",
       "label": "법무법인(유한) 현",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24223,7 +24144,7 @@
       "meta": {
         "occurredAt": "2026-12-26",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0542"
       }
@@ -24233,7 +24154,7 @@
       "type": "organisation",
       "label": "신영",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24243,7 +24164,7 @@
       "meta": {
         "occurredAt": "2026-12-26",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0537"
       }
@@ -24253,7 +24174,7 @@
       "type": "organisation",
       "label": "cpm-agriculture.co.th",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24263,7 +24184,7 @@
       "meta": {
         "occurredAt": "2026-12-26",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0540"
       }
@@ -24273,7 +24194,7 @@
       "type": "organisation",
       "label": "kokensha.jp",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24283,7 +24204,7 @@
       "meta": {
         "occurredAt": "2026-12-26",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0536"
       }
@@ -24293,7 +24214,7 @@
       "type": "organisation",
       "label": "bp-sinopec.com.sg",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24303,7 +24224,7 @@
       "meta": {
         "occurredAt": "2026-12-26",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0538"
       }
@@ -24313,7 +24234,7 @@
       "type": "organisation",
       "label": "durq.com.tw",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24323,7 +24244,7 @@
       "meta": {
         "occurredAt": "2026-12-25",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0535"
       }
@@ -24333,7 +24254,7 @@
       "type": "organisation",
       "label": "ESMT (https://www.esmt.com.tw/en)",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24343,7 +24264,7 @@
       "meta": {
         "occurredAt": "2026-12-22",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0521"
       }
@@ -24353,7 +24274,7 @@
       "type": "organisation",
       "label": "AW Indonesia",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24363,7 +24284,7 @@
       "meta": {
         "occurredAt": "2026-12-21",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0517"
       }
@@ -24373,7 +24294,7 @@
       "type": "organisation",
       "label": "tonkin.com.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24383,7 +24304,7 @@
       "meta": {
         "occurredAt": "2026-12-21",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0518"
       }
@@ -24393,7 +24314,7 @@
       "type": "organisation",
       "label": "uq.edu.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24403,7 +24324,7 @@
       "meta": {
         "occurredAt": "2026-12-21",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0519"
       }
@@ -24413,7 +24334,7 @@
       "type": "organisation",
       "label": "wehi.edu.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24423,7 +24344,7 @@
       "meta": {
         "occurredAt": "2026-12-21",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0514"
       }
@@ -24433,7 +24354,7 @@
       "type": "organisation",
       "label": "matchworks.com.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24443,7 +24364,7 @@
       "meta": {
         "occurredAt": "2026-12-21",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0515"
       }
@@ -24453,7 +24374,7 @@
       "type": "organisation",
       "label": "metlifecare.co.nz",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24463,7 +24384,7 @@
       "meta": {
         "occurredAt": "2026-12-21",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0516"
       }
@@ -24473,7 +24394,7 @@
       "type": "organisation",
       "label": "niwa.co.nz",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24483,7 +24404,7 @@
       "meta": {
         "occurredAt": "2026-12-18",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0513"
       }
@@ -24493,7 +24414,7 @@
       "type": "organisation",
       "label": "Pepsi-Cola Products Philippines, Inc. (PCPPI)",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24503,7 +24424,7 @@
       "meta": {
         "occurredAt": "2026-12-16",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0505"
       }
@@ -24513,7 +24434,7 @@
       "type": "organisation",
       "label": "legalaid.nsw.gov.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24523,7 +24444,7 @@
       "meta": {
         "occurredAt": "2026-12-16",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0506"
       }
@@ -24533,7 +24454,7 @@
       "type": "organisation",
       "label": "metrofin.com.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24543,7 +24464,7 @@
       "meta": {
         "occurredAt": "2026-12-16",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0507"
       }
@@ -24553,7 +24474,7 @@
       "type": "organisation",
       "label": "muh.org.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24563,7 +24484,7 @@
       "meta": {
         "occurredAt": "2026-12-16",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0504"
       }
@@ -24573,7 +24494,7 @@
       "type": "organisation",
       "label": "hearing.com.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24583,7 +24504,7 @@
       "meta": {
         "occurredAt": "2026-12-16",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0503"
       }
@@ -24593,7 +24514,7 @@
       "type": "organisation",
       "label": "bom.gov.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24603,7 +24524,7 @@
       "meta": {
         "occurredAt": "2026-12-16",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0508"
       }
@@ -24613,7 +24534,7 @@
       "type": "organisation",
       "label": "R&F Property Australia",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24623,7 +24544,7 @@
       "meta": {
         "occurredAt": "2026-12-16",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0509"
       }
@@ -24633,7 +24554,7 @@
       "type": "organisation",
       "label": "warrigal.com.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24643,7 +24564,7 @@
       "meta": {
         "occurredAt": "2026-12-16",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0502"
       }
@@ -24653,7 +24574,7 @@
       "type": "organisation",
       "label": "amanaliving.com.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24663,7 +24584,7 @@
       "meta": {
         "occurredAt": "2026-12-14",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0499"
       }
@@ -24673,7 +24594,7 @@
       "type": "organisation",
       "label": "cgw.com.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24683,7 +24604,7 @@
       "meta": {
         "occurredAt": "2026-12-14",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0498"
       }
@@ -24693,7 +24614,7 @@
       "type": "organisation",
       "label": "CGN Korea Holdings Co., Ltd.",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24703,7 +24624,7 @@
       "meta": {
         "occurredAt": "2026-12-10",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0493"
       }
@@ -24713,7 +24634,7 @@
       "type": "organisation",
       "label": "ForHealth Group Australia",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24723,7 +24644,7 @@
       "meta": {
         "occurredAt": "2026-12-10",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0492"
       }
@@ -24733,7 +24654,7 @@
       "type": "organisation",
       "label": "Cabrini Health Australia",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24743,7 +24664,7 @@
       "meta": {
         "occurredAt": "2026-12-10",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0494"
       }
@@ -24753,7 +24674,7 @@
       "type": "organisation",
       "label": "Mind Australia",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24763,7 +24684,7 @@
       "meta": {
         "occurredAt": "2026-12-08",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0489"
       }
@@ -24773,7 +24694,7 @@
       "type": "organisation",
       "label": "Mandom (Malaysia) Sdn. Bhd",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24783,7 +24704,7 @@
       "meta": {
         "occurredAt": "2026-12-07",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0488"
       }
@@ -24793,7 +24714,7 @@
       "type": "organisation",
       "label": "cypress.com.tw",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24803,7 +24724,7 @@
       "meta": {
         "occurredAt": "2026-12-04",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0484"
       }
@@ -24813,7 +24734,7 @@
       "type": "organisation",
       "label": "progas.com.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24823,7 +24744,7 @@
       "meta": {
         "occurredAt": "2026-12-04",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0483"
       }
@@ -24833,7 +24754,7 @@
       "type": "organisation",
       "label": "pascongroup.com.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24843,7 +24764,7 @@
       "meta": {
         "occurredAt": "2026-12-02",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0463"
       }
@@ -24853,7 +24774,7 @@
       "type": "organisation",
       "label": "Starwood Furniture Indonesia",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24863,7 +24784,7 @@
       "meta": {
         "occurredAt": "2026-11-23",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0448"
       }
@@ -24873,7 +24794,7 @@
       "type": "organisation",
       "label": "obriengroupaustralia.com.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24883,7 +24804,7 @@
       "meta": {
         "occurredAt": "2026-11-21",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0442"
       }
@@ -24893,7 +24814,7 @@
       "type": "organisation",
       "label": "tiic.com.ph",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24903,7 +24824,7 @@
       "meta": {
         "occurredAt": "2026-11-21",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0441"
       }
@@ -24913,7 +24834,7 @@
       "type": "organisation",
       "label": "santak.com.sg",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24923,7 +24844,7 @@
       "meta": {
         "occurredAt": "2026-11-20",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0438"
       }
@@ -24933,7 +24854,7 @@
       "type": "organisation",
       "label": "wakao.co.jp",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24943,7 +24864,7 @@
       "meta": {
         "occurredAt": "2026-11-18",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0430"
       }
@@ -24953,7 +24874,7 @@
       "type": "organisation",
       "label": "cih.com.vn",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24963,7 +24884,7 @@
       "meta": {
         "occurredAt": "2026-11-18",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0429"
       }
@@ -24973,7 +24894,7 @@
       "type": "organisation",
       "label": "ASIA FM Taiwan Inc leaks",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -24983,7 +24904,7 @@
       "meta": {
         "occurredAt": "2026-11-17",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0426"
       }
@@ -24993,7 +24914,7 @@
       "type": "organisation",
       "label": "Ministry of Health Malaysia",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -25003,7 +24924,7 @@
       "meta": {
         "occurredAt": "2026-11-15",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0421"
       }
@@ -25013,7 +24934,7 @@
       "type": "organisation",
       "label": "Kayaku Safety Systems Malaysia Sdn Bhd",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -25023,7 +24944,7 @@
       "meta": {
         "occurredAt": "2026-11-15",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0423"
       }
@@ -25033,7 +24954,7 @@
       "type": "organisation",
       "label": "PT. Fiber Networks Indonesia (AltosDLP surveillance platform, fiber.net.id)",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -25043,7 +24964,7 @@
       "meta": {
         "occurredAt": "2026-11-15",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0422"
       }
@@ -25053,7 +24974,7 @@
       "type": "organisation",
       "label": "pah.com.my",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -25063,7 +24984,7 @@
       "meta": {
         "occurredAt": "2026-11-14",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0420"
       }
@@ -25073,7 +24994,7 @@
       "type": "organisation",
       "label": "toyokiki-thailand.com",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -25083,7 +25004,7 @@
       "meta": {
         "occurredAt": "2026-11-13",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0418"
       }
@@ -25093,7 +25014,7 @@
       "type": "organisation",
       "label": "BEAM Society (iBeam platform, www.ibeam.hk)",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -25103,7 +25024,7 @@
       "meta": {
         "occurredAt": "2026-11-10",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0409"
       }
@@ -25113,7 +25034,7 @@
       "type": "organisation",
       "label": "Millimed Thailand (i-HERB)",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -25123,7 +25044,7 @@
       "meta": {
         "occurredAt": "2026-11-10",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0408"
       }
@@ -25133,7 +25054,7 @@
       "type": "organisation",
       "label": "HONG BAO GROUP (lovelywines.co.th)",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -25143,7 +25064,7 @@
       "meta": {
         "occurredAt": "2026-11-10",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0410"
       }
@@ -25153,7 +25074,7 @@
       "type": "organisation",
       "label": "TDS Tech (tdstech.com.vn)",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -25163,7 +25084,7 @@
       "meta": {
         "occurredAt": "2026-11-09",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0403"
       }
@@ -25173,7 +25094,7 @@
       "type": "organisation",
       "label": "UNIC Technology (Thailand) Co., Ltd",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -25183,7 +25104,7 @@
       "meta": {
         "occurredAt": "2026-11-09",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0404"
       }
@@ -25193,7 +25114,7 @@
       "type": "organisation",
       "label": "www.tasteofasia.com.hk",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -25203,7 +25124,7 @@
       "meta": {
         "occurredAt": "2026-11-08",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0400"
       }
@@ -25213,7 +25134,7 @@
       "type": "organisation",
       "label": "starmark.co.th",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -25223,7 +25144,7 @@
       "meta": {
         "occurredAt": "2026-11-04",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0378"
       }
@@ -25233,7 +25154,7 @@
       "type": "organisation",
       "label": "prospecthillcamberwell.com.au",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     },
     {
@@ -25243,7 +25164,7 @@
       "meta": {
         "occurredAt": "2026-11-01",
         "eventTypes": [
-          "ransomware"
+          "Ransomware"
         ],
         "incidentCode": "INC-2026-0361"
       }
@@ -25253,7 +25174,7 @@
       "type": "organisation",
       "label": "synergy.co.id",
       "meta": {
-        "sector": "unspecified"
+        "sector": "Unspecified"
       }
     }
   ],
@@ -25272,7 +25193,7 @@
     },
     {
       "source": "incident:earth-sciences-nz-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25296,7 +25217,7 @@
     },
     {
       "source": "incident:rhcnz-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25320,7 +25241,7 @@
     },
     {
       "source": "incident:oceania-healthcare-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25344,7 +25265,7 @@
     },
     {
       "source": "incident:fmg-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25368,7 +25289,7 @@
     },
     {
       "source": "incident:bpac-clinical-solutions-2026",
-      "target": "event:disruption",
+      "target": "event:Disruption",
       "type": "classified-as",
       "weight": 1
     },
@@ -25392,7 +25313,7 @@
     },
     {
       "source": "incident:foodstuffs-nz-2026",
-      "target": "event:disruption",
+      "target": "event:Disruption",
       "type": "classified-as",
       "weight": 1
     },
@@ -25416,7 +25337,7 @@
     },
     {
       "source": "incident:coastguard-nz-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25446,7 +25367,7 @@
     },
     {
       "source": "incident:woolworths-online-2026",
-      "target": "event:disruption",
+      "target": "event:Disruption",
       "type": "classified-as",
       "weight": 1
     },
@@ -25470,7 +25391,7 @@
     },
     {
       "source": "incident:taumata-arowai-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25494,7 +25415,7 @@
     },
     {
       "source": "incident:maybank2u-2026",
-      "target": "event:disruption",
+      "target": "event:Disruption",
       "type": "classified-as",
       "weight": 1
     },
@@ -25518,7 +25439,7 @@
     },
     {
       "source": "incident:seremban-whatsapp-impersonation-2026",
-      "target": "event:impersonation",
+      "target": "event:Impersonation",
       "type": "classified-as",
       "weight": 1
     },
@@ -25542,7 +25463,7 @@
     },
     {
       "source": "incident:shadowcloud-taiwan-2026",
-      "target": "event:suspected-intrusion",
+      "target": "event:Suspected Intrusion",
       "type": "classified-as",
       "weight": 1
     },
@@ -25572,7 +25493,7 @@
     },
     {
       "source": "incident:nz-police-riod-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25596,7 +25517,7 @@
     },
     {
       "source": "incident:hellofresh-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25620,7 +25541,7 @@
     },
     {
       "source": "incident:kmart-yotpo-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25644,7 +25565,7 @@
     },
     {
       "source": "incident:skycity-omnihyper-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25668,7 +25589,7 @@
     },
     {
       "source": "incident:heb-construction-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25698,7 +25619,7 @@
     },
     {
       "source": "incident:bunnings-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25740,7 +25661,7 @@
     },
     {
       "source": "incident:doordash-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25764,7 +25685,7 @@
     },
     {
       "source": "incident:forest-and-bird-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25794,7 +25715,7 @@
     },
     {
       "source": "incident:flight-centre-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25818,7 +25739,7 @@
     },
     {
       "source": "incident:mfat-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25842,7 +25763,7 @@
     },
     {
       "source": "incident:allied-media-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25866,7 +25787,7 @@
     },
     {
       "source": "incident:the-spinoff-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25890,7 +25811,7 @@
     },
     {
       "source": "incident:nzme-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25914,7 +25835,7 @@
     },
     {
       "source": "incident:rnz-systems-2026",
-      "target": "event:disruption",
+      "target": "event:Disruption",
       "type": "classified-as",
       "weight": 1
     },
@@ -25938,7 +25859,7 @@
     },
     {
       "source": "incident:manage-my-health-2025",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -25986,7 +25907,7 @@
     },
     {
       "source": "incident:changi-airport-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26016,7 +25937,7 @@
     },
     {
       "source": "incident:uob-kay-hian-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26040,7 +25961,7 @@
     },
     {
       "source": "incident:nhg-health-crm-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26064,13 +25985,13 @@
     },
     {
       "source": "incident:gmp-recruitment-2026",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
     {
       "source": "incident:gmp-recruitment-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26106,7 +26027,7 @@
     },
     {
       "source": "incident:dcs-card-centre-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26136,7 +26057,7 @@
     },
     {
       "source": "incident:petron-malaysia-fleet-2026",
-      "target": "event:disruption",
+      "target": "event:Disruption",
       "type": "classified-as",
       "weight": 1
     },
@@ -26160,7 +26081,7 @@
     },
     {
       "source": "incident:bdms-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26184,7 +26105,7 @@
     },
     {
       "source": "incident:archipelago-hotels-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26208,7 +26129,7 @@
     },
     {
       "source": "incident:eclass-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26232,7 +26153,7 @@
     },
     {
       "source": "incident:hkicpa-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26256,7 +26177,7 @@
     },
     {
       "source": "incident:dell-international-korea-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26286,7 +26207,7 @@
     },
     {
       "source": "incident:icecream-media-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26322,7 +26243,7 @@
     },
     {
       "source": "incident:digital-agency-mynaportal-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26346,7 +26267,7 @@
     },
     {
       "source": "incident:suntory-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26370,7 +26291,7 @@
     },
     {
       "source": "incident:regis-healthcare-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26394,7 +26315,7 @@
     },
     {
       "source": "incident:acnc-charity-portal-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26418,7 +26339,7 @@
     },
     {
       "source": "incident:david-jones-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26442,7 +26363,7 @@
     },
     {
       "source": "incident:unc3886-singapore-telcos-2025",
-      "target": "event:suspected-intrusion",
+      "target": "event:Suspected Intrusion",
       "type": "classified-as",
       "weight": 1
     },
@@ -26490,7 +26411,7 @@
     },
     {
       "source": "incident:parking-sg-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -26520,7 +26441,7 @@
     },
     {
       "source": "incident:litellm-singapore-government-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -32430,7 +32351,7 @@
     },
     {
       "source": "incident:umd-ntt-communications-corporation-2025-03-07-d1c2b3a4",
-      "target": "event:Exploitation Of Application Server",
+      "target": "event:Exploitation of Application Server",
       "type": "classified-as",
       "weight": 1
     },
@@ -32496,7 +32417,7 @@
     },
     {
       "source": "incident:umd-brydens-lawyers-2025-03-13-9ca5f7b3",
-      "target": "event:Exploitation Of Application Server",
+      "target": "event:Exploitation of Application Server",
       "type": "classified-as",
       "weight": 1
     },
@@ -32526,7 +32447,7 @@
     },
     {
       "source": "incident:umd-wemix-wemade-2025-03-18-e6f7a8b9",
-      "target": "event:Exploitation Of Application Server",
+      "target": "event:Exploitation of Application Server",
       "type": "classified-as",
       "weight": 1
     },
@@ -32556,7 +32477,7 @@
     },
     {
       "source": "incident:umd-bank-indonesia-2025-03-19-a1c3e5b7",
-      "target": "event:External Denial Of Service",
+      "target": "event:External Denial of Service",
       "type": "classified-as",
       "weight": 1
     },
@@ -32586,7 +32507,7 @@
     },
     {
       "source": "incident:umd-james-pascoe-group-2025-03-19-e1c7a9b3",
-      "target": "event:Exploitation Of Application Server",
+      "target": "event:Exploitation of Application Server",
       "type": "classified-as",
       "weight": 1
     },
@@ -32646,7 +32567,7 @@
     },
     {
       "source": "incident:umd-nsw-online-registry-department-of-communities-an-2025-03-26-d4e6f8a1",
-      "target": "event:Exploitation Of Application Server",
+      "target": "event:Exploitation of Application Server",
       "type": "classified-as",
       "weight": 1
     },
@@ -32676,7 +32597,7 @@
     },
     {
       "source": "incident:umd-square-enix-2025-03-26-a1d2f3b4",
-      "target": "event:External Denial Of Service",
+      "target": "event:External Denial of Service",
       "type": "classified-as",
       "weight": 1
     },
@@ -32712,7 +32633,7 @@
     },
     {
       "source": "incident:umd-university-of-notre-dame-australia-2025-03-27-a9f3b7c2",
-      "target": "event:Exploitation Of Application Server",
+      "target": "event:Exploitation of Application Server",
       "type": "classified-as",
       "weight": 1
     },
@@ -32748,7 +32669,7 @@
     },
     {
       "source": "incident:umd-undisclosed-fashion-firm-hong-kong-2025-03-27-b1y0c3a9",
-      "target": "event:Exploitation Of Application Server",
+      "target": "event:Exploitation of Application Server",
       "type": "classified-as",
       "weight": 1
     },
@@ -32778,7 +32699,7 @@
     },
     {
       "source": "incident:umd-health-new-zealand-te-whatu-ora-central-region-2025-03-27-8fa3c1d2",
-      "target": "event:Exploitation Of Application Server",
+      "target": "event:Exploitation of Application Server",
       "type": "classified-as",
       "weight": 1
     },
@@ -32838,7 +32759,7 @@
     },
     {
       "source": "incident:umd-imaginex-management-company-limited-2025-03-31-d5a1c7e9",
-      "target": "event:Exploitation Of Application Server",
+      "target": "event:Exploitation of Application Server",
       "type": "classified-as",
       "weight": 1
     },
@@ -36204,7 +36125,7 @@
     },
     {
       "source": "incident:umd-legal-practice-board-of-western-australia-2025-10-02-0ebbb0cf",
-      "target": "actor:DireWolf",
+      "target": "actor:Direwolf",
       "type": "attributed-actor",
       "weight": 1
     },
@@ -36828,7 +36749,7 @@
     },
     {
       "source": "incident:umd-banco-hipotecario-del-uruguay-2025-10-13-55aa66bb",
-      "target": "event:Exploitation Of Application Server",
+      "target": "event:Exploitation of Application Server",
       "type": "classified-as",
       "weight": 1
     },
@@ -36864,7 +36785,7 @@
     },
     {
       "source": "incident:umd-ansell-limited-2025-10-14-t7o2c3d4",
-      "target": "event:Exploitation Of Application Server",
+      "target": "event:Exploitation of Application Server",
       "type": "classified-as",
       "weight": 1
     },
@@ -36894,7 +36815,7 @@
     },
     {
       "source": "incident:umd-vietnam-airlines-2025-10-14-c3d4e5f6",
-      "target": "event:Exploitation Of Application Server",
+      "target": "event:Exploitation of Application Server",
       "type": "classified-as",
       "weight": 1
     },
@@ -37698,7 +37619,7 @@
     },
     {
       "source": "incident:umd-department-of-the-interior-and-local-government--2025-11-23-n4f7k2p9",
-      "target": "actor:HappyGoLuckyPH",
+      "target": "actor:Happy Go Lucky PH",
       "type": "attributed-actor",
       "weight": 1
     },
@@ -38406,7 +38327,7 @@
     },
     {
       "source": "incident:umd-final-fantasy-14-s-european-or-asian-servers-2026-01-06-9c5b7f6b",
-      "target": "event:External denial of service",
+      "target": "event:External Denial of Service",
       "type": "classified-as",
       "weight": 1
     },
@@ -40122,7 +40043,13 @@
     },
     {
       "source": "incident:umd-nippon-medical-school-musashi-kosugi-hospital-2026-02-13-7a1c9e0b",
-      "target": "event:Data Attack;Exploitation of Application Server",
+      "target": "event:Data Attack",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:umd-nippon-medical-school-musashi-kosugi-hospital-2026-02-13-7a1c9e0b",
+      "target": "event:Exploitation of Application Server",
       "type": "classified-as",
       "weight": 1
     },
@@ -43716,7 +43643,7 @@
     },
     {
       "source": "incident:umd-house-of-representatives-of-the-philippines-2026-06-14-vr7yg878",
-      "target": "actor:Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, NullSec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta",
+      "target": "actor:Philippine Cyber Alliance (PCA), DeathNote Hackers, Anonymous Philippines, Nullsec Philippines, The Nexus Squad, Sentinel X, Philippine Cyber Mafia, CyberMad, Klammer, Anonymous Caloocan, Philippine Hacking University, Cryptonymz, OXTERROR, OXZHEN, V3ndetta",
       "type": "attributed-actor",
       "weight": 1
     },
@@ -44592,7 +44519,7 @@
     },
     {
       "source": "incident:umd-olpha-2026-07-09-e462b9c7",
-      "target": "actor:Bytetobreach",
+      "target": "actor:ByteToBreach",
       "type": "attributed-actor",
       "weight": 1
     },
@@ -50376,7 +50303,7 @@
     },
     {
       "source": "incident:umd-marvinpac-cz-s-r-o-2026-10-30-9d4a7f12",
-      "target": "actor:Settra",
+      "target": "actor:SETTRA",
       "type": "attributed-actor",
       "weight": 1
     },
@@ -50844,7 +50771,7 @@
     },
     {
       "source": "incident:umd-nsw-health-2026-11-04-73deb82d",
-      "target": "actor:bytetobreach",
+      "target": "actor:ByteToBreach",
       "type": "attributed-actor",
       "weight": 1
     },
@@ -51108,7 +51035,7 @@
     },
     {
       "source": "incident:umd-alliance-graduate-school-2026-11-06-b339c3f0",
-      "target": "actor:NullSec Philippines",
+      "target": "actor:Nullsec Philippines",
       "type": "attributed-actor",
       "weight": 1
     },
@@ -53478,7 +53405,7 @@
     },
     {
       "source": "incident:umd-megastar-financial-2026-11-27-b97753ec",
-      "target": "actor:BrainCipher",
+      "target": "actor:Brain Cipher",
       "type": "attributed-actor",
       "weight": 1
     },
@@ -54054,7 +53981,7 @@
     },
     {
       "source": "incident:pcgg-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54078,7 +54005,7 @@
     },
     {
       "source": "incident:dict-ph-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54102,7 +54029,7 @@
     },
     {
       "source": "incident:pagcor-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54126,7 +54053,7 @@
     },
     {
       "source": "incident:doj-oadr-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54150,7 +54077,7 @@
     },
     {
       "source": "incident:pcg-ph-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54174,7 +54101,7 @@
     },
     {
       "source": "incident:dti-ph-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54198,7 +54125,7 @@
     },
     {
       "source": "incident:phivolcs-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54222,7 +54149,7 @@
     },
     {
       "source": "incident:neust-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54246,7 +54173,7 @@
     },
     {
       "source": "incident:ucn-ph-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54270,7 +54197,7 @@
     },
     {
       "source": "incident:dilg-ouso-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54294,7 +54221,7 @@
     },
     {
       "source": "incident:bjmp-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54318,7 +54245,7 @@
     },
     {
       "source": "incident:doh-caraga-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54342,7 +54269,7 @@
     },
     {
       "source": "incident:lnu-ph-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54366,7 +54293,7 @@
     },
     {
       "source": "incident:up-pgh-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54390,7 +54317,7 @@
     },
     {
       "source": "incident:da-ph-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54414,7 +54341,7 @@
     },
     {
       "source": "incident:psa-ph-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54438,7 +54365,7 @@
     },
     {
       "source": "incident:omb-ph-breach-notice-2026",
-      "target": "event:suspected-breach",
+      "target": "event:Suspected Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54462,7 +54389,7 @@
     },
     {
       "source": "incident:nguyen-tri-phuong-hospital-2026",
-      "target": "event:disruption",
+      "target": "event:Disruption",
       "type": "classified-as",
       "weight": 1
     },
@@ -54486,7 +54413,7 @@
     },
     {
       "source": "incident:cambodia-banks-nbc-2026",
-      "target": "event:unauthorised-transfer",
+      "target": "event:Unauthorised Transfer",
       "type": "classified-as",
       "weight": 1
     },
@@ -54510,7 +54437,7 @@
     },
     {
       "source": "incident:kfc-japan-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54534,7 +54461,7 @@
     },
     {
       "source": "incident:korea-customs-travellers-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54558,7 +54485,7 @@
     },
     {
       "source": "incident:snuh-kpn-payment-2026",
-      "target": "event:data-breach",
+      "target": "event:Data Breach",
       "type": "classified-as",
       "weight": 1
     },
@@ -54582,7 +54509,7 @@
     },
     {
       "source": "incident:ransomlook-goodoc-20261226",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54606,7 +54533,7 @@
     },
     {
       "source": "incident:ransomlook-law-firm-hyun-20261226",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54630,7 +54557,7 @@
     },
     {
       "source": "incident:ransomlook-shinyoung-20261226",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54654,7 +54581,7 @@
     },
     {
       "source": "incident:ransomlook-cpm-agriculture-co-th-20261226",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54678,7 +54605,7 @@
     },
     {
       "source": "incident:ransomlook-kokensha-jp-20261226",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54702,7 +54629,7 @@
     },
     {
       "source": "incident:ransomlook-bp-sinopec-com-sg-20261226",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54726,7 +54653,7 @@
     },
     {
       "source": "incident:ransomlook-durq-com-tw-20261226",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54750,7 +54677,7 @@
     },
     {
       "source": "incident:ransomlook-esmt-https-www-esmt-com-tw-en-20261225",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54774,7 +54701,7 @@
     },
     {
       "source": "incident:ransomlook-aw-indonesia-20261222",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54798,7 +54725,7 @@
     },
     {
       "source": "incident:ransomlook-tonkin-com-au-20261221",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54822,7 +54749,7 @@
     },
     {
       "source": "incident:ransomlook-uq-edu-au-20261221",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54846,7 +54773,7 @@
     },
     {
       "source": "incident:ransomlook-wehi-edu-au-20261221",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54870,7 +54797,7 @@
     },
     {
       "source": "incident:ransomlook-matchworks-com-au-20261221",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54894,7 +54821,7 @@
     },
     {
       "source": "incident:ransomlook-metlifecare-co-nz-20261221",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54918,7 +54845,7 @@
     },
     {
       "source": "incident:ransomlook-niwa-co-nz-20261221",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54942,7 +54869,7 @@
     },
     {
       "source": "incident:ransomlook-pepsi-cola-products-philippines-inc-pcppi-20261218",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54966,7 +54893,7 @@
     },
     {
       "source": "incident:ransomlook-legalaid-nsw-gov-au-20261216",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -54990,7 +54917,7 @@
     },
     {
       "source": "incident:ransomlook-metrofin-com-au-20261216",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55014,7 +54941,7 @@
     },
     {
       "source": "incident:ransomlook-muh-org-au-20261216",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55038,7 +54965,7 @@
     },
     {
       "source": "incident:ransomlook-hearing-com-au-20261216",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55062,7 +54989,7 @@
     },
     {
       "source": "incident:ransomlook-bom-gov-au-20261216",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55086,7 +55013,7 @@
     },
     {
       "source": "incident:ransomlook-r-f-property-australia-20261216",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55110,7 +55037,7 @@
     },
     {
       "source": "incident:ransomlook-warrigal-com-au-20261216",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55134,7 +55061,7 @@
     },
     {
       "source": "incident:ransomlook-amanaliving-com-au-20261216",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55158,7 +55085,7 @@
     },
     {
       "source": "incident:ransomlook-cgw-com-au-20261214",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55182,7 +55109,7 @@
     },
     {
       "source": "incident:ransomlook-cgn-korea-holdings-co-ltd-20261214",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55206,7 +55133,7 @@
     },
     {
       "source": "incident:ransomlook-forhealth-group-australia-20261210",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55230,7 +55157,7 @@
     },
     {
       "source": "incident:ransomlook-cabrini-health-australia-20261210",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55254,7 +55181,7 @@
     },
     {
       "source": "incident:ransomlook-mind-australia-20261210",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55278,7 +55205,7 @@
     },
     {
       "source": "incident:ransomlook-mandom-malaysia-sdn-bhd-20261208",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55302,7 +55229,7 @@
     },
     {
       "source": "incident:ransomlook-cypress-com-tw-20261207",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55326,7 +55253,7 @@
     },
     {
       "source": "incident:ransomlook-progas-com-au-20261204",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55350,7 +55277,7 @@
     },
     {
       "source": "incident:ransomlook-pascongroup-com-au-20261204",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55374,7 +55301,7 @@
     },
     {
       "source": "incident:ransomlook-starwood-furniture-indonesia-20261202",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55398,7 +55325,7 @@
     },
     {
       "source": "incident:ransomlook-obriengroupaustralia-com-au-20261123",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55422,7 +55349,7 @@
     },
     {
       "source": "incident:ransomlook-tiic-com-ph-20261121",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55446,7 +55373,7 @@
     },
     {
       "source": "incident:ransomlook-santak-com-sg-20261121",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55470,7 +55397,7 @@
     },
     {
       "source": "incident:ransomlook-wakao-co-jp-20261120",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55494,7 +55421,7 @@
     },
     {
       "source": "incident:ransomlook-cih-com-vn-20261118",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55518,7 +55445,7 @@
     },
     {
       "source": "incident:ransomlook-asia-fm-taiwan-inc-leaks-20261118",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55542,7 +55469,7 @@
     },
     {
       "source": "incident:ransomlook-ministry-of-health-malaysia-20261117",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55566,7 +55493,7 @@
     },
     {
       "source": "incident:ransomlook-kayaku-safety-systems-malaysia-sdn-bhd-20261115",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55590,7 +55517,7 @@
     },
     {
       "source": "incident:ransomlook-pt-fiber-networks-indonesia-altosdlp-surveillanc-20261115",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55614,7 +55541,7 @@
     },
     {
       "source": "incident:ransomlook-pah-com-my-20261115",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55638,7 +55565,7 @@
     },
     {
       "source": "incident:ransomlook-toyokiki-thailand-com-20261114",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55662,7 +55589,7 @@
     },
     {
       "source": "incident:ransomlook-beam-society-ibeam-platform-www-ibeam-hk-20261113",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55686,7 +55613,7 @@
     },
     {
       "source": "incident:ransomlook-millimed-thailand-i-herb-20261110",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55710,7 +55637,7 @@
     },
     {
       "source": "incident:ransomlook-hong-bao-group-lovelywines-co-th-20261110",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55734,7 +55661,7 @@
     },
     {
       "source": "incident:ransomlook-tds-tech-tdstech-com-vn-20261110",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55758,7 +55685,7 @@
     },
     {
       "source": "incident:ransomlook-unic-technology-thailand-co-ltd-20261109",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55782,7 +55709,7 @@
     },
     {
       "source": "incident:ransomlook-www-tasteofasia-com-hk-20261109",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55806,7 +55733,7 @@
     },
     {
       "source": "incident:ransomlook-starmark-co-th-20261108",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55830,7 +55757,7 @@
     },
     {
       "source": "incident:ransomlook-prospecthillcamberwell-com-au-20261104",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
@@ -55854,7 +55781,7 @@
     },
     {
       "source": "incident:ransomlook-synergy-co-id-20261101",
-      "target": "event:ransomware",
+      "target": "event:Ransomware",
       "type": "classified-as",
       "weight": 1
     },
