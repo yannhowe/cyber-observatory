@@ -2,6 +2,14 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Overview tab and clickable view bar
+
+- Rebased onto `main` at `bda4e02` after pull request #49. The More filters drawer, collapsed left filter rail, Directory crawl-source catalog, WebGL globe fallback, globe arc removal, JAPAC-only export, header brand home reset, Severity-filter removal, 1-second verified ticker, search token matching, and the 684-incident JPAC corpus stay in place.
+- Combined Spatial and Analytics into one **Overview** tab. Overview is the default landing view. The 3D globe and 2D map sit at the top, and the Analytics counts, monthly stack, Sankey flows, and Breakdowns sit directly below. Both blocks share the same filters, date window, click-to-drawer interactions, and URL state.
+- The top-level tabs are **Overview**, **Graph**, and **Directory**. The tab bar is a full-width segmented track with icons, labels, a sliding active pill, inactive hover, and pointer cursor so the three tabs read as clickable controls on desktop and mobile.
+- Canonical links use `view=overview` as the omitted default, `view=graph`, and `view=directory`. Legacy `?view=spatial`, `?tab=spatial`, `?view=analytics`, and `?tab=analytics` open Overview. Opening `view=analytics` or `tab=analytics` scrolls to the Analytics block. Legacy `tab=graph|directory` and `view=globe|map` still restore Graph, Directory, and the globe or map surface.
+- Header brand home reset still clears filters and drawers and now returns to Overview. Graph, Directory, the flyout Record lens, shareable slice URLs, the More filters drawer, the WebGL fallback, and JPAC-only filtering stay in place.
+
 ## 27 December 2026 • More filters drawer
 
 - Rebased onto `main` at `af03eed` after pull request #48. Globe arc removal, the WebGL globe fallback, Directory crawl sources, the JAPAC-only export, Severity-filter removal, the 1-second verified ticker, search token matching, ingest runbook, header brand home reset, monthly stacked-bar tooltip totals, canonical vocabulary, shareable URL state, and the lean chrome stay in place.

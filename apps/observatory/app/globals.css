@@ -1233,14 +1233,77 @@ kbd {
 }
 
 .view-tabs {
-  margin-bottom: 1rem;
+  margin: 0.15rem 0 1.15rem;
   max-width: 100%;
+}
+
+.view-tabs-pills {
+  display: flex;
+  width: 100%;
+}
+
+.view-tabs-list[data-slot="tabs-list"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  height: auto !important;
+  min-height: 3rem;
+  padding: 0.3rem;
+  gap: 0.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.75rem;
+  background: var(--bg-sunken);
+  box-shadow: var(--shadow);
+}
+
+.view-tabs-trigger[data-slot="tabs-trigger"] {
+  height: 2.45rem !important;
+  min-height: 2.45rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem !important;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.view-tabs-trigger[data-slot="tabs-trigger"]:hover {
+  background: var(--hover);
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--line-strong) 80%, transparent);
+}
+
+.view-tabs-trigger[data-slot="tabs-trigger"][data-state="active"],
+.view-tabs-trigger[data-slot="tabs-trigger"][data-active] {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.view-tabs-trigger[data-slot="tabs-trigger"] svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.overview-stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.overview-analytics {
+  display: grid;
+  gap: 1rem;
+  scroll-margin-top: 1rem;
 }
 
 .view-tabs [data-slot="tabs-list"],
 .global-filters [data-slot="tabs-list"] {
   max-width: 100%;
   overflow-x: auto;
+}
+
+.view-tabs .view-tabs-list[data-slot="tabs-list"] {
+  overflow: visible;
 }
 
 .mobile-only {
@@ -1325,7 +1388,15 @@ kbd {
     min-width: 0;
   }
 
-  .view-tabs [data-slot="tabs-list"],
+  .view-tabs [data-slot="tabs-list"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex-wrap: nowrap;
+    height: auto !important;
+    min-height: 2.85rem;
+    overflow: visible;
+  }
+
   .directory-tabs [data-slot="tabs-list"] {
     flex-wrap: wrap;
     height: auto !important;
@@ -1335,7 +1406,13 @@ kbd {
     row-gap: 0.2rem;
   }
 
-  .view-tabs [data-slot="tabs-trigger"],
+  .view-tabs [data-slot="tabs-trigger"] {
+    height: 2.35rem !important;
+    min-width: 0;
+    padding-inline: 0.35rem;
+    font-size: 0.82rem;
+  }
+
   .directory-tabs [data-slot="tabs-trigger"] {
     flex: 0 0 auto;
     height: 2rem !important;

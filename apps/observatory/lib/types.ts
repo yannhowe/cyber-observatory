@@ -211,7 +211,7 @@ export type VizProps = {
   playing: boolean;
 };
 
-export type PresetView = "spatial" | "analytics" | "graph" | "directory";
+export type PresetView = "overview" | "graph" | "directory";
 
 export type SpatialSurface = "both" | "globe" | "map";
 
