@@ -17,16 +17,45 @@ test("export writes the required static files from real incidents", () => {
   const timeline = read("timeline.json");
   const meta = read("meta.json");
 
-  assert.equal(incidents.length, 44);
+  assert.equal(incidents.length, 47);
   assert.equal(markets.length, 13);
-  assert.equal(meta.incidentCount, 44);
+  assert.equal(meta.incidentCount, 47);
   assert.equal(meta.marketCount, 13);
   assert.equal(meta.basePath, "/cyber-observatory");
+  assert.equal(meta.schemaVersion, "1.1.0");
   assert.ok(graph.nodes.length > 0);
   assert.ok(timeline.buckets.length > 0);
-  assert.ok(incidents.every((incident) => incident.actors.length === 0));
-  assert.ok(incidents.every((incident) => incident.cves.length === 0));
-  assert.ok(incidents.every((incident) => incident.taxonomy.length === 0));
   assert.ok(incidents.every((incident) => incident.sources.length > 0));
+  assert.ok(incidents.every((incident) => incident.technicalDetails));
   assert.ok(incidents.some((incident) => incident.id === "fmg-2026"));
+});
+
+test("export reads later assertion inserts and publishes evidenced technical fields", () => {
+  const incidents = read("incidents.json");
+  const graph = read("graph.json");
+  const dcs = incidents.find((incident) => incident.id === "dcs-card-centre-2026");
+  const bunnings = incidents.find((incident) => incident.id === "bunnings-2026");
+  const parking = incidents.find((incident) => incident.id === "parking-sg-2026");
+  const telcos = incidents.find((incident) => incident.id === "unc3886-singapore-telcos-2025");
+  const mmh = incidents.find((incident) => incident.id === "manage-my-health-2025");
+
+  assert.match(dcs.technicalDetails.initialAccess, /API endpoints/i);
+  assert.match(bunnings.technicalDetails.initialAccess, /system vulnerability/i);
+  assert.equal(parking.severity, "critical");
+  assert.equal(telcos.severity, "");
+  assert.deepEqual(telcos.actors, ["UNC3886"]);
+  assert.deepEqual(mmh.actors, ["Kazu"]);
+  assert.ok(dcs.taxonomy.some((term) => term.id === "T1190" && term.mode === "inferred"));
+  assert.ok(incidents.every((incident) => incident.cves.length === 0));
+  assert.ok(incidents.every((incident) => Array.isArray(incident.technicalDetails.cveEnrichment)));
+  assert.ok(graph.nodes.every((node) => node.type !== "cve" || incidents.some((incident) => incident.cves.includes(node.label))));
+  assert.equal(graph.nodes.filter((node) => node.type === "cve").length, 0);
+  assert.ok(graph.nodes.some((node) => node.type === "actor" && node.label === "UNC3886"));
+  assert.ok(graph.nodes.some((node) => node.type === "actor" && node.label === "Kazu"));
+  assert.ok(
+    graph.edges.some(
+      (edge) => edge.source === "incident:unc3886-singapore-telcos-2025" && edge.target === "actor:UNC3886",
+    ),
+  );
+  assert.ok(incidents.filter((incident) => incident.technicalDetails.postMortems.length > 0).length >= 8);
 });

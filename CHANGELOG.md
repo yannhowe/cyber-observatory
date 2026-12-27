@@ -114,6 +114,19 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Named open pull request #8 as the graph and charts step after pull request #3 closed.
 - After pull requests #8 and #5 merged, refreshed the current-state notes so they no longer treat those pull requests as waiting to merge.
 
+## 27 December 2026 • Real incidents only, and linked CVE enrichment
+
+- Public `apps/web` pages now list real incidents only. Demo-mode fallbacks, the fictional Harbourline corpus, collected-title listings, and the demo banner are gone from the public UI.
+- The vulnerabilities page no longer lists the unlinked global CVE catalog. KEV, NVD and EPSS scores appear only for CVEs linked to a published incident.
+- The static exporter enriches exploited CVEs from the stored KEV/NVD/EPSS lookup and adds a graph campaign node when the same CVE is linked to more than one incident.
+
+## 27 December 2026 • Technical details and exporter
+
+- Fixed `apps/observatory/scripts/export-static-data.mjs` so later SQL assertion inserts are read. The export now fills severity, actors, CVEs, MITRE ATT&CK taxonomy, and a structured `technicalDetails` block from evidenced rows only.
+- Enriched published incidents with publicly reported technical details and official post-mortem summaries. Added three incidents with official technical reports: UNC3886 and the Singapore telcos, Parking.sg, and the LiteLLM government supply-chain case.
+- Actor nodes now appear in `graph.json` when actor fields are populated. The default graph view hides source, actor, technique, and CVE nodes; type filters and incident focus reveal them.
+- The Evidence Drawer shows the technical breakdown, inferred ATT&CK labels, and official post-mortem links.
+
 ## 27 December 2026 • Observatory shadcn upgrade
 
 - Rebased onto `main` at `907fb31`, which already contains the globe, map, Sigma graph, ECharts analytics, the 44-incident export, and the agent docs.

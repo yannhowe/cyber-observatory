@@ -20,5 +20,6 @@ node tests/quality.mjs
 curl -sf http://127.0.0.1:3000/api/health
 echo
 curl -sf -o /dev/null -w "admin_anon:%{http_code}\n" http://127.0.0.1:3000/admin
-curl -sf http://127.0.0.1:3000/incidents/harbourline-retail-2026 | grep -q "Harbourline"
+curl -sf http://127.0.0.1:3000/incidents/dcs-card-centre-2026 | grep -q "DCS Card Centre"
+test "$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:3000/incidents/harbourline-retail-2026)" = "404"
 echo "verify complete"

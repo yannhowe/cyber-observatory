@@ -6,7 +6,7 @@
       "label": "Singapore",
       "meta": {
         "code": "SG",
-        "incidentCount": 5
+        "incidentCount": 8
       }
     },
     {
@@ -400,6 +400,16 @@
       }
     },
     {
+      "id": "taxonomy:mitre-attack:T1102",
+      "type": "taxonomy",
+      "label": "Web Service",
+      "meta": {
+        "taxonomyType": "mitre-attack",
+        "termId": "T1102",
+        "mode": "inferred"
+      }
+    },
+    {
       "id": "incident:nz-police-riod-2026",
       "type": "incident",
       "label": "NZ Police",
@@ -511,6 +521,24 @@
       "label": "Bunnings",
       "meta": {
         "sector": "retail"
+      }
+    },
+    {
+      "id": "source:Bunnings",
+      "type": "source",
+      "label": "Bunnings",
+      "meta": {
+        "url": "https://www.bunnings.co.nz/help-centre/bunnings-cyber-security-incident"
+      }
+    },
+    {
+      "id": "taxonomy:mitre-attack:T1190",
+      "type": "taxonomy",
+      "label": "Exploit Public-Facing Application",
+      "meta": {
+        "taxonomyType": "mitre-attack",
+        "termId": "T1190",
+        "mode": "inferred"
       }
     },
     {
@@ -685,11 +713,29 @@
       }
     },
     {
-      "id": "source:privacy.org.nz",
+      "id": "source:NZ Privacy Commissioner",
       "type": "source",
-      "label": "privacy.org.nz",
+      "label": "NZ Privacy Commissioner",
       "meta": {
         "url": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/"
+      }
+    },
+    {
+      "id": "actor:Kazu",
+      "type": "actor",
+      "label": "Kazu",
+      "meta": {
+        "actor": "Kazu"
+      }
+    },
+    {
+      "id": "taxonomy:mitre-attack:T1078",
+      "type": "taxonomy",
+      "label": "Valid Accounts",
+      "meta": {
+        "taxonomyType": "mitre-attack",
+        "termId": "T1078",
+        "mode": "inferred"
       }
     },
     {
@@ -717,6 +763,14 @@
       "label": "changiairport.com",
       "meta": {
         "url": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html"
+      }
+    },
+    {
+      "id": "source:CAAS",
+      "type": "source",
+      "label": "CAAS",
+      "meta": {
+        "url": "https://www.caas.gov.sg/resources/media-and-publication/newsroom/statement-on-recent-cybersecurity-incident-in-aviation-sector/"
       }
     },
     {
@@ -800,11 +854,21 @@
       "meta": {}
     },
     {
-      "id": "source:pdpc.gov.sg",
+      "id": "source:PDPC Singapore",
       "type": "source",
-      "label": "pdpc.gov.sg",
+      "label": "PDPC Singapore",
       "meta": {
         "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd"
+      }
+    },
+    {
+      "id": "taxonomy:mitre-attack:T1486",
+      "type": "taxonomy",
+      "label": "Data Encrypted for Impact",
+      "meta": {
+        "taxonomyType": "mitre-attack",
+        "termId": "T1486",
+        "mode": "inferred"
       }
     },
     {
@@ -927,9 +991,9 @@
       }
     },
     {
-      "id": "source:hkcert.org",
+      "id": "source:HKCERT",
       "type": "source",
-      "label": "hkcert.org",
+      "label": "HKCERT",
       "meta": {
         "url": "https://www.hkcert.org/blog/eclass-cyberattack-exposes-data-from-around-50-schools-hkcert-warns-schools-and-parents-of-targeted-phishing-attacks"
       }
@@ -981,9 +1045,9 @@
       }
     },
     {
-      "id": "source:pipc.go.kr",
+      "id": "source:PIPC",
       "type": "source",
-      "label": "pipc.go.kr",
+      "label": "PIPC",
       "meta": {
         "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12759"
       }
@@ -1027,9 +1091,9 @@
       }
     },
     {
-      "id": "source:digital.go.jp",
+      "id": "source:Digital Agency Japan",
       "type": "source",
-      "label": "digital.go.jp",
+      "label": "Digital Agency Japan",
       "meta": {
         "url": "https://www.digital.go.jp/en/press/20261225_01"
       }
@@ -1108,9 +1172,9 @@
       }
     },
     {
-      "id": "source:acnc.gov.au",
+      "id": "source:ACNC",
       "type": "source",
-      "label": "acnc.gov.au",
+      "label": "ACNC",
       "meta": {
         "url": "https://www.acnc.gov.au/media/news/unauthorised-access-names-and-email-addresses-352-acnc-charity-portal-records"
       }
@@ -1132,6 +1196,123 @@
       "label": "David Jones",
       "meta": {
         "sector": "retail"
+      }
+    },
+    {
+      "id": "incident:unc3886-singapore-telcos-2025",
+      "type": "incident",
+      "label": "Singapore major telecommunications operators",
+      "meta": {
+        "occurredAt": "2025-07-18",
+        "eventTypes": [
+          "suspected-intrusion"
+        ]
+      }
+    },
+    {
+      "id": "organisation:singapore-telcos",
+      "type": "organisation",
+      "label": "Singapore major telecommunications operators",
+      "meta": {
+        "sector": "telecommunications"
+      }
+    },
+    {
+      "id": "source:CSA Singapore",
+      "type": "source",
+      "label": "CSA Singapore",
+      "meta": {
+        "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/"
+      }
+    },
+    {
+      "id": "source:IMDA",
+      "type": "source",
+      "label": "IMDA",
+      "meta": {
+        "url": "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/largest-cyber-operation-mounted-to-counter-unc3886-threat"
+      }
+    },
+    {
+      "id": "actor:UNC3886",
+      "type": "actor",
+      "label": "UNC3886",
+      "meta": {
+        "actor": "UNC3886"
+      }
+    },
+    {
+      "id": "taxonomy:mitre-attack:T1014",
+      "type": "taxonomy",
+      "label": "Rootkit",
+      "meta": {
+        "taxonomyType": "mitre-attack",
+        "termId": "T1014",
+        "mode": "inferred"
+      }
+    },
+    {
+      "id": "incident:parking-sg-2026",
+      "type": "incident",
+      "label": "Parking.sg",
+      "meta": {
+        "occurredAt": "2026-12-14",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:parking-sg",
+      "type": "organisation",
+      "label": "Parking.sg",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "source:Open Government Products",
+      "type": "source",
+      "label": "Open Government Products",
+      "meta": {
+        "url": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did"
+      }
+    },
+    {
+      "id": "incident:litellm-singapore-government-2026",
+      "type": "incident",
+      "label": "Singapore Government agencies using LiteLLM",
+      "meta": {
+        "occurredAt": "2026-09-10",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:singapore-government-litellm",
+      "type": "organisation",
+      "label": "Singapore Government agencies using LiteLLM",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "source:MDDI Singapore",
+      "type": "source",
+      "label": "MDDI Singapore",
+      "meta": {
+        "url": "https://www.mddi.gov.sg/newsroom/mddi-response-to-pq-on-government-and-commercial-data-compromised-in-litellm-supply-chain-attack-and-measures-to-prevent-recurrence/"
+      }
+    },
+    {
+      "id": "taxonomy:mitre-attack:T1195",
+      "type": "taxonomy",
+      "label": "Supply Chain Compromise",
+      "meta": {
+        "taxonomyType": "mitre-attack",
+        "termId": "T1195",
+        "mode": "inferred"
       }
     }
   ],
@@ -1431,6 +1612,12 @@
       "weight": 1
     },
     {
+      "source": "incident:shadowcloud-taiwan-2026",
+      "target": "taxonomy:mitre-attack:T1102",
+      "type": "documented-technique",
+      "weight": 1
+    },
+    {
       "source": "incident:nz-police-riod-2026",
       "target": "organisation:nz-police",
       "type": "affects",
@@ -1578,6 +1765,18 @@
       "source": "incident:bunnings-2026",
       "target": "source:RNZ",
       "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:bunnings-2026",
+      "target": "source:Bunnings",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:bunnings-2026",
+      "target": "taxonomy:mitre-attack:T1190",
+      "type": "documented-technique",
       "weight": 1
     },
     {
@@ -1804,8 +2003,32 @@
     },
     {
       "source": "incident:manage-my-health-2025",
-      "target": "source:privacy.org.nz",
+      "target": "source:NZ Privacy Commissioner",
       "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:manage-my-health-2025",
+      "target": "source:NZ Privacy Commissioner",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:manage-my-health-2025",
+      "target": "source:NZ Privacy Commissioner",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:manage-my-health-2025",
+      "target": "actor:Kazu",
+      "type": "attributed-actor",
+      "weight": 1
+    },
+    {
+      "source": "incident:manage-my-health-2025",
+      "target": "taxonomy:mitre-attack:T1078",
+      "type": "documented-technique",
       "weight": 1
     },
     {
@@ -1829,6 +2052,12 @@
     {
       "source": "incident:changi-airport-2026",
       "target": "source:changiairport.com",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:changi-airport-2026",
+      "target": "source:CAAS",
       "type": "cited",
       "weight": 1
     },
@@ -1906,8 +2135,20 @@
     },
     {
       "source": "incident:gmp-recruitment-2026",
-      "target": "source:pdpc.gov.sg",
+      "target": "source:PDPC Singapore",
       "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:gmp-recruitment-2026",
+      "target": "taxonomy:mitre-attack:T1190",
+      "type": "documented-technique",
+      "weight": 1
+    },
+    {
+      "source": "incident:gmp-recruitment-2026",
+      "target": "taxonomy:mitre-attack:T1486",
+      "type": "documented-technique",
       "weight": 1
     },
     {
@@ -1930,8 +2171,14 @@
     },
     {
       "source": "incident:dcs-card-centre-2026",
-      "target": "source:pdpc.gov.sg",
+      "target": "source:PDPC Singapore",
       "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:dcs-card-centre-2026",
+      "target": "taxonomy:mitre-attack:T1190",
+      "type": "documented-technique",
       "weight": 1
     },
     {
@@ -2026,7 +2273,7 @@
     },
     {
       "source": "incident:eclass-2026",
-      "target": "source:hkcert.org",
+      "target": "source:HKCERT",
       "type": "cited",
       "weight": 1
     },
@@ -2074,8 +2321,14 @@
     },
     {
       "source": "incident:dell-international-korea-2026",
-      "target": "source:pipc.go.kr",
+      "target": "source:PIPC",
       "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:dell-international-korea-2026",
+      "target": "taxonomy:mitre-attack:T1078",
+      "type": "documented-technique",
       "weight": 1
     },
     {
@@ -2098,8 +2351,20 @@
     },
     {
       "source": "incident:icecream-media-2026",
-      "target": "source:pipc.go.kr",
+      "target": "source:PIPC",
       "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:icecream-media-2026",
+      "target": "source:PIPC",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:icecream-media-2026",
+      "target": "taxonomy:mitre-attack:T1190",
+      "type": "documented-technique",
       "weight": 1
     },
     {
@@ -2122,7 +2387,7 @@
     },
     {
       "source": "incident:digital-agency-mynaportal-2026",
-      "target": "source:digital.go.jp",
+      "target": "source:Digital Agency Japan",
       "type": "cited",
       "weight": 1
     },
@@ -2194,7 +2459,7 @@
     },
     {
       "source": "incident:acnc-charity-portal-2026",
-      "target": "source:acnc.gov.au",
+      "target": "source:ACNC",
       "type": "cited",
       "weight": 1
     },
@@ -2220,6 +2485,114 @@
       "source": "incident:david-jones-2026",
       "target": "source:RNZ",
       "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:unc3886-singapore-telcos-2025",
+      "target": "organisation:singapore-telcos",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:unc3886-singapore-telcos-2025",
+      "target": "market:SG",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:unc3886-singapore-telcos-2025",
+      "target": "event:suspected-intrusion",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:unc3886-singapore-telcos-2025",
+      "target": "source:CSA Singapore",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:unc3886-singapore-telcos-2025",
+      "target": "source:IMDA",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:unc3886-singapore-telcos-2025",
+      "target": "actor:UNC3886",
+      "type": "attributed-actor",
+      "weight": 1
+    },
+    {
+      "source": "incident:unc3886-singapore-telcos-2025",
+      "target": "taxonomy:mitre-attack:T1190",
+      "type": "documented-technique",
+      "weight": 1
+    },
+    {
+      "source": "incident:unc3886-singapore-telcos-2025",
+      "target": "taxonomy:mitre-attack:T1014",
+      "type": "documented-technique",
+      "weight": 1
+    },
+    {
+      "source": "incident:parking-sg-2026",
+      "target": "organisation:parking-sg",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:parking-sg-2026",
+      "target": "market:SG",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:parking-sg-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:parking-sg-2026",
+      "target": "source:Open Government Products",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:parking-sg-2026",
+      "target": "taxonomy:mitre-attack:T1078",
+      "type": "documented-technique",
+      "weight": 1
+    },
+    {
+      "source": "incident:litellm-singapore-government-2026",
+      "target": "organisation:singapore-government-litellm",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:litellm-singapore-government-2026",
+      "target": "market:SG",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:litellm-singapore-government-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:litellm-singapore-government-2026",
+      "target": "source:MDDI Singapore",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:litellm-singapore-government-2026",
+      "target": "taxonomy:mitre-attack:T1195",
+      "type": "documented-technique",
       "weight": 1
     }
   ]

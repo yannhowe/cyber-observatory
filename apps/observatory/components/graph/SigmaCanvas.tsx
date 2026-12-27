@@ -128,7 +128,7 @@ export default function SigmaCanvas({ graph, selectedId, query, highlightIds, on
         size: (live ? 6 : 4) + Math.min(degree.get(node.id) ?? 1, 10),
         color: !matched || !live ? muted : NODE_COLORS[node.type] ?? accent,
         zIndex: live ? 2 : 1,
-        forceLabel: ["incident", "market", "sector"].includes(node.type),
+        forceLabel: ["incident", "market", "sector", "actor"].includes(node.type),
       });
     }
 

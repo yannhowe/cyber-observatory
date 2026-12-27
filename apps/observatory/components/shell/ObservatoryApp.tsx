@@ -404,7 +404,11 @@ export function ObservatoryApp() {
               <section className="panel">
                 <div className="panel-head">
                   <h2>Relationship graph</h2>
-                  <p>No actor attribution is present in the current export</p>
+                  <p>
+                    {data.incidents.some((incident) => incident.actors.length)
+                      ? "Actor nodes appear when a public source names an actor. The default view keeps those nodes hidden until you filter or focus an incident."
+                      : "No actor attribution is present in the current export"}
+                  </p>
                 </div>
                 <NetworkView {...viz} />
               </section>

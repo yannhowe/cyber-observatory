@@ -16,11 +16,7 @@ const cache = globalThis as unknown as {
 function publicPool() {
   cache.senaPublicPool ??= new Pool({ connectionString: config.publicUrl, max: 8 });
   cache.senaPublicPool.on("connect", (client) => {
-    if (config.env === "production") {
-      void client.query("SET sena.allow_demo = 'off'");
-      return;
-    }
-    void client.query("SET sena.allow_demo = 'on'");
+    void client.query("SET sena.allow_demo = 'off'");
   });
   return cache.senaPublicPool;
 }
@@ -36,13 +32,9 @@ async function startSnapshot() {
     const snapshot = await readFile(path.join(process.cwd(), "data", "observatory-snapshot.sql"), "utf8");
     await db.exec(snapshot);
     await db.exec("SET search_path TO public");
-    if (config.realPublic) {
-      const real = await readFile(path.join(process.cwd(), "data", "real-incidents.sql"), "utf8");
-      await db.exec(real);
-      await db.exec("SET sena.allow_demo = 'off'");
-    } else {
-      await db.exec(config.env === "production" ? "SET sena.allow_demo = 'off'" : "SET sena.allow_demo = 'on'");
-    }
+    const real = await readFile(path.join(process.cwd(), "data", "real-incidents.sql"), "utf8");
+    await db.exec(real);
+    await db.exec("SET sena.allow_demo = 'off'");
     return db;
   } catch (error) {
     await db.close().catch(() => undefined);

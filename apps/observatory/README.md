@@ -17,7 +17,7 @@ Serve the export with the base path in front of `out/`. Every JSON and `_next` a
 
 ## Data
 
-`scripts/export-static-data.mjs` writes `public/data/*.json` from `apps/web/data/real-incidents.sql`. Schema notes are in `DATA_SCHEMA.md`.
+`scripts/export-static-data.mjs` writes `public/data/*.json` from `apps/web/data/real-incidents.sql`. The exporter reads every SQL insert for assertions and evidence, then fills severity, actors, CVEs, ATT&CK taxonomy, and `technicalDetails` only from those evidenced rows. Schema notes are in `DATA_SCHEMA.md`.
 
 ## Viz mounts
 

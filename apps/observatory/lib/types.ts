@@ -8,6 +8,38 @@ export type TaxonomyRef = {
   type: string;
   id: string;
   label: string;
+  mode?: string;
+};
+
+export type PostMortemRef = {
+  title: string;
+  url: string;
+  publisher: string;
+  summary: string;
+};
+
+export type CveEnrichment = {
+  id: string;
+  vendor: string;
+  product: string;
+  cvssScore: number | null;
+  cvssVector: string;
+  kevDate: string;
+  epssScore: number | null;
+  epssAsOf: string;
+};
+
+export type TechnicalDetails = {
+  initialAccess: string;
+  attackVector: string;
+  malwareFamily: string;
+  ransomwareGroup: string;
+  exploitedCves: string[];
+  cveEnrichment: CveEnrichment[];
+  mitreTechniques: TaxonomyRef[];
+  affectedSystems: string[];
+  impactNotes: string;
+  postMortems: PostMortemRef[];
 };
 
 export type GeoPoint = {
@@ -51,6 +83,7 @@ export type Incident = {
   severityRationale: string;
   organisations: OrganisationRef[];
   citations: Citation[];
+  technicalDetails: TechnicalDetails;
 };
 
 export type Market = {

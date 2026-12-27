@@ -20,14 +20,30 @@ Array of incident records.
 | `occurredAt` | string | Disclosure date `YYYY-MM-DD` |
 | `summary` | string | Short public summary |
 | `sources` | `{title,url,publisher}[]` | Cited public reports |
-| `taxonomy` | `{type,id,label}[]` | Empty until coded |
-| `actors` | string[] | Empty until evidenced |
-| `cves` | string[] | Empty until evidenced |
+| `taxonomy` | `{type,id,label,mode}[]` | MITRE ATT&CK terms when evidenced. `mode` is `observed` or `inferred`. Empty until coded |
+| `actors` | string[] | Empty until a public source names an actor |
+| `cves` | string[] | Empty until a public report names a CVE with regional evidence |
 | `geo` | `{market,lat,lon}[]` | Market centroids, not incident locations |
 | `status` | string | `confirmed` or `reported` |
 | `severityRationale` | string | Source rationale text |
 | `organisations` | `{id,name,sector}[]` | Linked organisations |
 | `citations` | object[] | Evidence locators with source URL |
+| `technicalDetails` | object | Structured public technical breakdown |
+
+`technicalDetails` fields:
+
+| Field | Type | Notes |
+|---|---|---|
+| `initialAccess` | string | Observed initial-access statement |
+| `attackVector` | string | Observed attack vector; falls back to initial access when that is the only recorded vector |
+| `malwareFamily` | string | Named malware family when a public source states one |
+| `ransomwareGroup` | string | Named ransomware group when a public source states one |
+| `exploitedCves` | string[] | CVEs named in the incident reports |
+| `cveEnrichment` | `{id,vendor,product,cvssScore,cvssVector,kevDate,epssScore,epssAsOf}[]` | CISA KEV, NVD and EPSS lookup for those exploited CVEs only |
+| `mitreTechniques` | `{type,id,label,mode}[]` | Same ATT&CK coding as `taxonomy` |
+| `affectedSystems` | string[] | Publicly named systems or stack |
+| `impactNotes` | string | Short impact statement from cited reports |
+| `postMortems` | `{title,url,publisher,summary}[]` | Official investigation or post-mortem summaries |
 
 ## `markets.json`
 
@@ -53,7 +69,7 @@ A zero count means no exported incident is linked to that market. It is not a cl
 }
 ```
 
-Node types in the initial export: `incident`, `organisation`, `market`, `eventType`, `source`. Actor nodes appear only when actor fields are populated.
+Node types in the export: `incident`, `organisation`, `market`, `eventType`, `source`. Actor, taxonomy, and CVE nodes appear only when those incident fields are populated. A CVE linked to two or more incidents also creates a campaign node. Unlinked global CVE catalogs are not exported.
 
 ## `timeline.json`
 

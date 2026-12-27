@@ -14,8 +14,92 @@ import {
 } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatDate, severityLabel } from "@/lib/format";
-import type { Baseline, Incident, Persona } from "@/lib/types";
+import type { Baseline, Incident, Persona, TechnicalDetails } from "@/lib/types";
 import { AccountBrief } from "./AccountBrief";
+
+function hasTechnicalBreakdown(details: TechnicalDetails | undefined) {
+  if (!details) return false;
+  return Boolean(
+    details.initialAccess ||
+      details.attackVector ||
+      details.malwareFamily ||
+      details.ransomwareGroup ||
+      details.exploitedCves.length ||
+      details.cveEnrichment?.length ||
+      details.mitreTechniques.length ||
+      details.affectedSystems.length ||
+      details.impactNotes ||
+      details.postMortems.length,
+  );
+}
+
+function TechnicalBreakdown({ details }: { details: TechnicalDetails }) {
+  const rows: { label: string; value: string }[] = [];
+  if (details.initialAccess) rows.push({ label: "Initial access", value: details.initialAccess });
+  if (details.attackVector && details.attackVector !== details.initialAccess) {
+    rows.push({ label: "Attack vector", value: details.attackVector });
+  }
+  if (details.malwareFamily) rows.push({ label: "Malware family", value: details.malwareFamily });
+  if (details.ransomwareGroup) rows.push({ label: "Ransomware group", value: details.ransomwareGroup });
+  if (details.exploitedCves.length) rows.push({ label: "Exploited CVEs", value: details.exploitedCves.join(", ") });
+  for (const row of details.cveEnrichment ?? []) {
+    const bits = [
+      row.product || row.vendor,
+      row.cvssScore != null ? `CVSS ${row.cvssScore}` : "",
+      row.kevDate ? `KEV ${row.kevDate}` : "",
+      row.epssScore != null ? `EPSS ${row.epssScore}${row.epssAsOf ? ` as of ${row.epssAsOf}` : ""}` : "",
+    ].filter(Boolean);
+    if (bits.length) rows.push({ label: `${row.id} lookup`, value: bits.join(" · ") });
+  }
+  if (details.affectedSystems.length) {
+    rows.push({ label: "Affected systems", value: details.affectedSystems.join("; ") });
+  }
+  if (details.impactNotes) rows.push({ label: "Impact notes", value: details.impactNotes });
+
+  return (
+    <section className="tech-breakdown" aria-label="Technical breakdown">
+      <h3>Technical breakdown</h3>
+      <p className="muted">Publicly reported technical details only. Empty fields stay unrecorded.</p>
+      <dl className="tech-grid">
+        {rows.map((row) => (
+          <div key={row.label}>
+            <dt>{row.label}</dt>
+            <dd>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+      {details.mitreTechniques.length > 0 && (
+        <div className="tech-tags">
+          <p className="muted">MITRE ATT&CK</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {details.mitreTechniques.map((term) => (
+              <Badge key={term.id} variant="outline">
+                {term.id} {term.label}
+                {term.mode === "inferred" ? " · inferred" : ""}
+              </Badge>
+            ))}
+          </div>
+        </div>
+      )}
+      {details.postMortems.length > 0 && (
+        <div className="tech-postmortems">
+          <h3>Official post-mortems</h3>
+          {details.postMortems.map((item) => (
+            <article key={`${item.url}-${item.title}`} className="citation">
+              <strong>{item.publisher || item.title}</strong>
+              <p className="muted">{item.summary}</p>
+              {item.url && (
+                <a href={item.url} target="_blank" rel="noreferrer">
+                  {item.title} <ExternalLink size={12} aria-hidden="true" />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
 
 export function DetailDrawer({
   incident,
@@ -68,15 +152,26 @@ export function DetailDrawer({
                   Severity {severity}
                 </Badge>
                 <Badge variant="secondary">Confidence {incident.confidence || "unspecified"}</Badge>
+                {incident.actors.map((actor) => (
+                  <Badge key={actor} variant="outline">
+                    Actor {actor}
+                  </Badge>
+                ))}
               </div>
               {incident.severityRationale && <p className="muted mt-3">{incident.severityRationale}</p>}
+              {hasTechnicalBreakdown(incident.technicalDetails) && (
+                <>
+                  <Separator className="my-4" />
+                  <TechnicalBreakdown details={incident.technicalDetails} />
+                </>
+              )}
               <Separator className="my-4" />
               <h3>Evidence citations</h3>
               {incident.citations.length === 0 && incident.sources.length === 0 && (
                 <p className="muted">No citations are attached to this record.</p>
               )}
               {incident.citations.map((citation) => (
-                <article key={`${citation.url}-${citation.locator}`} className="citation">
+                <article key={`${citation.url}-${citation.locator}-${citation.predicate}`} className="citation">
                   <strong>{citation.locator}</strong>
                   <p className="muted">
                     {citation.predicate}: {citation.value}

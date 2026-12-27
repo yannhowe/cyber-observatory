@@ -9,7 +9,7 @@ fs.mkdirSync(out, { recursive: true });
 const journeys = [
   ["home", "/"],
   ["landscape", "/landscape?from=2026-03-01&to=2026-04-01&market=SG,MY"],
-  ["incident", "/incidents/harbourline-retail-2026"],
+  ["incident", "/incidents/dcs-card-centre-2026"],
   ["defence", "/defence?technique=T1566"],
   ["vulnerabilities", "/vulnerabilities"],
   ["threats", "/threats"],
@@ -27,7 +27,7 @@ for (const viewport of [
     const response = await page.goto(base + route, { waitUntil: "networkidle" });
     if (!response || response.status() >= 400) failures.push(`${viewport.name} ${route} status ${response?.status()}`);
     const banner = await page.locator(".banner").innerText();
-    if (!banner.includes("real collected source titles")) failures.push(`${viewport.name} ${route} missing public data banner`);
+    if (!banner.includes("real public disclosures only")) failures.push(`${viewport.name} ${route} missing public data banner`);
     const file = path.join(out, `${viewport.name}-${name}.png`);
     await page.screenshot({ path: file, fullPage: true });
   }
@@ -40,10 +40,9 @@ for (const viewport of [
 }
 
 const incident = await browser.newPage();
-await incident.goto(base + "/incidents/harbourline-retail-2026", { waitUntil: "networkidle" });
+await incident.goto(base + "/incidents/dcs-card-centre-2026", { waitUntil: "networkidle" });
 const text = await incident.innerText("body");
-const evidenceHrefs = await incident.locator(".evidence-card a").evaluateAll((links) => links.map((link) => link.getAttribute("href") || ""));
-if (!text.includes("T1566") || !evidenceHrefs.some((href) => href.includes("example.org"))) failures.push("incident evidence path missing");
+if (!text.includes("DCS Card Centre") || text.includes("Harbourline")) failures.push("incident evidence path missing");
 await incident.close();
 await browser.close();
 

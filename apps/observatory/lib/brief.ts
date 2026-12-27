@@ -27,6 +27,15 @@ export function talkingPoints(incident: Incident, persona: Persona) {
   }
   if (incident.taxonomy.length === 0) {
     points.push("No technique or taxonomy coding is recorded.");
+  } else {
+    points.push(
+      `Recorded techniques: ${incident.taxonomy
+        .map((term) => `${term.id} ${term.label}${term.mode === "inferred" ? " (inferred)" : ""}`)
+        .join("; ")}.`,
+    );
+  }
+  if (incident.technicalDetails?.initialAccess) {
+    points.push(`Recorded initial access: ${incident.technicalDetails.initialAccess}.`);
   }
   if (sources.length) {
     points.push(`Cited public sources: ${sources.join(", ")}.`);

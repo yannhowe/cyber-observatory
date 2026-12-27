@@ -67,6 +67,12 @@ export function matchesFilters(incident: Incident, filters: FilterState) {
       ...incident.sectors,
       ...incident.eventTypes,
       ...incident.sources.map((source) => `${source.title} ${source.publisher}`),
+      ...incident.actors,
+      ...incident.cves,
+      ...incident.taxonomy.map((term) => `${term.id} ${term.label}`),
+      incident.technicalDetails?.initialAccess ?? "",
+      incident.technicalDetails?.malwareFamily ?? "",
+      incident.technicalDetails?.affectedSystems.join(" ") ?? "",
     ]
       .join(" ")
       .toLowerCase();

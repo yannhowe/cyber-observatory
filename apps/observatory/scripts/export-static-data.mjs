@@ -2,7 +2,7 @@
 /**
  * Export static observatory JSON from existing repo SQL.
  * Prefers real published incidents in apps/web/data/real-incidents.sql.
- * Does not invent actors, CVEs, or taxonomy terms when those fields are empty.
+ * Does not invent actors, CVEs, taxonomy terms, or severity when those fields are empty.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -35,6 +35,10 @@ const SOURCE_PUBLISHERS = {
   "3bb3744b-6e6c-4faa-91e2-30e7397ba051": "Malay Mail",
   "7bf61234-47f6-4d43-a53a-399793dc99c7": "TWCERT/CC",
 };
+
+const SEVERITY_CODES = new Set(["critical", "high", "medium", "low"]);
+const CVE_RE = /^CVE-\d{4}-\d{4,}$/i;
+const TECHNIQUE_RE = /^(T\d{4}(?:\.\d{3})?)\s+(.+)$/;
 
 function parseSqlValue(input, start) {
   let i = start;
@@ -84,32 +88,39 @@ function parseSqlValue(input, start) {
 
 function parseInsertRows(sql, table) {
   const marker = `INSERT INTO ${table} (`;
-  const start = sql.indexOf(marker);
-  if (start === -1) return [];
-  const valuesAt = sql.indexOf("VALUES", start);
-  if (valuesAt === -1) return [];
-  let i = valuesAt + 6;
   const rows = [];
-  while (i < sql.length) {
-    while (i < sql.length && /\s/.test(sql[i])) i += 1;
-    if (sql[i] !== "(") break;
-    i += 1;
-    const row = [];
+  let from = 0;
+  while (from < sql.length) {
+    const start = sql.indexOf(marker, from);
+    if (start === -1) break;
+    const valuesAt = sql.indexOf("VALUES", start);
+    if (valuesAt === -1) break;
+    let i = valuesAt + 6;
     while (i < sql.length) {
       while (i < sql.length && /\s/.test(sql[i])) i += 1;
-      if (sql[i] === ")") {
+      if (sql[i] !== "(") break;
+      i += 1;
+      const row = [];
+      while (i < sql.length) {
+        while (i < sql.length && /\s/.test(sql[i])) i += 1;
+        if (sql[i] === ")") {
+          i += 1;
+          break;
+        }
+        const parsed = parseSqlValue(sql, i);
+        row.push(parsed.value);
+        i = parsed.next;
+        while (i < sql.length && /\s/.test(sql[i])) i += 1;
+        if (sql[i] === ",") i += 1;
+      }
+      rows.push(row);
+      while (i < sql.length && /[\s,]/.test(sql[i])) i += 1;
+      if (sql[i] === ";") {
         i += 1;
         break;
       }
-      const parsed = parseSqlValue(sql, i);
-      row.push(parsed.value);
-      i = parsed.next;
-      while (i < sql.length && /\s/.test(sql[i])) i += 1;
-      if (sql[i] === ",") i += 1;
     }
-    rows.push(row);
-    while (i < sql.length && /[\s,]/.test(sql[i])) i += 1;
-    if (sql[i] === ";") break;
+    from = i;
   }
   return rows;
 }
@@ -120,10 +131,27 @@ function publisherFromUrl(url) {
     if (host.endsWith("rnz.co.nz")) return "RNZ";
     if (host.endsWith("malaymail.com")) return "Malay Mail";
     if (host.endsWith("twcert.org.tw")) return "TWCERT/CC";
+    if (host.endsWith("pdpc.gov.sg")) return "PDPC Singapore";
+    if (host.endsWith("csa.gov.sg")) return "CSA Singapore";
+    if (host.endsWith("caas.gov.sg")) return "CAAS";
+    if (host.endsWith("privacy.org.nz")) return "NZ Privacy Commissioner";
+    if (host.endsWith("pipc.go.kr")) return "PIPC";
+    if (host.endsWith("hkcert.org")) return "HKCERT";
+    if (host.endsWith("acnc.gov.au")) return "ACNC";
+    if (host.endsWith("digital.go.jp")) return "Digital Agency Japan";
+    if (host.endsWith("mddi.gov.sg")) return "MDDI Singapore";
+    if (host.endsWith("opengovsg.substack.com")) return "Open Government Products";
+    if (host.endsWith("bunnings.co.nz") || host.endsWith("bunnings.com.au")) return "Bunnings";
+    if (host.endsWith("imda.gov.sg")) return "IMDA";
     return host;
   } catch {
     return "";
   }
+}
+
+function publisherFor(article) {
+  if (!article) return "";
+  return SOURCE_PUBLISHERS[article.sourceId] || publisherFromUrl(article.canonicalUrl);
 }
 
 function confidenceFromStatus(status) {
@@ -134,6 +162,99 @@ function confidenceFromStatus(status) {
 
 function emptySeverityBreakdown() {
   return { critical: 0, high: 0, medium: 0, low: 0, unspecified: 0 };
+}
+
+function unique(values) {
+  return [...new Set(values.filter(Boolean))];
+}
+
+function parseTechnique(value, mode) {
+  const match = String(value || "").trim().match(TECHNIQUE_RE);
+  if (!match) return null;
+  return {
+    type: "mitre-attack",
+    id: match[1],
+    label: match[2].trim(),
+    mode: mode || "observed",
+  };
+}
+
+function emptyTechnicalDetails() {
+  return {
+    initialAccess: "",
+    attackVector: "",
+    malwareFamily: "",
+    ransomwareGroup: "",
+    exploitedCves: [],
+    cveEnrichment: [],
+    mitreTechniques: [],
+    affectedSystems: [],
+    impactNotes: "",
+    postMortems: [],
+  };
+}
+
+function parseSnapshotCatalog(sql) {
+  const catalog = new Map();
+  const vulnRe =
+    /INSERT INTO public\.vulnerabilities VALUES \('([^']+)', (?:NULL|'[^']*'), (?:NULL|'([^']*)'), (?:NULL|'([^']*)'), (?:NULL|'[^']*'), (?:NULL|'[^']*'), (?:NULL|'([^']*)'), (NULL|[0-9.]+), (NULL|'[^']*'), (true|false)\);/g;
+  for (const match of sql.matchAll(vulnRe)) {
+    if (match[7] === "true") continue;
+    catalog.set(match[1], {
+      id: match[1],
+      vendor: match[2] || "",
+      product: match[3] || "",
+      cvssVector: match[4] || "",
+      cvssScore: match[5] === "NULL" ? null : Number(match[5]),
+      kevDate: match[6] === "NULL" ? "" : match[6].slice(1, -1),
+      epssScore: null,
+      epssAsOf: "",
+    });
+  }
+  const epssRe =
+    /INSERT INTO public\.score_history VALUES \('[^']+', '([^']+)', 'epss', '([^']+)', ([0-9.]+), (?:NULL|'[^']*')\);/g;
+  for (const match of sql.matchAll(epssRe)) {
+    const row = catalog.get(match[1]);
+    if (!row) continue;
+    if (!row.epssAsOf || match[2] >= row.epssAsOf) {
+      row.epssScore = Number(match[3]);
+      row.epssAsOf = match[2];
+    }
+  }
+  return catalog;
+}
+
+function enrichCves(cves, catalog) {
+  return cves.map((id) => {
+    const row = catalog.get(id);
+    return (
+      row || {
+        id,
+        vendor: "",
+        product: "",
+        cvssScore: null,
+        cvssVector: "",
+        kevDate: "",
+        epssScore: null,
+        epssAsOf: "",
+      }
+    );
+  });
+}
+
+function hasTechnicalContent(details) {
+  return Boolean(
+    details.initialAccess ||
+      details.attackVector ||
+      details.malwareFamily ||
+      details.ransomwareGroup ||
+      details.exploitedCves.length ||
+      details.cveEnrichment.length ||
+      details.mitreTechniques.length ||
+      details.affectedSystems.length ||
+      details.impactNotes ||
+      details.postMortems.length,
+  );
 }
 
 function loadRealCorpus() {
@@ -202,10 +323,73 @@ function loadRealCorpus() {
   };
 }
 
-function buildExport(corpus) {
+function citationFor(row, assertion, article) {
+  return {
+    locator: row.locator,
+    stance: row.stance,
+    predicate: assertion?.predicate ?? "",
+    value: assertion?.value ?? "",
+    title: article?.title ?? "",
+    url: article?.canonicalUrl ?? "",
+    publisher: publisherFor(article),
+  };
+}
+
+function technicalDetailsFor(incidentAssertions, evidenceByAssertion, articleById) {
+  const details = emptyTechnicalDetails();
+  const impact = [];
+  for (const assertion of incidentAssertions) {
+    const value = String(assertion.value || "").trim();
+    if (!value) continue;
+    if (assertion.predicate === "initial_access" && !details.initialAccess) details.initialAccess = value;
+    if (assertion.predicate === "attack_vector" && !details.attackVector) details.attackVector = value;
+    if (assertion.predicate === "malware_family" && !details.malwareFamily) details.malwareFamily = value;
+    if (assertion.predicate === "ransomware_group" && !details.ransomwareGroup) details.ransomwareGroup = value;
+    if (assertion.predicate === "exploited_cve" && CVE_RE.test(value)) {
+      details.exploitedCves.push(value.toUpperCase());
+    }
+    if (assertion.predicate === "mitre_technique") {
+      const technique = parseTechnique(value, assertion.mode);
+      if (technique && !details.mitreTechniques.some((row) => row.id === technique.id)) {
+        details.mitreTechniques.push(technique);
+      }
+    }
+    if (assertion.predicate === "affected_systems") details.affectedSystems.push(value);
+    if (assertion.predicate === "impact_notes") impact.push(value);
+    if (assertion.predicate === "postmortem") {
+      const evidenceRows = evidenceByAssertion.get(assertion.id) ?? [];
+      const article = evidenceRows[0] ? articleById.get(evidenceRows[0].articleId) : null;
+      details.postMortems.push({
+        title: article?.title || "Official post-mortem",
+        url: article?.canonicalUrl || "",
+        publisher: publisherFor(article),
+        summary: value,
+      });
+    }
+  }
+  details.exploitedCves = unique(details.exploitedCves);
+  details.affectedSystems = unique(details.affectedSystems);
+  details.impactNotes = impact.join(" ");
+  if (!details.attackVector && details.initialAccess) details.attackVector = details.initialAccess;
+  return details;
+}
+
+function buildExport(corpus, catalog) {
   const orgById = new Map(corpus.organisations.map((org) => [org.id, org]));
   const articleById = new Map(corpus.articles.map((article) => [article.id, article]));
   const assertionById = new Map(corpus.assertions.map((row) => [row.id, row]));
+  const evidenceByAssertion = new Map();
+  for (const row of corpus.evidence) {
+    const list = evidenceByAssertion.get(row.assertionId) ?? [];
+    list.push(row);
+    evidenceByAssertion.set(row.assertionId, list);
+  }
+  const assertionsByIncident = new Map();
+  for (const assertion of corpus.assertions) {
+    const list = assertionsByIncident.get(assertion.incidentId) ?? [];
+    list.push(assertion);
+    assertionsByIncident.set(assertion.incidentId, list);
+  }
 
   const incidents = corpus.incidents.map((incident) => {
     const orgIds = corpus.incidentOrgs
@@ -224,39 +408,50 @@ function buildExport(corpus) {
       .map((article) => ({
         title: article.title,
         url: article.canonicalUrl,
-        publisher: SOURCE_PUBLISHERS[article.sourceId] || publisherFromUrl(article.canonicalUrl),
+        publisher: publisherFor(article),
       }));
+    const incidentAssertions = assertionsByIncident.get(incident.id) ?? [];
     const citations = corpus.evidence
       .filter((row) => assertionById.get(row.assertionId)?.incidentId === incident.id)
-      .map((row) => {
-        const assertion = assertionById.get(row.assertionId);
-        const article = articleById.get(row.articleId);
-        return {
-          locator: row.locator,
-          stance: row.stance,
-          predicate: assertion?.predicate ?? "",
-          value: assertion?.value ?? "",
-          title: article?.title ?? "",
-          url: article?.canonicalUrl ?? "",
-          publisher: article
-            ? SOURCE_PUBLISHERS[article.sourceId] || publisherFromUrl(article.canonicalUrl)
-            : "",
-        };
-      });
+      .map((row) => citationFor(row, assertionById.get(row.assertionId), articleById.get(row.articleId)));
+    const technicalDetails = technicalDetailsFor(incidentAssertions, evidenceByAssertion, articleById);
+    const actors = unique(
+      incidentAssertions.filter((row) => row.predicate === "actor").map((row) => String(row.value || "").trim()),
+    );
+    const cves = unique([
+      ...technicalDetails.exploitedCves,
+      ...incidentAssertions
+        .filter((row) => row.predicate === "cve")
+        .map((row) => String(row.value || "").trim().toUpperCase())
+        .filter((value) => CVE_RE.test(value)),
+    ]);
+    technicalDetails.exploitedCves = cves;
+    technicalDetails.cveEnrichment = enrichCves(cves, catalog);
+    const taxonomy = technicalDetails.mitreTechniques.map((term) => ({
+      type: term.type,
+      id: term.id,
+      label: term.label,
+      mode: term.mode,
+    }));
+    const severityAssertion = incidentAssertions.find((row) => row.predicate === "severity");
+    const severityValue = String(severityAssertion?.value || "")
+      .trim()
+      .toLowerCase();
+    const severity = SEVERITY_CODES.has(severityValue) ? severityValue : "";
     return {
       id: incident.slug,
       name: orgs[0]?.name ?? incident.slug,
       markets: marketCodes,
       sectors: [...new Set(orgs.map((org) => org.sector).filter(Boolean))],
       eventTypes: incident.eventTypes,
-      severity: "",
+      severity,
       confidence: confidenceFromStatus(incident.status),
       occurredAt: incident.disclosedOn,
       summary: incident.summary,
       sources,
-      taxonomy: [],
-      actors: [],
-      cves: [],
+      taxonomy,
+      actors,
+      cves,
       geo: marketCodes.map((market) => ({
         market,
         lat: MARKET_GEO[market]?.lat ?? null,
@@ -266,6 +461,7 @@ function buildExport(corpus) {
       severityRationale: incident.severityRationale,
       organisations: orgs.map((org) => ({ id: org.slug, name: org.name, sector: org.sector })),
       citations,
+      technicalDetails: hasTechnicalContent(technicalDetails) ? technicalDetails : emptyTechnicalDetails(),
     };
   });
 
@@ -363,6 +559,85 @@ function buildExport(corpus) {
         weight: 1,
       });
     }
+    for (const actor of incident.actors) {
+      const actorId = `actor:${actor}`;
+      addNode({
+        id: actorId,
+        type: "actor",
+        label: actor,
+        meta: { actor },
+      });
+      edges.push({
+        source: `incident:${incident.id}`,
+        target: actorId,
+        type: "attributed-actor",
+        weight: 1,
+      });
+    }
+    for (const term of incident.taxonomy) {
+      const termId = `taxonomy:${term.type}:${term.id}`;
+      addNode({
+        id: termId,
+        type: "taxonomy",
+        label: term.label || term.id,
+        meta: { taxonomyType: term.type, termId: term.id, mode: term.mode || "" },
+      });
+      edges.push({
+        source: `incident:${incident.id}`,
+        target: termId,
+        type: "documented-technique",
+        weight: 1,
+      });
+    }
+    for (const enrichment of incident.technicalDetails.cveEnrichment) {
+      const cveId = `cve:${enrichment.id}`;
+      addNode({
+        id: cveId,
+        type: "cve",
+        label: enrichment.id,
+        meta: {
+          cve: enrichment.id,
+          vendor: enrichment.vendor,
+          product: enrichment.product,
+          cvssScore: enrichment.cvssScore,
+          kevDate: enrichment.kevDate,
+          epssScore: enrichment.epssScore,
+        },
+      });
+      edges.push({
+        source: `incident:${incident.id}`,
+        target: cveId,
+        type: "cve",
+        weight: 1,
+      });
+    }
+  }
+
+  const cveVictims = new Map();
+  for (const incident of incidents) {
+    for (const cve of incident.cves) {
+      const list = cveVictims.get(cve) ?? [];
+      list.push(incident.id);
+      cveVictims.set(cve, list);
+    }
+  }
+  for (const [cve, victims] of cveVictims) {
+    if (victims.length < 2) continue;
+    const campaignId = `campaign:${cve}`;
+    addNode({
+      id: campaignId,
+      type: "campaign",
+      label: `${cve} campaign`,
+      meta: { cve, victimCount: victims.length },
+    });
+    for (const incidentId of victims) {
+      edges.push({
+        source: `incident:${incidentId}`,
+        target: campaignId,
+        type: "cve-campaign",
+        weight: victims.length,
+      });
+    }
   }
 
   const bucketMap = new Map();
@@ -384,11 +659,16 @@ function buildExport(corpus) {
     basePath: "/cyber-observatory",
     marketCount: markets.length,
     incidentCount: incidents.length,
-    schemaVersion: "1.0.0",
+    schemaVersion: "1.1.0",
     source: corpus.source,
     notes: [
       "Severity is empty when the source records do not code a severity value.",
       "Actors, CVEs, and taxonomy stay empty when those fields are not present.",
+      "CISA KEV, NVD and EPSS scores enrich only CVEs named on a published incident.",
+      "Unlinked global CVE catalogs are not exported for the observatory UI.",
+      "technicalDetails is assembled only from evidenced assertions. Empty fields stay empty.",
+      "MITRE ATT&CK terms are labelled observed or inferred and are never invented as official equivalences.",
+      "Actor nodes appear in graph.json only when actor fields are populated.",
       "geo coordinates are market centroids, not incident locations.",
       "confidence is derived from the published status field: confirmed=high, reported=medium.",
     ],
@@ -402,8 +682,8 @@ function writeJson(name, data) {
 }
 
 mkdirSync(outDir, { recursive: true });
-readFileSync(snapshotPath, "utf8");
-const exported = buildExport(loadRealCorpus());
+const catalog = parseSnapshotCatalog(readFileSync(snapshotPath, "utf8"));
+const exported = buildExport(loadRealCorpus(), catalog);
 writeJson("incidents.json", exported.incidents);
 writeJson("markets.json", exported.markets);
 writeJson("graph.json", exported.graph);

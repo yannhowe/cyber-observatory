@@ -27,20 +27,24 @@ const SigmaCanvas = dynamic(() => import("./SigmaCanvas"), {
 export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizProps) {
   const clock = shellClock(filters, timeMs, playing);
   const incidents = useMemo(() => scopedIncidents(data.incidents, filters), [data.incidents, filters]);
+  const defaultTypes = ["incident", "organisation", "sector", "market", "eventType"];
   const [query, setQuery] = useState("");
-  const [enabledTypes, setEnabledTypes] = useState<string[]>([]);
+  const [enabledTypes, setEnabledTypes] = useState<string[]>(defaultTypes);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
 
-  const fullGraph = useMemo(() => {
-    const built = buildVisibleGraph(data.graph, incidents);
-    return filterByNodeTypes(built, enabledTypes);
-  }, [data.graph, enabledTypes, incidents]);
+  const builtGraph = useMemo(() => buildVisibleGraph(data.graph, incidents), [data.graph, incidents]);
+
+  const fullGraph = useMemo(() => filterByNodeTypes(builtGraph, enabledTypes), [builtGraph, enabledTypes]);
 
   const displayGraph = useMemo(() => {
-    if (!focusId || !fullGraph.nodes.some((node) => node.id === focusId)) return fullGraph;
+    if (!focusId) return fullGraph;
+    if (builtGraph.nodes.some((node) => node.id === focusId)) {
+      return egoNetwork(builtGraph, focusId, 1);
+    }
+    if (!fullGraph.nodes.some((node) => node.id === focusId)) return fullGraph;
     return egoNetwork(fullGraph, focusId, 1);
-  }, [focusId, fullGraph]);
+  }, [builtGraph, focusId, fullGraph]);
 
   const availableTypes = useMemo(
     () => [...new Set(buildVisibleGraph(data.graph, incidents).nodes.map((node) => node.type))],
@@ -118,6 +122,15 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
           <Button
             type="button"
             size="sm"
+            variant={enabledTypes.join() === defaultTypes.join() ? "default" : "outline"}
+            aria-pressed={enabledTypes.join() === defaultTypes.join()}
+            onClick={() => setEnabledTypes(defaultTypes)}
+          >
+            Default
+          </Button>
+          <Button
+            type="button"
+            size="sm"
             variant={!enabledTypes.length ? "default" : "outline"}
             aria-pressed={!enabledTypes.length}
             onClick={() => setEnabledTypes([])}
@@ -132,9 +145,10 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
               variant={enabledTypes.includes(type) ? "default" : "outline"}
               aria-pressed={enabledTypes.includes(type)}
               onClick={() => {
-                setEnabledTypes((current) =>
-                  current.includes(type) ? current.filter((item) => item !== type) : [...current, type],
-                );
+                setEnabledTypes((current) => {
+                  if (current.join() === defaultTypes.join()) return [type];
+                  return current.includes(type) ? current.filter((item) => item !== type) : [...current, type];
+                });
               }}
             >
               {NODE_TYPE_LABELS[type] ?? type}
@@ -176,7 +190,7 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
           />
         ) : (
           <p className="muted">
-            Select a node to focus its neighbourhood. Sector, actor, and campaign nodes open the evidence drawer for a linked incident. Actor and technique nodes appear only when the export records them.
+            Select a node to focus its neighbourhood. The default view hides source, actor, technique, and CVE nodes so the graph stays readable. Use the type filters to show actor nodes when the export records them. Selecting an incident still reveals its linked actor and technique nodes.
           </p>
         )}
         <h3>List equivalent</h3>
