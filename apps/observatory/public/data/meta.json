@@ -1,4 +1,14 @@
 {
-  "generatedAt": "2026-12-27T05:34:47.496Z",
-  "scaffold": true
+  "generatedAt": "2026-12-27T05:38:28.274Z",
+  "basePath": "/cyber-observatory",
+  "marketCount": 13,
+  "incidentCount": 12,
+  "schemaVersion": "1.0.0",
+  "source": "apps/web/data/real-incidents.sql",
+  "notes": [
+    "Severity is empty when the source records do not code a severity value.",
+    "Actors, CVEs, and taxonomy stay empty when those fields are not present.",
+    "geo coordinates are market centroids, not incident locations.",
+    "confidence is derived from the published status field: confirmed=high, reported=medium."
+  ]
 }

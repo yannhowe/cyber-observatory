@@ -1,0 +1,65 @@
+{
+  "granularity": "day",
+  "buckets": [
+    {
+      "date": "2026-12-04",
+      "count": 1,
+      "incidentIds": [
+        "shadowcloud-taiwan-2026"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "count": 1,
+      "incidentIds": [
+        "woolworths-online-2026"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "count": 1,
+      "incidentIds": [
+        "earth-sciences-nz-2026"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "count": 1,
+      "incidentIds": [
+        "oceania-healthcare-2026"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "count": 3,
+      "incidentIds": [
+        "rhcnz-2026",
+        "bpac-clinical-solutions-2026",
+        "taumata-arowai-2026"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "count": 1,
+      "incidentIds": [
+        "fmg-2026"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "count": 3,
+      "incidentIds": [
+        "foodstuffs-nz-2026",
+        "maybank2u-2026",
+        "seremban-whatsapp-impersonation-2026"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "count": 1,
+      "incidentIds": [
+        "coastguard-nz-2026"
+      ]
+    }
+  ]
+}

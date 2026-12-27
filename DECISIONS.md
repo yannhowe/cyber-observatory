@@ -20,3 +20,4 @@
 - This build does not provision paid resources or publish production.
 - Collected metadata may live in the repository as a one-time snapshot. The hosted copy reads `apps/web/data/observatory-snapshot.sql` and does not require a separate hosted database. Full article text is not published.
 - On 27 December 2026 Yann asked the hosted copy to show real incidents instead of the fictional demo and unrelated collected titles. The hosted copy loads `apps/web/data/real-incidents.sql`, hides demo rows, and does not list the collected-title queue. Local fixture tests keep the demo corpus.
+- The static GitHub Pages observatory is a separate Next.js export in `apps/observatory`. It reads the same real-incident SQL through a JSON export and does not replace the existing web app. Empty actor, CVE, taxonomy, and severity codes stay empty.

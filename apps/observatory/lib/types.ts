@@ -1,0 +1,139 @@
+export type SourceRef = {
+  title: string;
+  url: string;
+  publisher: string;
+};
+
+export type TaxonomyRef = {
+  type: string;
+  id: string;
+  label: string;
+};
+
+export type GeoPoint = {
+  market: string;
+  lat: number | null;
+  lon: number | null;
+};
+
+export type Citation = {
+  locator: string;
+  stance: string;
+  predicate: string;
+  value: string;
+  title: string;
+  url: string;
+  publisher: string;
+};
+
+export type OrganisationRef = {
+  id: string;
+  name: string;
+  sector: string;
+};
+
+export type Incident = {
+  id: string;
+  name: string;
+  markets: string[];
+  sectors: string[];
+  eventTypes: string[];
+  severity: string;
+  confidence: string;
+  occurredAt: string;
+  summary: string;
+  sources: SourceRef[];
+  taxonomy: TaxonomyRef[];
+  actors: string[];
+  cves: string[];
+  geo: GeoPoint[];
+  status: string;
+  severityRationale: string;
+  organisations: OrganisationRef[];
+  citations: Citation[];
+};
+
+export type Market = {
+  code: string;
+  name: string;
+  incidentCount: number;
+  severityBreakdown: {
+    critical: number;
+    high: number;
+    medium: number;
+    low: number;
+    unspecified: number;
+  };
+  lat: number;
+  lon: number;
+};
+
+export type GraphNode = {
+  id: string;
+  type: string;
+  label: string;
+  meta: Record<string, unknown>;
+};
+
+export type GraphEdge = {
+  source: string;
+  target: string;
+  type: string;
+  weight: number;
+};
+
+export type GraphData = {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+};
+
+export type TimelineBucket = {
+  date: string;
+  count: number;
+  incidentIds: string[];
+};
+
+export type TimelineData = {
+  granularity: string;
+  buckets: TimelineBucket[];
+};
+
+export type ObservatoryMeta = {
+  generatedAt: string;
+  basePath: string;
+  marketCount: number;
+  incidentCount: number;
+  schemaVersion: string;
+  source: string;
+  notes: string[];
+};
+
+export type ObservatoryData = {
+  incidents: Incident[];
+  markets: Market[];
+  graph: GraphData;
+  timeline: TimelineData;
+  meta: ObservatoryMeta;
+};
+
+export type FilterState = {
+  query: string;
+  markets: string[];
+  sectors: string[];
+  eventTypes: string[];
+  severities: string[];
+  confidences: string[];
+};
+
+export type VizSelection = {
+  kind: "incident" | "market" | "node";
+  id: string;
+};
+
+export type VizProps = {
+  data: ObservatoryData;
+  filters: FilterState;
+  onSelect: (selection: VizSelection) => void;
+};
+
+export type PresetView = "overview" | "map" | "graph" | "explorer";

@@ -16,4 +16,6 @@ Personal independent portfolio observatory maintained by Yann Howe Kwan. Local d
 
 Open http://127.0.0.1:3000. Owner console: http://127.0.0.1:3000/admin with the local fixture in `.env.example`.
 
+The static Pages shell lives in `apps/observatory`. Build it with `npm run build` in that directory. The intended public URL is `https://yannhowe.github.io/cyber-observatory/`.
+
 Production activation, paid services and live collection stay disabled until the owner approves them.
