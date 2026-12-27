@@ -59,12 +59,11 @@
     },
     {
       "date": "2024-01-15",
-      "count": 7,
+      "count": 6,
       "incidentIds": [
         "umd-multiple-organizations-in-bahrain-2024-01-15-c8739374",
         "umd-shinwa-co-2024-01-15-eba12a46",
         "umd-construction-and-machinery-companies-in-south-ko-2024-01-15-70qpyt7m",
-        "umd-south-korean-construction-trade-organization-2024-01-15-j0pyfuok",
         "umd-ad-rem-2024-01-15-ce687629",
         "umd-lithuanian-roads-association-2024-01-15-e64fed32",
         "umd-compensa-vienna-insurance-group-2024-01-15-ff39adef"
@@ -2678,9 +2677,8 @@
     },
     {
       "date": "2026-08-01",
-      "count": 3,
+      "count": 2,
       "incidentIds": [
-        "umd-go2-health-2026-08-01-conrbxge",
         "umd-diater-laboratorio-de-diagn-stico-y-aplicaciones-2026-08-01-w72bpgxk",
         "umd-balta-grubu-2026-08-01-30f4f14b"
       ]
@@ -2705,13 +2703,6 @@
       "count": 1,
       "incidentIds": [
         "umd-department-of-land-transport-dlt-thailand-2026-08-06-nr0ic9ak"
-      ]
-    },
-    {
-      "date": "2026-08-07",
-      "count": 1,
-      "incidentIds": [
-        "umd-updoc-2026-08-07-p4N8sK2v"
       ]
     },
     {

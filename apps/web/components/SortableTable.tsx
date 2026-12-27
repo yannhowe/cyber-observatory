@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-type Row = { id: string; slug: string; disclosed_on: string; status: string; summary: string };
+type Row = { id: string; slug: string; public_code: string; disclosed_on: string; status: string; summary: string };
 
 export function SortableTable({ rows }: { rows: Row[] }) {
   const [key, setKey] = useState<keyof Row>("disclosed_on");
@@ -27,7 +27,7 @@ export function SortableTable({ rows }: { rows: Row[] }) {
     <table data-chart="Sortable incident table">
       <thead>
         <tr>
-          {(["slug", "disclosed_on", "status", "summary"] as const).map((column) => (
+          {(["public_code", "slug", "disclosed_on", "status", "summary"] as const).map((column) => (
             <th key={column}>
               <button type="button" onClick={() => toggle(column)} aria-sort={key === column ? (dir === "asc" ? "ascending" : "descending") : "none"}>
                 {column}
@@ -39,7 +39,8 @@ export function SortableTable({ rows }: { rows: Row[] }) {
       <tbody>
         {sorted.map((row) => (
           <tr key={row.id} data-incident-id={row.id}>
-            <td><a href={`/incidents/${row.slug}`}>{row.slug}</a></td>
+            <td><a href={`/incidents/${row.public_code || row.slug}`}>{row.public_code}</a></td>
+            <td><a href={`/incidents/${row.public_code || row.slug}`}>{row.slug}</a></td>
             <td>{row.disclosed_on}</td>
             <td>{row.status}</td>
             <td>{row.summary}</td>

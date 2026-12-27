@@ -58,10 +58,10 @@ export function CommandPalette({
           {incidents.map((incident) => (
             <CommandItem
               key={incident.id}
-              value={`${incident.name} ${incident.markets.join(" ")} ${incident.sectors.join(" ")}`}
+              value={`${incident.incidentCode} ${incident.name} ${incident.markets.join(" ")} ${incident.sectors.join(" ")} ${incident.sources.map((source) => source.reportCode).join(" ")}`}
               onSelect={() => onIncident(incident)}
             >
-              {incident.name}
+              {incident.incidentCode} · {incident.name}
               <span className="ml-auto text-xs text-muted-foreground telemetry">{incident.markets.join(", ")}</span>
             </CommandItem>
           ))}

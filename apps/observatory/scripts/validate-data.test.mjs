@@ -15,8 +15,16 @@ const incidentsPath = join(dirname(fileURLToPath(import.meta.url)), "../public/d
 function incident(overrides = {}) {
   return {
     id: "example-org-2026",
+    incidentCode: "INC-2026-0001",
     occurredAt: "2026-12-17",
-    sources: [{ title: "Example", url: "https://example.org/incident", publisher: "Example" }],
+    sources: [
+      {
+        title: "Example",
+        url: "https://example.org/incident",
+        publisher: "Example",
+        reportCode: "RPT-2026-0001",
+      },
+    ],
     citations: [{ url: "https://example.org/incident" }],
     ...overrides,
   };
@@ -60,9 +68,10 @@ test("rejects duplicate incident slugs and duplicate source URLs on one incident
     incident({ id: "example-org-2026", occurredAt: "2026-12-18" }),
     incident({
       id: "other-org-2026",
+      incidentCode: "INC-2026-0002",
       sources: [
-        { url: "https://example.org/shared" },
-        { url: "https://example.org/shared" },
+        { url: "https://example.org/shared", reportCode: "RPT-2026-0002" },
+        { url: "https://example.org/shared", reportCode: "RPT-2026-0002" },
       ],
     }),
   ]);
@@ -84,7 +93,7 @@ test("allows repeated citation URLs when several evidence locators share one rep
   );
 });
 
-test("accepts optional public incident and report codes from the open codes export", () => {
+test("requires public incident and report codes", () => {
   assert.deepEqual(
     validateIncidents([
       incident({
@@ -101,4 +110,12 @@ test("accepts optional public incident and report codes from the open codes expo
     ]),
     [],
   );
+  const missing = validateIncidents([
+    incident({
+      incidentCode: "",
+      sources: [{ title: "Example", url: "https://example.org/incident", publisher: "Example" }],
+    }),
+  ]);
+  assert.ok(missing.some((error) => error.includes("invalid incidentCode")));
+  assert.ok(missing.some((error) => error.includes("invalid reportCode")));
 });

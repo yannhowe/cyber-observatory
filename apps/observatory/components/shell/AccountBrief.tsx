@@ -27,6 +27,7 @@ export function AccountBrief({
   return (
     <section className="brief-panel" aria-label="Incident record">
       <h3>Incident record</h3>
+      <p className="telemetry">{incident.incidentCode}</p>
       <p className="muted">
         {related.length} other recorded incidents share this industry
       </p>

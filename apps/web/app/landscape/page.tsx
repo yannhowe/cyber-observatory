@@ -100,7 +100,7 @@ export default async function Landscape({ searchParams }: { searchParams: Promis
         <a href={`/landscape?${qs}`}>Share this scope</a>
       </p>
       <table className="mt-3"><thead><tr><th>Incident</th><th>Disclosed</th><th>Status</th></tr></thead>
-        <tbody>{rows.map((row) => <tr key={row.id}><td><a href={`/incidents/${row.slug}`}>{row.slug}</a></td><td>{row.disclosed_on}</td><td>{row.status}</td></tr>)}</tbody>
+        <tbody>{rows.map((row) => <tr key={row.id}><td><a href={`/incidents/${row.public_code || row.slug}`}>{row.public_code || row.slug}</a></td><td>{row.disclosed_on}</td><td>{row.status}</td></tr>)}</tbody>
       </table>
     </div>
   );

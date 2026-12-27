@@ -128,7 +128,7 @@ export function DetailDrawer({
         <SheetHeader className="border-b border-[var(--line)]">
           <SheetTitle>{incident.name}</SheetTitle>
           <SheetDescription>
-            Evidence and recorded fields for the selected incident.
+            {incident.incidentCode} · Evidence and recorded fields for the selected incident.
           </SheetDescription>
         </SheetHeader>
         <Tabs value={tab} onValueChange={(value) => setTab(value as "evidence" | "brief")} className="min-h-0 flex-1">
@@ -139,7 +139,7 @@ export function DetailDrawer({
           <ScrollArea className="h-[calc(100vh-9.5rem)] px-4 pb-6">
             <TabsContent value="evidence" className="pt-3">
               <p className="muted telemetry">
-                {incident.markets.join(", ")} · {formatDate(incident.occurredAt)} · {incident.status}
+                {incident.incidentCode} · {incident.markets.join(", ")} · {formatDate(incident.occurredAt)} · {incident.status}
               </p>
               <p className="mt-3">{incident.summary}</p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -169,7 +169,7 @@ export function DetailDrawer({
               )}
               {incident.citations.map((citation) => (
                 <article key={`${citation.url}-${citation.locator}-${citation.predicate}`} className="citation">
-                  <strong>{citation.locator}</strong>
+                  <strong>{citation.reportCode ? `${citation.reportCode} · ` : ""}{citation.locator}</strong>
                   <p className="muted">
                     {citation.predicate}: {citation.value}
                   </p>

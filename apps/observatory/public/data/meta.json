@@ -1,11 +1,42 @@
 {
-  "generatedAt": "2026-12-27T07:41:19.856Z",
+  "generatedAt": "2026-12-27T08:06:15.935Z",
   "basePath": "/cyber-observatory",
   "marketCount": 137,
-  "incidentCount": 946,
-  "schemaVersion": "1.1.0",
+  "incidentCount": 943,
+  "schemaVersion": "1.2.0",
   "source": "apps/web/data/real-incidents.sql",
+  "redirects": [
+    {
+      "retiredCode": "INC-2024-0016",
+      "retiredSlug": "umd-south-korean-construction-trade-organization-2024-01-15-j0pyfuok",
+      "kind": "incident",
+      "survivorId": "736d06a4-e218-5487-9b62-24df073c3819",
+      "survivorCode": "INC-2024-0003",
+      "survivorSlug": "umd-south-korean-construction-trade-organization-2024-01-05-eca507c1",
+      "reason": "Confirmed UMD duplicate: identical summary and BleepingComputer URL."
+    },
+    {
+      "retiredCode": "INC-2026-0204",
+      "retiredSlug": "umd-updoc-2026-08-07-p4N8sK2v",
+      "kind": "incident",
+      "survivorId": "986bf6cf-382d-5608-bce4-8338d78c2694",
+      "survivorCode": "INC-2026-0203",
+      "survivorSlug": "umd-updoc-2026-08-05-oxc09140",
+      "reason": "Confirmed UMD duplicate: same 31 July 2026 third-party breach reported by DataBreaches.net and The Cyber Express."
+    },
+    {
+      "retiredCode": "INC-2026-0104",
+      "retiredSlug": "umd-go2-health-2026-08-01-conrbxge",
+      "kind": "incident",
+      "survivorId": "77976d94-ee9c-5ed8-aeb5-6551a721836e",
+      "survivorCode": "INC-2026-0103",
+      "survivorSlug": "umd-go2-health-2026-07-21-c5e18a7f",
+      "reason": "Confirmed UMD duplicate: same 24 April 2026 email phishing breach reported by ABC News and DataBreaches.net."
+    }
+  ],
   "notes": [
+    "incidentCode and reportCode are permanent public citations. Internal UUID primary keys stay unpublished.",
+    "Retired incident codes redirect to the surviving incident after a reviewed merge.",
     "Severity is empty when the source records do not code a severity value.",
     "Actors, CVEs, and taxonomy stay empty when those fields are not present.",
     "CISA KEV, NVD and EPSS scores enrich only CVEs named on a published incident.",

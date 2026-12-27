@@ -166,6 +166,16 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Reviewed new real incidents from NPC Philippines, VnExpress, Phnom Penh Post, KFC Japan, Yonhap, and Herald Business, plus named RansomLook claims with status `claimed`. Skipped UMD organisation, market, and 30-day date matches, and dropped unnamed leak-site titles.
 - Re-exported `apps/observatory/public/data` from the combined SQL.
 
+## 27 December 2026 • Public codes rebase onto event-type chip wrapping
+
+- Rebased the public-code and UMD-merge work onto `main` at `f0b7ca1` after pull request #20. Event-type chips still wrap full facet labels.
+- Kept permanent `INC-YYYY-NNNN` / `RPT-YYYY-NNNN` codes, the 943-incident published corpus, and JPAC defaults.
+
+## 27 December 2026 • Public codes rebase onto static CI
+
+- Rebased the public-code and UMD-merge work onto `main` at `82e4d44` after pull request #10. Hosted `ci / verify` stays static-only. JPAC remains the default region.
+- Kept permanent `INC-YYYY-NNNN` / `RPT-YYYY-NNNN` codes and the 943-incident published corpus. `validate-data` now requires those codes and the confirmed merge checks.
+
 ## 27 December 2026 • CI Postgres reuse and incident validate-data
 
 - `./scripts/bootstrap.sh` reuses PostgreSQL already listening on port 5432, so GitHub Actions `ci / verify` can keep the service container without a second Compose bind.
@@ -182,6 +192,21 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - On 27 December 2026 Yann directed that the published Pages site is static. Hosted `ci / verify` now runs the observatory export, `validate-data`, observatory tests, the Pages build, and the secret scan. PostgreSQL, Docker, Compose, Playwright journeys, and the container scan are no longer part of that hosted check. Local `apps/web` bootstrap and `./scripts/verify.sh` still use PostgreSQL. Data files and the incident corpus were not deleted.
 - Rebased onto `main` at `0df4f14` after pull request #18. Observatory tests keep the JPAC region checks. `validate-data` accepts the current JPAC export and the still-open pull request #16 export that adds optional `incidentCode` and `reportCode` fields.
 
+## 27 December 2026 • Public codes rebase onto JPAC defaults
+
+- Rebased the public-code and UMD-merge work onto `main` at `0df4f14` after pull request #18. JPAC remains the default region, Global remains available, and **Reset all filters** still restores those defaults.
+- Kept permanent `INC-YYYY-NNNN` / `RPT-YYYY-NNNN` codes and the 943-incident published corpus.
+
+## 27 December 2026 • Public codes and confirmed UMD merges
+
+- Added permanent `INC-YYYY-NNNN` and `RPT-YYYY-NNNN` public codes. UUID primary keys are unchanged.
+- Exposed those codes in the static export, evidence drawer, incident table, incident record, shareable URLs, and the web incident pages.
+- Recorded retired codes so a merged duplicate redirects to the surviving incident.
+- Merged three confirmed UMD CISSM duplicate pairs and kept every unique cited source on the surviving incident.
+- Left Mirae Asset Securities, Mitsui Sumitomo Insurance, KEPCO, and the undisclosed Philippine marine engineering company as separate same-day incidents.
+- Re-exported the static corpus at 943 published incidents.
+- Added public-code and merge checks to `validate-data`.
+
 ## 27 December 2026 • Observatory shadcn upgrade
 
 - Rebased onto `main` at `907fb31`, which already contains the globe, map, Sigma graph, ECharts analytics, the 44-incident export, and the agent docs.
@@ -191,7 +216,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 ## 27 December 2026 • JPAC default region scope
 
 - Added a Region toggle on the observatory filter bar: JPAC (default) and Global. SENA was left out so the control stays a two-way choice.
-- JPAC scopes the globe, map, overview counts, monthly stacked chart, incident list, location filter, graph, and ticker to the 27 JPAC ISO codes. Global reveals every exported market. The 946-incident corpus is unchanged.
+- JPAC scopes the globe, map, overview counts, monthly stacked chart, incident list, location filter, graph, and ticker to the 27 JPAC ISO codes. Global reveals every exported market. The exported corpus is unchanged by the region toggle.
 - Sankey is not on `main` yet. Open pull request #17 adds Sankey and a control-category filter. Region filtering already runs through `applyFilters` and `scopedIncidents`, so that Sankey inherits the JPAC scope after a rebase.
 - Stopped auto-writing corpus `from`/`to` bounds into the session, URL, and localStorage. Returning visitors with a stale `observatory-session` date window now load `observatory-session-v2` on the full 03 Jan 2024 – 27 Dec 2026 span.
 - Added a **Reset all filters** button on the main filter bar. It restores JPAC defaults, clears every facet, and updates localStorage and the URL.

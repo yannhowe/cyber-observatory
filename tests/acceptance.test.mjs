@@ -27,7 +27,7 @@ test("fictional harbourline records are absent from the incident corpus", async 
     const incidents = await client.query("SELECT id FROM public_incidents WHERE slug = 'harbourline-retail-2026'");
     assert.equal(incidents.rowCount, 0);
     const published = await client.query("SELECT count(*)::int AS n FROM public_incidents");
-    assert.equal(published.rows[0].n, 946);
+    assert.equal(published.rows[0].n, 943);
   });
 });
 

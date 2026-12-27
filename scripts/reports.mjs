@@ -33,6 +33,18 @@ for (const [kind, start, end, market, title] of specs) {
      VALUES ($1,$2,$3,$4,'published',$5,$6, now()) RETURNING id`,
     [kind, start, end, market, title, `${title}: ${members.rowCount} confirmed disclosures. Counts are disclosures, not attack rates. Sparse windows are labelled. Growth from zero is not reported.`],
   );
+  await client.query(
+    `UPDATE reports SET public_code = (
+       SELECT 'RPT-' || to_char(COALESCE(published_at, now()), 'YYYY') || '-' ||
+              lpad((
+                SELECT (COALESCE(MAX(substring(r2.public_code from 10)::int), 0) + 1)::text
+                FROM reports r2
+                WHERE r2.public_code LIKE 'RPT-' || to_char(COALESCE(reports.published_at, now()), 'YYYY') || '-%'
+              ), 4, '0')
+     )
+     WHERE id = $1 AND public_code IS NULL`,
+    [report.rows[0].id],
+  );
   const snapshot = await client.query(
     `INSERT INTO snapshots (report_id, filter_json, metric_version, counts)
      VALUES ($1, $2::jsonb, '1', $3::jsonb) RETURNING id`,

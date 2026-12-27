@@ -434,9 +434,11 @@ kbd {
   font-weight: 500;
 }
 
-.incident-table td:nth-child(5) {
+.incident-table td:nth-child(1),
+.incident-table td:nth-child(6) {
   font-family: var(--font-ibm-mono), "IBM Plex Mono", monospace;
   font-size: 0.78rem;
+  white-space: nowrap;
 }
 
 .incident-table tbody tr {

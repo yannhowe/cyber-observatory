@@ -6,8 +6,8 @@ export const dynamic = "force-dynamic";
 export default async function Home({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
   const q = typeof params.q === "string" ? params.q.trim().slice(0, 80) : "";
-  const latest = await publicQuery<{ slug: string; title: string; disclosed_on: string; status: string }>(
-    `SELECT i.slug, COALESCE(o.name, i.slug) AS title, i.disclosed_on::text, i.status
+  const latest = await publicQuery<{ slug: string; public_code: string; title: string; disclosed_on: string; status: string }>(
+    `SELECT i.slug, i.public_code, COALESCE(o.name, i.slug) AS title, i.disclosed_on::text, i.status
      FROM public_incidents i
      LEFT JOIN incident_organisations io ON io.incident_id = i.id
      LEFT JOIN public_organisations o ON o.id = io.organisation_id
@@ -17,7 +17,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   const reports: { title: string; kind: string; period_start: string }[] = [];
   const hits = q
     ? await publicQuery<{ kind: string; label: string; href: string }>(
-        `SELECT 'incident' AS kind, slug AS label, '/incidents/' || slug AS href FROM public_incidents WHERE summary ILIKE $1 OR slug ILIKE $1
+        `SELECT 'incident' AS kind, COALESCE(public_code, slug) AS label, '/incidents/' || COALESCE(public_code, slug) AS href FROM public_incidents WHERE summary ILIKE $1 OR slug ILIKE $1 OR public_code ILIKE $1
+         UNION ALL
+         SELECT 'report', public_code, '/incidents/' || i.public_code
+           FROM public_articles a
+           JOIN public_incident_articles ia ON ia.article_id = a.id
+           JOIN public_incidents i ON i.id = ia.incident_id
+           WHERE a.public_code ILIKE $1 OR a.canonical_url ILIKE $1 OR a.title ILIKE $1
          UNION ALL
          SELECT 'organisation', name, '/profiles/organisation/' || slug FROM public_organisations WHERE name ILIKE $1
          UNION ALL
@@ -62,7 +68,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
       <section className="mb-5">
         <h2 className="text-lg mb-2">Latest verified developments</h2>
         {latest.length === 0 ? <p>No confirmed disclosures in the public record.</p> : (
-          <ul>{latest.map((row) => <li key={row.slug}><Link href={`/incidents/${row.slug}`}>{row.disclosed_on} · {row.title}</Link></li>)}</ul>
+          <ul>{latest.map((row) => <li key={row.slug}><Link href={`/incidents/${row.public_code || row.slug}`}>{row.public_code} · {row.disclosed_on} · {row.title}</Link></li>)}</ul>
         )}
       </section>
       <section className="mb-5">

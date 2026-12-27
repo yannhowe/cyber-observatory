@@ -54,8 +54,10 @@
 - `validate-data` accepts the current real-incident export, including UMD slugs that are not strict lowercase kebab-case.
 - `./scripts/bootstrap.sh` does not collect live metadata. Verify must not require `metadata_queue` rows after a clean bootstrap. Public pages list real incidents only.
 - Local `apps/web` bootstrap still inserts the cited publisher source rows before loading `real-incidents.sql`, because those source IDs come from earlier collection and are absent on a clean local database.
-- After pull request #15, that source preload also includes the VnExpress source cited by the expanded 946-incident corpus.
+- After pull request #15, that source preload also includes the VnExpress source cited by the expanded corpus.
 - Visual regression baselines follow the Open Directory of Cyber Incidents UI from pull request #14 and use hosted `ubuntu-24.04` captures. They do not restore Cloud SE copy or fictional demo pages.
 - On 27 December 2026 Yann directed that the published Pages site is static, so PostgreSQL, Docker, Compose, and the container scan are not required for hosted `ci / verify` or the Pages build. Local `apps/web` still uses PostgreSQL for the owner console, worker collection, and the non-snapshot local server.
-- After pull request #18, hosted observatory tests include the JPAC region checks. `validate-data` does not require public incident or report codes, so the current JPAC export stays valid, and it still accepts those optional fields if pull request #16 lands.
+- After pull request #18, hosted observatory tests include the JPAC region checks.
 - Event-type chips wrap full facet labels at 1440 and 390 CSS pixels so the filter column does not clip those names.
+- On 27 December 2026 Yann approved permanent public codes. Incident, article, and report UUIDs stay the internal primary keys. Public citations use `INC-YYYY-NNNN` and `RPT-YYYY-NNNN`, assigned from occurred or disclosure year and a stable sequence. Retired codes remain reserved and redirect to the surviving incident. `validate-data` requires those codes on the published export.
+- Three confirmed UMD CISSM duplicate pairs were merged: the January 2024 South Korean construction trade organization rows, the August 2026 Updoc rows, and the July–August 2026 GO2 Health rows. Unique source citations stay on the surviving incident. Mirae Asset Securities, Mitsui Sumitomo Insurance, KEPCO, and the undisclosed Philippine marine engineering company keep their same-day distinct incidents.

@@ -11,6 +11,7 @@ Array of incident records.
 | Field | Type | Notes |
 |---|---|---|
 | `id` | string | Stable slug |
+| `incidentCode` | string | Permanent public code `INC-YYYY-NNNN` |
 | `name` | string | Primary organisation name |
 | `markets` | string[] | ISO-like market codes |
 | `sectors` | string[] | Organisation sectors |
@@ -19,7 +20,7 @@ Array of incident records.
 | `confidence` | string | `high` from confirmed status, `medium` from reported status, `low` from claimed status |
 | `occurredAt` | string | Disclosure date `YYYY-MM-DD` |
 | `summary` | string | Short public summary |
-| `sources` | `{title,url,publisher}[]` | Cited public reports |
+| `sources` | `{title,url,publisher,reportCode}[]` | Cited public reports. `reportCode` is `RPT-YYYY-NNNN` |
 | `taxonomy` | `{type,id,label,mode}[]` | MITRE ATT&CK terms when evidenced. `mode` is `observed` or `inferred`. Empty until coded |
 | `actors` | string[] | Named actors from SQL assertions when a public source or the UMD workbook records them; otherwise empty |
 | `cves` | string[] | Empty until a public report names a CVE with regional evidence |
@@ -27,7 +28,7 @@ Array of incident records.
 | `status` | string | `confirmed`, `reported`, or `claimed`. Claimed leak-site allegations stay distinct from confirmed breaches |
 | `severityRationale` | string | Source rationale text |
 | `organisations` | `{id,name,sector}[]` | Linked organisations |
-| `citations` | object[] | Evidence locators with source URL |
+| `citations` | object[] | Evidence locators with source URL and `reportCode` |
 | `technicalDetails` | object | Structured public technical breakdown |
 
 `technicalDetails` fields:
@@ -93,3 +94,4 @@ Node types in the export: `incident`, `organisation`, `market`, `eventType`, `so
 | `schemaVersion` | string |
 | `source` | repo path of the SQL corpus |
 | `notes` | string[] |
+| `redirects` | `{retiredCode,retiredSlug,kind,survivorId,survivorCode,survivorSlug,reason}[]` | Retired incident codes that resolve to the surviving record |

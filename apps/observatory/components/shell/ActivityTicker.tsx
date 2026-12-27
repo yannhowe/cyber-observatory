@@ -32,7 +32,7 @@ export function ActivityTicker({
               className="ticker-item"
               onClick={() => onSelect(incident)}
             >
-              <strong>{incident.name}</strong>
+              <strong>{incident.incidentCode} · {incident.name}</strong>
               <span>
                 {incident.markets.join(", ")} · {formatDate(incident.occurredAt)}
               </span>
