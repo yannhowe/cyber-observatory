@@ -135,6 +135,7 @@
   padding: 1.2rem;
   text-align: center;
   background: var(--bg-sunken);
+  overflow: auto;
 }
 
 .spatial-webgl-fallback p {

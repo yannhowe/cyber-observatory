@@ -110,6 +110,7 @@ function ObservatoryShell() {
   const skipUrlWrite = useRef(false);
   const mastheadRef = useRef<HTMLElement>(null);
   const webglFallbackApplied = useRef(false);
+  const webglNoticeDismissed = useRef(false);
 
   const filters = withPlaybackClock(session.filters);
   const view = session.view;
@@ -166,12 +167,12 @@ function ObservatoryShell() {
     if (!hydrated || webglFallbackApplied.current) return;
     if (probeWebGLContext()) return;
     webglFallbackApplied.current = true;
-    setWebglNotice(true);
+    if (!webglNoticeDismissed.current) setWebglNotice(true);
     commitSession((current) => (current.spatial === "map" ? current : { ...current, spatial: "map" }));
   }, [hydrated]);
 
   const handleGlobeWebGLFail = useCallback(() => {
-    setWebglNotice(true);
+    if (!webglNoticeDismissed.current) setWebglNotice(true);
     commitSession((current) =>
       current.spatial === "globe" || current.spatial === "map" ? current : { ...current, spatial: "map" },
     );
@@ -613,7 +614,14 @@ function ObservatoryShell() {
                 {webglNotice ? (
                   <div className="webgl-notice" role="status">
                     <span>3D Globe requires WebGL. Showing the 2D Map.</span>
-                    <button type="button" onClick={() => setWebglNotice(false)} aria-label="Dismiss WebGL notice">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        webglNoticeDismissed.current = true;
+                        setWebglNotice(false);
+                      }}
+                      aria-label="Dismiss WebGL notice"
+                    >
                       Dismiss
                     </button>
                   </div>

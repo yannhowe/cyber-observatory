@@ -19,12 +19,15 @@ export function projectLonLat(lon: number, lat: number, width: number, height: n
 
 function ringPath(ring: Position[], width: number, height: number): string {
   if (!ring.length) return "";
-  return ring
-    .map((position, index) => {
-      const point = projectLonLat(position[0] ?? 0, position[1] ?? 0, width, height);
-      return `${index === 0 ? "M" : "L"}${point.x.toFixed(2)} ${point.y.toFixed(2)}`;
-    })
-    .join(" ");
+  const parts: string[] = [];
+  let lastX: number | null = null;
+  for (const position of ring) {
+    const point = projectLonLat(position[0] ?? 0, position[1] ?? 0, width, height);
+    const jumped = lastX != null && Math.abs(point.x - lastX) > width / 2;
+    parts.push(`${lastX == null || jumped ? "M" : "L"}${point.x.toFixed(2)} ${point.y.toFixed(2)}`);
+    lastX = point.x;
+  }
+  return parts.join(" ");
 }
 
 function polygonPath(polygon: Polygon, width: number, height: number): string {
