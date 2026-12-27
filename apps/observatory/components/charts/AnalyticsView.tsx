@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import type { EChartsOption } from "echarts";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { controlCategoryLabel } from "@/lib/controlCategories";
@@ -294,6 +295,16 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
             ) : null}
           </div>
         </div>
+        {brush ? (
+          <div className="sankey-brush-bar">
+            <Button type="button" onClick={() => setBrush(null)}>
+              Back to overview
+            </Button>
+            <Badge variant="outline" className="sankey-brush-note">
+              Showing {windowedPeer.length} of {peer.length} incidents
+            </Badge>
+          </div>
+        ) : null}
         {sankey.links.length ? (
           <>
             <EChart
