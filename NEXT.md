@@ -2,17 +2,13 @@
 
 Prioritised remaining work for the static observatory and the reviewed regional corpus. Dates are 27 December 2026 unless noted. Agent rules are in `AGENTS.md`.
 
-`main` does not yet contain `apps/observatory`. GitHub Pages source is GitHub Actions. https://yannhowe.github.io/cyber-observatory/ returns 404 until the observatory workflow is on `main` and a merge deploy succeeds. Hosted `ci / verify` currently fails because the Actions Postgres service and `./scripts/bootstrap.sh` both bind port 5432.
+`main` contains `apps/observatory`, the globe, and the map after [#2](https://github.com/yannhowe/cyber-observatory/pull/2) and [#6](https://github.com/yannhowe/cyber-observatory/pull/6) merged. GitHub Pages source is GitHub Actions. https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. Hosted `ci / verify` currently fails because the Actions Postgres service and `./scripts/bootstrap.sh` both bind port 5432.
 
-## 1. Merge the observatory stack and verify Pages
+## 1. Merge the remaining graph and charts work and verify Pages
 
-Merge in this order. Do not merge from an agent session unless Yann asks.
+[#3 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/3) is still open. Do not merge from an agent session unless Yann asks.
 
-1. [#2 Static Cyber Observatory shell for GitHub Pages](https://github.com/yannhowe/cyber-observatory/pull/2) (`cursor/static-observatory` into `main`). This lands `apps/observatory` and `.github/workflows/pages.yml`.
-2. [#6 Living globe and map for the static observatory](https://github.com/yannhowe/cyber-observatory/pull/6) (`cursor/spatial-globe-map-b4f5` into the shell).
-3. [#3 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/3) (`cursor/observatory-analytics-6a56` into the shell).
-
-After those merges, confirm the Pages workflow deploys from `main`, then verify https://yannhowe.github.io/cyber-observatory/ at 1440, 768, and 390. Pull-request Pages `build` jobs on #2, #6, and #3 have succeeded. Those jobs skip `deploy`. The live site stays down until `main` deploys.
+After that merge, confirm the Pages workflow deploys from `main`, then verify https://yannhowe.github.io/cyber-observatory/ at 1440, 768, and 390. The live site already serves the shell, globe, and map.
 
 ## 2. Resolve source reuse and expand PH, VN, and KH
 
@@ -34,7 +30,7 @@ Published incidents on `main` leave actor, CVE, taxonomy, and severity-code fiel
 
 ## 4. Add a strict validate-data script and an ingest runbook
 
-`main` has collection scripts and `./scripts/verify.sh` for the SENA app. The observatory stack adds export tests. There is no dedicated validate-data script yet.
+`main` has collection scripts and `./scripts/verify.sh` for the SENA app. `apps/observatory` adds export tests. There is no dedicated validate-data script yet.
 
 Add a strict validator for the reviewed SQL and the exported JSON schema, then document a Codex-driven ingest runbook: health check, metadata collection, review into `real-incidents.sql`, export, validate, observatory tests, Pages build with `GITHUB_PAGES=1`, and a pull request. GitHub Actions should keep deploying Pages on merge with zero LLM API keys.
 

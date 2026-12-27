@@ -10,12 +10,12 @@ Use migrations, typed contracts, deterministic tests and pinned dependencies. In
 
 These facts describe `main` and the open work as of 27 December 2026. Recheck them before acting.
 
-- `main` serves the Next.js app in `apps/web`. The hosted copy reads `apps/web/data/observatory-snapshot.sql` and `apps/web/data/real-incidents.sql`. It publishes 12 real incidents and hides the fictional demo corpus. Local fixture tests keep the demo.
-- `apps/observatory` is not on `main` yet. It lives on the open stack: [#2 Static Cyber Observatory shell for GitHub Pages](https://github.com/yannhowe/cyber-observatory/pull/2), then stacked [#6 Living globe and map for the static observatory](https://github.com/yannhowe/cyber-observatory/pull/6) and [#3 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/3). Checkout one of those branches to work on the static app.
-- GitHub Pages source is GitHub Actions (`build_type: workflow`). The target URL is https://yannhowe.github.io/cyber-observatory/. The site stays unpublished until the observatory workflow lands on `main` and that merge deploys. A request to that URL currently returns 404. On `main`, a default Pages build still looks for `docs/` and fails.
-- `.github/workflows/pages.yml` exists on the observatory stack, not on `main`. Pull-request Pages builds compile with `GITHUB_PAGES=1`. Deploy runs only from `main`. Those builds need no LLM API keys.
-- `ci / verify` fails on `main` and on the open observatory and feed branches. The Actions Postgres service binds host port 5432, then `./scripts/bootstrap.sh` starts Compose Postgres on the same port (`Bind for 0.0.0.0:5432 failed: port is already allocated`). Fixing that clash is listed in `NEXT.md`.
-- [#5 Add official regional feeds and reviewed public incidents](https://github.com/yannhowe/cyber-observatory/pull/5) is open against `main`. It is separate from the observatory stack.
+- `main` serves the Next.js app in `apps/web` and the static observatory in `apps/observatory`. The hosted web copy reads `apps/web/data/observatory-snapshot.sql` and `apps/web/data/real-incidents.sql`. It publishes 12 real incidents and hides the fictional demo corpus. Local fixture tests keep the demo.
+- [#2 Static Cyber Observatory shell for GitHub Pages](https://github.com/yannhowe/cyber-observatory/pull/2) and [#6 Living globe and map for the static observatory](https://github.com/yannhowe/cyber-observatory/pull/6) are merged. `main` includes the shell, globe, and map. [#3 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/3) is still open.
+- GitHub Pages source is GitHub Actions (`build_type: workflow`). https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200 after the shell and globe merges deployed from `main`.
+- `.github/workflows/pages.yml` is on `main`. Pull-request Pages builds compile with `GITHUB_PAGES=1`. Deploy runs only from `main`. Those builds need no LLM API keys.
+- `ci / verify` fails on `main` and on the remaining open branches. The Actions Postgres service binds host port 5432, then `./scripts/bootstrap.sh` starts Compose Postgres on the same port (`Bind for 0.0.0.0:5432 failed: port is already allocated`). Fixing that clash is listed in `NEXT.md`.
+- [#5 Add official regional feeds and reviewed public incidents](https://github.com/yannhowe/cyber-observatory/pull/5) is open against `main`. It is separate from the observatory work.
 - Prioritised remaining work is in `NEXT.md`.
 
 Do not change repository visibility. Do not republish any hosted copy unless Yann asks.
@@ -28,7 +28,7 @@ The agent may:
 
 - Health-check and collect approved official regional feeds and news sources, following `SOURCES.md`.
 - Store title, URL, source, published time, and other permitted metadata. Keep a short reviewed summary for a published incident.
-- Update `apps/web/data/real-incidents.sql` and, when the static app is present, re-export `apps/observatory/public/data/*.json`.
+- Update `apps/web/data/real-incidents.sql` and re-export `apps/observatory/public/data/*.json`.
 - Run local bootstrap, verify, observatory tests, and the Pages export.
 - Open a pull request from a working branch. After that pull request merges to `main`, GitHub Actions deploys Pages.
 
@@ -54,7 +54,7 @@ worker/.venv/bin/python scripts/collect-metadata.py
 
 On current `main`, `scripts/collect-metadata.py` still limits collection to the ten sources approved on 25 December 2026. Pull request #5 expands the approved official feeds. Leave a source unavailable after 403 or 451. Leave it partial when terms are incomplete or restrict automated copying.
 
-3. Normalise reviewed disclosures into the SQL schema in `DATA_MODEL.md` and `apps/web/data/real-incidents.sql`. Keep stable slugs, UTC or source-local disclosure dates, publication state, status, markets, organisations, short summaries, and cited article URLs. After the observatory stack is present, `apps/observatory/scripts/export-static-data.mjs` reads that SQL and writes the JSON files described in `apps/observatory/DATA_SCHEMA.md`: `incidents.json`, `markets.json`, `graph.json`, `timeline.json`, and `meta.json`.
+3. Normalise reviewed disclosures into the SQL schema in `DATA_MODEL.md` and `apps/web/data/real-incidents.sql`. Keep stable slugs, UTC or source-local disclosure dates, publication state, status, markets, organisations, short summaries, and cited article URLs. `apps/observatory/scripts/export-static-data.mjs` reads that SQL and writes the JSON files described in `apps/observatory/DATA_SCHEMA.md`: `incidents.json`, `markets.json`, `graph.json`, `timeline.json`, and `meta.json`.
 4. Validate. Until a dedicated `validate-data` script exists, run the checks that the current tree actually provides:
 
 ```bash
@@ -62,7 +62,7 @@ On current `main`, `scripts/collect-metadata.py` still limits collection to the 
 ./scripts/verify.sh
 ```
 
-When `apps/observatory` is in the checkout:
+Then, in the static app:
 
 ```bash
 cd apps/observatory
@@ -81,7 +81,7 @@ GitHub Actions for this loop needs checkout, Node, and the Pages deploy token th
 
 ### Schema
 
-- Follow `DATA_MODEL.md` for SQL and, once the static app is present, `apps/observatory/DATA_SCHEMA.md` for JSON.
+- Follow `DATA_MODEL.md` for SQL and `apps/observatory/DATA_SCHEMA.md` for JSON.
 - Required incident JSON fields include `id`, `name`, `markets`, `sectors`, `eventTypes`, `severity`, `confidence`, `occurredAt`, `summary`, `sources`, `taxonomy`, `actors`, `cves`, and `geo`.
 - `markets.json` covers the 13 observatory markets: SG, MY, TH, ID, PH, VN, TW, HK, KR, JP, AU, NZ, KH. A zero `incidentCount` means no exported incident is linked to that market. Treat that as a coverage gap.
 - `geo` uses market centroids for placement on the map and globe.
@@ -116,7 +116,7 @@ Local SENA app:
 
 `./scripts/verify.sh` is the single documented verification command for `apps/web`. Hosted `ci / verify` currently fails on the Postgres 5432 clash described above. Do not treat that inherited CI failure as a pass, and do not hide it.
 
-Static observatory, after it is in the checkout:
+Static observatory:
 
 ```bash
 cd apps/observatory
@@ -130,7 +130,7 @@ Also verify the rendered UI at 1440, 768, and 390 CSS pixels. Check the default 
 
 ## Working on `apps/observatory`
 
-Until pull request #2 merges, start from `cursor/static-observatory` or a stacked branch. `main` does not contain `apps/observatory` yet.
+Start from current `main`. It contains `apps/observatory`, the Pages workflow, and the globe and map. Graph and chart work remains on open pull request #3.
 
 ```bash
 cd apps/observatory
@@ -155,4 +155,4 @@ Viz mounts receive `data`, `filters`, `onSelect`, `timeMs`, and `playing`:
 
 The shell writes one playback clock onto `filters.from`, `filters.to`, `filters.asOf`, and `filters.playbackDate`. Industry and Location stay first-class and sync to `industry` and `location` query params. User stories are in `apps/observatory/USER_STORIES.md`. App notes are in `apps/observatory/README.md`.
 
-On the open stack, Pages `build` has succeeded on pull requests #2, #6, and #3. Pages `deploy` is skipped on those pull requests. After the stack merges to `main`, verify the live site at 1440, 768, and 390.
+Pages `deploy` runs from `main` only. Verify the live site at 1440, 768, and 390: https://yannhowe.github.io/cyber-observatory/.
