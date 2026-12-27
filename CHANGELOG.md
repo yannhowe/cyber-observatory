@@ -8,6 +8,13 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Date-window changes no longer remount the observatory stage. Globe and map keep their camera. The 2D map updates market, incident, and hotspot GeoJSON sources with `setData`. The globe updates polygon, point, arc, and ring layers on the existing instance.
 - Rebased onto `main` at `5119524` after pull request #17. Permanent public codes, control categories, Sankey flows, the 943-incident corpus, event-type chip wrapping, and the verified ticker stay in place.
 
+## 27 December 2026 • Map hotspot size and count scale
+
+- Rebased onto `main` at `6b3c2ec` after pull request #23. The transitions pack, victim-count KPIs, stepped ticker, in-place globe and map `setData`, and the manual date slider without Play/Pause stay in place.
+- Tightened 2D map hotspot dots to a square-root scale of about 4–15 px at JPAC zoom, with a thin halo 3–5 px beyond the core and a larger invisible hit target.
+- Removed the activity, severity, and sector overlay buttons from the map toolbar. Reset view remains.
+- Replaced the 0–8 choropleth cap with stepped incident-count colours for 0, 1–9, 10–39, 40–99, and 100+, plus a map legend. Public codes, control categories, Sankey flows, and the 943-incident corpus stay in place.
+
 ## 25 December 2026 • Local implementation
 
 - Added Compose PostgreSQL roles, migrations 001–004, public projections and rollback.

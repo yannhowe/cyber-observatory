@@ -65,6 +65,50 @@
   height: min(56vh, 34rem);
 }
 
+.map-count-legend {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.7rem;
+  z-index: 5;
+  min-width: 6.4rem;
+  padding: 0.45rem 0.55rem 0.5rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-raised) 92%, transparent);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.map-count-legend-title {
+  margin: 0 0 0.3rem;
+  color: var(--ink-muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.map-count-legend ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.18rem;
+}
+
+.map-count-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  line-height: 1.2;
+}
+
+.map-count-swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1px solid var(--line-strong);
+  flex: 0 0 auto;
+}
+
 .spatial-canvas,
 .spatial-canvas .maplibregl-map,
 .spatial-canvas canvas {

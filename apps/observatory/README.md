@@ -38,6 +38,7 @@ Default `from`/`to` stay empty so the full corpus window stays open. **Reset all
 Event-type chips wrap full labels at 1440 and 390 CSS pixels.
 The verified ticker is an upward stepped feed: one headline, a 4.5 second hold, then a smooth upward step. Hover, keyboard focus, and pointer-down pause the feed. Reduced motion keeps the current headline stationary.
 Filter and view changes keep GlobeCanvas and MapCanvas mounted and update their data in place. Motion honors `prefers-reduced-motion`.
+The 2D map colours markets with a stepped incident-count scale (`0`, `1–9`, `10–39`, `40–99`, `100+`) and a legend. The map toolbar keeps **Reset view** and does not show activity, severity, or sector overlay buttons. Hotspot dots stay small at JPAC zoom, with a larger invisible hit target.
 User stories are in `USER_STORIES.md`.
 
 The shell uses shadcn/ui with Radix primitives: Command for Cmd/Ctrl+K, Sheet for the evidence and incident-record drawer, combobox filters for Industry and Location, Tabs for views, and Slider for the date window. Industry and Location still write `industry` and `location` query params and localStorage.
