@@ -29,7 +29,7 @@ export function ActivityTicker({
             <button
               key={`${incident.id}-${index}`}
               type="button"
-              className="ticker-item"
+              className={`ticker-item${index >= items.length ? " ticker-item-dup" : ""}`}
               onClick={() => onSelect(incident)}
             >
               <strong>{incident.incidentCode} · {incident.name}</strong>

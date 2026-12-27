@@ -811,22 +811,55 @@ kbd {
   }
 
   .ticker {
-    grid-template-columns: auto minmax(0, 1fr);
-    padding: 0.45rem 0.85rem;
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 0.25rem;
+    padding: 0.5rem 0.85rem 0.6rem;
   }
 
   .ticker-lane {
     animation: none;
+    width: 100%;
   }
 
   .ticker-track {
     overflow-x: auto;
+    scroll-snap-type: x mandatory;
   }
 
-  .ticker-item strong {
-    max-width: 14rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .ticker-item {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    flex-wrap: wrap;
+    align-items: baseline;
+    row-gap: 0.1rem;
+    padding: 0.1rem 0;
+    border-right: 0;
+    scroll-snap-align: start;
+  }
+
+  .ticker-item strong,
+  .ticker-item span {
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    overflow-wrap: anywhere;
+  }
+
+  .ticker-item-dup {
+    display: none;
+  }
+
+  .filter-rail.is-open {
+    padding-inline: 0.85rem;
+  }
+
+  .filter-rail .chip-row {
+    padding-inline: 0.1rem;
   }
 }
 
