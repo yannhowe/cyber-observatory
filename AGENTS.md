@@ -11,7 +11,7 @@ Use migrations, typed contracts, deterministic tests and pinned dependencies. In
 These facts describe `main` and the open work as of 27 December 2026. Recheck them before acting.
 
 - `main` serves the Next.js app in `apps/web` and the static observatory in `apps/observatory`. The hosted web copy reads `apps/web/data/observatory-snapshot.sql` and `apps/web/data/real-incidents.sql`. It publishes 12 real incidents and hides the fictional demo corpus. Local fixture tests keep the demo.
-- [#2 Static Cyber Observatory shell for GitHub Pages](https://github.com/yannhowe/cyber-observatory/pull/2) and [#6 Living globe and map for the static observatory](https://github.com/yannhowe/cyber-observatory/pull/6) are merged. `main` includes the shell, globe, and map. [#3 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/3) is still open.
+- [#2 Static Cyber Observatory shell for GitHub Pages](https://github.com/yannhowe/cyber-observatory/pull/2) and [#6 Living globe and map for the static observatory](https://github.com/yannhowe/cyber-observatory/pull/6) are merged. `main` includes the shell, globe, and map. [#8 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/8) is open against `main` and replaces closed pull request #3.
 - GitHub Pages source is GitHub Actions (`build_type: workflow`). https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200 after the shell and globe merges deployed from `main`.
 - `.github/workflows/pages.yml` is on `main`. Pull-request Pages builds compile with `GITHUB_PAGES=1`. Deploy runs only from `main`. Those builds need no LLM API keys.
 - `ci / verify` fails on `main` and on the remaining open branches. The Actions Postgres service binds host port 5432, then `./scripts/bootstrap.sh` starts Compose Postgres on the same port (`Bind for 0.0.0.0:5432 failed: port is already allocated`). Fixing that clash is listed in `NEXT.md`.
@@ -130,7 +130,7 @@ Also verify the rendered UI at 1440, 768, and 390 CSS pixels. Check the default 
 
 ## Working on `apps/observatory`
 
-Start from current `main`. It contains `apps/observatory`, the Pages workflow, and the globe and map. Graph and chart work remains on open pull request #3.
+Start from current `main`. It contains `apps/observatory`, the Pages workflow, and the globe and map. Graph and chart work remains on open pull request #8.
 
 ```bash
 cd apps/observatory

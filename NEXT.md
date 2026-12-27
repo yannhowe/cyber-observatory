@@ -6,7 +6,7 @@ Prioritised remaining work for the static observatory and the reviewed regional 
 
 ## 1. Merge the remaining graph and charts work and verify Pages
 
-[#3 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/3) is still open. Do not merge from an agent session unless Yann asks.
+[#8 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/8) is open against `main`. It replaces closed pull request #3. Do not merge from an agent session unless Yann asks.
 
 After that merge, confirm the Pages workflow deploys from `main`, then verify https://yannhowe.github.io/cyber-observatory/ at 1440, 768, and 390. The live site already serves the shell, globe, and map.
 

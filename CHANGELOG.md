@@ -111,6 +111,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Recorded that `yannhowe/cyber-observatory` is public, public reading stays without a login, and an agent must not change repository visibility.
 - Added `NEXT.md` with the observatory merge order, source-reuse decisions, coding enrichment, validation runbook and optional polish.
 - After the shell and globe merges, refreshed the current-state notes so they match `main` and the live Pages site.
+- Named open pull request #8 as the graph and charts step after pull request #3 closed.
 
 
 
