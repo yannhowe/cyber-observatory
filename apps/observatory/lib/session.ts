@@ -26,7 +26,7 @@ export const DEFAULT_BREAKDOWN: BreakdownMode = "countries";
 export const DEFAULT_GRAPH_SCOPE: GraphScope = "focused";
 export const DEFAULT_DIRECTORY_TAB: DirectoryTab = "incidents";
 export const DEFAULT_SPATIAL: SpatialSurface = "both";
-export const DEFAULT_GRAPH_TYPES = ["incident", "organisation", "sector", "market", "eventType"];
+export const DEFAULT_GRAPH_TYPES = ["incident", "organisation", "sector", "market", "eventType", "controlCategory"];
 export const DEFAULT_DIRECTORY_SORT: Record<DirectoryTab, { column: string; direction: SortDirection }> = {
   incidents: { column: "date", direction: "desc" },
   companies: { column: "name", direction: "asc" },
@@ -52,7 +52,7 @@ const GRAPH_SCOPES = new Set<GraphScope>(["focused", "top100", "all"]);
 const DIRECTORY_TABS = new Set<DirectoryTab>(["incidents", "companies", "adversaries", "reports"]);
 const SPATIAL_SURFACES = new Set<SpatialSurface>(["both", "globe", "map"]);
 const SORT_DIRECTIONS = new Set<SortDirection>(["asc", "desc"]);
-const GROUP_KINDS = new Set<DrawerGroupKind>(["company", "adversary", "sector", "event"]);
+const GROUP_KINDS = new Set<DrawerGroupKind>(["company", "adversary", "sector", "event", "control"]);
 
 function list(value: string | null) {
   if (!value) return [];
@@ -177,7 +177,9 @@ export function parseSessionParams(params: URLSearchParams, fallback = defaultSe
         ? "sector"
         : params.has("eventNode")
           ? "event"
-          : params.has("group")
+          : params.has("controlNode")
+            ? "control"
+            : params.has("group")
             ? oneOf(params.get("group")?.split(":")[0] ?? "", GROUP_KINDS, fallback.groupKind || "company")
             : fallback.groupKind;
   const groupKey = params.has("entity")
@@ -188,7 +190,9 @@ export function parseSessionParams(params: URLSearchParams, fallback = defaultSe
         ? (params.get("sector") ?? "").trim()
         : params.has("eventNode")
           ? (params.get("eventNode") ?? "").trim()
-          : params.has("group")
+          : params.has("controlNode")
+            ? (params.get("controlNode") ?? "").trim()
+            : params.has("group")
             ? (params.get("group") ?? "").split(":").slice(1).join(":").trim()
             : fallback.groupKey;
 
@@ -271,6 +275,7 @@ export function sessionToParams(session: SessionState) {
   if (session.groupKind === "adversary" && session.groupKey) params.set("actor", session.groupKey);
   if (session.groupKind === "sector" && session.groupKey) params.set("sector", session.groupKey);
   if (session.groupKind === "event" && session.groupKey) params.set("eventNode", session.groupKey);
+  if (session.groupKind === "control" && session.groupKey) params.set("controlNode", session.groupKey);
   if (session.lens === "brief") params.set("lens", "record");
   return params;
 }

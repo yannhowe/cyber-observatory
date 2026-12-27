@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { GraphData } from "@/lib/types";
-import { NODE_COLORS, degrees } from "./graphModel";
+import { NODE_COLORS, degrees, edgeVisualWeight } from "./graphModel";
 import { layoutGraph } from "./layout";
 
 type Props = {
@@ -76,7 +76,7 @@ export default function GraphCanvas2D({ graph, layoutGraphData, selectedId, quer
         if (!source || !target) continue;
         const live = highlightIds.size === 0 || (highlightIds.has(edge.source) && highlightIds.has(edge.target));
         context.strokeStyle = live ? line : dimLine;
-        context.lineWidth = live ? 1.2 : 0.6;
+        context.lineWidth = live ? edgeVisualWeight(edge.weight) : 0.5;
         context.beginPath();
         context.moveTo(source.x, source.y);
         context.lineTo(target.x, target.y);
@@ -97,7 +97,7 @@ export default function GraphCanvas2D({ graph, layoutGraphData, selectedId, quer
           context.lineWidth = 2;
           context.stroke();
         }
-        if (["incident", "market", "sector", "actor"].includes(node.type) || selectedId === node.id) {
+        if (["incident", "market", "sector", "actor", "organisation", "controlCategory"].includes(node.type) || selectedId === node.id) {
           context.fillStyle = token("--ink", "#e7eee8");
           context.fillText(point.label, point.x + point.size + 4, point.y);
         }

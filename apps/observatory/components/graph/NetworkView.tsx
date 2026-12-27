@@ -333,7 +333,7 @@ export function NetworkView({
           />
         ) : (
           <p className="muted">
-            Click a node to highlight its relationships. Click the same node again to open details. The default Focused view keeps the highest-degree clusters and most recent linked incidents so labels stay readable. Top 100 and All expand the same filtered graph. Type filters still hide source, actor, technique, and CVE nodes until you turn them on.
+            Click a node to highlight its relationships. Click the same node again to open details. The default Focused view keeps the highest-degree clusters and most recent linked incidents so labels stay readable. Top 100 and All expand the same filtered graph. Type filters still hide source, actor, technique, and CVE nodes until you turn them on. Direct category links use shared-incident counts as weight.
           </p>
         )}
         <h3>List equivalent</h3>
@@ -346,7 +346,7 @@ export function NetworkView({
                 <button type="button" onClick={() => onCanvasSelect(edge.source)}>
                   {source?.label ?? edge.source}
                 </button>{" "}
-                {edge.type}{" "}
+                {edge.weight > 1 ? `${edge.type} · ${edge.weight}` : edge.type}{" "}
                 <button type="button" onClick={() => onCanvasSelect(edge.target)}>
                   {target?.label ?? edge.target}
                 </button>
@@ -371,12 +371,36 @@ function NodeInspection({
   onOpen: (id: string) => void;
 }) {
   const related = relatedIncidents(node, incidents, graph);
+  const links = graph.edges
+    .filter((edge) => edge.source === node.id || edge.target === node.id)
+    .sort((left, right) => right.weight - left.weight || left.type.localeCompare(right.type));
   return (
     <dl className="graph-inspect">
       <dt>Label</dt>
       <dd>{node.label}</dd>
       <dt>Type</dt>
       <dd>{NODE_TYPE_LABELS[node.type] ?? node.type}</dd>
+      <dt>Direct links</dt>
+      <dd>
+        {links.length ? (
+          <ul className="graph-list">
+            {links.slice(0, 12).map((edge) => {
+              const otherId = edge.source === node.id ? edge.target : edge.source;
+              const other = graph.nodes.find((item) => item.id === otherId);
+              return (
+                <li key={`${edge.source}-${edge.target}-${edge.type}`}>
+                  {edge.type}
+                  {edge.weight > 1 ? ` · ${edge.weight} shared incidents` : ""}
+                  {": "}
+                  {other?.label ?? otherId}
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          "None in the current filter."
+        )}
+      </dd>
       <dt>Linked incidents</dt>
       <dd>
         {related.length ? (

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T11:59:13.558Z",
+  "generatedAt": "2026-12-27T19:11:48.265Z",
   "basePath": "/cyber-observatory",
   "marketCount": 27,
   "incidentCount": 684,
-  "schemaVersion": "1.4.0",
+  "schemaVersion": "1.5.0",
   "source": "apps/web/data/real-incidents.sql",
   "sourceCount": 51,
   "redirects": [
@@ -45,6 +45,7 @@
     "technicalDetails is assembled only from evidenced assertions. Empty fields stay empty.",
     "MITRE ATT&CK terms are labelled observed or inferred and are never invented as official equivalences.",
     "Actor nodes appear in graph.json only when actor fields are populated.",
+    "graph.json includes weighted cross-category edges derived only from co-occurrence on published incidents. Sector-event and market-sector links keep a weight floor of 2 on the full export so the category graph stays readable.",
     "geo coordinates are country or observatory-market centroids, not incident locations.",
     "confidence is derived from the published status field: confirmed=high, reported=medium, claimed=low.",
     "Claimed ransomware leak-site allegations stay distinct from confirmed breaches.",

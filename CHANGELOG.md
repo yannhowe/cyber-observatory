@@ -2,6 +2,14 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 28 December 2026 • Graph cross-category relationship mapping
+
+- The relationship graph now draws weighted direct links between non-incident categories from co-occurrence on the visible incident records. Weight is the shared-incident count. Actor, organisation, sector, market, event type, control category, CVE, and technique nodes stay connected when Incident nodes are hidden.
+- Control category is a first-class graph node. Incident spokes use `control-category`. Event types link to recorded control categories with `mitigated-by`.
+- Sector–event and market–sector co-occurrence links keep a weight floor of 2 on the unfiltered corpus, or 1 on a small filtered slice, so the category graph stays readable.
+- Focused and Top 100 slices prefer multi-category hubs and drop isolated nodes. Edge thickness and the inspection list show shared-incident weight. Two-click node focus stays in place.
+- Evidence standards, coverage, and the published JPAC corpus stay unchanged.
+
 ## 27 December 2026 • Drawer close button stacking
 
 - The incident and More filters sheet close control now sits above the sticky header, so a tap or click hits × instead of the title. The 44×44 target, bottom sheet, and desktop right drawer stay in place.

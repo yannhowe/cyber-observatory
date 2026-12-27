@@ -37,6 +37,7 @@ export function nodeIdForDrawer(session: SessionState, incidents: Incident[] = [
   if (session.groupKind === "adversary" && session.groupKey) return `actor:${session.groupKey}`;
   if (session.groupKind === "sector" && session.groupKey) return `sector:${session.groupKey}`;
   if (session.groupKind === "event" && session.groupKey) return `event:${session.groupKey}`;
+  if (session.groupKind === "control" && session.groupKey) return `control:${session.groupKey}`;
   if (session.country) return `market:${session.country}`;
   return session.node;
 }
@@ -109,6 +110,12 @@ export function applyGraphExplore(
     return next;
   }
 
+  if (node.type === "controlCategory") {
+    next.groupKind = "control";
+    next.groupKey = String(node.meta.category ?? node.id.replace(/^control:/, ""));
+    return next;
+  }
+
   return next;
 }
 
@@ -133,6 +140,14 @@ export function incidentsForEventType(incidents: Incident[], eventType: string) 
   if (!needle) return [];
   return incidents
     .filter((incident) => incident.eventTypes.includes(needle))
+    .sort((left, right) => right.occurredAt.localeCompare(left.occurredAt) || left.name.localeCompare(right.name));
+}
+
+export function incidentsForControlCategory(incidents: Incident[], category: string) {
+  const needle = category.trim();
+  if (!needle) return [];
+  return incidents
+    .filter((incident) => (incident.controlCategories ?? []).includes(needle))
     .sort((left, right) => right.occurredAt.localeCompare(left.occurredAt) || left.name.localeCompare(right.name));
 }
 

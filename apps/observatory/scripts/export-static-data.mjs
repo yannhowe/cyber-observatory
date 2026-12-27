@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assignIncidentCodes, assignReportCodes } from "./public-codes.mjs";
-import { classifyControlCategories } from "./control-categories.mjs";
+import { classifyControlCategories, controlCategoryLabel } from "./control-categories.mjs";
 import { loadCrawlSources } from "./crawl-sources.mjs";
 import {
   normalizeActors,
@@ -712,6 +712,21 @@ function buildExport(corpus, catalog, crawlSources) {
         weight: 1,
       });
     }
+    for (const sector of incident.sectors) {
+      const sectorId = `sector:${sector}`;
+      addNode({
+        id: sectorId,
+        type: "sector",
+        label: sector,
+        meta: { sector },
+      });
+      edges.push({
+        source: `incident:${incident.id}`,
+        target: sectorId,
+        type: "in-sector",
+        weight: 1,
+      });
+    }
     for (const market of incident.markets) {
       edges.push({
         source: `incident:${incident.id}`,
@@ -779,6 +794,22 @@ function buildExport(corpus, catalog, crawlSources) {
         weight: 1,
       });
     }
+    for (const category of incident.controlCategories || []) {
+      const categoryId = String(category || "").trim();
+      if (!categoryId) continue;
+      addNode({
+        id: `control:${categoryId}`,
+        type: "controlCategory",
+        label: controlCategoryLabel(categoryId),
+        meta: { category: categoryId },
+      });
+      edges.push({
+        source: `incident:${incident.id}`,
+        target: `control:${categoryId}`,
+        type: "control-category",
+        weight: 1,
+      });
+    }
     for (const enrichment of incident.technicalDetails.cveEnrichment) {
       const cveId = `cve:${enrichment.id}`;
       addNode({
@@ -830,6 +861,8 @@ function buildExport(corpus, catalog, crawlSources) {
     }
   }
 
+  addCrossCategoryEdges(incidents, nodes, edges);
+
   const bucketMap = new Map();
   for (const incident of incidents) {
     const date = incident.occurredAt;
@@ -849,7 +882,7 @@ function buildExport(corpus, catalog, crawlSources) {
     basePath: "/cyber-observatory",
     marketCount: markets.length,
     incidentCount: incidents.length,
-    schemaVersion: "1.4.0",
+    schemaVersion: "1.5.0",
     source: corpus.source,
     sourceCount: crawlSources.length,
     redirects: corpus.redirects.filter((row) => incidents.some((incident) => incident.id === row.survivorSlug)),
@@ -863,6 +896,7 @@ function buildExport(corpus, catalog, crawlSources) {
       "technicalDetails is assembled only from evidenced assertions. Empty fields stay empty.",
       "MITRE ATT&CK terms are labelled observed or inferred and are never invented as official equivalences.",
       "Actor nodes appear in graph.json only when actor fields are populated.",
+      "graph.json includes weighted cross-category edges derived only from co-occurrence on published incidents. Sector-event and market-sector links keep a weight floor of 2 on the full export so the category graph stays readable.",
       "geo coordinates are country or observatory-market centroids, not incident locations.",
       "confidence is derived from the published status field: confirmed=high, reported=medium, claimed=low.",
       "Claimed ransomware leak-site allegations stay distinct from confirmed breaches.",
@@ -876,6 +910,73 @@ function buildExport(corpus, catalog, crawlSources) {
   };
 
   return { incidents, markets, graph: { nodes, edges }, timeline, meta, sources: crawlSources };
+}
+
+function addCrossCategoryEdges(incidents, nodes, edges) {
+  const edgeSeen = new Set(edges.map((edge) => `${edge.source}|${edge.target}|${edge.type}`));
+  const counts = new Map();
+  const bump = (type, source, target) => {
+    if (!source || !target || source === target) return;
+    const key = `${type}\0${source}\0${target}`;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  };
+
+  for (const incident of incidents) {
+    const organisations = (incident.organisations || [])
+      .map((org) => ({
+        id: org.id ? `organisation:${org.id}` : "",
+        sector: String(org.sector || "").trim(),
+      }))
+      .filter((org) => org.id);
+    for (const actor of incident.actors || []) {
+      const actorId = `actor:${actor}`;
+      for (const sector of incident.sectors || []) bump("targets-sector", actorId, `sector:${sector}`);
+      for (const market of incident.markets || []) bump("active-in", actorId, `market:${market}`);
+      for (const eventType of incident.eventTypes || []) bump("uses-method", actorId, `event:${eventType}`);
+      for (const org of organisations) bump("targeted", actorId, org.id);
+      for (const cve of incident.cves || []) bump("exploits", actorId, `cve:${cve}`);
+      for (const term of incident.taxonomy || []) bump("uses-technique", actorId, `taxonomy:${term.type}:${term.id}`);
+    }
+    for (const org of organisations) {
+      const sectors = org.sector ? [org.sector] : incident.sectors || [];
+      for (const sector of sectors) bump("in-sector", org.id, `sector:${sector}`);
+      for (const market of incident.markets || []) bump("based-in", org.id, `market:${market}`);
+    }
+    for (const eventType of incident.eventTypes || []) {
+      for (const category of incident.controlCategories || []) {
+        const categoryId = String(category || "").trim();
+        if (categoryId) bump("mitigated-by", `event:${eventType}`, `control:${categoryId}`);
+      }
+    }
+    for (const sector of incident.sectors || []) {
+      for (const eventType of incident.eventTypes || []) bump("exposed-to", `sector:${sector}`, `event:${eventType}`);
+      for (const market of incident.markets || []) bump("affected-sector", `market:${market}`, `sector:${sector}`);
+    }
+  }
+
+  const nodeIds = new Set(nodes.map((node) => node.id));
+  const denseMin = incidents.length > 24 ? 2 : 1;
+  const alwaysKeep = new Set([
+    "targets-sector",
+    "active-in",
+    "uses-method",
+    "targeted",
+    "exploits",
+    "uses-technique",
+    "in-sector",
+    "based-in",
+    "mitigated-by",
+  ]);
+  for (const [key, weight] of counts) {
+    const [type, source, target] = key.split("\0");
+    const minWeight = alwaysKeep.has(type) ? 1 : denseMin;
+    if (weight < minWeight) continue;
+    if (!nodeIds.has(source) || !nodeIds.has(target)) continue;
+    const edgeKey = `${source}|${target}|${type}`;
+    if (edgeSeen.has(edgeKey)) continue;
+    edgeSeen.add(edgeKey);
+    edges.push({ source, target, type, weight });
+  }
 }
 
 function writeJson(name, data) {

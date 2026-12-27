@@ -17,7 +17,7 @@ import { SlidingPills } from "@/components/motion/SlidingPills";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { findIncident, incidentLookupToken, redirectsFromMeta } from "@/lib/codes";
 import { loadObservatoryData } from "@/lib/data";
-import { UNCLASSIFIED_CONTROL } from "@/lib/controlCategories";
+import { UNCLASSIFIED_CONTROL, controlCategoryLabel } from "@/lib/controlCategories";
 import { applyFilters, dateBounds, EMPTY_FILTERS, uniqueSorted, withPlaybackClock } from "@/lib/filters";
 import { incidentsForActor, incidentsForOrganisation } from "@/lib/directory";
 import {
@@ -25,6 +25,7 @@ import {
   applyGraphExplore,
   applyGraphFocus,
   companyNameForKey,
+  incidentsForControlCategory,
   incidentsForEventType,
   incidentsForSector,
   nodeIdForDrawer,
@@ -78,12 +79,14 @@ function drawerGroupIncidents(incidents: Incident[], session: SessionState) {
   if (session.groupKind === "adversary") return incidentsForActor(incidents, session.groupKey);
   if (session.groupKind === "sector") return incidentsForSector(incidents, session.groupKey);
   if (session.groupKind === "event") return incidentsForEventType(incidents, session.groupKey);
+  if (session.groupKind === "control") return incidentsForControlCategory(incidents, session.groupKey);
   return [];
 }
 
 function drawerGroupTitle(incidents: Incident[], session: SessionState) {
   if (session.groupKind === "company") return companyNameForKey(incidents, session.groupKey);
   if (session.groupKind === "adversary") return actorNameForKey(incidents, session.groupKey);
+  if (session.groupKind === "control") return controlCategoryLabel(session.groupKey);
   return session.groupKey;
 }
 
