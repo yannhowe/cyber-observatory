@@ -21,8 +21,7 @@ services:
       context: .
       dockerfile: apps/web/Dockerfile
     environment:
-      SENA_ENV: demo
-      SENA_ALLOW_DEMO: "on"
+      SENA_ENV: real
       DATABASE_PUBLIC_URL: postgresql://sena_public:local-public@db:5432/sena
       DATABASE_REVIEWER_URL: postgresql://sena_reviewer:local-reviewer@db:5432/sena
       SESSION_SECRET: local-compose-session-secret
@@ -41,7 +40,7 @@ services:
       context: .
       dockerfile: worker/Dockerfile
     environment:
-      SENA_ENV: demo
+      SENA_ENV: real
       DATABASE_COLLECTOR_URL: postgresql://sena_collector:local-collector@db:5432/sena
       DATABASE_REVIEWER_URL: postgresql://sena_reviewer:local-reviewer@db:5432/sena
       DATABASE_REPORTING_URL: postgresql://sena_reporting:local-reporting@db:5432/sena

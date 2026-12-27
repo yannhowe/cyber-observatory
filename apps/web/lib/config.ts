@@ -2,7 +2,6 @@ import { randomBytes } from "node:crypto";
 
 const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
 const hostedSnapshot = published || process.env.SENA_USE_SNAPSHOT === "1";
-const realPublic = true;
 const secretCache = globalThis as unknown as { senaSessionSecret?: string };
 
 function sessionSecret() {
@@ -13,12 +12,10 @@ function sessionSecret() {
 }
 
 export const config = {
-  env: process.env.SENA_ENV || "production",
-  allowDemo: false,
+  env: process.env.SENA_ENV || "real",
   publicUrl: process.env.DATABASE_PUBLIC_URL || "postgresql://sena_public:local-public@127.0.0.1:5432/sena",
   reviewerUrl: process.env.DATABASE_REVIEWER_URL || "postgresql://sena_reviewer:local-reviewer@127.0.0.1:5432/sena",
   sessionSecret: sessionSecret(),
   ownerUsername: process.env.OWNER_USERNAME || "owner",
   ownerPassword: process.env.OWNER_PASSWORD || (hostedSnapshot ? "" : "local-owner-fixture"),
-  realPublic,
 };

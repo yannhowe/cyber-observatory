@@ -15,7 +15,7 @@ BEGIN
   END IF;
 END$$;
 
-ALTER ROLE sena_public SET sena.allow_demo = 'on';
+ALTER ROLE sena_public SET sena.allow_demo = 'off';
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
 GRANT CONNECT ON DATABASE sena TO sena_public, sena_collector, sena_reviewer, sena_reporting;
 GRANT USAGE ON SCHEMA public TO sena_public, sena_collector, sena_reviewer, sena_reporting;

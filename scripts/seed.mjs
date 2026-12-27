@@ -29,45 +29,25 @@ for (const [code, name, languages, timezone] of markets) {
 }
 
 const sources = [
-  ["SG", "Fixture SingCERT", "cert.example.org", "https://cert.example.org/sg/rss.xml", "rss", "en"],
-  ["SG", "Fixture Straits Ledger", "news.example.org", "https://news.example.org/sg/atom.xml", "atom", "en"],
-  ["MY", "Fixture MyCERT", "cert.example.org", "https://cert.example.org/my/feed.json", "json", "ms"],
-  ["MY", "Fixture Malay Mail Desk", "news.example.org", "https://news.example.org/my/rss.xml", "rss", "ms"],
-  ["TH", "Fixture ThaiCERT", "cert.example.org", "https://cert.example.org/th/rss.xml", "rss", "th"],
-  ["TH", "Fixture Bangkok Brief", "news.example.org", "https://news.example.org/th/atom.xml", "atom", "th"],
-  ["ID", "Fixture Id-SIRTII", "cert.example.org", "https://cert.example.org/id/feed.json", "json", "id"],
-  ["ID", "Fixture Jakarta Note", "news.example.org", "https://news.example.org/id/rss.xml", "rss", "id"],
-  ["PH", "Fixture PH CERT", "cert.example.org", "https://cert.example.org/ph/rss.xml", "rss", "fil"],
-  ["PH", "Fixture Manila Ledger", "news.example.org", "https://news.example.org/ph/atom.xml", "atom", "en"],
-  ["VN", "Fixture VNCERT", "cert.example.org", "https://cert.example.org/vn/rss.xml", "rss", "vi"],
-  ["VN", "Fixture Saigon Note", "news.example.org", "https://news.example.org/vn/atom.xml", "atom", "vi"],
-  ["TW", "Fixture TWCERT", "cert.example.org", "https://cert.example.org/tw/feed.json", "json", "zh-Hant"],
-  ["TW", "Fixture Taipei Ledger", "news.example.org", "https://news.example.org/tw/rss.xml", "rss", "zh-Hant"],
-  ["HK", "Fixture HKCERT", "cert.example.org", "https://cert.example.org/hk/rss.xml", "rss", "zh-Hant"],
-  ["HK", "Fixture Harbour Note", "news.example.org", "https://news.example.org/hk/atom.xml", "atom", "en"],
-  ["KR", "Fixture KrCERT", "cert.example.org", "https://cert.example.org/kr/rss.xml", "rss", "ko"],
-  ["KR", "Fixture Seoul Ledger", "news.example.org", "https://news.example.org/kr/atom.xml", "atom", "ko"],
-  ["JP", "Fixture JPCERT", "cert.example.org", "https://cert.example.org/jp/feed.json", "json", "ja"],
-  ["JP", "Fixture Tokyo Note", "news.example.org", "https://news.example.org/jp/rss.xml", "rss", "ja"],
-  ["AU", "Fixture AusCERT", "cert.example.org", "https://cert.example.org/au/rss.xml", "rss", "en"],
-  ["AU", "Fixture Sydney Ledger", "news.example.org", "https://news.example.org/au/atom.xml", "atom", "en"],
-  ["NZ", "Fixture CERT NZ", "cert.example.org", "https://cert.example.org/nz/rss.xml", "rss", "en"],
-  ["NZ", "Fixture Wellington Note", "news.example.org", "https://news.example.org/nz/atom.xml", "atom", "en"],
-  ["KH", "Fixture CamCERT", "cert.example.org", "https://cert.example.org/kh/rss.xml", "rss", "km"],
-  ["KH", "Fixture Phnom Penh Ledger", "news.example.org", "https://news.example.org/kh/atom.xml", "atom", "km"],
+  ["2059844d-477c-4797-bc38-8f611cdb7ffd", "RNZ", "www.rnz.co.nz", "https://www.rnz.co.nz/rss/news.xml", "rss", "en", "metadata-only", "approved", "healthy", "NZ"],
+  ["e82c7331-b82b-4d9d-bf4c-bc352951c6ff", "Malay Mail", "www.malaymail.com", "https://www.malaymail.com/feed/rss/malaysia", "rss", "en", "metadata-only", "approved", "healthy", "MY"],
+  ["cc949891-3d00-4a55-b56c-4d89157d420e", "TWCERT/CC", "www.twcert.org.tw", "https://www.twcert.org.tw/tw/rss-104-1.xml", "rss", "zh-Hant", "metadata-only", "approved", "healthy", "TW"],
+  ["dc566403-a493-4d64-b53c-91e1a1f2761e", "NZ Privacy Commissioner", "www.privacy.org.nz", "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/rss/", "rss", "en", "metadata-only", "approved", "healthy", "NZ"],
+  ["fa3e61ba-5498-4229-ba11-dc5aa5be1e28", "PDPC", "www.pdpc.gov.sg", "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions", "html", "en", "metadata-check-only", "pending", "partial", "SG"],
+  ["c37350ab-fdc6-4020-8e88-983d69206838", "HKCERT", "www.hkcert.org", "https://www.hkcert.org/getrss/security-bulletin", "rss", "en", "metadata-only", "approved", "healthy", "HK"],
+  ["58a3e3fb-4998-4eaa-b1c2-18bd347a1e4a", "PIPC", "pipc.go.kr", "https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074", "html", "ko", "metadata-only", "approved", "healthy", "KR"],
 ];
 
-for (const [market, publisher, domain, feed, method, language] of sources) {
-  const inserted = await client.query(
-    `INSERT INTO sources (publisher, canonical_domain, feed_url, method, language, rights, approval, health, notes, is_demo)
-     VALUES ($1,$2,$3,$4,$5,'fixture-only','pending','unverified','Live endpoint not verified in this environment', true)
-     ON CONFLICT (canonical_domain, feed_url) DO UPDATE SET publisher = EXCLUDED.publisher
-     RETURNING id`,
-    [publisher, domain, feed, method, language],
+for (const [id, publisher, domain, feed, method, language, rights, approval, health, market] of sources) {
+  await client.query(
+    `INSERT INTO sources (id, publisher, canonical_domain, feed_url, method, language, rights, approval, health, notes, is_demo)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'Public source used by reviewed incident citations', false)
+     ON CONFLICT (id) DO UPDATE SET publisher = EXCLUDED.publisher`,
+    [id, publisher, domain, feed, method, language, rights, approval, health],
   );
   await client.query(
     `INSERT INTO source_markets (source_id, market) VALUES ($1,$2) ON CONFLICT DO NOTHING`,
-    [inserted.rows[0].id, market],
+    [id, market],
   );
 }
 
@@ -109,24 +89,7 @@ for (const [category, capability, fn] of categories) {
   );
 }
 
-await client.query(`
-  INSERT INTO vulnerabilities (cve_id, cwe, vendor, product, advisory_url, cvss_version, cvss_vector, cvss_score, kev_date, is_demo)
-  VALUES ('CVE-2026-0001', 'CWE-79', 'Exampleware', 'Portal', 'https://example.org/advisories/CVE-2026-0001', '3.1', 'CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N', 6.1, '2026-03-02', true)
-  ON CONFLICT (cve_id) DO NOTHING
-`);
-await client.query(`
-  INSERT INTO score_history (cve_id, kind, as_of, score, vector)
-  VALUES ('CVE-2026-0001', 'epss', '2026-03-04', 0.42, NULL)
-  ON CONFLICT DO NOTHING
-`);
-
 for (const [code] of markets) {
-  await client.query(
-    `INSERT INTO backfill_windows (market, month, state, notes)
-     VALUES ($1, '2026-03-01', 'reviewed', 'Fixture month; not live-verified coverage')
-     ON CONFLICT (market, month) DO NOTHING`,
-    [code],
-  );
   await client.query(
     `INSERT INTO backfill_windows (market, month, state, notes)
      VALUES ($1, '2020-01-01', 'unavailable', 'Archive not imported; empty is not zero')
@@ -135,5 +98,8 @@ for (const [code] of markets) {
   );
 }
 
+await client.query(`UPDATE app_settings SET value = 'real' WHERE key = 'environment'`);
+await client.query(`UPDATE app_settings SET value = 'off' WHERE key = 'allow_demo'`);
+
 await client.end();
-console.log("seeded markets, pending sources, taxonomy fixtures");
+console.log("seeded markets, official incident sources and labelled taxonomy fixtures");

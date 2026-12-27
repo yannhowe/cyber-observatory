@@ -10,12 +10,10 @@ from sena_worker.translate import cache_translation, withdraw_stale
 
 def source(conn):
     with conn.cursor() as cur:
-        cur.execute("SELECT id FROM sources WHERE feed_url = 'https://news.example.org/sg/atom.xml'")
+        cur.execute("SELECT id FROM sources WHERE is_demo = false ORDER BY feed_url LIMIT 1")
         row = cur.fetchone()
-        if row:
-            return row[0]
-        cur.execute("SELECT id FROM sources LIMIT 1")
-        return cur.fetchone()[0]
+        assert row is not None
+        return row[0]
 
 
 def test_worker_collects_safe_and_rejects_malicious_feed():
@@ -32,6 +30,13 @@ def test_worker_collects_safe_and_rejects_malicious_feed():
     except UnsafeDestination:
         pass
     conn.close()
+    admin = connect("migrator")
+    with admin.cursor() as cur:
+        cur.execute("SELECT count(*) FROM incidents WHERE slug = 'harbourline-retail-2026'")
+        assert cur.fetchone()[0] == 0
+        cur.execute("DELETE FROM articles WHERE canonical_url LIKE 'https://news.example.org/%'")
+    admin.commit()
+    admin.close()
 
 
 def test_lease_retry_and_interrupt_resume():
@@ -71,9 +76,9 @@ def test_archive_resume_is_idempotent():
 def test_translation_cache_withdraws_on_revision():
     conn = connect("reviewer")
     with conn.cursor() as cur:
-        cur.execute("SELECT id, current_revision FROM incidents WHERE slug = 'harbourline-retail-2026'")
+        cur.execute("SELECT id, current_revision FROM incidents WHERE slug = 'dcs-card-centre-2026'")
         incident_id, revision = cur.fetchone()
-    cache_translation(conn, incident_id, revision, "ja", "Harbourline fixture")
+    cache_translation(conn, incident_id, revision, "ja", "DCS Card Centre fixture")
     changed = withdraw_stale(conn, incident_id, revision + 1)
     assert changed >= 1
     with conn.cursor() as cur:

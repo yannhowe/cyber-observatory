@@ -37,11 +37,7 @@ worker/.venv/bin/python scripts/import-taxonomy.py
 
 The pin file is `taxonomy/pins.json`. If `.cache/taxonomy` already holds a file, import reads that cache and can run offline. A failed download with no cache is recorded as a gap. The importer does not record a release that did not load. Fixture frameworks stay labelled fixture.
 
-Worker replay of offline fixtures:
-
-```bash
-PYTHONPATH=worker SENA_WORKER_ONCE=1 worker/.venv/bin/python -m sena_worker.main
-```
+Worker parser fixtures stay in `fixtures/` and `worker/tests`. They are not published as incidents.
 
 Report generation and isolated restore:
 
@@ -53,9 +49,9 @@ node scripts/reports.mjs
 
 `./scripts/verify.sh` runs serial acceptance tests, worker tests, Playwright journeys, pixel-diff visual regression, axe, secret scanning, dependency scanning and the local container scan.
 
-Demo: http://127.0.0.1:3000. Owner console uses `OWNER_USERNAME` and `OWNER_PASSWORD` from `.env.example`.
+Local app: http://127.0.0.1:3000. Owner console uses `OWNER_USERNAME` and `OWNER_PASSWORD` from `.env.example`.
 
-The hosted copy reads the one-time snapshot at `apps/web/data/observatory-snapshot.sql`. Set `SENA_USE_SNAPSHOT=1` to serve that snapshot without the local PostgreSQL database. The snapshot includes the fictional demo records and the collected metadata titles. Real-incident mode then loads `apps/web/data/real-incidents.sql` and hides demo rows. The snapshot does not include full article text or the full taxonomy term table.
+The hosted copy reads the one-time snapshot at `apps/web/data/observatory-snapshot.sql`. Set `SENA_USE_SNAPSHOT=1` to serve that snapshot without the local PostgreSQL database. The snapshot holds schema, official sources, CVE lookup metadata and collected metadata titles. It then loads `apps/web/data/real-incidents.sql`. The snapshot does not include fictional demo incidents, full article text or the full taxonomy term table.
 
 Official-feed health check and metadata collection:
 

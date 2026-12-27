@@ -184,7 +184,7 @@ export default async function Admin() {
             </select>
           </label>
           <label className="text-xs">Target record
-            <select className="block w-full bg-ink border border-line px-2 py-1" name="target" defaultValue="harbourline-retail-2026">
+            <select className="block w-full bg-ink border border-line px-2 py-1" name="target" defaultValue={incidents.find((row) => row.publication_state === "published")?.slug || incidents[0]?.slug}>
               {incidents.map((row) => <option key={row.slug} value={row.slug}>{row.slug}</option>)}
             </select>
           </label>

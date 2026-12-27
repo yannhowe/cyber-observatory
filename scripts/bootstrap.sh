@@ -20,13 +20,12 @@ export DATABASE_PUBLIC_URL="${DATABASE_PUBLIC_URL:-postgresql://sena_public:loca
 export DATABASE_COLLECTOR_URL="${DATABASE_COLLECTOR_URL:-postgresql://sena_collector:local-collector@127.0.0.1:5432/sena}"
 export DATABASE_REVIEWER_URL="${DATABASE_REVIEWER_URL:-postgresql://sena_reviewer:local-reviewer@127.0.0.1:5432/sena}"
 export DATABASE_REPORTING_URL="${DATABASE_REPORTING_URL:-postgresql://sena_reporting:local-reporting@127.0.0.1:5432/sena}"
-export SENA_ALLOW_DEMO=off
-export SENA_REAL_INCIDENTS=1
 export SESSION_SECRET="${SESSION_SECRET:-local-bootstrap-session}"
 export OWNER_USERNAME="${OWNER_USERNAME:-owner}"
 export OWNER_PASSWORD="${OWNER_PASSWORD:-local-owner-fixture}"
 export LIVE_FETCH_ENABLED=false
 export MODEL_PROVIDER=stub
+export SENA_ENV=real
 
 if [ ! -d apps/web/node_modules ]; then
   npm install --prefix apps/web
@@ -42,10 +41,8 @@ fi
 node scripts/migrate.mjs up
 node scripts/seed.mjs
 if ! worker/.venv/bin/python scripts/import-taxonomy.py; then
-  echo "Taxonomy import did not finish. The fixture demo continues without claiming a new import." >&2
+  echo "Taxonomy import did not finish. Real-incident pages continue without claiming a new import." >&2
 fi
-PYTHONPATH=worker SENA_WORKER_ONCE=1 worker/.venv/bin/python -m sena_worker.main
-node scripts/seed-acceptance.mjs
 node --input-type=module -e "
 import { readFileSync } from 'node:fs';
 import pg from 'pg';
@@ -54,7 +51,7 @@ await client.connect();
 await client.query(readFileSync('apps/web/data/real-incidents.sql', 'utf8'));
 await client.end();
 "
-node scripts/reports.mjs
+node scripts/seed-acceptance.mjs
 
 npm run build --prefix apps/web
 if [ -f /tmp/sena-web.pid ]; then
@@ -71,4 +68,4 @@ for i in $(seq 1 40); do
   sleep 1
 done
 
-echo "SENA local observatory is ready at http://127.0.0.1:3000"
+echo "SENA real-incident app is ready at http://127.0.0.1:3000"

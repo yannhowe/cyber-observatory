@@ -1,7 +1,7 @@
 -- Real disclosed incidents for the hosted copy.
 -- Facts are short summaries from public reports. Full article text is not stored.
 -- Sector and market fields are the industry and location values used by reader filters.
--- Fictional demo rows stay in the snapshot and are hidden when demo visibility is off.
+-- This file is the public incident corpus. The snapshot holds schema, official sources and lookup metadata.
 
 INSERT INTO sources (id, publisher, canonical_domain, feed_url, method, language, rights, approval, health, notes, is_demo) VALUES
   ('f1000000-0000-4000-8000-000000000001', 'Changi Airport Group', 'www.changiairport.com', 'https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html', 'html', 'en', 'metadata-only', 'approved', 'healthy', 'Public incident notice reviewed for publication', false),

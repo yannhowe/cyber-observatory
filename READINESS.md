@@ -4,17 +4,17 @@ Date: 25 December 2026 (Asia/Singapore).
 
 The project is not done. This matrix covers each `ACCEPTANCE.md` scenario and each remaining release gate. Local build continues while the PostgreSQL container findings remain open. The repository was not published. Production was not deployed. Public pages show the 310 collected source titles, URLs, sources, languages and published times. Full article text is not published. The hosted copy uses the one-time snapshot at `apps/web/data/observatory-snapshot.sql` and does not need a separate hosted database.
 
-Evidence commands below were run on the local fixture demo at `http://127.0.0.1:3000`.
+Evidence commands below were run on the local real-incident app at `http://127.0.0.1:3000`.
 
 ## ACCEPTANCE.md scenarios
 
 | Scenario | Status | Command or reason |
 |---|---|---|
-| Two reports, one incident in SG and MY, one syndicated copy | Pass locally | `node --test --test-concurrency=1 tests/acceptance.test.mjs` as part of `./scripts/verify.sh`. Harbourline stays one regional incident, markets MY and SG, three source URLs, one syndicated role. |
-| Add a separate SG incident with unknown access | Pass locally | `./scripts/verify.sh`. Confirmed SG+MY scope is 2 regional, SG 2, MY 1, known share 50%. |
-| Correct the documented vector to inferred only | Pass locally | `./scripts/verify.sh`. Documented share becomes 0%, inferred overlay shows T1566 inferred, correction text stays visible, stale translation is withdrawn. |
-| A claim becomes confirmed | Pass locally | `./scripts/verify.sh`. `delta-claim-2026` keeps the same ID and disclosure date. |
-| Global KEV entry without local evidence | Pass locally | `./scripts/verify.sh`. Fixture `CVE-2026-0001` remains present with zero regional incident links. Official KEV rows are global advisories and have zero regional incident links. |
+| Real incident pages and fictional corpus | Pass locally | `./scripts/verify.sh`. Public pages list 870 real incidents. Harbourline is absent. |
+| Confirmed Singapore disclosures | Pass locally | `./scripts/verify.sh`. Confirmed SG incidents stay in the scoped chart and CSV query. |
+| Correct the documented vector to inferred only | Pass locally | `./scripts/verify.sh`. A real incident correction is shown, then restored. |
+| A claim becomes confirmed | Pass locally | `./scripts/verify.sh`. `pending-claim-2026` keeps the same ID and disclosure date and stays unpublished. |
+| Global KEV entry without local evidence | Pass locally | `./scripts/verify.sh`. Official KEV rows stay unlinked until a public incident report names a CVE. `CVE-2026-0001` is absent. |
 | One technique links to three defensive categories | Pass locally | `./scripts/verify.sh`. Three curated T1566 mappings, distinct incident count checked, no prevention claim. Official ATT&CK import did not add category equivalences. |
 | Same archive batch repeated, worker interrupted | Pass locally | `PYTHONPATH=worker worker/.venv/bin/python -m pytest worker/tests -q` inside `./scripts/verify.sh`. |
 | Malicious feed text, malformed XML, unsafe redirect, fabricated model citation | Pass locally | Worker and parser tests inside `./scripts/verify.sh`. |
@@ -29,7 +29,7 @@ Evidence commands below were run on the local fixture demo at `http://127.0.0.1:
 |---|---|---|
 | Official taxonomy import | Partially closed | `worker/.venv/bin/python scripts/import-taxonomy.py`. Pins are in `taxonomy/pins.json`. See the release table below. |
 | CIS Controls official file | Open | No official machine-readable CIS Controls file was available without a form, login or credentials. Fixture taxonomy was not relabelled as CIS. |
-| CVSS on public vulnerability rows | Closed locally | `worker/.venv/bin/python scripts/import-taxonomy.py` copied NVD CVSS vectors and scores onto 1867 non-demo KEV rows. The public page lists 1868 rows, including 1 demo fixture row, 25 at a time. |
+| CVSS on public vulnerability rows | Closed locally | `worker/.venv/bin/python scripts/import-taxonomy.py` copied NVD CVSS vectors and scores onto 1867 official KEV rows. The public page shows a CVE only when a published real incident links it. |
 | Live source health and terms for 13 markets | Rechecked on 27 December 2026. Metadata collected from the healthy approved official feeds and previously approved news sources. | `worker/.venv/bin/python scripts/check-sources.py` and `scripts/collect-metadata.py`. Results are in `sources/health-check.json` and `sources/metadata-collection.json`. Unavailable and partial sources remain coverage gaps. |
 | Encrypted offsite backup | Open | No independent encrypted backup target is enabled. Local restore evidence does not close this gate. |
 | Hosted CI | Open | `.github/workflows/ci.yml` was not executed on a hosted runner in this environment. |
@@ -49,7 +49,7 @@ Evidence commands below were run on the local fixture demo at `http://127.0.0.1:
 | CWE | 5.1, dated 2026-12-16 | 985 weaknesses, 28 deprecated | `https://cwe.mitre.org/data/xml/cwec_latest.xml.zip` |
 | CISA KEV | catalog 2026.12.23 | 1867 CVE identifiers | CISA public KEV JSON |
 | NVD CVE | yearly feeds 2002–2026 | 453550 identifiers, 19578 rejected | NVD JSON 2.0 yearly feeds, SHA-256 checked against each `.meta` file |
-| FIRST EPSS | score date 2026-12-24 | 1867 scores on official KEV rows. The fictional demo CVE kept its fixture score. | EPSS current file, redirected to the dated public file |
+| FIRST EPSS | score date 2026-12-24 | 1867 scores on official KEV rows. | EPSS current file, redirected to the dated public file |
 
 Fixture frameworks `attack-fixture-2026.1` and `d3fend-fixture-2026.1` remain labelled fixture.
 
@@ -57,9 +57,9 @@ Fixture frameworks `attack-fixture-2026.1` and `d3fend-fixture-2026.1` remain la
 
 | Count | Value |
 |---|---|
-| Public vulnerability rows | 1868 |
+| Stored vulnerability lookup rows | 1867 |
 | Global advisory rows | 1867 |
-| Demo fixture rows | 1 (`CVE-2026-0001`) |
+| Demo fixture rows | 0 |
 | Official rows with CVSS vector and score | 1867 |
 | Official rows with a KEV date | 1867 |
 | Official rows with an EPSS score | 1867 |
