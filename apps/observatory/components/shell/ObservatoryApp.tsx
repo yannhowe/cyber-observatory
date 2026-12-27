@@ -7,18 +7,40 @@ import { NetworkView } from "@/components/graph/NetworkView";
 import { GlobeView } from "@/components/spatial/GlobeView";
 import { MapView } from "@/components/spatial/MapView";
 import { loadObservatoryData } from "@/lib/data";
-import { applyFilters, EMPTY_FILTERS, uniqueSorted } from "@/lib/filters";
+import { applyFilters, dateBounds, EMPTY_FILTERS, uniqueSorted, withPlaybackClock } from "@/lib/filters";
 import { formatDate, severityLabel } from "@/lib/format";
-import type { FilterState, Incident, ObservatoryData, PresetView, VizSelection } from "@/lib/types";
+import {
+  defaultSession,
+  readInitialSession,
+  shareableUrl,
+  writeSessionUrl,
+  writeStoredSession,
+} from "@/lib/session";
+import { addDays, clampDate, dateToMs } from "@/lib/time";
+import type {
+  Baseline,
+  FilterState,
+  Incident,
+  ObservatoryData,
+  Persona,
+  PresetView,
+  SessionState,
+  VizSelection,
+} from "@/lib/types";
+import { AccountBrief } from "./AccountBrief";
+import { ActivityTicker } from "./ActivityTicker";
 import { CommandPalette } from "./CommandPalette";
 import { DetailDrawer } from "./DetailDrawer";
 import { FilterRail } from "./FilterRail";
+import { GlobalFilters } from "./GlobalFilters";
+import { TimeScrubber } from "./TimeScrubber";
 
 const VIEWS: { id: PresetView; label: string }[] = [
-  { id: "overview", label: "Executive Overview" },
-  { id: "map", label: "Global Threat Map" },
-  { id: "graph", label: "Actor & Campaign Graph" },
-  { id: "explorer", label: "Incident Explorer" },
+  { id: "map", label: "Observatory" },
+  { id: "overview", label: "Overview" },
+  { id: "brief", label: "Account brief" },
+  { id: "explorer", label: "Explorer" },
+  { id: "graph", label: "Graph" },
 ];
 
 function toggleValue(list: string[], value: string) {
@@ -28,16 +50,24 @@ function toggleValue(list: string[], value: string) {
 export function ObservatoryApp() {
   const [data, setData] = useState<ObservatoryData | null>(null);
   const [error, setError] = useState("");
-  const [view, setView] = useState<PresetView>("overview");
-  const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
+  const [session, setSession] = useState<SessionState>(defaultSession);
+  const [hydrated, setHydrated] = useState(false);
   const [selected, setSelected] = useState<Incident | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [playing, setPlaying] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  const filters = withPlaybackClock(session.filters);
+  const view = session.view;
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("observatory-theme");
-    if (stored === "light" || stored === "dark") setTheme(stored);
+    const storedTheme = window.localStorage.getItem("observatory-theme");
+    if (storedTheme === "light" || storedTheme === "dark") setTheme(storedTheme);
+    setSession(readInitialSession());
+    setReduceMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setHydrated(true);
   }, []);
 
   useEffect(() => {
@@ -54,6 +84,29 @@ export function ObservatoryApp() {
   }, []);
 
   useEffect(() => {
+    if (!data || !hydrated) return;
+    const bounds = dateBounds(data.incidents);
+    setSession((current) => ({
+      ...current,
+      filters: withPlaybackClock(current.filters, {
+        from: current.filters.from || bounds.min,
+        to: current.filters.to || bounds.max,
+      }),
+    }));
+  }, [data, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    writeStoredSession(session);
+    writeSessionUrl(session);
+  }, [session, hydrated]);
+
+  useEffect(() => {
+    if (!data || !session.incidentId) return;
+    setSelected(data.incidents.find((incident) => incident.id === session.incidentId) ?? null);
+  }, [data, session.incidentId]);
+
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -62,13 +115,32 @@ export function ObservatoryApp() {
       if (event.key === "Escape") {
         setPaletteOpen(false);
         setSelected(null);
+        setSession((current) => ({ ...current, incidentId: "" }));
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    if (!playing || !data) return;
+    const bounds = dateBounds(data.incidents);
+    const timer = window.setInterval(() => {
+      setSession((current) => {
+        const next = addDays(current.filters.to || bounds.min, 1);
+        if (next > bounds.max) {
+          setPlaying(false);
+          return current;
+        }
+        return { ...current, filters: withPlaybackClock(current.filters, { to: next }) };
+      });
+    }, reduceMotion ? 1400 : 700);
+    return () => window.clearInterval(timer);
+  }, [playing, data, reduceMotion]);
+
   const incidents = useMemo(() => (data ? applyFilters(data.incidents, filters) : []), [data, filters]);
+  const bounds = useMemo(() => (data ? dateBounds(data.incidents) : { min: "", max: "" }), [data]);
+  const timeMs = dateToMs(filters.to || bounds.max);
 
   const facets = useMemo(() => {
     if (!data) {
@@ -83,20 +155,48 @@ export function ObservatoryApp() {
     };
   }, [data]);
 
+  function patchSession(patch: Partial<SessionState>) {
+    setSession((current) => ({ ...current, ...patch }));
+  }
+
+  function patchFilters(patch: Partial<FilterState>) {
+    setSession((current) => ({
+      ...current,
+      filters: withPlaybackClock({ ...current.filters, ...patch }),
+    }));
+  }
+
+  function selectIncident(incident: Incident | null) {
+    setSelected(incident);
+    patchSession({ incidentId: incident?.id ?? "" });
+  }
+
   function onSelect(selection: VizSelection) {
     if (!data) return;
     if (selection.kind === "incident") {
-      setSelected(data.incidents.find((incident) => incident.id === selection.id) ?? null);
+      selectIncident(data.incidents.find((incident) => incident.id === selection.id) ?? null);
       return;
     }
     if (selection.kind === "market") {
-      setFilters((current) => ({ ...current, markets: [selection.id] }));
-      const match = data.incidents.find((incident) => incident.markets.includes(selection.id));
-      setSelected(match ?? null);
+      patchFilters({ markets: [selection.id] });
+      const match = applyFilters(data.incidents, { ...filters, markets: [selection.id] })[0] ?? null;
+      selectIncident(match);
       return;
     }
     const incidentId = selection.id.replace(/^incident:/, "");
-    setSelected(data.incidents.find((incident) => incident.id === incidentId) ?? null);
+    selectIncident(data.incidents.find((incident) => incident.id === incidentId) ?? null);
+  }
+
+  function applyPersona(persona: Persona) {
+    if (persona === "cloud-se") {
+      patchSession({ persona, view: "map", baseline: "peer" });
+      return;
+    }
+    if (persona === "customer") {
+      patchSession({ persona, view: "overview", baseline: "global" });
+      return;
+    }
+    patchSession({ persona });
   }
 
   if (error) {
@@ -116,22 +216,24 @@ export function ObservatoryApp() {
     );
   }
 
-  const marketsWithRecords = new Set(incidents.flatMap((incident) => incident.markets)).size;
-  const dateRange =
-    incidents.length > 0
-      ? `${formatDate(incidents.map((incident) => incident.occurredAt).sort()[0])} – ${formatDate(
-          incidents.map((incident) => incident.occurredAt).sort().at(-1) ?? "",
-        )}`
-      : "no dates in filter";
+  const viz = { data, filters, onSelect, timeMs, playing };
+  const shareUrl = typeof window === "undefined" ? "" : shareableUrl(session);
+  const briefIncident = selected ?? incidents[0] ?? null;
+  const personaCopy =
+    session.persona === "cloud-se"
+      ? "Cloud SE briefing: peer incidents, cited talking points, and a shareable filtered link."
+      : session.persona === "customer"
+        ? "Customer exposure: published disclosures only. Counts are records, not attack rates."
+        : "Public disclosures across the observatory markets. Counts are published incidents, not attack rates.";
 
   return (
-    <div className="shell">
+    <div className={`shell${reduceMotion ? " reduce-motion" : ""}`}>
       <header className="masthead">
         <div className="brand">
           <span className="reticle" aria-hidden="true" />
           <div>
             <h1>SENA Cyber Observatory</h1>
-            <p>Public disclosures · static intelligence record</p>
+            <p>Verified public record</p>
           </div>
         </div>
         <div className="mast-actions">
@@ -154,20 +256,65 @@ export function ObservatoryApp() {
         </div>
       </header>
 
+      <ActivityTicker incidents={incidents} onSelect={selectIncident} />
+
       <div className="workspace">
         <FilterRail
           open={filtersOpen}
           filters={filters}
           facets={facets}
-          markets={data.markets}
-          onQuery={(query) => setFilters((current) => ({ ...current, query }))}
-          onToggle={(key, value) =>
-            setFilters((current) => ({ ...current, [key]: toggleValue(current[key], value) }))
+          onQuery={(query) => patchFilters({ query })}
+          onToggle={(key, value) => patchFilters({ [key]: toggleValue(filters[key], value) })}
+          onClear={() =>
+            patchSession({
+              filters: withPlaybackClock({ ...EMPTY_FILTERS, from: bounds.min, to: bounds.max }),
+              incidentId: "",
+            })
           }
-          onClear={() => setFilters(EMPTY_FILTERS)}
         />
 
         <main className="stage">
+          <GlobalFilters
+            industries={facets.sectors}
+            locations={filters.markets}
+            markets={data.markets}
+            persona={session.persona}
+            baseline={session.baseline}
+            onIndustry={(value) => patchFilters({ sectors: value ? [value] : [], industry: value ? [value] : [] })}
+            onLocation={(value) => patchFilters({ markets: value ? [value] : [], location: value ? [value] : [] })}
+            onPersona={applyPersona}
+            onBaseline={(baseline: Baseline) => patchSession({ baseline })}
+          />
+
+          <TimeScrubber
+            min={bounds.min}
+            max={bounds.max}
+            value={filters.to || bounds.max}
+            playing={playing}
+            onChange={(to) => {
+              setPlaying(false);
+              patchFilters({
+                to: clampDate(to, bounds.min, bounds.max),
+                from: filters.from || bounds.min,
+                asOf: clampDate(to, bounds.min, bounds.max),
+                playbackDate: clampDate(to, bounds.min, bounds.max),
+              });
+            }}
+            onTogglePlay={() => {
+              setPlaying((current) => {
+                if (!current && (filters.to || bounds.max) >= bounds.max) {
+                  patchFilters({
+                    to: bounds.min,
+                    from: bounds.min,
+                    asOf: bounds.min,
+                    playbackDate: bounds.min,
+                  });
+                }
+                return !current;
+              });
+            }}
+          />
+
           <nav className="view-nav" aria-label="Preset views">
             {VIEWS.map((item) => (
               <button
@@ -175,113 +322,124 @@ export function ObservatoryApp() {
                 type="button"
                 className="view-btn"
                 aria-current={view === item.id ? "page" : undefined}
-                onClick={() => setView(item.id)}
+                onClick={() => patchSession({ view: item.id })}
               >
                 {item.label}
               </button>
             ))}
           </nav>
 
-          {view === "overview" && (
-            <>
-              <p className="briefing">
-                This record lists public disclosures across the observatory markets. Counts are published
-                incidents, not attack rates.
-              </p>
-              <div className="readout">
-                <div>
-                  <strong>{incidents.length}</strong>
-                  <span>incidents in filter</span>
+          <div className="stage-body" key={`${view}-${filters.sectors.join()}-${filters.markets.join()}-${filters.to}`}>
+            {view === "map" && (
+              <section className="observatory-focal">
+                <div className="focal-copy">
+                  <p className="briefing">{personaCopy}</p>
+                  <p className="muted">
+                    {incidents.length} incidents · {session.baseline} baseline
+                    {filters.sectors[0] ? ` · ${filters.sectors[0]}` : ""}
+                    {filters.markets[0] ? ` · ${filters.markets[0]}` : ""}
+                  </p>
                 </div>
-                <div>
-                  <strong>{marketsWithRecords}</strong>
-                  <span>markets with records</span>
+                <div className="focal-stage">
+                  <GlobeView {...viz} />
                 </div>
-                <div>
-                  <strong>{dateRange}</strong>
-                  <span>disclosure span</span>
+                <MapView {...viz} />
+              </section>
+            )}
+
+            {view === "overview" && (
+              <>
+                <p className="briefing">{personaCopy}</p>
+                <div className="readout">
+                  <div>
+                    <strong>{incidents.length}</strong>
+                    <span>incidents in window</span>
+                  </div>
+                  <div>
+                    <strong>{new Set(incidents.flatMap((incident) => incident.markets)).size}</strong>
+                    <span>locations with records</span>
+                  </div>
+                  <div>
+                    <strong>
+                      {formatDate(filters.from)} – {formatDate(filters.to)}
+                    </strong>
+                    <span>time window</span>
+                  </div>
                 </div>
-              </div>
+                <section className="panel">
+                  <div className="panel-head">
+                    <h2>Disclosure velocity</h2>
+                    <p>{data.meta.incidentCount} records exported</p>
+                  </div>
+                  <AnalyticsView {...viz} />
+                </section>
+              </>
+            )}
+
+            {view === "brief" && briefIncident && (
+              <section className="panel brief-stage">
+                <div className="panel-head">
+                  <h2>{briefIncident.name}</h2>
+                  <p>Account threat brief</p>
+                </div>
+                <AccountBrief
+                  incident={briefIncident}
+                  incidents={session.baseline === "peer" ? data.incidents : data.incidents}
+                  persona={session.persona}
+                  baseline={session.baseline}
+                  shareUrl={shareUrl}
+                  onSelectPeer={selectIncident}
+                />
+              </section>
+            )}
+
+            {view === "graph" && (
               <section className="panel">
                 <div className="panel-head">
-                  <h2>Disclosure velocity</h2>
-                  <p>{data.meta.incidentCount} records exported</p>
+                  <h2>Relationship graph</h2>
+                  <p>No actor attribution is present in the current export</p>
                 </div>
-                <AnalyticsView data={data} filters={filters} onSelect={onSelect} />
+                <NetworkView {...viz} />
               </section>
-            </>
-          )}
+            )}
 
-          {view === "map" && (
-            <div className="split">
+            {view === "explorer" && (
               <section className="panel">
                 <div className="panel-head">
-                  <h2>Globe</h2>
-                  <p>Market marks</p>
+                  <h2>Incident explorer</h2>
+                  <p>{incidents.length} records</p>
                 </div>
-                <GlobeView data={data} filters={filters} onSelect={onSelect} />
-              </section>
-              <section className="panel">
-                <div className="panel-head">
-                  <h2>Regional map</h2>
-                  <p>Covered markets</p>
+                <div className="table-wrap">
+                  <table className="incident-table">
+                    <thead>
+                      <tr>
+                        <th>Incident</th>
+                        <th>Location</th>
+                        <th>Industry</th>
+                        <th>Type</th>
+                        <th>Disclosed</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {incidents.map((incident) => (
+                        <tr
+                          key={incident.id}
+                          aria-selected={selected?.id === incident.id}
+                          onClick={() => selectIncident(incident)}
+                        >
+                          <td>{incident.name}</td>
+                          <td>{incident.markets.join(", ")}</td>
+                          <td>{incident.sectors.join(", ")}</td>
+                          <td>{incident.eventTypes.join(", ")}</td>
+                          <td>{formatDate(incident.occurredAt)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-                <MapView data={data} filters={filters} onSelect={onSelect} />
               </section>
-            </div>
-          )}
-
-          {view === "graph" && (
-            <section className="panel">
-              <div className="panel-head">
-                <h2>Actor and campaign graph</h2>
-                <p>No actor attribution is present in the current export</p>
-              </div>
-              <NetworkView data={data} filters={filters} onSelect={onSelect} />
-            </section>
-          )}
-
-          {view === "explorer" && (
-            <section className="panel">
-              <div className="panel-head">
-                <h2>Incident explorer</h2>
-                <p>{incidents.length} records</p>
-              </div>
-              <div className="table-wrap">
-              <table className="incident-table">
-                <thead>
-                  <tr>
-                    <th>Incident</th>
-                    <th>Markets</th>
-                    <th>Type</th>
-                    <th>Severity</th>
-                    <th>Disclosed</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {incidents.map((incident) => (
-                    <tr
-                      key={incident.id}
-                      aria-selected={selected?.id === incident.id}
-                      onClick={() => setSelected(incident)}
-                    >
-                      <td>{incident.name}</td>
-                      <td>{incident.markets.join(", ")}</td>
-                      <td>{incident.eventTypes.join(", ")}</td>
-                      <td>
-                        <span className="sev" data-level={severityLabel(incident.severity)}>
-                          <i />
-                          {severityLabel(incident.severity)}
-                        </span>
-                      </td>
-                      <td>{formatDate(incident.occurredAt)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              </div>
-            </section>
-          )}
+            )}
+          </div>
         </main>
       </div>
 
@@ -294,15 +452,18 @@ export function ObservatoryApp() {
         incidents={data.incidents}
         onClose={() => setPaletteOpen(false)}
         onView={(next) => {
-          setView(next);
+          patchSession({ view: next });
           setPaletteOpen(false);
         }}
         onIncident={(incident) => {
-          setSelected(incident);
+          selectIncident(incident);
           setPaletteOpen(false);
         }}
         onClearFilters={() => {
-          setFilters(EMPTY_FILTERS);
+          patchSession({
+            filters: withPlaybackClock({ ...EMPTY_FILTERS, from: bounds.min, to: bounds.max }),
+            incidentId: "",
+          });
           setPaletteOpen(false);
         }}
         onToggleTheme={() => {
@@ -311,7 +472,17 @@ export function ObservatoryApp() {
         }}
       />
 
-      {selected && <DetailDrawer incident={selected} onClose={() => setSelected(null)} />}
+      {selected && (
+        <DetailDrawer
+          incident={selected}
+          incidents={data.incidents}
+          persona={session.persona}
+          baseline={session.baseline}
+          shareUrl={shareUrl}
+          onClose={() => selectIncident(null)}
+          onSelectPeer={selectIncident}
+        />
+      )}
     </div>
   );
 }

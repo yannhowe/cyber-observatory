@@ -3,7 +3,7 @@
 import { applyFilters } from "@/lib/filters";
 import type { VizProps } from "@/lib/types";
 
-export function MapView({ data, filters, onSelect }: VizProps) {
+export function MapView({ data, filters, onSelect, timeMs, playing }: VizProps) {
   const incidents = applyFilters(data.incidents, filters);
   const counts = new Map<string, number>();
   for (const incident of incidents) {
@@ -13,10 +13,13 @@ export function MapView({ data, filters, onSelect }: VizProps) {
   }
 
   return (
-    <section className="viz-stub" aria-label="Map view mount">
-      <p className="muted">
-        Regional coverage for the current filter. Markets with no linked records stay listed.
-      </p>
+    <section
+      className="viz-stub"
+      aria-label="Map view mount"
+      data-time-ms={timeMs}
+      data-playing={playing ? "true" : "false"}
+    >
+      <p className="muted">Regional coverage for the current window. Empty locations stay listed.</p>
       <div className="viz-grid">
         {data.markets.map((market) => (
           <button
@@ -26,7 +29,7 @@ export function MapView({ data, filters, onSelect }: VizProps) {
             onClick={() => onSelect({ kind: "market", id: market.code })}
           >
             <strong>{market.name}</strong>
-            <span className="muted">{counts.get(market.code) ?? 0} in filter</span>
+            <span className="muted">{counts.get(market.code) ?? 0} in window</span>
           </button>
         ))}
       </div>

@@ -6,7 +6,7 @@
     "dev": "npm run export-data && next dev --port 3001",
     "build": "npm run export-data && next build",
     "lint": "next lint",
-    "test": "npm run export-data && node --test scripts/export-static-data.test.mjs"
+    "test": "npm run export-data && node --test scripts/export-static-data.test.mjs lib/session.test.mjs"
   },
   "dependencies": {
     "lucide-react": "0.561.0",

@@ -32,10 +32,11 @@ export function CommandPalette({
 
   const items = useMemo<PaletteItem[]>(() => {
     const actions: PaletteItem[] = [
-      { id: "view-overview", label: "Executive Overview", hint: "View", run: () => onView("overview") },
-      { id: "view-map", label: "Global Threat Map", hint: "View", run: () => onView("map") },
-      { id: "view-graph", label: "Actor & Campaign Graph", hint: "View", run: () => onView("graph") },
-      { id: "view-explorer", label: "Incident Explorer", hint: "View", run: () => onView("explorer") },
+      { id: "view-map", label: "Observatory", hint: "View", run: () => onView("map") },
+      { id: "view-overview", label: "Overview", hint: "View", run: () => onView("overview") },
+      { id: "view-brief", label: "Account brief", hint: "View", run: () => onView("brief") },
+      { id: "view-explorer", label: "Explorer", hint: "View", run: () => onView("explorer") },
+      { id: "view-graph", label: "Graph", hint: "View", run: () => onView("graph") },
       { id: "clear", label: "Clear filters", hint: "Filter", run: onClearFilters },
       { id: "theme", label: "Toggle light and dark theme", hint: "Display", run: onToggleTheme },
       ...incidents.map((incident) => ({

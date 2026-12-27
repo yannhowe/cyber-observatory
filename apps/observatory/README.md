@@ -28,4 +28,9 @@ Spatial and analytical surfaces mount through:
 - `components/graph/NetworkView.tsx`
 - `components/charts/AnalyticsView.tsx`
 
-Each mount receives `data`, `filters`, and `onSelect`.
+Each mount receives `data`, `filters`, `onSelect`, `timeMs`, and `playing`.
+The shell writes one playback clock onto `filters.from`, `filters.to`, `filters.asOf`, and `filters.playbackDate`.
+`timeMs` is that playhead in UTC milliseconds. `playing` is true while the window is advancing.
+Industry and Location stay first-class: `filters.sectors` / `filters.industry` and `filters.markets` / `filters.location`.
+Those values sync to `industry` and `location` query params and to localStorage.
+User stories are in `USER_STORIES.md`.

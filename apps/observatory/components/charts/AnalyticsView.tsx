@@ -4,7 +4,7 @@ import { applyFilters } from "@/lib/filters";
 import { formatDate } from "@/lib/format";
 import type { VizProps } from "@/lib/types";
 
-export function AnalyticsView({ data, filters, onSelect }: VizProps) {
+export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizProps) {
   const incidents = applyFilters(data.incidents, filters);
   const ids = new Set(incidents.map((incident) => incident.id));
   const buckets = data.timeline.buckets
@@ -16,10 +16,13 @@ export function AnalyticsView({ data, filters, onSelect }: VizProps) {
     .filter((bucket) => bucket.count > 0);
 
   return (
-    <section className="viz-stub" aria-label="Analytics view mount">
-      <p className="muted">
-        Daily disclosure counts for the current filter.
-      </p>
+    <section
+      className="viz-stub"
+      aria-label="Analytics view mount"
+      data-time-ms={timeMs}
+      data-playing={playing ? "true" : "false"}
+    >
+      <p className="muted">Daily disclosure counts for the current window.</p>
       <div className="viz-grid">
         {buckets.map((bucket) => (
           <button

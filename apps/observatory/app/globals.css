@@ -107,7 +107,7 @@ select {
 .shell {
   min-height: 100vh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto;
 }
 
 .masthead {
@@ -491,8 +491,221 @@ kbd {
   font-size: 0.75rem;
 }
 
+.ticker {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-sunken);
+  padding: 0.45rem 1.1rem;
+  overflow: hidden;
+}
+
+.ticker-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ticker-track {
+  overflow: hidden;
+}
+
+.ticker-lane {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: ticker-scroll 42s linear infinite;
+}
+
+.ticker:hover .ticker-lane,
+.ticker:focus-within .ticker-lane {
+  animation-play-state: paused;
+}
+
+.ticker-item {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: baseline;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 0.15rem 0.85rem;
+}
+
+.ticker-item span {
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.global-filters,
+.scrubber,
+.lens-row,
+.drawer-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.global-filters {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.global-filters label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.global-filters select {
+  min-height: 2.4rem;
+  min-width: 10rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raised);
+  color: var(--ink);
+  padding: 0.3rem 0.5rem;
+}
+
+.scrubber {
+  margin-bottom: 0.85rem;
+  align-items: center;
+}
+
+.scrubber-field {
+  display: grid;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 12rem;
+}
+
+.scrubber input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.observatory-focal {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.focal-stage {
+  min-height: 22rem;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 42%),
+    var(--bg-raised);
+}
+
+.globe-mount {
+  min-height: 22rem;
+  align-content: center;
+}
+
+.globe-reticle {
+  width: 7.5rem;
+  height: 7.5rem;
+  margin: 0 auto;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  position: relative;
+}
+
+.globe-reticle::before,
+.globe-reticle::after {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+}
+
+.globe-reticle::before {
+  width: 1px;
+  height: 9rem;
+  left: 50%;
+  top: -0.75rem;
+}
+
+.globe-reticle::after {
+  height: 1px;
+  width: 9rem;
+  top: 50%;
+  left: -0.75rem;
+}
+
+.stage-body {
+  animation: stage-in 180ms ease;
+}
+
+@keyframes stage-in {
+  from { opacity: 0.55; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.brief-stage,
+.brief-panel {
+  padding: 0.2rem 0 0.4rem;
+}
+
+.brief-panel {
+  padding: 1rem;
+}
+
+.talking-points,
+.peer-list {
+  padding-left: 1.1rem;
+}
+
+.talking-points li,
+.peer-list li {
+  margin-bottom: 0.45rem;
+}
+
+.peer-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: baseline;
+}
+
+.text-btn {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0;
+}
+
+.drawer-tabs {
+  padding: 0.7rem 1.05rem 0;
+}
+
 .mobile-only {
   display: none;
+}
+
+.shell.reduce-motion .ticker-lane,
+.shell.reduce-motion .stage-body {
+  animation: none;
+}
+
+@media (max-width: 1100px) {
+  .focal-stage,
+  .globe-mount {
+    min-height: 16rem;
+  }
 }
 
 @media (max-width: 860px) {
@@ -544,6 +757,17 @@ kbd {
   }
 }
 
+@media (max-width: 480px) {
+  .global-filters label,
+  .global-filters select {
+    width: 100%;
+  }
+
+  .ticker {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -552,5 +776,14 @@ kbd {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .ticker-lane,
+  .stage-body {
+    animation: none;
+  }
+
+  .ticker-track {
+    overflow-x: auto;
   }
 }

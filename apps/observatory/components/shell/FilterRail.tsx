@@ -1,6 +1,6 @@
 "use client";
 
-import type { FilterState, Market } from "@/lib/types";
+import type { FilterState } from "@/lib/types";
 
 type Facets = {
   markets: string[];
@@ -14,7 +14,6 @@ export function FilterRail({
   open,
   filters,
   facets,
-  markets,
   onQuery,
   onToggle,
   onClear,
@@ -22,16 +21,13 @@ export function FilterRail({
   open: boolean;
   filters: FilterState;
   facets: Facets;
-  markets: Market[];
   onQuery: (query: string) => void;
-  onToggle: (key: keyof Omit<FilterState, "query">, value: string) => void;
+  onToggle: (key: "eventTypes" | "severities" | "confidences", value: string) => void;
   onClear: () => void;
 }) {
-  const names = new Map(markets.map((market) => [market.code, market.name]));
-
   return (
     <aside className={`filter-rail${open ? " is-open" : ""}`} aria-label="Cross filters">
-      <h2>Filters</h2>
+      <h2>More filters</h2>
       <label className="filter-group">
         <h3>Search</h3>
         <input
@@ -41,19 +37,6 @@ export function FilterRail({
           placeholder="Name, market, source"
         />
       </label>
-      <FacetGroup
-        title="Market"
-        values={facets.markets}
-        selected={filters.markets}
-        labelFor={(value) => names.get(value) ?? value}
-        onToggle={(value) => onToggle("markets", value)}
-      />
-      <FacetGroup
-        title="Sector"
-        values={facets.sectors}
-        selected={filters.sectors}
-        onToggle={(value) => onToggle("sectors", value)}
-      />
       <FacetGroup
         title="Event type"
         values={facets.eventTypes}

@@ -88,5 +88,12 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - The shell exports JSON from the real-incident SQL, with empty actor, CVE, taxonomy, and severity fields left empty.
 - Spatial and analytical mounts accept shared `data`, `filters`, and `onSelect` props.
 
+## 27 December 2026 • Living observatory shell
+
+- Added a verified-incident ticker, time scrubber, Industry and Location filters, persona lenses, and account briefs.
+- Viz mounts now also receive `timeMs` and `playing`. Empty actor and taxonomy fields stay empty.
+- The shell scrubber writes `from`, `to`, `asOf`, and `playbackDate` so every viz mount follows one clock.
+- Documented Cloud SE and Customer stories in `apps/observatory/USER_STORIES.md`.
+
 
 

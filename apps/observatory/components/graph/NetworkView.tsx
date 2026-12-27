@@ -3,7 +3,7 @@
 import { applyFilters } from "@/lib/filters";
 import type { VizProps } from "@/lib/types";
 
-export function NetworkView({ data, filters, onSelect }: VizProps) {
+export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizProps) {
   const incidents = applyFilters(data.incidents, filters);
   const incidentIds = new Set(incidents.map((incident) => `incident:${incident.id}`));
   const edges = data.graph.edges.filter((edge) => incidentIds.has(edge.source));
@@ -11,12 +11,15 @@ export function NetworkView({ data, filters, onSelect }: VizProps) {
   const nodes = data.graph.nodes.filter((node) => nodeIds.has(node.id));
 
   return (
-    <section className="viz-stub" aria-label="Network view mount">
-      <p className="muted">
-        Relationship index for incidents, organisations, markets, and cited sources.
-      </p>
+    <section
+      className="viz-stub"
+      aria-label="Network view mount"
+      data-time-ms={timeMs}
+      data-playing={playing ? "true" : "false"}
+    >
+      <p className="muted">Relationship index for incidents, organisations, markets, and cited sources.</p>
       <p>
-        {nodes.length} nodes · {edges.length} edges in the current filter
+        {nodes.length} nodes · {edges.length} edges in the current window
       </p>
       <div className="viz-grid">
         {incidents.map((incident) => (

@@ -7,9 +7,38 @@ export const EMPTY_FILTERS: FilterState = {
   eventTypes: [],
   severities: [],
   confidences: [],
+  from: "",
+  to: "",
+  asOf: "",
+  playbackDate: "",
+  industry: [],
+  location: [],
 };
 
+export function withPlaybackClock(
+  filters: FilterState,
+  clock: { from?: string; to?: string; playing?: boolean } = {},
+): FilterState {
+  const from = clock.from ?? filters.from;
+  const to = clock.to ?? filters.to;
+  const playhead = to || filters.playbackDate || filters.asOf;
+  return {
+    ...filters,
+    from,
+    to: playhead,
+    asOf: playhead,
+    playbackDate: playhead,
+    industry: filters.sectors,
+    location: filters.markets,
+    sectors: filters.sectors,
+    markets: filters.markets,
+  };
+}
+
 export function matchesFilters(incident: Incident, filters: FilterState) {
+  const playhead = filters.playbackDate || filters.asOf || filters.to;
+  if (filters.from && incident.occurredAt < filters.from) return false;
+  if (playhead && incident.occurredAt > playhead) return false;
   if (filters.markets.length && !incident.markets.some((market) => filters.markets.includes(market))) {
     return false;
   }
@@ -52,4 +81,12 @@ export function applyFilters(incidents: Incident[], filters: FilterState) {
 
 export function uniqueSorted(values: string[]) {
   return [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
+}
+
+export function dateBounds(incidents: Incident[]) {
+  const dates = incidents.map((incident) => incident.occurredAt).filter(Boolean).sort();
+  return {
+    min: dates[0] ?? "",
+    max: dates.at(-1) ?? "",
+  };
 }

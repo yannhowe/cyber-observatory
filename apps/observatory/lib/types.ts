@@ -123,6 +123,12 @@ export type FilterState = {
   eventTypes: string[];
   severities: string[];
   confidences: string[];
+  from: string;
+  to: string;
+  asOf: string;
+  playbackDate: string;
+  industry: string[];
+  location: string[];
 };
 
 export type VizSelection = {
@@ -134,6 +140,20 @@ export type VizProps = {
   data: ObservatoryData;
   filters: FilterState;
   onSelect: (selection: VizSelection) => void;
+  timeMs: number;
+  playing: boolean;
 };
 
-export type PresetView = "overview" | "map" | "graph" | "explorer";
+export type PresetView = "overview" | "map" | "graph" | "explorer" | "brief";
+
+export type Persona = "analyst" | "cloud-se" | "customer";
+
+export type Baseline = "peer" | "global";
+
+export type SessionState = {
+  view: PresetView;
+  persona: Persona;
+  baseline: Baseline;
+  filters: FilterState;
+  incidentId: string;
+};
