@@ -57,11 +57,12 @@ function stackedCounts(incidents, mode, topN = 8) {
 test("monthly stacked counts stay first-order incident totals", () => {
   const incidents = read("incidents.json");
   const meta = read("meta.json");
-  assert.equal(incidents.length, 870);
+  assert.equal(incidents.length, 946);
   assert.equal(incidents.length, meta.incidentCount);
+  assert.ok(incidents.some((incident) => incident.status === "claimed"));
 
   const months = monthlyTotals(incidents);
-  assert.equal([...months.values()].reduce((sum, value) => sum + value, 0), 870);
+  assert.equal([...months.values()].reduce((sum, value) => sum + value, 0), 946);
 
   for (const mode of ["country", "industry"]) {
     const stacked = stackedCounts(incidents, mode);

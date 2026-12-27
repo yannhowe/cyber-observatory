@@ -135,6 +135,11 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Re-exported `apps/observatory/public/data` from the expanded SQL while keeping the `technicalDetails` export: 47 incidents on current `main`, 870 after the UMD slice. Cambodia remains at zero exported incidents for this window.
 - The published corpus stays real incidents only. When the hosted copy loads real incidents it deletes leftover demo snapshot rows. The Pages export rejects demo or fictional rows. A duplicate UMD workbook row for KT Skylife was kept once. One UMD row that the workbook itself marked as not a discrete event was left out.
 
+## 27 December 2026 • Directory rebase onto the 946-incident corpus
+
+- Rebased the dashboard cleanup onto `main` at `0c258f7` after pull request #15. The published corpus is 946 real incidents, including claimed RansomLook rows. Demo data and Cloud SE copy were not restored.
+- Kept the monthly stacked chart, first-order counts, and Open Directory of Cyber Incidents framing.
+
 ## 27 December 2026 • Open Directory of Cyber Incidents
 
 - Removed Cloud SE Briefing, Customer Exposure, Analyst persona lenses, and Peer/Global baseline tabs from the public directory UI.
