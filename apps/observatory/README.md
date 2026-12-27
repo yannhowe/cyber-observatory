@@ -35,7 +35,7 @@ Industry and Location stay first-class: `filters.sectors` / `filters.industry` a
 Those values sync to `industry` and `location` query params and to localStorage.
 Region defaults to JPAC (`filters.region`). Global writes `region=global`. The JSON export still contains every market and incident.
 Default `from`/`to` stay empty so the full corpus window stays open. **Reset all filters** on the main bar restores JPAC defaults and writes `observatory-session-v2`. Clicking the header logo or title returns to Spatial home, clears filters and drawers, and pushes a clean default URL.
-Event-type chips wrap full labels at 1440 and 390 CSS pixels.
+More filters keep Search, Control category, and Event type. Event-type chips wrap full labels at 1440 and 390 CSS pixels.
 The verified ticker is an upward stepped feed: one headline advances every 1 second, with a 250ms upward step. Hover, keyboard focus, and pointer-down pause the feed. Reduced motion keeps the current headline stationary.
 Filter and view changes keep GlobeCanvas and MapCanvas mounted and update their data in place. Motion honors `prefers-reduced-motion`.
 The 2D map and 3D globe colour markets with a stepped incident-count scale (`0`, `1–9`, `10–39`, `40–99`, `100+`) and a legend. Both toolbars keep **Reset view**. Activity, severity, and sector overlay buttons are not shown. Hotspot dots stay small at JPAC zoom, with a larger invisible hit target.

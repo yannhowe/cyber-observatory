@@ -2,6 +2,13 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Drop the Severity filter
+
+- Rebased onto `main` at `b027390` after pull request #43. The 1-second verified ticker, token search matching, the incident ingest runbook, header brand home reset, monthly stacked-bar tooltip totals, canonical event-type, sector, and actor vocabulary, shareable URL state, Analytics Breakdowns, pruned ATT&CK charts, title info tooltips, slice flyout lists, and the widened Cloud / CSPM classification stay in place.
+- Removed the Severity facet from More filters. The published corpus has an evidenced severity code on 1 of 943 incidents, so that control could not usefully narrow the directory.
+- The shell no longer stores a severity filter or writes `severity` query params. Legacy `?severity=` links still open without error; those values are ignored, and the other filters stay in force.
+- Evidenced severity badges and rationale text still appear on incident records. Region, Industry, Location, Event type, Control category, Confidence query handling, From/Through, Search, and the header home control stay.
+
 ## 27 December 2026 • Verified ticker 1-second cadence
 
 - Rebased onto `main` at `75c1924` after pull request #42. Search token matching, ingest runbook, header brand home reset, monthly stacked-bar tooltip totals, canonical event-type, sector, and actor vocabulary, taxonomy-normalize, and the 943-incident corpus stay in place.

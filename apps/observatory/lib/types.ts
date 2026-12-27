@@ -173,7 +173,6 @@ export type FilterState = {
   markets: string[];
   sectors: string[];
   eventTypes: string[];
-  severities: string[];
   confidences: string[];
   from: string;
   to: string;

@@ -13,7 +13,6 @@ type Facets = {
   markets: string[];
   sectors: string[];
   eventTypes: string[];
-  severities: string[];
   controlCategories: string[];
 };
 
@@ -30,7 +29,7 @@ export function FilterRail({
   filters: FilterState;
   facets: Facets;
   onQuery: (query: string) => void;
-  onToggle: (key: "eventTypes" | "severities" | "controlCategories", value: string) => void;
+  onToggle: (key: "eventTypes" | "controlCategories", value: string) => void;
   onClear: () => void;
   resultCount: number;
 }) {
@@ -66,13 +65,6 @@ export function FilterRail({
           values={facets.eventTypes}
           selected={filters.eventTypes}
           onToggle={(value) => onToggle("eventTypes", value)}
-        />
-        <Separator className="my-3" />
-        <FacetGroup
-          title="Severity"
-          values={facets.severities}
-          selected={filters.severities}
-          onToggle={(value) => onToggle("severities", value)}
         />
         <ResetAction className="mt-2" onReset={onClear} />
       </ScrollArea>
