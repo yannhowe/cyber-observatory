@@ -21,8 +21,15 @@ import {
   marketPosition,
   worldCollection,
 } from "./geo";
+import { countFillExpression } from "./count-scale";
+import {
+  HOTSPOT_HALO_GAP,
+  hotspotCoreRadiusExpression,
+  hotspotHaloPulseGap,
+  hotspotHaloRadiusExpression,
+  hotspotHitRadiusExpression,
+} from "./hotspot-scale";
 import { escapeHtml, joinPresent, present } from "./text";
-import type { SpatialOverlay } from "./useSpatialChrome";
 import "./spatial.css";
 
 let persistedMap: MapLibreMap | null = null;
@@ -33,7 +40,6 @@ let persistedMapReady = false;
 type Props = {
   incidents: Incident[];
   markets: Market[];
-  overlay: SpatialOverlay;
   theme: "dark" | "light";
   reducedMotion: boolean;
   selectedMarket: string | null;
@@ -43,13 +49,8 @@ type Props = {
   onSelectMarket: (code: string) => void;
 };
 
-function syncMapSources(
-  map: MapLibreMap,
-  incidents: Incident[],
-  markets: Market[],
-  overlay: SpatialOverlay,
-) {
-  (map.getSource("markets") as GeoJSONSource | undefined)?.setData(enrichMarketCollection(incidents, markets, overlay));
+function syncMapSources(map: MapLibreMap, incidents: Incident[], markets: Market[]) {
+  (map.getSource("markets") as GeoJSONSource | undefined)?.setData(enrichMarketCollection(incidents, markets, "activity"));
   (map.getSource("incidents") as GeoJSONSource | undefined)?.setData(incidentPointCollection(incidents, markets));
   (map.getSource("hotspots") as GeoJSONSource | undefined)?.setData(hotspotCollection(incidents, markets));
 }
@@ -68,10 +69,16 @@ function blankStyle(theme: "dark" | "light") {
   };
 }
 
+function applyHaloPulse(map: MapLibreMap, time: number) {
+  if (!map.getLayer("hotspot-rings")) return;
+  const wave = (Math.sin(time / 420) + 1) / 2;
+  map.setPaintProperty("hotspot-rings", "circle-radius", hotspotHaloRadiusExpression(hotspotHaloPulseGap(wave)) as never);
+  map.setPaintProperty("hotspot-rings", "circle-opacity", 0.05 + wave * 0.07);
+}
+
 export default function MapCanvas({
   incidents,
   markets,
-  overlay,
   theme,
   reducedMotion,
   selectedMarket,
@@ -85,14 +92,12 @@ export default function MapCanvas({
   const popupRef = useRef<Popup | null>(null);
   const incidentsRef = useRef(incidents);
   const marketsRef = useRef(markets);
-  const overlayRef = useRef(overlay);
   const selectIncidentRef = useRef(onSelectIncident);
   const selectMarketRef = useRef(onSelectMarket);
   const [styleReady, setStyleReady] = useState(false);
 
   incidentsRef.current = incidents;
   marketsRef.current = markets;
-  overlayRef.current = overlay;
   selectIncidentRef.current = onSelectIncident;
   selectMarketRef.current = onSelectMarket;
 
@@ -111,11 +116,7 @@ export default function MapCanvas({
       let frame = 0;
       if (!reducedMotion) {
         const pulse = (time: number) => {
-          if (persistedMap?.getLayer("hotspot-rings")) {
-            const wave = (Math.sin(time / 420) + 1) / 2;
-            persistedMap.setPaintProperty("hotspot-rings", "circle-radius", 12 + wave * 14);
-            persistedMap.setPaintProperty("hotspot-rings", "circle-opacity", 0.1 + wave * 0.22);
-          }
+          if (persistedMap) applyHaloPulse(persistedMap, time);
           frame = window.requestAnimationFrame(pulse);
         };
         frame = window.requestAnimationFrame(pulse);
@@ -154,11 +155,10 @@ export default function MapCanvas({
       setStyleReady(true);
       const currentIncidents = incidentsRef.current;
       const currentMarkets = marketsRef.current;
-      const currentOverlay = overlayRef.current;
       map.addSource("world", { type: "geojson", data: worldCollection });
       map.addSource("markets", {
         type: "geojson",
-        data: enrichMarketCollection(currentIncidents, currentMarkets, currentOverlay),
+        data: enrichMarketCollection(currentIncidents, currentMarkets, "activity"),
       });
       map.addSource("incidents", {
         type: "geojson",
@@ -168,7 +168,7 @@ export default function MapCanvas({
         clusterMaxZoom: 7,
       });
       map.addSource("hotspots", { type: "geojson", data: hotspotCollection(currentIncidents, currentMarkets) });
-      syncMapSources(map, currentIncidents, currentMarkets, currentOverlay);
+      syncMapSources(map, currentIncidents, currentMarkets);
       map.addLayer({
         id: "world-fill",
         type: "fill",
@@ -186,36 +186,7 @@ export default function MapCanvas({
         type: "fill",
         source: "markets",
         paint: {
-          "fill-color": [
-            "case",
-            ["==", ["get", "overlay"], "severity"],
-            [
-              "match",
-              ["downcase", ["coalesce", ["get", "dominantSeverity"], ""]],
-              "critical",
-              "#d06a52",
-              "high",
-              "#d0893b",
-              "medium",
-              "#c4a15a",
-              "low",
-              "#6f9a82",
-              "#8b968e",
-            ],
-            ["==", ["get", "overlay"], "sector"],
-            ["case", ["==", ["coalesce", ["get", "dominantSector"], ""], ""], "#8b968e", "#c9844a"],
-            [
-              "interpolate",
-              ["linear"],
-              ["coalesce", ["get", "incidentCount"], 0],
-              0,
-              theme === "light" ? "#d5ddd6" : "#31443c",
-              1,
-              "#8a7040",
-              8,
-              "#c6a15b",
-            ],
-          ],
+          "fill-color": countFillExpression(theme) as never,
           "fill-opacity": 0.88,
         },
       });
@@ -234,10 +205,23 @@ export default function MapCanvas({
         source: "hotspots",
         paint: {
           "circle-color": "#c6a15b",
-          "circle-opacity": 0.18,
-          "circle-radius": 16,
-          "circle-stroke-width": 1.2,
-          "circle-stroke-color": "#c6a15b",
+          "circle-opacity": 0.08,
+          "circle-radius": hotspotHaloRadiusExpression(HOTSPOT_HALO_GAP) as never,
+          "circle-stroke-width": 1.35,
+          "circle-stroke-color": "#e0c07a",
+          "circle-stroke-opacity": 0.9,
+        },
+      });
+      map.addLayer({
+        id: "hotspot-core",
+        type: "circle",
+        source: "hotspots",
+        paint: {
+          "circle-color": "#c6a15b",
+          "circle-opacity": 0.92,
+          "circle-radius": hotspotCoreRadiusExpression() as never,
+          "circle-stroke-width": 1.1,
+          "circle-stroke-color": "#1b2420",
         },
       });
       map.addLayer({
@@ -247,7 +231,7 @@ export default function MapCanvas({
         filter: ["has", "point_count"],
         paint: {
           "circle-color": "#c9844a",
-          "circle-radius": ["step", ["get", "point_count"], 14, 4, 18, 8, 24],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 2, ["step", ["get", "point_count"], 5, 8, 6.5, 20, 8], 6, ["step", ["get", "point_count"], 7, 8, 9, 20, 11]],
           "circle-stroke-width": 1,
           "circle-stroke-color": "#1b2420",
         },
@@ -276,6 +260,16 @@ export default function MapCanvas({
           "circle-stroke-color": "#101612",
         },
       });
+      map.addLayer({
+        id: "hotspot-hit",
+        type: "circle",
+        source: "hotspots",
+        paint: {
+          "circle-radius": hotspotHitRadiusExpression() as never,
+          "circle-opacity": 0,
+          "circle-stroke-width": 0,
+        },
+      });
     });
 
     const showPopup = (event: MapLayerMouseEvent, html: string) => {
@@ -285,6 +279,10 @@ export default function MapCanvas({
     const hidePopup = () => {
       popupRef.current?.remove();
       map.getCanvas().style.cursor = "";
+    };
+    const selectHotspot = (event: MapLayerMouseEvent) => {
+      const code = String(event.features?.[0]?.properties?.market ?? "");
+      if (code) selectMarketRef.current(code);
     };
 
     map.on("mousemove", "market-fill", (event) => {
@@ -320,21 +318,21 @@ export default function MapCanvas({
       const code = String(event.features?.[0]?.properties?.market ?? "");
       if (code) selectMarketRef.current(code);
     });
-    map.on("click", "hotspot-rings", (event) => {
-      const code = String(event.features?.[0]?.properties?.market ?? "");
-      if (code) selectMarketRef.current(code);
-    });
-    map.on("mouseenter", "hotspot-rings", () => {
-      map.getCanvas().style.cursor = "pointer";
-    });
-    map.on("mouseleave", "hotspot-rings", () => {
-      map.getCanvas().style.cursor = "";
-    });
+    for (const layer of ["hotspot-hit", "hotspot-core", "hotspot-rings"] as const) {
+      map.on("click", layer, selectHotspot);
+      map.on("mouseenter", layer, () => {
+        map.getCanvas().style.cursor = "pointer";
+      });
+      map.on("mouseleave", layer, () => {
+        map.getCanvas().style.cursor = "";
+      });
+    }
     map.on("click", "incident-points", (event) => {
       const id = String(event.features?.[0]?.properties?.incidentId ?? "");
       if (id) selectIncidentRef.current(id);
     });
     map.on("click", "clusters", async (event) => {
+      if (map.queryRenderedFeatures(event.point, { layers: ["hotspot-hit"] }).length) return;
       const feature = event.features?.[0];
       const clusterId = feature?.properties?.cluster_id;
       const source = map.getSource("incidents") as GeoJSONSource | undefined;
@@ -349,7 +347,6 @@ export default function MapCanvas({
 
     const observer = new ResizeObserver(() => {
       map.resize();
-      if (!selectedMarket) map.fitBounds(mapBoundsForRegion(region), { padding: { top: 36, bottom: 64, left: 28, right: 40 }, duration: 0 });
     });
     observer.observe(host);
     map.once("load", () => {
@@ -360,11 +357,7 @@ export default function MapCanvas({
     let frame = 0;
     if (!reducedMotion) {
       const pulse = (time: number) => {
-        if (map.getLayer("hotspot-rings")) {
-          const wave = (Math.sin(time / 420) + 1) / 2;
-          map.setPaintProperty("hotspot-rings", "circle-radius", 12 + wave * 14);
-          map.setPaintProperty("hotspot-rings", "circle-opacity", 0.1 + wave * 0.22);
-        }
+        applyHaloPulse(map, time);
         frame = window.requestAnimationFrame(pulse);
       };
       frame = window.requestAnimationFrame(pulse);
@@ -384,7 +377,10 @@ export default function MapCanvas({
     if (!styleReady || !map) return;
     const syncMapData = () => {
       if (!map.getSource("markets")) return;
-      syncMapSources(map, incidents, markets, overlay);
+      syncMapSources(map, incidents, markets);
+      if (map.getLayer("market-fill")) {
+        map.setPaintProperty("market-fill", "fill-color", countFillExpression(theme) as never);
+      }
       if (map.getLayer("market-line")) {
         map.setPaintProperty("market-line", "line-color", [
           "case",
@@ -394,27 +390,6 @@ export default function MapCanvas({
         ]);
         map.setPaintProperty("market-line", "line-width", ["case", ["==", ["get", "market"], selectedMarket ?? ""], 2.2, 1]);
       }
-      if (map.getLayer("incident-points")) {
-        map.setPaintProperty(
-          "incident-points",
-          "circle-color",
-          overlay === "sector"
-            ? ["case", ["==", ["coalesce", ["get", "sector"], ""], ""], "#8b968e", "#c9844a"]
-            : [
-                "match",
-                ["downcase", ["coalesce", ["get", "severity"], ""]],
-                "critical",
-                "#d06a52",
-                "high",
-                "#d0893b",
-                "medium",
-                "#c4a15a",
-                "low",
-                "#6f9a82",
-                "#c6a15b",
-              ],
-        );
-      }
     };
     if (!map.isStyleLoaded() || !map.getSource("markets")) {
       map.once("idle", syncMapData);
@@ -423,7 +398,7 @@ export default function MapCanvas({
       };
     }
     syncMapData();
-  }, [incidents, markets, overlay, selectedMarket, styleReady, theme]);
+  }, [incidents, markets, selectedMarket, styleReady, theme]);
 
   useEffect(() => {
     const map = mapRef.current;
