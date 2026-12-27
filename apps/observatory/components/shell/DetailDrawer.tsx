@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -14,9 +15,11 @@ import {
 } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { controlCategoryLabel, incidentControlCategories } from "@/lib/controlCategories";
+import { uniqueEvidenceLinks } from "@/lib/evidence";
 import { formatDate, severityLabel } from "@/lib/format";
 import { formatCount } from "@/lib/metrics";
-import type { Incident, TechnicalDetails } from "@/lib/types";
+import { marketBackLabel, marketIncidentCountLabel, marketListTitle } from "@/lib/market-list";
+import type { Incident, Market, TechnicalDetails } from "@/lib/types";
 import { AccountBrief } from "./AccountBrief";
 
 function hasTechnicalBreakdown(details: TechnicalDetails | undefined) {
@@ -103,21 +106,115 @@ function TechnicalBreakdown({ details }: { details: TechnicalDetails }) {
   );
 }
 
+function SourceArticles({ incident }: { incident: Incident }) {
+  const links = uniqueEvidenceLinks(incident);
+
+  return (
+    <>
+      <h3>Source articles</h3>
+      {links.length === 0 && incident.citations.length === 0 && incident.sources.length === 0 && (
+        <p className="muted">No citations are attached to this record.</p>
+      )}
+      {links.map((link) => (
+        <article key={link.url} className="source-card">
+          <strong>
+            {link.reportCode ? `${link.reportCode} · ` : ""}
+            {link.publisher || link.title || link.url}
+          </strong>
+          {link.title && link.publisher && link.title !== link.publisher && <p className="muted">{link.title}</p>}
+          <a className="evidence-link" href={link.url} target="_blank" rel="noreferrer">
+            {link.title || link.url} <ExternalLink size={12} aria-hidden="true" />
+          </a>
+        </article>
+      ))}
+      {incident.citations.length > 0 && (
+        <>
+          <h3>Evidence citations</h3>
+          {incident.citations.map((citation) => (
+            <article key={`${citation.url}-${citation.locator}-${citation.predicate}-${citation.value}`} className="citation">
+              <strong>
+                {citation.reportCode ? `${citation.reportCode} · ` : ""}
+                {citation.locator}
+              </strong>
+              <p className="muted">
+                {citation.predicate}: {citation.value}
+              </p>
+            </article>
+          ))}
+        </>
+      )}
+    </>
+  );
+}
+
+function MarketIncidentList({
+  market,
+  incidents,
+  onSelectIncident,
+}: {
+  market: Market;
+  incidents: Incident[];
+  onSelectIncident: (incident: Incident) => void;
+}) {
+  return (
+    <ul className="market-incident-list" aria-label={`${market.name} incidents`}>
+      {incidents.length === 0 && (
+        <li>
+          <p className="muted">No filtered incidents are recorded for this market.</p>
+        </li>
+      )}
+      {incidents.map((incident) => (
+        <li key={incident.id}>
+          <button type="button" className="market-incident-row" onClick={() => onSelectIncident(incident)}>
+            <strong>{incident.name}</strong>
+            <span className="market-incident-badges">
+              {incident.incidentCode ? <Badge variant="secondary">{incident.incidentCode}</Badge> : null}
+              <Badge variant="outline">{formatDate(incident.occurredAt)}</Badge>
+              {(incident.sectors.length ? incident.sectors : ["unrecorded industry"]).map((sector) => (
+                <Badge key={`industry-${incident.id}-${sector}`} variant="secondary">
+                  {sector}
+                </Badge>
+              ))}
+              {(incident.eventTypes.length ? incident.eventTypes : ["unrecorded type"]).map((eventType) => (
+                <Badge key={`type-${incident.id}-${eventType}`} variant="outline">
+                  {eventType}
+                </Badge>
+              ))}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function DetailDrawer({
   incident,
+  market,
+  marketIncidents,
   incidents,
   shareUrl,
   onClose,
   onSelectPeer,
+  onSelectMarketIncident,
+  onBackToMarket,
 }: {
-  incident: Incident;
+  incident: Incident | null;
+  market: Market | null;
+  marketIncidents: Incident[];
   incidents: Incident[];
   shareUrl: string;
   onClose: () => void;
   onSelectPeer: (incident: Incident) => void;
+  onSelectMarketIncident: (incident: Incident) => void;
+  onBackToMarket: () => void;
 }) {
   const [tab, setTab] = useState<"evidence" | "brief">("evidence");
-  const severity = severityLabel(incident.severity);
+  const showingList = Boolean(market) && !incident;
+  const marketName = market?.name || market?.code || "";
+  const marketCount = marketIncidents.length;
+  const title = showingList ? marketListTitle(marketName, marketCount) : incident?.name || "Incident";
+  const severity = incident ? severityLabel(incident.severity) : "";
 
   return (
     <Sheet
@@ -128,91 +225,91 @@ export function DetailDrawer({
     >
       <SheetContent side="right" className="w-full gap-0 sm:max-w-md">
         <SheetHeader className="border-b border-[var(--line)]">
-          <SheetTitle>{incident.name}</SheetTitle>
+          {incident && market && (
+            <Button type="button" variant="ghost" size="sm" className="market-back" onClick={onBackToMarket}>
+              <ArrowLeft data-icon="inline-start" />
+              {marketBackLabel(marketName, marketCount)}
+            </Button>
+          )}
+          <SheetTitle>{title}</SheetTitle>
           <SheetDescription>
-            {incident.incidentCode} · Evidence and recorded fields for the selected incident.
+            {showingList
+              ? `Filtered published incidents for ${marketName}. ${marketIncidentCountLabel(marketCount)}.`
+              : `${incident?.incidentCode ? `${incident.incidentCode} · ` : ""}Evidence and recorded fields for the selected incident.`}
           </SheetDescription>
         </SheetHeader>
-        <Tabs value={tab} onValueChange={(value) => setTab(value as "evidence" | "brief")} className="min-h-0 flex-1">
-          <TabsList variant="line" className="mx-4 mt-3" aria-label="Drawer lenses">
-            <TabsTrigger value="evidence">Evidence</TabsTrigger>
-            <TabsTrigger value="brief">Record</TabsTrigger>
-          </TabsList>
-          <ScrollArea className="h-[calc(100vh-9.5rem)] px-4 pb-6">
-            <TabsContent value="evidence" className="pt-3">
-              <p className="muted telemetry">
-                {incident.incidentCode} · {incident.markets.join(", ")} · {formatDate(incident.occurredAt)} · {incident.status}
-              </p>
-              <p className="mt-3">{incident.summary}</p>
-              {typeof incident.affectedIndividuals === "number" && incident.affectedIndividuals > 0 ? (
-                <p className="mt-3">
-                  Reported affected individuals: {formatCount(incident.affectedIndividuals)}
-                  {incident.affectedIndividualsNote ? ` (${incident.affectedIndividualsNote})` : ""}
-                </p>
-              ) : null}
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                {incident.severity ? (
-                  <Badge variant="outline" className="sev" data-level={severity}>
-                    <i />
-                    Severity {severity}
-                  </Badge>
-                ) : null}
-                {incident.actors.map((actor) => (
-                  <Badge key={actor} variant="outline">
-                    Actor {actor}
-                  </Badge>
-                ))}
-              </div>
-              <div className="mt-3">
-                <p className="muted">Control category</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {incidentControlCategories(incident.controlCategories).length ? (
-                    incidentControlCategories(incident.controlCategories).map((id) => (
-                      <Badge key={id} variant="outline">
-                        {controlCategoryLabel(id)}
-                      </Badge>
-                    ))
-                  ) : (
-                    <Badge variant="outline">Unclassified</Badge>
-                  )}
-                </div>
-              </div>
-              {incident.severityRationale && <p className="muted mt-3">{incident.severityRationale}</p>}
-              {hasTechnicalBreakdown(incident.technicalDetails) && (
-                <>
-                  <Separator className="my-4" />
-                  <TechnicalBreakdown details={incident.technicalDetails} />
-                </>
-              )}
-              <Separator className="my-4" />
-              <h3>Evidence citations</h3>
-              {incident.citations.length === 0 && incident.sources.length === 0 && (
-                <p className="muted">No citations are attached to this record.</p>
-              )}
-              {incident.citations.map((citation) => (
-                <article key={`${citation.url}-${citation.locator}-${citation.predicate}`} className="citation">
-                  <strong>{citation.reportCode ? `${citation.reportCode} · ` : ""}{citation.locator}</strong>
-                  <p className="muted">
-                    {citation.predicate}: {citation.value}
-                  </p>
-                  {citation.url && (
-                    <a className="evidence-link" href={citation.url} target="_blank" rel="noreferrer">
-                      {citation.publisher || citation.title} <ExternalLink size={12} aria-hidden="true" />
-                    </a>
-                  )}
-                </article>
-              ))}
-            </TabsContent>
-            <TabsContent value="brief" className="pt-3">
-              <AccountBrief
-                incident={incident}
-                incidents={incidents}
-                shareUrl={shareUrl}
-                onSelectPeer={onSelectPeer}
-              />
-            </TabsContent>
+        {showingList && market ? (
+          <ScrollArea className="h-[calc(100vh-8rem)] px-4 pb-6">
+            <div className="pt-3">
+              <MarketIncidentList market={market} incidents={marketIncidents} onSelectIncident={onSelectMarketIncident} />
+            </div>
           </ScrollArea>
-        </Tabs>
+        ) : incident ? (
+          <Tabs value={tab} onValueChange={(value) => setTab(value as "evidence" | "brief")} className="min-h-0 flex-1">
+            <TabsList variant="line" className="mx-4 mt-3" aria-label="Drawer lenses">
+              <TabsTrigger value="evidence">Evidence</TabsTrigger>
+              <TabsTrigger value="brief">Record</TabsTrigger>
+            </TabsList>
+            <ScrollArea className={`px-4 pb-6 ${market ? "h-[calc(100vh-12rem)]" : "h-[calc(100vh-9.5rem)]"}`}>
+              <TabsContent value="evidence" className="pt-3">
+                <p className="muted telemetry">
+                  {incident.incidentCode} · {incident.markets.join(", ")} · {formatDate(incident.occurredAt)} · {incident.status}
+                </p>
+                <p className="mt-3">{incident.summary}</p>
+                {typeof incident.affectedIndividuals === "number" && incident.affectedIndividuals > 0 ? (
+                  <p className="mt-3">
+                    Reported affected individuals: {formatCount(incident.affectedIndividuals)}
+                    {incident.affectedIndividualsNote ? ` (${incident.affectedIndividualsNote})` : ""}
+                  </p>
+                ) : null}
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  {incident.severity ? (
+                    <Badge variant="outline" className="sev" data-level={severity}>
+                      <i />
+                      Severity {severity}
+                    </Badge>
+                  ) : null}
+                  {incident.actors.map((actor) => (
+                    <Badge key={actor} variant="outline">
+                      Actor {actor}
+                    </Badge>
+                  ))}
+                </div>
+                <div className="mt-3">
+                  <p className="muted">Control category</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {incidentControlCategories(incident.controlCategories).length ? (
+                      incidentControlCategories(incident.controlCategories).map((id) => (
+                        <Badge key={id} variant="outline">
+                          {controlCategoryLabel(id)}
+                        </Badge>
+                      ))
+                    ) : (
+                      <Badge variant="outline">Unclassified</Badge>
+                    )}
+                  </div>
+                </div>
+                {incident.severityRationale && <p className="muted mt-3">{incident.severityRationale}</p>}
+                {hasTechnicalBreakdown(incident.technicalDetails) && (
+                  <>
+                    <Separator className="my-4" />
+                    <TechnicalBreakdown details={incident.technicalDetails} />
+                  </>
+                )}
+                <Separator className="my-4" />
+                <SourceArticles incident={incident} />
+              </TabsContent>
+              <TabsContent value="brief" className="pt-3">
+                <AccountBrief
+                  incident={incident}
+                  incidents={incidents}
+                  shareUrl={shareUrl}
+                  onSelectPeer={onSelectPeer}
+                />
+              </TabsContent>
+            </ScrollArea>
+          </Tabs>
+        ) : null}
       </SheetContent>
     </Sheet>
   );

@@ -1,9 +1,11 @@
 "use client";
 
+import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CopyAction } from "@/components/motion/CopyAction";
 import { Separator } from "@/components/ui/separator";
 import { relatedIncidents, talkingPoints } from "@/lib/brief";
+import { uniqueEvidenceLinks } from "@/lib/evidence";
 import { formatDate } from "@/lib/format";
 import { formatCount } from "@/lib/metrics";
 import type { Incident } from "@/lib/types";
@@ -21,6 +23,7 @@ export function AccountBrief({
 }) {
   const related = relatedIncidents(incident, incidents);
   const points = talkingPoints(incident);
+  const links = uniqueEvidenceLinks(incident);
 
   return (
     <section className="brief-panel" aria-label="Incident record">
@@ -40,6 +43,20 @@ export function AccountBrief({
           <li key={point}>{point}</li>
         ))}
       </ul>
+      <Separator className="my-3" />
+      <h3>Source articles</h3>
+      {links.length === 0 && <p className="muted">No source article URLs are attached to this record.</p>}
+      {links.map((link) => (
+        <article key={link.url} className="source-card">
+          <strong>
+            {link.reportCode ? `${link.reportCode} · ` : ""}
+            {link.publisher || link.title || link.url}
+          </strong>
+          <a className="evidence-link" href={link.url} target="_blank" rel="noreferrer">
+            {link.title || link.url} <ExternalLink size={12} aria-hidden="true" />
+          </a>
+        </article>
+      ))}
       <Separator className="my-3" />
       <h3>Related incidents</h3>
       {related.length === 0 && <p className="muted">No other recorded incidents share this industry.</p>}

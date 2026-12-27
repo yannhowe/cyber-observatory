@@ -2,6 +2,13 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Market flyout incident list
+
+- Rebased onto `main` at `2d10e6f` after pull request #24. Tightened map hotspots, the stepped incident-count legend, removed map overlay buttons, observatory transitions, victim-count KPIs, the upward stepped ticker, the manual Window through slider with no Play/Pause, and in-place globe/map `setData` stay in place. Public codes, control categories, Sankey flows, and the 943-incident corpus stay in place. Merged survivors keep every unique cited source.
+- Tapping a market pill or map hotspot now opens the evidence drawer as a scrollable list of every filtered incident for that market, instead of jumping to the first matching incident.
+- An incident opened from that list keeps a Back control to the same market list. Evidence and Record show every unique source and citation URL as an external link, plus control-category chips.
+- JPAC remains the default region. Existing industry, location, date, control-category, and other filters are unchanged.
+
 ## 27 December 2026 • Manual date window and in-place spatial updates
 
 - Removed the Play/Pause control and the unused playback interval from the Window through date scrubber. The manual date slider still writes `to`, `asOf`, and `playbackDate`.
