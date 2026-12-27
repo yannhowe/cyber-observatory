@@ -9,6 +9,13 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assignIncidentCodes, assignReportCodes } from "./public-codes.mjs";
 import { classifyControlCategories } from "./control-categories.mjs";
+import {
+  normalizeActors,
+  normalizeEventTypes,
+  normalizeMarkets,
+  normalizeSector,
+  normalizeSectors,
+} from "./taxonomy-normalize.mjs";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(scriptDir, "../../..");
@@ -544,9 +551,9 @@ function buildExport(corpus, catalog) {
       .filter((row) => row.incidentId === incident.id)
       .map((row) => row.organisationId);
     const orgs = orgIds.map((id) => orgById.get(id)).filter(Boolean);
-    const marketCodes = corpus.markets
-      .filter((row) => row.incidentId === incident.id)
-      .map((row) => row.market);
+    const marketCodes = normalizeMarkets(
+      corpus.markets.filter((row) => row.incidentId === incident.id).map((row) => row.market),
+    );
     const articleIds = [
       ...new Set(
         corpus.incidentArticles.filter((row) => row.incidentId === incident.id).map((row) => row.articleId),
@@ -573,7 +580,9 @@ function buildExport(corpus, catalog) {
       );
     const technicalDetails = technicalDetailsFor(incidentAssertions, evidenceByAssertion, articleById);
     const actors = unique(
-      incidentAssertions.filter((row) => row.predicate === "actor").map((row) => String(row.value || "").trim()),
+      normalizeActors(
+        incidentAssertions.filter((row) => row.predicate === "actor").map((row) => String(row.value || "").trim()),
+      ),
     );
     const cves = unique([
       ...technicalDetails.exploitedCves,
@@ -605,9 +614,9 @@ function buildExport(corpus, catalog) {
       id: incident.slug,
       incidentCode: corpus.incidentCodes.get(incident.id) || "",
       name: orgs[0]?.name ?? incident.slug,
-      markets: marketCodes,
-      sectors: [...new Set(orgs.map((org) => org.sector).filter(Boolean))],
-      eventTypes: incident.eventTypes,
+      markets: normalizeMarkets(marketCodes),
+      sectors: normalizeSectors([...new Set(orgs.map((org) => org.sector).filter(Boolean))]),
+      eventTypes: normalizeEventTypes(incident.eventTypes),
       severity,
       confidence: confidenceFromStatus(incident.status),
       occurredAt: incident.disclosedOn,
@@ -623,7 +632,7 @@ function buildExport(corpus, catalog) {
       })),
       status: incident.status,
       severityRationale: incident.severityRationale,
-      organisations: orgs.map((org) => ({ id: org.slug, name: org.name, sector: org.sector })),
+      organisations: orgs.map((org) => ({ id: org.slug, name: org.name, sector: normalizeSector(org.sector) })),
       citations,
       technicalDetails: hasTechnicalContent(technicalDetails) ? technicalDetails : emptyTechnicalDetails(),
       affectedIndividuals,

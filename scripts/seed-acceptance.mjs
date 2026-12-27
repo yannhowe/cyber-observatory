@@ -13,7 +13,7 @@ async function incidentId(slug) {
 await client.query(`
   INSERT INTO incidents (slug, publication_state, status, disclosed_on, summary, is_demo, event_types)
   VALUES ('pending-hidden-2026', 'pending', 'reported', '2026-12-01',
-    'Hidden pending record', false, ARRAY['data-breach'])
+    'Hidden pending record', false, ARRAY['Data Breach'])
   ON CONFLICT (slug) DO NOTHING
 `);
 await client.query(`
@@ -27,7 +27,7 @@ await client.query(`
 await client.query(`
   INSERT INTO incidents (slug, publication_state, status, disclosed_on, disclosed_tz, summary, is_demo, event_types)
   VALUES ('pending-claim-2026', 'pending', 'claimed', '2026-12-02', 'Asia/Singapore',
-    'Unpublished claimed record used by review tests.', false, ARRAY['data-breach'])
+    'Unpublished claimed record used by review tests.', false, ARRAY['Data Breach'])
   ON CONFLICT (slug) DO NOTHING
 `);
 const claim = await incidentId("pending-claim-2026");
@@ -48,7 +48,7 @@ await client.query(
 await client.query(`
   INSERT INTO incidents (slug, publication_state, status, disclosed_on, summary, is_demo, event_types)
   VALUES ('review-queue-2026', 'pending', 'reported', '2026-12-03',
-    'Unpublished pending review record.', false, ARRAY['data-breach'])
+    'Unpublished pending review record.', false, ARRAY['Data Breach'])
   ON CONFLICT (slug) DO NOTHING
 `);
 const review = await incidentId("review-queue-2026");

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Checks exported incident slugs, public codes, dates, URLs, reviewed merges, and affectedIndividuals.
+ * Checks exported incident slugs, public codes, dates, URLs, reviewed merges, affectedIndividuals,
+ * and canonical event-type, sector, actor, market, and control-category vocabulary.
  * affectedIndividuals must be omitted, null, or a positive integer.
  * This is not the full schema validator planned in NEXT.md.
  */
@@ -8,6 +9,14 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { INCIDENT_CODE_RE, REPORT_CODE_RE } from "./public-codes.mjs";
+import {
+  foldActor,
+  foldLabel,
+  isKebabOrLowerSlug,
+  normalizeActors,
+  normalizeEventTypes,
+  normalizeSectors,
+} from "./taxonomy-normalize.mjs";
 
 const SLUG_RE = /^[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9]$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -73,6 +82,56 @@ export function isAffectedIndividuals(value) {
   return value == null || (typeof value === "number" && Number.isInteger(value) && value > 0);
 }
 
+
+function collectTagListErrors(values, field, label, errors, { kebab = false, normalize = null } = {}) {
+  if (!Array.isArray(values)) return;
+  const seen = new Set();
+  for (const value of values) {
+    if (typeof value !== "string") {
+      errors.push(`${label}: ${field} value must be a string, got ${JSON.stringify(value)}`);
+      continue;
+    }
+    if (value !== value.trim()) {
+      errors.push(`${label}: ${field} has leading or trailing whitespace ${JSON.stringify(value)}`);
+    }
+    if (value.includes(";")) {
+      errors.push(`${label}: ${field} has unsplit semicolon tag ${JSON.stringify(value)}`);
+    }
+    if (kebab && isKebabOrLowerSlug(value.trim())) {
+      errors.push(`${label}: ${field} uses kebab-case or lowercase slug ${JSON.stringify(value)}`);
+    }
+    if (seen.has(value)) errors.push(`${label}: duplicate ${field} tag ${JSON.stringify(value)}`);
+    else seen.add(value);
+  }
+  if (normalize) {
+    const canonical = normalize(values);
+    if (JSON.stringify(canonical) !== JSON.stringify(values)) {
+      errors.push(
+        `${label}: ${field} is not canonical, got ${JSON.stringify(values)} expected ${JSON.stringify(canonical)}`,
+      );
+    }
+  }
+}
+
+function collectDatasetVocabErrors(incidents, field, getter, errors, { actorFold = false } = {}) {
+  const byFold = new Map();
+  for (const incident of incidents) {
+    const values = getter(incident);
+    if (!Array.isArray(values)) continue;
+    for (const value of values) {
+      if (typeof value !== "string" || !value.trim()) continue;
+      const key = actorFold ? foldActor(value) : foldLabel(value);
+      if (!key) continue;
+      if (!byFold.has(key)) byFold.set(key, new Set());
+      byFold.get(key).add(value);
+    }
+  }
+  for (const variants of byFold.values()) {
+    if (variants.size > 1) {
+      errors.push(`${field}: case-insensitive or punctuation duplicate ${JSON.stringify([...variants].sort())}`);
+    }
+  }
+}
 
 function collectUrlErrors(urls, label, slug, errors, { unique = true } = {}) {
   const seen = new Set();
@@ -150,7 +209,36 @@ export function validateIncidents(incidents, meta = null) {
         { unique: false },
       );
     }
+
+    collectTagListErrors(incident?.eventTypes, "eventTypes", label, errors, {
+      kebab: true,
+      normalize: normalizeEventTypes,
+    });
+    collectTagListErrors(incident?.sectors, "sectors", label, errors, {
+      kebab: true,
+      normalize: normalizeSectors,
+    });
+    collectTagListErrors(incident?.actors, "actors", label, errors, {
+      normalize: normalizeActors,
+    });
+    collectTagListErrors(incident?.markets, "markets", label, errors);
+    collectTagListErrors(incident?.controlCategories, "controlCategories", label, errors);
+    if (Array.isArray(incident?.organisations)) {
+      const orgSectors = [
+        ...new Set(incident.organisations.map((org) => org?.sector).filter(Boolean)),
+      ];
+      collectTagListErrors(orgSectors, "organisation sector", label, errors, {
+        kebab: true,
+        normalize: (values) => normalizeSectors(values),
+      });
+    }
   }
+
+  collectDatasetVocabErrors(incidents, "eventTypes", (incident) => incident?.eventTypes, errors);
+  collectDatasetVocabErrors(incidents, "sectors", (incident) => incident?.sectors, errors);
+  collectDatasetVocabErrors(incidents, "actors", (incident) => incident?.actors, errors, { actorFold: true });
+  collectDatasetVocabErrors(incidents, "markets", (incident) => incident?.markets, errors);
+  collectDatasetVocabErrors(incidents, "controlCategories", (incident) => incident?.controlCategories, errors);
 
   if (meta) {
     const redirects = Array.isArray(meta.redirects) ? meta.redirects : [];

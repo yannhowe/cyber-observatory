@@ -2,6 +2,13 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Canonical event-type and taxonomy vocabulary
+
+- Normalized exported event types, sectors, and actors so Graph and filters share one spelling. `Exploitation Of Application Server` folds to `Exploitation of Application Server`. `External Denial Of Service` and `External denial of service` fold to `External Denial of Service`. Semicolon compounds such as `Data Attack;Exploitation of Application Server` split into separate tags. Reviewed kebab-case slugs become Title Case (`data-breach` → `Data Breach`, `ransomware` → `Ransomware`). UMD `Disruptive` stays distinct from reviewed `Disruption`.
+- Folded case-only sector duplicates (`Finance And Insurance`, `Health Care And Social Assistance`, `construction`) and Title Cased reviewed lowercase industries. Folded actor spelling duplicates such as `ByteToBreach` / `bytetobreach` and `Brain Cipher` / `BrainCipher`. Public `INC-YYYY-NNNN` and `RPT-YYYY-NNNN` codes stay unchanged.
+- The ingest and export pipeline now run `taxonomy-normalize.mjs`. `validate-data` fails CI on case-insensitive duplicates, unsplit `;`, leading or trailing whitespace, kebab-case event-type or sector slugs, and repeated tags on the same incident.
+- After the Denial of Service spelling fix, Bank Indonesia `INC-2025-0064` shares `External Denial of Service` with the rest of that hub rather than only Square Enix.
+
 ## 27 December 2026 • Lean observatory chrome and unused code
 
 - Rebased onto `main` at `42cc2b5` after pull request #36. Shareable URL state, Graph Japan → Bandai → incident links, Analytics slice URLs, Breakdowns `bd=` tabs, `control=cloud-cspm`, Analytics Breakdowns, pruned ATT&CK charts, title info tooltips, the widened Cloud / CSPM classification, regenerated `incidents.json`, Analytics slice flyout lists, Directory tab, focused Graph default, globe incident-count view, flyout clipping fix, From/Through date window, and Flow card **Back to overview** control stay in place.
