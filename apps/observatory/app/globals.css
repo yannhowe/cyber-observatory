@@ -554,7 +554,7 @@ kbd {
 
 .ticker {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 0.75rem;
   align-items: center;
   border-bottom: 1px solid var(--line);
@@ -830,7 +830,6 @@ kbd {
   .ticker-lane {
     width: 100%;
   }
-<<<<<<< HEAD
 
   .ticker-track {
     overflow: hidden;
@@ -869,8 +868,6 @@ kbd {
   .filter-rail .chip-row {
     padding-inline: 0.1rem;
   }
-=======
->>>>>>> dd4b2d9 (Keep the main ticker and event-type chip wrap after the rebase.)
 }
 
 @media (prefers-reduced-motion: reduce) {
