@@ -176,8 +176,8 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Rebased onto `main` at `5f29aa7`. `validate-data` accepts the 870-incident export, including UMD slugs with mixed-case hash suffixes and consecutive hyphens.
 - Rebased onto `main` at `e027683` after pull request #13 removed leftover fictional demo data. Public pages stay on the 870 real incidents.
 - `ci / verify` runs on `ubuntu-24.04` so Playwright 1.55 can install Chromium. `ubuntu-latest` is currently Ubuntu 26.04, which that Playwright release does not support.
-- Bootstrap now inserts the publisher source rows already cited by `real-incidents.sql`, so a clean CI database can load the 870-incident corpus without dropping real incidents.
-- The real-incident corpus is unchanged.
+- Bootstrap now inserts the publisher source rows already cited by `real-incidents.sql`, so a clean CI database can load the real-incident corpus without dropping incidents.
+- Rebased onto `main` at `0c258f7` after pull request #15. `validate-data` accepts the 946-incident export. Public incident-count checks now expect 946. Bootstrap also inserts the cited VnExpress source row that the expanded corpus references. The real-incident corpus is unchanged.
 
 ## 27 December 2026 • Observatory shadcn upgrade
 

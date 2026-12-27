@@ -54,3 +54,4 @@
 - `validate-data` accepts the current real-incident export, including UMD slugs that are not strict lowercase kebab-case.
 - `./scripts/bootstrap.sh` does not collect live metadata. Verify must not require `metadata_queue` rows after a clean bootstrap. Public pages list real incidents only.
 - Bootstrap inserts the cited publisher source rows before loading `real-incidents.sql`, because those source IDs come from earlier collection and are absent on a clean CI database.
+- After pull request #15, that source preload also includes the VnExpress source cited by the expanded 946-incident corpus.

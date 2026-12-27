@@ -6,7 +6,7 @@ Prioritised remaining work for the static observatory and the reviewed regional 
 
 ## 1. Verify Pages after the graph, charts, and incident export
 
-Confirm the Pages workflow has deployed current `main`, then verify https://yannhowe.github.io/cyber-observatory/ at 1440, 768, and 390. The repository export on `main` has 870 real incidents after the UMD slice. Fictional demo incidents are not published.
+Confirm the Pages workflow has deployed current `main`, then verify https://yannhowe.github.io/cyber-observatory/ at 1440, 768, and 390. The repository export on `main` has 946 real incidents. Fictional demo incidents are not published.
 
 ## 2. Keep SENA feed coverage current
 
@@ -20,7 +20,7 @@ The static exporter now reads every assertion insert and can publish evidenced s
 
 ## 4. Add a strict validate-data script and an ingest runbook
 
-`apps/observatory/scripts/validate-data.mjs` now checks incident slugs, dates, HTTP(S) URLs, unique slugs, and duplicate source URLs on the same incident. It accepts the current 870-incident export, including UMD slugs with mixed-case hash suffixes and consecutive hyphens. Repeated citation URLs are allowed when several evidence locators share one report. Observatory tests, `./scripts/verify.sh`, and the Pages build run that check.
+`apps/observatory/scripts/validate-data.mjs` now checks incident slugs, dates, HTTP(S) URLs, unique slugs, and duplicate source URLs on the same incident. It accepts the current 946-incident export, including UMD slugs with mixed-case hash suffixes and consecutive hyphens. Repeated citation URLs are allowed when several evidence locators share one report. Observatory tests, `./scripts/verify.sh`, and the Pages build run that check.
 
 A stricter validator for the reviewed SQL and the full exported JSON schema is still open, along with a Codex-driven ingest runbook: health check, metadata collection, review into `real-incidents.sql`, export, validate, observatory tests, Pages build with `GITHUB_PAGES=1`, and a pull request. GitHub Actions should keep deploying Pages on merge with zero LLM API keys.
 
