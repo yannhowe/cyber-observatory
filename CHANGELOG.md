@@ -127,6 +127,14 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Actor nodes now appear in `graph.json` when actor fields are populated. The default graph view hides source, actor, technique, and CVE nodes; type filters and incident focus reveal them.
 - The Evidence Drawer shows the technical breakdown, inferred ATT&CK labels, and official post-mortem links.
 
+## 27 December 2026 • UMD Cyber Events Database slice
+
+- Ingested a reviewed 2024–November 2026 slice of the UMD CISSM Cyber Events Database into `apps/web/data/real-incidents.sql`.
+- Kept usable SENA/APAC rows for PH, VN, KH, ID, MY, TH, SG, TW, HK, KR, JP, AU and NZ, plus a notable named-actor global subset so the globe can plot events outside those markets.
+- Preserved cited source URLs, named actors, industry, event types and dates from the workbook. Empty or Undetermined UMD fields stayed empty. Rows that already existed in the hand-reviewed corpus were skipped.
+- Re-exported `apps/observatory/public/data` from the expanded SQL while keeping the `technicalDetails` export: 47 incidents on current `main`, 870 after the UMD slice. Cambodia remains at zero exported incidents for this window.
+- The published corpus stays real incidents only. When the hosted copy loads real incidents it deletes leftover demo snapshot rows. The Pages export rejects demo or fictional rows. A duplicate UMD workbook row for KT Skylife was kept once. One UMD row that the workbook itself marked as not a discrete event was left out.
+
 ## 27 December 2026 • Observatory shadcn upgrade
 
 - Rebased onto `main` at `907fb31`, which already contains the globe, map, Sigma graph, ECharts analytics, the 44-incident export, and the agent docs.

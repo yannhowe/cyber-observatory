@@ -34,7 +34,24 @@ async function startSnapshot() {
     await db.exec("SET search_path TO public");
     const real = await readFile(path.join(process.cwd(), "data", "real-incidents.sql"), "utf8");
     await db.exec(real);
-    await db.exec("SET sena.allow_demo = 'off'");
+    await db.exec(`
+      DELETE FROM snapshot_members WHERE incident_id IN (SELECT id FROM incidents WHERE is_demo);
+      DELETE FROM reviews WHERE incident_id IN (SELECT id FROM incidents WHERE is_demo);
+      DELETE FROM merges WHERE source_incident_id IN (SELECT id FROM incidents WHERE is_demo)
+         OR target_incident_id IN (SELECT id FROM incidents WHERE is_demo);
+      DELETE FROM incidents WHERE is_demo;
+      DELETE FROM evidence WHERE article_id IN (SELECT id FROM articles WHERE is_demo);
+      DELETE FROM incident_articles WHERE article_id IN (SELECT id FROM articles WHERE is_demo);
+      DELETE FROM articles WHERE is_demo;
+      DELETE FROM incident_organisations WHERE organisation_id IN (SELECT id FROM organisations WHERE is_demo);
+      DELETE FROM organisations WHERE is_demo;
+      DELETE FROM fetch_runs WHERE source_id IN (SELECT id FROM sources WHERE is_demo);
+      DELETE FROM metadata_queue WHERE source_id IN (SELECT id FROM sources WHERE is_demo);
+      DELETE FROM sources WHERE is_demo;
+      DELETE FROM incident_cves WHERE cve_id IN (SELECT cve_id FROM vulnerabilities WHERE is_demo);
+      DELETE FROM score_history WHERE cve_id IN (SELECT cve_id FROM vulnerabilities WHERE is_demo);
+      DELETE FROM vulnerabilities WHERE is_demo;
+    `);
     return db;
   } catch (error) {
     await db.close().catch(() => undefined);

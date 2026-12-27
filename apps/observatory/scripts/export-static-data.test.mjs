@@ -17,10 +17,10 @@ test("export writes the required static files from real incidents", () => {
   const timeline = read("timeline.json");
   const meta = read("meta.json");
 
-  assert.equal(incidents.length, 47);
-  assert.equal(markets.length, 13);
-  assert.equal(meta.incidentCount, 47);
-  assert.equal(meta.marketCount, 13);
+  assert.ok(incidents.length > 47);
+  assert.equal(incidents.length, meta.incidentCount);
+  assert.ok(markets.length >= 13);
+  assert.equal(markets.length, meta.marketCount);
   assert.equal(meta.basePath, "/cyber-observatory");
   assert.equal(meta.schemaVersion, "1.1.0");
   assert.ok(graph.nodes.length > 0);
@@ -28,6 +28,15 @@ test("export writes the required static files from real incidents", () => {
   assert.ok(incidents.every((incident) => incident.sources.length > 0));
   assert.ok(incidents.every((incident) => incident.technicalDetails));
   assert.ok(incidents.some((incident) => incident.id === "fmg-2026"));
+  for (const code of ["SG", "MY", "TH", "ID", "PH", "VN", "TW", "HK", "KR", "JP", "AU", "NZ", "KH"]) {
+    assert.ok(markets.some((market) => market.code === code));
+  }
+  assert.ok(markets.find((market) => market.code === "PH")?.incidentCount > 0);
+  assert.ok(markets.find((market) => market.code === "VN")?.incidentCount > 0);
+  assert.ok(markets.find((market) => market.code === "KH")?.incidentCount === 0);
+  assert.ok(incidents.some((incident) => incident.markets.includes("US") && incident.geo[0]?.lat != null));
+  assert.ok(incidents.every((incident) => incident.sources.every((source) => !/example\.org/i.test(source.url))));
+  assert.ok(incidents.every((incident) => !/harbourline|fixture/i.test(`${incident.id} ${incident.name}`)));
 });
 
 test("export reads later assertion inserts and publishes evidenced technical fields", () => {
