@@ -1,11 +1,11 @@
 import { EMPTY_FILTERS, withPlaybackClock } from "./filters";
 import { DEFAULT_REGION, parseRegion, regionAllowsMarket } from "./region";
-import type { FilterState, PresetView, SessionState } from "./types";
+import type { FilterState, SessionState } from "./types";
+import { DEFAULT_VIEW, parseView } from "./view";
 
 export const SESSION_KEY = "observatory-session-v2";
 export const LEGACY_SESSION_KEY = "observatory-session";
-
-const VIEWS: PresetView[] = ["overview", "map", "graph", "explorer", "brief", "directory"];
+export { DEFAULT_VIEW, parseView };
 
 function list(value: string | null) {
   if (!value) return [];
@@ -16,13 +16,9 @@ function list(value: string | null) {
     .slice(0, 40);
 }
 
-function one<T extends string>(value: string | null, allowed: T[], fallback: T): T {
-  return allowed.includes(value as T) ? (value as T) : fallback;
-}
-
 export function defaultSession(): SessionState {
   return {
-    view: "overview",
+    view: DEFAULT_VIEW,
     filters: { ...EMPTY_FILTERS },
     incidentId: "",
   };
@@ -55,7 +51,7 @@ export function parseSessionParams(params: URLSearchParams, fallback = defaultSe
   filters.location = filters.location.filter((code) => regionAllowsMarket(code, filters.region));
   filters.markets = filters.location;
   return {
-    view: one(params.get("view"), VIEWS, fallback.view),
+    view: params.has("view") ? parseView(params.get("view")) : fallback.view,
     filters: withPlaybackClock(filters),
     incidentId: params.get("incident") ?? fallback.incidentId,
   };
@@ -63,7 +59,7 @@ export function parseSessionParams(params: URLSearchParams, fallback = defaultSe
 
 export function sessionToParams(session: SessionState) {
   const params = new URLSearchParams();
-  if (session.view !== "overview") params.set("view", session.view);
+  if (session.view !== DEFAULT_VIEW) params.set("view", session.view);
   if (session.filters.query) params.set("q", session.filters.query);
   if (session.filters.markets.length) params.set("location", session.filters.markets.join(","));
   if (session.filters.region === "global") params.set("region", "global");
@@ -97,7 +93,9 @@ function withoutStoredDateWindow(session: SessionState): SessionState {
 
 function parseStoredSession(raw: string, dropDateWindow: boolean): SessionState {
   const parsed = JSON.parse(raw) as SessionState;
-  const session = parseSessionParams(sessionToParams(parsed), defaultSession());
+  const params = sessionToParams({ ...defaultSession(), ...parsed, filters: parsed.filters ?? defaultSession().filters });
+  if (parsed.view) params.set("view", parsed.view);
+  const session = parseSessionParams(params, defaultSession());
   return dropDateWindow ? withoutStoredDateWindow(session) : session;
 }
 

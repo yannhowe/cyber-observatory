@@ -42,10 +42,8 @@ export function CommandPalette({
       <CommandList>
         <CommandEmpty className="command-empty-shake">No matching view or incident.</CommandEmpty>
         <CommandGroup heading="Views">
-          <CommandItem onSelect={() => onView("overview")}>Overview</CommandItem>
-          <CommandItem onSelect={() => onView("map")}>Map</CommandItem>
-          <CommandItem onSelect={() => onView("brief")}>Record</CommandItem>
-          <CommandItem onSelect={() => onView("explorer")}>Incidents</CommandItem>
+          <CommandItem onSelect={() => onView("spatial")}>Spatial</CommandItem>
+          <CommandItem onSelect={() => onView("analytics")}>Analytics</CommandItem>
           <CommandItem onSelect={() => onView("graph")}>Graph</CommandItem>
           <CommandItem onSelect={() => onView("directory")}>Directory</CommandItem>
         </CommandGroup>

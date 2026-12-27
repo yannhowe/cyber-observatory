@@ -2,6 +2,15 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Drop Record and focus the Graph default
+
+- Rebased onto `main` at `6f3843e` after pull request #31. The Directory tab, globe incident-count view with no overlay buttons, flyout clipping fix, From/Through date window, and Flow card **Back to overview** control stay in place.
+- Removed the Record top-level tab. The shell now offers **Spatial**, **Analytics**, **Graph**, and **Directory**. Spatial is the default view. Directory keeps the searchable Incidents, Companies, Adversaries, and Source Reports tables.
+- Legacy `?view=record` and `?view=brief` links open Spatial. Legacy `?view=graph` still opens Graph. Legacy `?view=overview` opens Analytics. Legacy `?view=map` opens Spatial. Legacy `?view=explorer` opens Directory.
+- Graph no longer dumps every node on load. The default Focused scope keeps about 36 highest-degree clusters and most recent linked incidents. The toolbar adds Focused / Top 100 / All and `Showing X of Y nodes`.
+- The flyout drawer still lists every filtered incident for a market, opens incident detail, keeps Back, and keeps clickable sources. The drawer **Record** tab stays. The Directory tab, globe incident-count view, flyout clipping fix, From/Through, the Flow card **Back to overview** control, the stepped ticker, map hotspots and legend, victim KPIs, observatory transitions, and the globe and map surfaces stay in place.
+- The root `README.md` now uses the Spatial, Analytics, Graph, and Directory tab names.
+
 ## 27 December 2026 • Globe overlay buttons removed
 
 - Rebased onto `main` at `3b37497` after pull request #30. The Directory tab, flyout clipping fix, From/Through date window, Flow card **Back to overview** control, and the root README stay in place.

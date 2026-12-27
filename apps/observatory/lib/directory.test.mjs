@@ -96,8 +96,10 @@ test("session and shell accept ?view=directory and keep Graph routing", () => {
   const app = readFileSync(join(root, "../components/shell/ObservatoryApp.tsx"), "utf8");
   const types = readFileSync(join(root, "types.ts"), "utf8");
   const palette = readFileSync(join(root, "../components/shell/CommandPalette.tsx"), "utf8");
-  assert.match(session, /"directory"/);
-  assert.match(session, /"graph"/);
+  const views = readFileSync(join(root, "view.ts"), "utf8");
+  assert.match(views, /"directory"/);
+  assert.match(views, /"graph"/);
+  assert.match(session, /parseView/);
   assert.match(types, /"directory"/);
   assert.match(types, /"graph"/);
   assert.match(app, /view === "directory"/);

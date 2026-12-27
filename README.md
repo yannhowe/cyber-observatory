@@ -8,15 +8,16 @@ Personal independent public directory maintained by Yann Howe Kwan. The publishe
 
 Region defaults to **JPAC**. **Global** reveals every exported market. Counts are published records, not attack rates.
 
-The observatory tabs are **Overview**, **Map**, **Record**, **Incidents**, **Graph**, and **Directory**.
+Shipped tabs are **Spatial**, **Analytics**, **Graph**, and **Directory**. **Spatial** is the default.
 
-- **Overview** is the Analytics view. It shows first-order counts, including unique victim organisations and reported affected individuals, a monthly stacked breakdown by country or industry, and a 3-mode Flow Sankey: Country → Industry → Event Type, Actor → Industry → Country, and Country → Industry → Control Category. After a Sankey node or band is tapped, **Back to overview** clears the slice.
-- **Map** is the Spatial view: a 3D Globe and a 2D Map with an incident-count choropleth and legend. Neither toolbar shows activity, severity, or sector overlay buttons. A market pill or map hotspot opens a flyout drawer listing the filtered incidents for that market.
-- **Record** opens the selected incident. **Incidents** is the incident table. **Graph** shows recorded relationships.
-- **Directory** (`?view=directory`) lists Incidents, Companies, Adversaries, and Source Reports for the current filtered corpus. Tables support in-tab search, column sort, and client-side CSV or JSON export. Row click opens the existing flyout.
+- **Analytics** shows first-order counts, including unique victim organisations and reported affected individuals, a monthly stacked breakdown by country or industry, and a 3-mode Flow Sankey: Country → Industry → Event Type, Actor → Industry → Country, and Country → Industry → Control Category. After a Sankey node or band is tapped, **Back to overview** clears the slice.
+- **Spatial** shows a 3D Globe and a 2D Map with an incident-count choropleth and legend. Neither toolbar shows activity, severity, or sector overlay buttons. A market pill or map hotspot opens a flyout drawer listing the filtered incidents for that market.
+- **Graph** opens a focused relationship slice by default, with **Focused**, **Top 100**, and **All**, plus a `Showing X of Y nodes` caption.
+- **Directory** (`?view=directory`) lists Incidents, Companies, Adversaries, and Source Reports for the current filtered corpus. Tables support in-tab search, column sort, and client-side CSV or JSON export. Row click opens the existing flyout. Legacy `?view=record` links open Spatial. Legacy `?view=graph` still opens Graph.
 - **From** and **Through** date inputs sit with a dual-thumb slider and filter the current view. **Reset all filters** restores JPAC and the full exported window.
 - Permanent public IDs are `INC-YYYY-NNNN` for incidents and `RPT-YYYY-NNNN` for cited reports.
 
+The flyout drawer still holds the market incident list, incident detail, Back, clickable sources, and the **Record** lens. Flyout cards stay inside the drawer width.
 Affected-individual counts appear only when a cited report states a people count. Empty actor, CVE, taxonomy, and severity fields stay empty.
 
 ## Architecture
