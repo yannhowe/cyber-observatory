@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ChevronsUpDown } from "lucide-react";
+import { ChevronsUpDown } from "lucide-react";
+import { SpringCheck } from "@/components/motion/SpringCheck";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -12,7 +13,6 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
 
 export function FilterCombobox({
   label,
@@ -48,11 +48,11 @@ export function FilterCombobox({
             <ChevronsUpDown data-icon="inline-end" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent align="start" className="w-[var(--radix-popover-trigger-width)] min-w-[14rem] p-0">
+        <PopoverContent align="start" className="filter-dropdown w-[var(--radix-popover-trigger-width)] min-w-[14rem] p-0">
           <Command>
             <CommandInput placeholder={`Filter ${label.toLowerCase()}`} />
             <CommandList>
-              <CommandEmpty>No match.</CommandEmpty>
+              <CommandEmpty className="command-empty-shake">No match.</CommandEmpty>
               <CommandGroup>
                 <CommandItem
                   value={allLabel}
@@ -61,7 +61,7 @@ export function FilterCombobox({
                     setOpen(false);
                   }}
                 >
-                  <Check className={cn("opacity-0", !value && "opacity-100")} />
+                  <SpringCheck active={!value} />
                   {allLabel}
                 </CommandItem>
                 {options.map((option) => (
@@ -73,7 +73,7 @@ export function FilterCombobox({
                       setOpen(false);
                     }}
                   >
-                    <Check className={cn("opacity-0", value === option.value && "opacity-100")} />
+                    <SpringCheck active={value === option.value} />
                     {option.label}
                   </CommandItem>
                 ))}

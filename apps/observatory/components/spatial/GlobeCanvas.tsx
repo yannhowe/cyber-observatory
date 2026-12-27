@@ -10,6 +10,7 @@ import {
   globeHomeForRegion,
   globePoints,
   marketHotspots,
+  recentIncidentRings,
   marketPosition,
   worldCollection,
 } from "./geo";
@@ -32,6 +33,7 @@ type Props = {
   selectedMarket: string | null;
   focusNonce: number;
   region: RegionScope;
+  timeMs: number;
   onSelectIncident: (id: string) => void;
   onSelectMarket: (code: string) => void;
 };
@@ -48,6 +50,7 @@ function syncGlobeData(
   theme: "dark" | "light",
   reducedMotion: boolean,
   selectedMarket: string | null,
+  timeMs: number,
 ) {
   const dark = theme !== "light";
   const hotspots = marketHotspots(incidents, markets);
@@ -116,15 +119,28 @@ function syncGlobeData(
     .arcEndLat("endLat")
     .arcEndLng("endLng")
     .arcColor(() => ["#c6a15b", "#d06a52"])
-    .arcStroke(0.35)
+    .arcStroke(reducedMotion ? 0.35 : 0.42)
     .arcAltitudeAutoScale(0.35)
-    .arcDashLength(reducedMotion ? 1 : 0.45)
-    .arcDashGap(reducedMotion ? 0 : 0.2)
+    .arcDashLength(reducedMotion ? 1 : 0.38)
+    .arcDashGap(reducedMotion ? 0 : 0.22)
+    .arcDashAnimateTime(reducedMotion ? 0 : 2400)
     .arcLabel((arc) => `<strong>${escapeHtml(String((arc as { name?: string }).name ?? ""))}</strong>`)
-    .ringsData(hotspots.filter((spot) => spot.incidentCount > 0))
+    .ringsData([
+      ...hotspots
+        .filter((spot) => spot.incidentCount > 0)
+        .map((spot) => ({ lat: spot.lat, lng: spot.lon, kind: "hotspot" as const })),
+      ...recentIncidentRings(incidents, markets, timeMs),
+    ])
     .ringLat("lat")
-    .ringLng("lon")
-    .ringColor(() => (t: number) => `rgba(198, 161, 91, ${Math.max(0, 1 - t)})`)
+    .ringLng("lng")
+    .ringMaxRadius((ring) => (reducedMotion ? 2.2 : (ring as { kind?: string }).kind === "recent" ? 3.4 : 4.6))
+    .ringPropagationSpeed(reducedMotion ? 0 : 1.7)
+    .ringRepeatPeriod(reducedMotion ? 0 : 980)
+    .ringColor((ring: object) => {
+      const recent = (ring as { kind?: string }).kind === "recent";
+      return (t: number) =>
+        recent ? `rgba(208, 106, 82, ${Math.max(0, 0.85 - t)})` : `rgba(198, 161, 91, ${Math.max(0, 1 - t)})`;
+    })
     .ringAltitude(0.01);
 }
 
@@ -137,6 +153,7 @@ export default function GlobeCanvas({
   selectedMarket,
   focusNonce,
   region,
+  timeMs,
   onSelectIncident,
   onSelectMarket,
 }: Props) {
@@ -147,6 +164,7 @@ export default function GlobeCanvas({
   const overlayRef = useRef(overlay);
   const selectedMarketRef = useRef(selectedMarket);
   const regionRef = useRef(region);
+  const timeMsRef = useRef(timeMs);
   const selectIncidentRef = useRef(onSelectIncident);
   const selectMarketRef = useRef(onSelectMarket);
   incidentsRef.current = incidents;
@@ -154,6 +172,7 @@ export default function GlobeCanvas({
   overlayRef.current = overlay;
   selectedMarketRef.current = selectedMarket;
   regionRef.current = region;
+  timeMsRef.current = timeMs;
   selectIncidentRef.current = onSelectIncident;
   selectMarketRef.current = onSelectMarket;
 
@@ -175,6 +194,7 @@ export default function GlobeCanvas({
         theme,
         reducedMotion,
         selectedMarketRef.current,
+        timeMsRef.current,
       );
       const observer = new ResizeObserver(() => {
         persistedGlobe?.width(host.clientWidth).height(host.clientHeight);
@@ -250,6 +270,7 @@ export default function GlobeCanvas({
       theme,
       reducedMotion,
       selectedMarketRef.current,
+      timeMsRef.current,
     );
 
     const observer = new ResizeObserver(() => {
@@ -273,8 +294,8 @@ export default function GlobeCanvas({
   useEffect(() => {
     const globe = globeRef.current;
     if (!globe) return;
-    syncGlobeData(globe, incidents, markets, overlay, theme, reducedMotion, selectedMarket);
-  }, [incidents, markets, overlay, reducedMotion, selectedMarket, theme]);
+    syncGlobeData(globe, incidents, markets, overlay, theme, reducedMotion, selectedMarket, timeMs);
+  }, [incidents, markets, overlay, reducedMotion, selectedMarket, theme, timeMs]);
 
   useEffect(() => {
     const globe = globeRef.current;

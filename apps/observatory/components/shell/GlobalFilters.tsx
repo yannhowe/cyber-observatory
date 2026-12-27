@@ -1,6 +1,7 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { ResetAction } from "@/components/motion/ResetAction";
+import { SlidingPills } from "@/components/motion/SlidingPills";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Market, RegionScope } from "@/lib/types";
 import { FilterCombobox } from "./FilterCombobox";
@@ -31,10 +32,12 @@ export function GlobalFilters({
       <div className="filter-field">
         <span>Region</span>
         <Tabs value={region} onValueChange={(value) => onRegion(value as RegionScope)}>
-          <TabsList aria-label="Region scope">
-            <TabsTrigger value="jpac">JPAC</TabsTrigger>
-            <TabsTrigger value="global">Global</TabsTrigger>
-          </TabsList>
+          <SlidingPills activeKey={region}>
+            <TabsList aria-label="Region scope">
+              <TabsTrigger value="jpac">JPAC</TabsTrigger>
+              <TabsTrigger value="global">Global</TabsTrigger>
+            </TabsList>
+          </SlidingPills>
         </Tabs>
       </div>
       <FilterCombobox
@@ -53,9 +56,7 @@ export function GlobalFilters({
       />
       <div className="filter-field filter-reset">
         <span>Reset</span>
-        <Button type="button" variant="outline" onClick={onReset}>
-          Reset all filters
-        </Button>
+        <ResetAction onReset={onReset} />
       </div>
     </div>
   );

@@ -3,7 +3,8 @@
 import dynamic from "next/dynamic";
 import { useCallback, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { SearchField } from "@/components/motion/SearchField";
+import { SpatialSkeleton } from "@/components/motion/HydrationSkeleton";
 import { formatDate } from "@/lib/format";
 import type { GraphNode, VizProps } from "@/lib/types";
 import { scopedIncidents } from "../charts/chartModel";
@@ -22,7 +23,7 @@ import "./network.css";
 
 const SigmaCanvas = dynamic(() => import("./SigmaCanvas"), {
   ssr: false,
-  loading: () => <p className="graph-empty">Loading relationship graph…</p>,
+  loading: () => <SpatialSkeleton label="Loading relationship graph…" />,
 });
 
 export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizProps) {
@@ -95,12 +96,11 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
     >
       <div className="graph-main">
         <div className="graph-toolbar">
-          <Input
-            type="search"
+          <SearchField
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={setQuery}
             placeholder="Find a node"
-            aria-label="Find a node"
+            ariaLabel="Find a node"
           />
           <Button
             type="button"

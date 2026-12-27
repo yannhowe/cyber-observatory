@@ -40,7 +40,7 @@ export function CommandPalette({
     >
       <CommandInput placeholder="Jump to a view or incident" />
       <CommandList>
-        <CommandEmpty>No matching view or incident.</CommandEmpty>
+        <CommandEmpty className="command-empty-shake">No matching view or incident.</CommandEmpty>
         <CommandGroup heading="Views">
           <CommandItem onSelect={() => onView("overview")}>Overview</CommandItem>
           <CommandItem onSelect={() => onView("map")}>Map</CommandItem>

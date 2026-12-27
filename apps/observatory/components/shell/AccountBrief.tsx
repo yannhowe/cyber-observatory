@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Link2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { CopyAction } from "@/components/motion/CopyAction";
 import { Separator } from "@/components/ui/separator";
 import { relatedIncidents, talkingPoints } from "@/lib/brief";
 import { formatDate } from "@/lib/format";
@@ -21,7 +19,6 @@ export function AccountBrief({
   shareUrl: string;
   onSelectPeer: (incident: Incident) => void;
 }) {
-  const [copied, setCopied] = useState(false);
   const related = relatedIncidents(incident, incidents);
   const points = talkingPoints(incident);
 
@@ -59,18 +56,12 @@ export function AccountBrief({
         ))}
       </ul>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={async () => {
-            await navigator.clipboard.writeText(shareUrl);
-            setCopied(true);
-          }}
-        >
-          <Link2 data-icon="inline-start" />
-          {copied ? "Link copied" : "Copy shareable link"}
-        </Button>
-        {copied && <Badge variant="secondary">Copied</Badge>}
+        <CopyAction
+          value={shareUrl}
+          idleLabel="Copy shareable link"
+          doneLabel="Link copied"
+          confetti
+        />
       </div>
     </section>
   );

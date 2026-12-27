@@ -26,12 +26,16 @@ import {
   type StackedSeries,
 } from "./chartModel";
 import { locationCaption, visibleIncidentMarkets } from "@/lib/region";
+import { ChartSkeleton } from "@/components/motion/HydrationSkeleton";
+import { RollingNumber } from "@/components/motion/RollingNumber";
+import { SlidingPills } from "@/components/motion/SlidingPills";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { industryValues, shellClock } from "./observatoryTime";
 import "./analytics.css";
 
 const EChart = dynamic(() => import("./EChart"), {
   ssr: false,
-  loading: () => <p className="chart-empty">Loading chart…</p>,
+  loading: () => <ChartSkeleton />,
 });
 
 const STACK_COLORS = ["#c9a45a", "#6f9a82", "#7d8fb3", "#d0893b", "#d06a52", "#8b7bb8", "#4f8f9a", "#b08968", "#8ea0ad"];
@@ -213,10 +217,12 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
             <p>Month on the horizontal axis, published incident count on the vertical axis. Long-tail categories are grouped as Other.</p>
           </div>
           <Tabs value={stackMode} onValueChange={(value) => setStackMode(value as StackMode)}>
-            <TabsList aria-label="Stacked chart grouping">
-              <TabsTrigger value="country">Stacked by Country</TabsTrigger>
-              <TabsTrigger value="industry">Stacked by Industry</TabsTrigger>
-            </TabsList>
+            <SlidingPills activeKey={stackMode}>
+              <TabsList aria-label="Stacked chart grouping">
+                <TabsTrigger value="country">Stacked by Country</TabsTrigger>
+                <TabsTrigger value="industry">Stacked by Industry</TabsTrigger>
+              </TabsList>
+            </SlidingPills>
           </Tabs>
         </div>
         {stacked.rows.some((row) => row.total > 0) ? (
@@ -267,11 +273,13 @@ export function AnalyticsView({ data, filters, onSelect, timeMs, playing }: VizP
           </div>
           <div className="sankey-controls">
             <Tabs value={sankeyMode} onValueChange={(value) => setSankeyMode(value as SankeyMode)}>
-              <TabsList aria-label="Sankey flow grouping">
-                <TabsTrigger value="country-industry-event">Country → Industry → Event Type</TabsTrigger>
-                <TabsTrigger value="actor-industry-country">Actor → Industry → Country</TabsTrigger>
-                <TabsTrigger value="country-industry-control">Country → Industry → Control Category</TabsTrigger>
-              </TabsList>
+              <SlidingPills activeKey={sankeyMode}>
+                <TabsList aria-label="Sankey flow grouping">
+                  <TabsTrigger value="country-industry-event">Country → Industry → Event Type</TabsTrigger>
+                  <TabsTrigger value="actor-industry-country">Actor → Industry → Country</TabsTrigger>
+                  <TabsTrigger value="country-industry-control">Country → Industry → Control Category</TabsTrigger>
+                </TabsList>
+              </SlidingPills>
             </Tabs>
             {sankeyMode === "country-industry-control" ? (
               <Button
@@ -582,10 +590,10 @@ function BreakdownChart({
 
 function Kpi({ label, value }: { label: string; value: number }) {
   return (
-    <div className="kpi-card">
-      <strong>{value}</strong>
+    <TiltCard className="kpi-card">
+      <RollingNumber value={value} />
       <span>{label}</span>
-    </div>
+    </TiltCard>
   );
 }
 
