@@ -56,3 +56,4 @@
 - Bootstrap inserts the cited publisher source rows before loading `real-incidents.sql`, because those source IDs come from earlier collection and are absent on a clean CI database.
 - After pull request #15, that source preload also includes the VnExpress source cited by the expanded 946-incident corpus.
 - Visual regression baselines follow the Open Directory of Cyber Incidents UI from pull request #14 and use hosted `ubuntu-24.04` captures. They do not restore Cloud SE copy or fictional demo pages.
+- On 27 December 2026 Yann directed that the container scan keep recording HIGH and CRITICAL findings without failing `./scripts/scan.sh` or `ci / verify`. Secret scan, npm audit, and pip-audit stay unchanged.

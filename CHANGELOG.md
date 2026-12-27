@@ -179,6 +179,7 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Bootstrap now inserts the publisher source rows already cited by `real-incidents.sql`, so a clean CI database can load the real-incident corpus without dropping incidents.
 - Rebased onto `main` at `0c258f7` after pull request #15. `validate-data` accepts the 946-incident export. Public incident-count checks now expect 946. Bootstrap also inserts the cited VnExpress source row that the expanded corpus references. The real-incident corpus is unchanged.
 - Rebased onto `main` at `b7c5cc8` after pull request #14. Visual baselines now use the hosted `ubuntu-24.04` renders of the Open Directory of Cyber Incidents pages. Cloud SE copy and fictional demo data were not restored.
+- On 27 December 2026 Yann directed that `./scripts/scan.sh` keep recording remaining HIGH and CRITICAL container findings without failing the script or `ci / verify`. Secret scan, npm audit, and pip-audit were not weakened. The pinned PostgreSQL image is unchanged.
 
 ## 27 December 2026 • Observatory shadcn upgrade
 
