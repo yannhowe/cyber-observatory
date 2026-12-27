@@ -249,27 +249,6 @@
   padding: 0.7rem 0 0.2rem;
 }
 
-.time-scrub {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  align-items: center;
-}
-
-.time-scrub input[type="range"] {
-  min-width: 10rem;
-  flex: 1;
-  accent-color: var(--accent);
-}
-
-.analytics-toolbar select {
-  min-height: 2.2rem;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
-  padding: 0.2rem 0.4rem;
-}
-
 @media (max-width: 1100px) {
   .kpi-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));

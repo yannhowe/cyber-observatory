@@ -99,5 +99,3 @@ export function MapView({
     </section>
   );
 }
-
-export default MapView;

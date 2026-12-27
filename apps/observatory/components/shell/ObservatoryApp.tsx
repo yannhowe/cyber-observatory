@@ -31,7 +31,6 @@ import {
 import { incidentsForIds, incidentsForMarket } from "@/lib/market-list";
 import { resolveSliceMembers } from "@/lib/slice";
 import { incidentInScope, regionAllowsMarket, visibleIncidentMarkets, visibleMarkets } from "@/lib/region";
-import { formatDate } from "@/lib/format";
 import { reportedAffectedIndividuals, uniqueVictimOrganisations } from "@/lib/metrics";
 import {
   DEFAULT_DIRECTORY_SORT,
@@ -647,7 +646,6 @@ function ObservatoryShell() {
                 <section className="panel">
                   <div className="panel-head">
                     <h2 className="reveal-heading">Published incidents</h2>
-                    <p className="telemetry">{data.meta.incidentCount} records exported · {formatDate(filters.from || bounds.min)} – {formatDate(filters.to || bounds.max)}</p>
                   </div>
                   <AnalyticsView
                     {...viz}

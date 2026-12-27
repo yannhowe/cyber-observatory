@@ -4,7 +4,6 @@ import type { FilterState, Incident, Market, RegionScope } from "./types";
 export const JPAC_MARKET_CODES: readonly string[] = jpacMarkets;
 export const JPAC_MARKET_SET = new Set(JPAC_MARKET_CODES);
 export const DEFAULT_REGION: RegionScope = "jpac";
-export const REGION_SCOPES: RegionScope[] = ["jpac", "global"];
 
 export function parseRegion(value: string | null | undefined): RegionScope {
   return value === "global" ? "global" : DEFAULT_REGION;
@@ -49,8 +48,4 @@ export function locationCaption(filters: FilterState) {
   const selected = selectedLocations(filters);
   if (selected.length) return selected.join(", ");
   return filters.region === "jpac" ? "JPAC" : "all";
-}
-
-export function regionLabel(region: RegionScope) {
-  return region === "global" ? "Global" : "JPAC";
 }

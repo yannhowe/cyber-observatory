@@ -146,6 +146,7 @@ test("overview analytics no longer publish velocity or sparkline widgets", () =>
   assert.match(analytics, /Back to overview/);
   const directory = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../components/directory/DirectoryView.tsx"), "utf8");
   assert.match(shell, /Published incidents/);
+  assert.doesNotMatch(shell, /records exported/);
   assert.match(directory, /Control category/);
   assert.match(shell, /incidentInScope\(incident, \{ \.\.\.EMPTY_FILTERS, region: filters\.region \}\)/);
   assert.match(shell, /scoped\.flatMap\(\(incident\) => incident\.controlCategories/);

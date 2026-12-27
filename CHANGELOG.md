@@ -2,6 +2,12 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Lean observatory chrome and unused code
+
+- Rebased onto `main` at `42cc2b5` after pull request #36. Shareable URL state, Graph Japan → Bandai → incident links, Analytics slice URLs, Breakdowns `bd=` tabs, `control=cloud-cspm`, Analytics Breakdowns, pruned ATT&CK charts, title info tooltips, the widened Cloud / CSPM classification, regenerated `incidents.json`, Analytics slice flyout lists, Directory tab, focused Graph default, globe incident-count view, flyout clipping fix, From/Through date window, and Flow card **Back to overview** control stay in place.
+- Removed the Analytics **Published incidents** readout that printed `meta.incidentCount` as a static `records exported` line. Filtered incident counts, the date window, and `meta.incidentCount` in the exported JSON stay.
+- Deleted unused observatory files, helpers, CSS, and the unused shadcn Select component after knip, `tsc --noEmit`, a dependency audit, and workflow/package/app greps. Kept ingest and export scripts, `public/data/*.json`, geo JSON, the MapLibre worker, and Docker/Postgres files used by local `apps/web`. Slice-list helpers `incidentsForIds` and the group flyout stay.
+
 ## 27 December 2026 • Shareable URL state for every observatory click
 
 - Rebased onto `main` at `8e39193` after pull request #35. Spatial, Analytics, Graph, Directory, From/Through, globe incident-count view, focused Graph, Flow **Back to overview**, Analytics slice flyout lists, the mobile drawer clip, the widened Cloud / CSPM labels, and the three-block Analytics layout with info tooltips stay in place.
