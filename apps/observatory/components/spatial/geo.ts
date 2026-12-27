@@ -18,15 +18,6 @@ export type GlobePoint = ResolvedPoint & {
   sector: string;
 };
 
-export type GlobeArc = {
-  incidentId: string;
-  name: string;
-  startLat: number;
-  startLng: number;
-  endLat: number;
-  endLng: number;
-};
-
 export type MarketHotspot = {
   code: string;
   name: string;
@@ -202,30 +193,6 @@ export function recentIncidentRings(
     lng: point.lon,
     kind: "recent" as const,
   }));
-}
-
-export function globeArcs(incidents: Incident[], markets: Market[]): GlobeArc[] {
-  const arcs: GlobeArc[] = [];
-  for (const incident of incidents) {
-    const unique = new Map<string, ResolvedPoint>();
-    for (const point of resolveIncidentPoints(incident, markets)) {
-      const key = point.market || `${point.lat.toFixed(3)},${point.lon.toFixed(3)}`;
-      if (!unique.has(key)) unique.set(key, point);
-    }
-    const ordered = [...unique.values()];
-    if (ordered.length < 2) continue;
-    for (let i = 0; i < ordered.length - 1; i += 1) {
-      arcs.push({
-        incidentId: incident.id,
-        name: incident.name,
-        startLat: ordered[i].lat,
-        startLng: ordered[i].lon,
-        endLat: ordered[i + 1].lat,
-        endLng: ordered[i + 1].lon,
-      });
-    }
-  }
-  return arcs;
 }
 
 export function marketHotspots(incidents: Incident[], markets: Market[]): MarketHotspot[] {

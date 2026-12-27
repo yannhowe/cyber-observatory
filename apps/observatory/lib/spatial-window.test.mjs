@@ -34,7 +34,11 @@ test("globe and map keep their instances and refresh filtered GeoJSON in place",
   assert.match(globe, /function syncGlobeData/);
   assert.match(globe, /polygonsData\(globePolygonCollection/);
   assert.match(globe, /pointsData\(points\)/);
+  assert.match(globe, /arcsData\(\[\]\)/);
+  assert.doesNotMatch(globe, /globeArcs|onArcClick|arcDashAnimateTime/);
   assert.doesNotMatch(globe, /playing/);
+  assert.doesNotMatch(globeView, /hotspot or arc/);
+  assert.doesNotMatch(mapView, /hotspot or arc/);
   assert.match(map, /function syncMapSources/);
   assert.match(map, /\.setData\(enrichMarketCollection/);
   assert.match(map, /\.setData\(incidentPointCollection/);

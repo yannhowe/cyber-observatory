@@ -132,7 +132,7 @@ export function GlobeView({
           {incidents.length} incidents
           {spatial.clock.from ? ` from ${spatial.clock.from}` : ""}
           {spatial.clock.playhead ? ` through ${spatial.clock.playhead}` : " in the current window"}.
-          Click a hotspot or arc to open the evidence drawer.
+          Click a hotspot or incident mark to open the evidence drawer.
         </p>
         <SpatialMarketList
           markets={markets}
