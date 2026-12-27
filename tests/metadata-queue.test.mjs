@@ -36,5 +36,5 @@ test("collected titles stay private and incident pages show real disclosures", a
   const health = await fetch("http://127.0.0.1:3000/api/health");
   const body = await health.json();
   assert.equal(body.demo, false);
-  assert.equal(body.publicIncidents, 870);
+  assert.equal(body.publicIncidents, 946);
 });

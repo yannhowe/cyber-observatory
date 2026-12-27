@@ -29,6 +29,8 @@ jobs:
           cache: npm
           cache-dependency-path: apps/observatory/package-lock.json
       - run: npm ci
+      - name: Validate incident data
+        run: npm run export-data && npm run validate-data
       - run: npm run build
         env:
           GITHUB_PAGES: "1"

@@ -10,11 +10,12 @@ Use migrations, typed contracts, deterministic tests and pinned dependencies. Pu
 
 These facts describe `main` and the open work as of 27 December 2026. Recheck them before acting.
 
-- `main` serves the Next.js app in `apps/web` and the static observatory in `apps/observatory`. The hosted web copy reads `apps/web/data/observatory-snapshot.sql` and `apps/web/data/real-incidents.sql`. Public pages list real incidents only. After the UMD 2024–2026 slice, that SQL holds 870 real incidents. The snapshot holds schema, official sources and CVE lookup metadata. Fictional demo incidents are not stored or published. This branch adds later feed-reviewed rows without dropping those UMD incidents or `technicalDetails`.
+- `main` serves the Next.js app in `apps/web` and the static observatory in `apps/observatory`. The hosted web copy reads `apps/web/data/observatory-snapshot.sql` and `apps/web/data/real-incidents.sql`. Public pages list real incidents only. That SQL holds 946 real incidents, including the UMD slice and later feed-reviewed rows. The snapshot holds schema, official sources and CVE lookup metadata. Fictional demo incidents are not stored or published.
 - [#2 Static Cyber Observatory shell for GitHub Pages](https://github.com/yannhowe/cyber-observatory/pull/2), [#6 Living globe and map for the static observatory](https://github.com/yannhowe/cyber-observatory/pull/6), [#8 Living relationship graph and analytical charts](https://github.com/yannhowe/cyber-observatory/pull/8), [#5 Add official regional feeds and reviewed public incidents](https://github.com/yannhowe/cyber-observatory/pull/5), and [#11 Export evidenced technical details and show only real incidents](https://github.com/yannhowe/cyber-observatory/pull/11) are merged. `main` includes the shell, globe, map, graph, charts, technical details, and the real-incident-only pages.
 - GitHub Pages source is GitHub Actions (`build_type: workflow`). https://yannhowe.github.io/cyber-observatory/ currently returns HTTP 200. Recheck the live `meta.json` after the latest `main` deploy.
 - `.github/workflows/pages.yml` is on `main`. Pull-request Pages builds compile with `GITHUB_PAGES=1`. Deploy runs only from `main`. Those builds need no LLM API keys.
-- `ci / verify` fails on `main`. The Actions Postgres service binds host port 5432, then `./scripts/bootstrap.sh` starts Compose Postgres on the same port (`Bind for 0.0.0.0:5432 failed: port is already allocated`). Fixing that clash is listed in `NEXT.md`.
+- The published Pages site and hosted `ci / verify` read static JSON exported from `apps/web/data/real-incidents.sql`. They do not need PostgreSQL, Docker, or container images. Local `apps/web` still uses PostgreSQL unless `SENA_USE_SNAPSHOT=1`.
+- A lightweight `validate-data` check covers incident slugs, dates, URLs, and basic deduplication. It runs in observatory tests, `./scripts/verify.sh`, hosted `ci / verify`, and the Pages build. A stricter schema validator and ingest runbook remain in `NEXT.md`.
 - Prioritised remaining work is in `NEXT.md`.
 
 Do not change repository visibility. Do not republish any hosted copy unless Yann asks.
@@ -54,14 +55,17 @@ worker/.venv/bin/python scripts/collect-metadata.py
 On current `main`, `scripts/collect-metadata.py` uses the expanded approved official-feed list from the merged regional-feeds work. Follow `SOURCES.md` for which sources were healthy and collected. Leave a source unavailable after 403 or 451. Leave it partial when terms are incomplete or restrict automated copying.
 
 3. Normalise reviewed disclosures into the SQL schema in `DATA_MODEL.md` and `apps/web/data/real-incidents.sql`. Keep stable slugs, UTC or source-local disclosure dates, publication state, status, markets, organisations, short summaries, and cited article URLs. `apps/observatory/scripts/export-static-data.mjs` reads that SQL and writes the JSON files described in `apps/observatory/DATA_SCHEMA.md`: `incidents.json`, `markets.json`, `graph.json`, `timeline.json`, and `meta.json`.
-4. Validate. Until a dedicated `validate-data` script exists, run the checks that the current tree actually provides:
+4. Validate. Run the lightweight incident check, then the SENA verification command:
 
 ```bash
 ./scripts/bootstrap.sh
 ./scripts/verify.sh
+cd apps/observatory
+npm run export-data
+npm run validate-data
 ```
 
-Then, in the static app:
+`validate-data` checks incident slugs, dates, HTTP(S) URLs, unique slugs, and duplicate source URLs on the same incident. UMD slugs may include mixed-case hash suffixes and consecutive hyphens. Repeated citation URLs are allowed when several evidence locators share one report. Then, in the static app:
 
 ```bash
 cd apps/observatory
@@ -70,7 +74,7 @@ npm test
 GITHUB_PAGES=1 npm run build
 ```
 
-`npm test` re-exports the JSON and runs the export and session tests. The Pages build must succeed with `GITHUB_PAGES=1` so `basePath` and `assetPrefix` resolve under `/cyber-observatory`. Serve `out/` behind that prefix and confirm JSON and `_next` assets load.
+`npm test` re-exports the JSON, runs `validate-data`, and runs the export, validator, and session tests. The Pages build must succeed with `GITHUB_PAGES=1` so `basePath` and `assetPrefix` resolve under `/cyber-observatory`. Serve `out/` behind that prefix and confirm JSON and `_next` assets load.
 
 5. Open a pull request. Do not deploy from the agent session. After merge to `main`, GitHub Actions builds `apps/observatory` and deploys Pages. Confirm https://yannhowe.github.io/cyber-observatory/ only after that deploy.
 
@@ -113,7 +117,7 @@ Local SENA app:
 ./scripts/verify.sh
 ```
 
-`./scripts/verify.sh` is the single documented verification command for `apps/web`. Hosted `ci / verify` currently fails on the Postgres 5432 clash described above. Do not treat that inherited CI failure as a pass, and do not hide it.
+`./scripts/verify.sh` is the single documented verification command for local `apps/web`. It also runs the lightweight observatory `validate-data` check. Hosted `ci / verify` checks the static observatory and does not start PostgreSQL.
 
 Static observatory:
 
@@ -121,6 +125,7 @@ Static observatory:
 cd apps/observatory
 npm ci
 npm test
+npm run validate-data
 npm run build
 GITHUB_PAGES=1 npm run build
 ```
@@ -141,7 +146,7 @@ GITHUB_PAGES=1 npm run build
 npm run dev
 ```
 
-`npm run dev` serves on port 3001 after exporting JSON. `npm run build` exports JSON and writes the static site to `out/`. Pages builds must set `GITHUB_PAGES=1`.
+`npm run dev` serves on port 3001 after exporting JSON. `npm run build` exports JSON, runs `validate-data`, and writes the static site to `out/`. Pages builds must set `GITHUB_PAGES=1`.
 
 The exporter reads `apps/web/data/real-incidents.sql` and prefers those published public incidents. It does not invent actors, CVEs, or taxonomy terms.
 

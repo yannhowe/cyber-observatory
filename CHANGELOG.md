@@ -166,6 +166,22 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Reviewed new real incidents from NPC Philippines, VnExpress, Phnom Penh Post, KFC Japan, Yonhap, and Herald Business, plus named RansomLook claims with status `claimed`. Skipped UMD organisation, market, and 30-day date matches, and dropped unnamed leak-site titles.
 - Re-exported `apps/observatory/public/data` from the combined SQL.
 
+## 27 December 2026 • CI Postgres reuse and incident validate-data
+
+- `./scripts/bootstrap.sh` reuses PostgreSQL already listening on port 5432, so GitHub Actions `ci / verify` can keep the service container without a second Compose bind.
+- Added a lightweight `validate-data` check for incident slugs, dates, HTTP(S) URLs, and basic deduplication. Observatory tests, `./scripts/verify.sh`, and the Pages build run it. Repeated citation URLs are allowed because several evidence locators can share one report.
+- After the Postgres clash was cleared, `tests/metadata-queue.test.mjs` failed because a clean bootstrap does not run live collection, so `metadata_queue` is empty. The test now treats an empty queue as valid and still checks collected titles when a later collection has filled the queue. Public pages stay on real incidents only.
+- `ci / verify` installs the Playwright Chromium browser before bootstrap, so `tests/journeys.mjs` can launch in GitHub Actions.
+- Synced the root `package-lock.json` with `apps/web` so `npm ci` records `@electric-sql/pglite@0.6.4`.
+- Rebased onto `main` at `5f29aa7`. `validate-data` accepts the 870-incident export, including UMD slugs with mixed-case hash suffixes and consecutive hyphens.
+- Rebased onto `main` at `e027683` after pull request #13 removed leftover fictional demo data. Public pages stay on the 870 real incidents.
+- `ci / verify` runs on `ubuntu-24.04` so Playwright 1.55 can install Chromium. `ubuntu-latest` is currently Ubuntu 26.04, which that Playwright release does not support.
+- Bootstrap now inserts the publisher source rows already cited by `real-incidents.sql`, so a clean CI database can load the real-incident corpus without dropping incidents.
+- Rebased onto `main` at `0c258f7` after pull request #15. `validate-data` accepts the 946-incident export. Public incident-count checks now expect 946. Bootstrap also inserts the cited VnExpress source row that the expanded corpus references. The real-incident corpus is unchanged.
+- Rebased onto `main` at `b7c5cc8` after pull request #14. Visual baselines now use the hosted `ubuntu-24.04` renders of the Open Directory of Cyber Incidents pages. Cloud SE copy and fictional demo data were not restored.
+- On 27 December 2026 Yann directed that the published Pages site is static. Hosted `ci / verify` now runs the observatory export, `validate-data`, observatory tests, the Pages build, and the secret scan. PostgreSQL, Docker, Compose, Playwright journeys, and the container scan are no longer part of that hosted check. Local `apps/web` bootstrap and `./scripts/verify.sh` still use PostgreSQL. Data files and the incident corpus were not deleted.
+- Rebased onto `main` at `0df4f14` after pull request #18. Observatory tests keep the JPAC region checks. `validate-data` accepts the current JPAC export and the still-open pull request #16 export that adds optional `incidentCode` and `reportCode` fields.
+
 ## 27 December 2026 • Observatory shadcn upgrade
 
 - Rebased onto `main` at `907fb31`, which already contains the globe, map, Sigma graph, ECharts analytics, the 44-incident export, and the agent docs.

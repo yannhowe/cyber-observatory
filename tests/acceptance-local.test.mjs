@@ -173,7 +173,7 @@ test("production mode hides demo rows from public views", async () => {
     const demo = await client.query("SELECT count(*)::int AS n FROM public_incidents WHERE slug = 'harbourline-retail-2026'");
     const real = await client.query("SELECT count(*)::int AS n FROM public_incidents");
     assert.equal(demo.rows[0].n, 0);
-    assert.equal(real.rows[0].n, 870);
+    assert.equal(real.rows[0].n, 946);
   });
 });
 

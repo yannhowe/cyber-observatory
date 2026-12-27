@@ -38,4 +38,4 @@ The project is not done. Local build continues with the PostgreSQL container fin
 
 ## Next task
 
-Keep the container findings recorded and unresolved. Keep the 310 collected titles public and full article text unpublished. Do not enable paid services or publish production. Host the snapshot copy only when a repository publish can proceed without naming or publishing the draft Origin repo.
+Hosted Pages and `ci / verify` do not scan container images. Local `apps/web` still uses PostgreSQL. Keep the 310 collected titles public and full article text unpublished. Do not enable paid services or publish production. Host the snapshot copy only when a repository publish can proceed without naming or publishing the draft Origin repo.

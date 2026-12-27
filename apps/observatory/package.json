@@ -3,10 +3,11 @@
   "private": true,
   "scripts": {
     "export-data": "node scripts/export-static-data.mjs",
+    "validate-data": "node scripts/validate-data.mjs",
     "dev": "npm run export-data && next dev --port 3001",
-    "build": "npm run export-data && next build",
+    "build": "npm run export-data && npm run validate-data && next build",
     "lint": "next lint",
-    "test": "npm run export-data && node --test scripts/export-static-data.test.mjs scripts/chart-model.test.mjs lib/session.test.mjs lib/region.test.mjs"
+    "test": "npm run export-data && npm run validate-data && node --test scripts/export-static-data.test.mjs scripts/validate-data.test.mjs scripts/chart-model.test.mjs lib/session.test.mjs lib/region.test.mjs"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",

@@ -47,7 +47,7 @@ node scripts/reports.mjs
 ./scripts/scan.sh
 ```
 
-`./scripts/verify.sh` runs serial acceptance tests, worker tests, Playwright journeys, pixel-diff visual regression, axe, secret scanning, dependency scanning and the local container scan.
+Local `./scripts/bootstrap.sh` reuses PostgreSQL already listening on port 5432. Before loading `apps/web/data/real-incidents.sql`, it inserts the cited publisher source rows in `apps/web/data/real-incident-sources.sql`, because a clean database does not run live collection. Local `./scripts/verify.sh` runs serial acceptance tests, worker tests, Playwright journeys, pixel-diff visual regression, axe, secret scanning, dependency scanning, and the lightweight observatory `validate-data` check. Hosted `ci / verify` checks the static observatory export, tests, Pages build, and secret scan. It does not start PostgreSQL or scan container images. Secret scan still fails on matches.
 
 Local app: http://127.0.0.1:3000. Owner console uses `OWNER_USERNAME` and `OWNER_PASSWORD` from `.env.example`.
 
