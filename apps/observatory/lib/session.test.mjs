@@ -52,3 +52,8 @@ test("default sessions keep from and to empty and omit those params from the URL
   assert.equal(params.has("from"), false);
   assert.equal(params.has("to"), false);
 });
+
+test("control category query params round-trip", () => {
+  const params = new URLSearchParams("control=application,unclassified");
+  assert.deepEqual(list(params.get("control")), ["application", "unclassified"]);
+});

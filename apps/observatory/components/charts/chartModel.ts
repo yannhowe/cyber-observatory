@@ -215,3 +215,146 @@ export function sectorTechniqueHeatmap(incidents: Incident[]) {
 export function hasTechniqueData(incidents: Incident[]) {
   return incidents.some((incident) => incident.taxonomy.length > 0);
 }
+
+export type SankeyMode = "country-industry-event" | "actor-industry-country" | "country-industry-control";
+
+export type SankeyNode = {
+  name: string;
+  label: string;
+  members: string[];
+};
+
+export type SankeyLink = {
+  source: string;
+  target: string;
+  value: number;
+  members: string[];
+};
+
+export type SankeyGraph = {
+  nodes: SankeyNode[];
+  links: SankeyLink[];
+  incidentCount: number;
+  flowCount: number;
+};
+
+const COARSE_EVENT_TYPES = new Set(["exploitive", "disruptive", "data attack", "mixed"]);
+
+function foldTop(values: string[], topN: number) {
+  const totals = new Map<string, number>();
+  for (const value of values) totals.set(value, (totals.get(value) ?? 0) + 1);
+  const ranked = [...totals.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([key]) => key);
+  const named = ranked.filter((key) => key !== STACK_UNSPECIFIED && key !== STACK_MULTIPLE && key !== "Unclassified");
+  const keep = new Set(named.slice(0, topN));
+  for (const special of [STACK_MULTIPLE, STACK_UNSPECIFIED, "Unclassified"]) {
+    if (ranked.includes(special) && keep.size < topN + 1) keep.add(special);
+  }
+  return {
+    keep,
+    labelFor: (value: string) => (keep.has(value) ? value : STACK_OTHER),
+    hasOther: ranked.some((key) => !keep.has(key)),
+  };
+}
+
+function sankeyEventType(incident: Incident) {
+  const types = [...new Set(incident.eventTypes.map((value) => value.trim()).filter(Boolean))];
+  if (!types.length) return STACK_UNSPECIFIED;
+  const specific = types.filter((type) => !COARSE_EVENT_TYPES.has(type.toLowerCase()));
+  const chosen = specific.length ? specific : types;
+  if (chosen.length > 1) return STACK_MULTIPLE;
+  return chosen[0];
+}
+
+function addMember(map: Map<string, string[]>, key: string, id: string) {
+  const list = map.get(key) ?? [];
+  if (!list.includes(id)) list.push(id);
+  map.set(key, list);
+}
+
+function addLink(map: Map<string, SankeyLink>, source: string, target: string, id: string) {
+  const key = `${source}→${target}`;
+  const current = map.get(key) ?? { source, target, value: 0, members: [] };
+  if (!current.members.includes(id)) {
+    current.members.push(id);
+    current.value = current.members.length;
+  }
+  map.set(key, current);
+}
+
+export function sankeyGraph(
+  incidents: Incident[],
+  mode: SankeyMode,
+  options: { topN?: number; includeUnclassified?: boolean } = {},
+): SankeyGraph {
+  const topN = options.topN ?? STACK_TOP_N;
+  const includeUnclassified = options.includeUnclassified ?? true;
+  const rows: { id: string; left: string; mid: string; right: string }[] = [];
+
+  for (const incident of incidents) {
+    const country = stackCategory(incident, "country");
+    const industry = stackCategory(incident, "industry");
+    if (mode === "country-industry-event") {
+      rows.push({ id: incident.id, left: country, mid: industry, right: sankeyEventType(incident) });
+      continue;
+    }
+    if (mode === "actor-industry-country") {
+      const actors = [...new Set(incident.actors.map((value) => value.trim()).filter(Boolean))];
+      if (!actors.length) continue;
+      for (const actor of actors) {
+        rows.push({ id: incident.id, left: actor, mid: industry, right: country });
+      }
+      continue;
+    }
+    const categories = [...new Set((incident.controlCategories ?? []).map((value) => value.trim()).filter(Boolean))];
+    if (!categories.length) {
+      if (!includeUnclassified) continue;
+      rows.push({ id: incident.id, left: country, mid: industry, right: "Unclassified" });
+      continue;
+    }
+    for (const category of categories) {
+      rows.push({ id: incident.id, left: country, mid: industry, right: category });
+    }
+  }
+
+  const leftFold = foldTop(
+    rows.map((row) => row.left),
+    topN,
+  );
+  const midFold = foldTop(
+    rows.map((row) => row.mid),
+    topN,
+  );
+  const rightFold = foldTop(
+    rows.map((row) => row.right),
+    mode === "country-industry-control" ? Math.max(topN, 7) : topN,
+  );
+
+  const nodeMembers = new Map<string, string[]>();
+  const links = new Map<string, SankeyLink>();
+  const prefix = { left: "L", mid: "M", right: "R" };
+
+  for (const row of rows) {
+    const left = `${prefix.left}:${leftFold.labelFor(row.left)}`;
+    const mid = `${prefix.mid}:${midFold.labelFor(row.mid)}`;
+    const right = `${prefix.right}:${rightFold.labelFor(row.right)}`;
+    addMember(nodeMembers, left, row.id);
+    addMember(nodeMembers, mid, row.id);
+    addMember(nodeMembers, right, row.id);
+    addLink(links, left, mid, row.id);
+    addLink(links, mid, right, row.id);
+  }
+
+  const labelOf = (name: string) => name.slice(2);
+  const nodes = [...nodeMembers.entries()].map(([name, members]) => ({
+    name,
+    label: labelOf(name),
+    members,
+  }));
+
+  return {
+    nodes,
+    links: [...links.values()],
+    incidentCount: new Set(rows.map((row) => row.id)).size,
+    flowCount: rows.length,
+  };
+}

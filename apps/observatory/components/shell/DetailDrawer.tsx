@@ -13,6 +13,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { controlCategoryLabel, incidentControlCategories } from "@/lib/controlCategories";
 import { formatDate, severityLabel } from "@/lib/format";
 import type { Incident, TechnicalDetails } from "@/lib/types";
 import { AccountBrief } from "./AccountBrief";
@@ -154,6 +155,20 @@ export function DetailDrawer({
                     Actor {actor}
                   </Badge>
                 ))}
+              </div>
+              <div className="mt-3">
+                <p className="muted">Control category</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {incidentControlCategories(incident.controlCategories).length ? (
+                    incidentControlCategories(incident.controlCategories).map((id) => (
+                      <Badge key={id} variant="outline">
+                        {controlCategoryLabel(id)}
+                      </Badge>
+                    ))
+                  ) : (
+                    <Badge variant="outline">Unclassified</Badge>
+                  )}
+                </div>
               </div>
               {incident.severityRationale && <p className="muted mt-3">{incident.severityRationale}</p>}
               {hasTechnicalBreakdown(incident.technicalDetails) && (

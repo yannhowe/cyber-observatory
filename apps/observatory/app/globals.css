@@ -296,7 +296,23 @@ kbd {
 .filter-rail [data-slot="scroll-area-viewport"] > div {
   display: block !important;
   min-width: 0 !important;
+  width: 100%;
   max-width: 100%;
+}
+
+.filter-rail .chip-row {
+  width: 100%;
+  max-width: 100%;
+}
+
+.filter-rail [data-slot="button"] {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  line-height: 1.25;
+  padding-block: 0.35rem;
 }
 
 .filter-rail h2,
@@ -415,7 +431,7 @@ kbd {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.88rem;
-  min-width: 36rem;
+  min-width: 46rem;
 }
 
 .incident-table th,
@@ -435,10 +451,16 @@ kbd {
 }
 
 .incident-table td:nth-child(1),
-.incident-table td:nth-child(6) {
+.incident-table td:nth-child(7) {
   font-family: var(--font-ibm-mono), "IBM Plex Mono", monospace;
   font-size: 0.78rem;
   white-space: nowrap;
+}
+
+.control-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
 }
 
 .incident-table tbody tr {

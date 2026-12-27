@@ -22,12 +22,13 @@ test("export writes the required static files from real incidents", () => {
   assert.ok(markets.length >= 13);
   assert.equal(markets.length, meta.marketCount);
   assert.equal(meta.basePath, "/cyber-observatory");
-  assert.equal(meta.schemaVersion, "1.2.0");
+  assert.equal(meta.schemaVersion, "1.3.0");
   assert.equal(incidents.length, 943);
   assert.ok(incidents.every((incident) => /^INC-\d{4}-\d{4}$/.test(incident.incidentCode)));
   assert.ok(incidents.every((incident) => incident.sources.every((source) => /^RPT-\d{4}-\d{4}$/.test(source.reportCode))));
   assert.equal(new Set(incidents.map((incident) => incident.incidentCode)).size, incidents.length);
   assert.ok(Array.isArray(meta.redirects) && meta.redirects.length === 3);
+  assert.ok(incidents.every((incident) => Array.isArray(incident.controlCategories)));
   assert.ok(graph.nodes.length > 0);
   assert.ok(timeline.buckets.length > 0);
   assert.ok(incidents.every((incident) => incident.sources.length > 0));

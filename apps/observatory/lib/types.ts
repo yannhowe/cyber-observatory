@@ -97,6 +97,7 @@ export type Incident = {
   organisations: OrganisationRef[];
   citations: Citation[];
   technicalDetails: TechnicalDetails;
+  controlCategories: string[];
 };
 
 export type Market = {
@@ -179,6 +180,7 @@ export type FilterState = {
   industry: string[];
   location: string[];
   region: RegionScope;
+  controlCategories: string[];
 };
 
 export type VizSelection = {

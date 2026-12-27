@@ -44,6 +44,9 @@ export function parseSessionParams(params: URLSearchParams, fallback = defaultSe
     industry: params.has("industry") ? list(params.get("industry")) : fallback.filters.industry,
     location: params.has("location") ? list(params.get("location")) : fallback.filters.location,
     region: params.has("region") ? parseRegion(params.get("region")) : fallback.filters.region || DEFAULT_REGION,
+    controlCategories: params.has("control")
+      ? list(params.get("control"))
+      : fallback.filters.controlCategories ?? [],
   };
   filters.sectors = filters.industry.length ? filters.industry : filters.sectors;
   filters.markets = filters.location.length ? filters.location : filters.markets;
@@ -67,6 +70,9 @@ export function sessionToParams(session: SessionState) {
   if (session.filters.sectors.length) params.set("industry", session.filters.sectors.join(","));
   if (session.filters.eventTypes.length) params.set("event", session.filters.eventTypes.join(","));
   if (session.filters.severities.length) params.set("severity", session.filters.severities.join(","));
+  if (session.filters.controlCategories?.length) {
+    params.set("control", session.filters.controlCategories.join(","));
+  }
   if (session.filters.confidences.length) params.set("confidence", session.filters.confidences.join(","));
   if (session.filters.from) params.set("from", session.filters.from);
   if (session.filters.to) params.set("to", session.filters.to);

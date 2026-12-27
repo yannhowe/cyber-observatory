@@ -13,6 +13,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { findIncident, incidentLookupToken, redirectsFromMeta } from "@/lib/codes";
 import { loadObservatoryData } from "@/lib/data";
+import { controlCategoryLabel, incidentControlCategories, UNCLASSIFIED_CONTROL } from "@/lib/controlCategories";
 import { applyFilters, dateBounds, EMPTY_FILTERS, uniqueSorted, withPlaybackClock } from "@/lib/filters";
 import { incidentInScope, regionAllowsMarket, visibleIncidentMarkets, visibleMarkets } from "@/lib/region";
 import { formatDate } from "@/lib/format";
@@ -51,6 +52,26 @@ const VIEWS: { id: PresetView; label: string }[] = [
 
 function toggleValue(list: string[], value: string) {
   return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+}
+
+function ControlCategoryChips({ categories }: { categories: string[] | undefined }) {
+  const recorded = incidentControlCategories(categories);
+  if (!recorded.length) {
+    return (
+      <span className="control-chip-row">
+        <Badge variant="outline">Unclassified</Badge>
+      </span>
+    );
+  }
+  return (
+    <span className="control-chip-row">
+      {recorded.map((id) => (
+        <Badge key={id} variant="outline">
+          {controlCategoryLabel(id)}
+        </Badge>
+      ))}
+    </span>
+  );
 }
 
 export function ObservatoryApp() {
@@ -135,16 +156,23 @@ export function ObservatoryApp() {
 
   const facets = useMemo(() => {
     if (!data) {
-      return { markets: [], sectors: [], eventTypes: [], severities: [] };
+      return { markets: [], sectors: [], eventTypes: [], severities: [], controlCategories: [] };
     }
     const scoped = data.incidents.filter((incident) =>
       incidentInScope(incident, { ...EMPTY_FILTERS, region: filters.region }),
     );
+    const recorded = uniqueSorted(scoped.flatMap((incident) => incident.controlCategories ?? []));
     return {
       markets: visibleMarkets(data.markets, filters).map((market) => market.code),
       sectors: uniqueSorted(scoped.flatMap((incident) => incident.sectors)),
       eventTypes: uniqueSorted(scoped.flatMap((incident) => incident.eventTypes)),
       severities: uniqueSorted(scoped.map((incident) => incident.severity || "unspecified")),
+      controlCategories: [
+        ...recorded,
+        ...(scoped.some((incident) => !(incident.controlCategories ?? []).length)
+          ? [UNCLASSIFIED_CONTROL]
+          : []),
+      ],
     };
   }, [data, filters.region]);
 
@@ -256,7 +284,7 @@ export function ObservatoryApp() {
           filters={filters}
           facets={facets}
           onQuery={(query) => patchFilters({ query })}
-          onToggle={(key, value) => patchFilters({ [key]: toggleValue(filters[key], value) })}
+          onToggle={(key, value) => patchFilters({ [key]: toggleValue(filters[key] ?? [], value) })}
           onClear={resetAllFilters}
         />
 
@@ -420,6 +448,7 @@ export function ObservatoryApp() {
                         <th>Location</th>
                         <th>Industry</th>
                         <th>Type</th>
+                        <th>Control category</th>
                         <th>Disclosed</th>
                       </tr>
                     </thead>
@@ -435,6 +464,9 @@ export function ObservatoryApp() {
                           <td>{incident.markets.join(", ")}</td>
                           <td>{incident.sectors.join(", ")}</td>
                           <td>{incident.eventTypes.join(", ")}</td>
+                          <td>
+                            <ControlCategoryChips categories={incident.controlCategories} />
+                          </td>
                           <td>{formatDate(incident.occurredAt)}</td>
                         </tr>
                       ))}
