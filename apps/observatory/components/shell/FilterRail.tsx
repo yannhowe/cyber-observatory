@@ -3,9 +3,15 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ResetAction } from "@/components/motion/ResetAction";
-import { SearchField } from "@/components/motion/SearchField";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { CONTROL_CATEGORIES, UNCLASSIFIED_CONTROL, controlCategoryLabel } from "@/lib/controlCategories";
 import type { FilterState } from "@/lib/types";
 
@@ -16,22 +22,24 @@ type Facets = {
   controlCategories: string[];
 };
 
+export function secondaryFilterCount(filters: FilterState) {
+  return (filters.eventTypes?.length ?? 0) + (filters.controlCategories?.length ?? 0);
+}
+
 export function FilterRail({
   open,
+  onOpenChange,
   filters,
   facets,
-  onQuery,
   onToggle,
   onClear,
-  resultCount,
 }: {
   open: boolean;
+  onOpenChange: (open: boolean) => void;
   filters: FilterState;
   facets: Facets;
-  onQuery: (query: string) => void;
   onToggle: (key: "eventTypes" | "controlCategories", value: string) => void;
   onClear: () => void;
-  resultCount: number;
 }) {
   const controlValues = [
     ...CONTROL_CATEGORIES.map((row) => row.id).filter((id) => facets.controlCategories.includes(id)),
@@ -39,36 +47,33 @@ export function FilterRail({
   ];
 
   return (
-    <aside className={`filter-rail${open ? " is-open" : ""}`} aria-label="Cross filters">
-      <ScrollArea className="h-full">
-        <h2>More filters</h2>
-        <label className="filter-group">
-          <h3>Search</h3>
-          <SearchField
-            value={filters.query}
-            onChange={onQuery}
-            placeholder="Name, market, source"
-            ariaLabel="Search incidents"
-            invalid={Boolean(filters.query.trim()) && resultCount === 0}
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent id="more-filters-drawer" side="left" className="filter-rail filter-drawer" showCloseButton>
+        <SheetHeader className="filter-drawer-head">
+          <SheetTitle>More filters</SheetTitle>
+          <SheetDescription>
+            Refine the current view with control category and event type.
+          </SheetDescription>
+        </SheetHeader>
+        <ScrollArea className="filter-drawer-body">
+          <FacetGroup
+            title="Control category"
+            values={controlValues}
+            selected={filters.controlCategories}
+            labelFor={controlCategoryLabel}
+            onToggle={(value) => onToggle("controlCategories", value)}
           />
-        </label>
-        <FacetGroup
-          title="Control category"
-          values={controlValues}
-          selected={filters.controlCategories}
-          labelFor={controlCategoryLabel}
-          onToggle={(value) => onToggle("controlCategories", value)}
-        />
-        <Separator className="my-3" />
-        <FacetGroup
-          title="Event type"
-          values={facets.eventTypes}
-          selected={filters.eventTypes}
-          onToggle={(value) => onToggle("eventTypes", value)}
-        />
-        <ResetAction className="mt-2" onReset={onClear} />
-      </ScrollArea>
-    </aside>
+          <Separator className="my-3" />
+          <FacetGroup
+            title="Event type"
+            values={facets.eventTypes}
+            selected={filters.eventTypes}
+            onToggle={(value) => onToggle("eventTypes", value)}
+          />
+          <ResetAction className="mt-2" onReset={onClear} />
+        </ScrollArea>
+      </SheetContent>
+    </Sheet>
   );
 }
 

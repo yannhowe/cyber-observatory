@@ -136,14 +136,16 @@ test("legacy severity query params are ignored and other filters still apply", (
   assert.equal(sessionToParams(confidence).get("confidence"), "high");
 });
 
-test("More filters keep search, control category, and event type without a Severity facet", () => {
+test("More filters keep control category and event type without a Severity facet", () => {
   const rail = readFileSync(join(root, "../components/shell/FilterRail.tsx"), "utf8");
+  const globalFilters = readFileSync(join(root, "../components/shell/GlobalFilters.tsx"), "utf8");
   const app = readFileSync(join(root, "../components/shell/ObservatoryApp.tsx"), "utf8");
   const sessionSource = readFileSync(join(root, "session.ts"), "utf8");
   const filtersSource = readFileSync(join(root, "filters.ts"), "utf8");
   assert.match(rail, /title="Control category"/);
   assert.match(rail, /title="Event type"/);
-  assert.match(rail, /Search incidents/);
+  assert.match(globalFilters, /Search incidents/);
+  assert.doesNotMatch(rail, /Search incidents/);
   assert.doesNotMatch(rail, /Severity|severities/);
   assert.doesNotMatch(app, /severities/);
   assert.doesNotMatch(sessionSource, /params\.(has|get|set)\("severity"\)/);

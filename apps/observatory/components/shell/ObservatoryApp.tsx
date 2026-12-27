@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Filter, Moon, Search, Sun } from "lucide-react";
+import { Moon, Search, Sun } from "lucide-react";
 import { AnalyticsView } from "@/components/charts/AnalyticsView";
 import { DirectoryView } from "@/components/directory/DirectoryView";
 import { NetworkView } from "@/components/graph/NetworkView";
@@ -58,7 +58,7 @@ import type {
 import { ActivityTicker } from "./ActivityTicker";
 import { CommandPalette } from "./CommandPalette";
 import { DetailDrawer } from "./DetailDrawer";
-import { FilterRail } from "./FilterRail";
+import { FilterRail, secondaryFilterCount } from "./FilterRail";
 import { GlobalFilters } from "./GlobalFilters";
 import { TimeScrubber } from "./TimeScrubber";
 
@@ -519,9 +519,6 @@ function ObservatoryShell() {
           </span>
         </button>
         <div className="mast-actions">
-          <Button type="button" variant="outline" className="mobile-only" onClick={() => setFiltersOpen((open) => !open)}>
-            <Filter data-icon="inline-start" /> Filters
-          </Button>
           <Button type="button" variant="outline" onClick={() => setPaletteOpen(true)}>
             <Search data-icon="inline-start" />
             Search
@@ -546,25 +543,30 @@ function ObservatoryShell() {
 
       <ActivityTicker incidents={incidents} onSelect={selectIncident} />
 
-      <div className="workspace">
-        <FilterRail
-          open={filtersOpen}
-          filters={filters}
-          facets={facets}
-          onQuery={(query) => patchFilters({ query })}
-          onToggle={(key, value) => patchFilters({ [key]: toggleValue(filters[key] ?? [], value) })}
-          onClear={resetAllFilters}
-          resultCount={incidents.length}
-        />
+      <FilterRail
+        open={filtersOpen}
+        onOpenChange={setFiltersOpen}
+        filters={filters}
+        facets={facets}
+        onToggle={(key, value) => patchFilters({ [key]: toggleValue(filters[key] ?? [], value) })}
+        onClear={resetAllFilters}
+      />
 
+      <div className="workspace">
         <main className="stage">
           <GlobalFilters
             industries={facets.sectors}
             markets={visibleMarkets(data.markets, filters)}
             selectedIndustry={filters.sectors[0] ?? ""}
             selectedLocation={filters.markets[0] ?? ""}
+            query={filters.query}
+            resultCount={incidents.length}
+            moreFiltersOpen={filtersOpen}
+            moreFiltersCount={secondaryFilterCount(filters)}
             onIndustry={(value) => patchFilters({ sectors: value ? [value] : [], industry: value ? [value] : [] })}
             onLocation={(value) => patchFilters({ markets: value ? [value] : [], location: value ? [value] : [] })}
+            onQuery={(query) => patchFilters({ query })}
+            onToggleMoreFilters={() => setFiltersOpen((open) => !open)}
             onReset={resetAllFilters}
           />
 

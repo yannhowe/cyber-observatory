@@ -252,7 +252,8 @@ select {
   top: var(--masthead-height, 0px);
 }
 
-[data-slot="sheet-content"][data-side="right"] {
+[data-slot="sheet-content"][data-side="right"],
+[data-slot="sheet-content"][data-side="left"] {
   top: var(--masthead-height, 0px);
   height: calc(100% - var(--masthead-height, 0px));
 }
@@ -317,7 +318,7 @@ kbd {
 
 .workspace {
   display: grid;
-  grid-template-columns: 16.75rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   min-height: 0;
 }
 
@@ -330,6 +331,42 @@ kbd {
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
+}
+
+.filter-drawer {
+  width: min(22rem, 92vw) !important;
+  max-width: min(22rem, 92vw) !important;
+  height: 100%;
+  background: var(--bg-sunken) !important;
+  color: var(--ink);
+  gap: 0.75rem;
+  padding: 1.15rem 0.95rem 1.35rem;
+}
+
+.filter-drawer-head {
+  padding: 0 1.75rem 0 0;
+}
+
+.filter-drawer-head [data-slot="sheet-title"] {
+  margin: 0;
+  font-family: var(--font-syne), "Syne", sans-serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.filter-drawer-head [data-slot="sheet-description"] {
+  margin: 0.3rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.filter-drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
 }
 
 .filter-rail [data-slot="scroll-area"],
@@ -1055,6 +1092,25 @@ kbd {
   min-width: 11.5rem;
 }
 
+.filter-search {
+  min-width: 13.5rem;
+  flex: 1 1 13.5rem;
+}
+
+.filter-more {
+  min-width: 11.5rem;
+}
+
+.more-filters-toggle {
+  min-height: 2.25rem;
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.more-filters-count {
+  margin-left: auto;
+}
+
 .global-filters .filter-field:first-child {
   min-width: 9.5rem;
 }
@@ -1213,17 +1269,6 @@ kbd {
     grid-template-columns: 1fr;
   }
 
-  .filter-rail {
-    display: none;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .filter-rail.is-open {
-    display: block;
-    width: 100%;
-  }
-
   .mobile-only {
     display: inline-flex;
   }
@@ -1378,10 +1423,6 @@ kbd {
     overflow: visible;
     text-overflow: unset;
     overflow-wrap: anywhere;
-  }
-
-  .filter-rail.is-open {
-    padding-inline: 0.85rem;
   }
 
   .filter-rail .chip-row {
