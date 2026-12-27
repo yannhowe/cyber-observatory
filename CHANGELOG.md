@@ -2,6 +2,11 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Drawer close button stacking
+
+- The incident and More filters sheet close control now sits above the sticky header, so a tap or click hits × instead of the title. The 44×44 target, bottom sheet, and desktop right drawer stay in place.
+- Evidence standards, coverage, and the published JPAC corpus stay unchanged.
+
 ## 27 December 2026 • Mobile incident drawer polish
 
 - Rebased onto `main` at `bac5ade` after pull request #51. Two-click Graph focus, the Overview tab, the More filters drawer, globe arc removal, the WebGL globe fallback, Directory crawl-source catalog, JAPAC-only export, Severity-filter removal, 1-second verified ticker, search token matching, and Graph deep links stay in place.
