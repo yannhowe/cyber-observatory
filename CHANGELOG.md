@@ -2,6 +2,11 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Root README for the live Pages directory
+
+- The root `README.md` now links the live GitHub Pages site and describes the shipped Open Directory of Cyber Incidents UI on `main`: JPAC default with a Global toggle, Spatial globe and 2D map with the incident-count choropleth and flyout drawer, Overview analytics with the monthly stack and 3-mode Sankey including **Back to overview**, Graph, Incidents, Record, victim and affected-individual counts, and permanent `INC-YYYY-NNNN` / `RPT-YYYY-NNNN` codes.
+- Local setup is documented as the static observatory `npm test`, `npm run build`, and `GITHUB_PAGES=1` build. Hosted Pages and `ci / verify` stay a static export of data already in the repository.
+
 ## 27 December 2026 • From and Through date window
 
 - Rebased onto `main` at `b493fb0` after pull request #26. The Flow card **Back to overview** control stays in place.

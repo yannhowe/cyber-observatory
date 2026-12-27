@@ -1,21 +1,41 @@
 # Open Directory of Cyber Incidents
 
-Personal independent public directory maintained by Yann Howe Kwan. Local and hosted copies list the 943 real disclosed incidents, including claimed leak-site rows kept distinct from confirmed breaches. Parser fixtures stay in worker tests and are not published. The directory is evidence-backed and maintainable: each published row keeps cited sources and does not invent missing fields.
+**Live site:** [https://yannhowe.github.io/cyber-observatory/](https://yannhowe.github.io/cyber-observatory/)
 
-## One bootstrap command
+Personal independent public directory maintained by Yann Howe Kwan. The published corpus is 943 real disclosed incidents, including claimed leak-site rows kept distinct from confirmed breaches. Parser fixtures stay in worker tests and are not published. Each published row keeps cited sources and does not invent missing fields.
+
+## What the live site shows
+
+Region defaults to **JPAC**. **Global** reveals every exported market. Counts are published records, not attack rates.
+
+- **Overview** shows first-order counts, including unique victim organisations and reported affected individuals. Analytics include a monthly stacked breakdown by country or industry and a 3-mode Flow Sankey: Country → Industry → Event Type, Actor → Industry → Country, and Country → Industry → Control Category. After a Sankey node or band is tapped, **Back to overview** clears the slice.
+- **Map** shows a 3D globe and a 2D map with an incident-count choropleth. A market pill or map hotspot opens a flyout drawer listing the filtered incidents for that market.
+- **Incidents** is the incident table. **Record** opens the selected incident. **Graph** shows recorded relationships.
+- A manual **Window through** date slider filters the current view. **Reset all filters** restores JPAC and the full exported window.
+- Permanent public IDs are `INC-YYYY-NNNN` for incidents and `RPT-YYYY-NNNN` for cited reports.
+
+Affected-individual counts appear only when a cited report states a people count. Empty actor, CVE, taxonomy, and severity fields stay empty.
+
+## Architecture
+
+Reviewed incident SQL lives in this repository at `apps/web/data/real-incidents.sql`. The static Next.js app in `apps/observatory` exports that SQL to JSON and builds a static site into `apps/observatory/out`. GitHub Actions runs `ci / verify` and `pages / build` from that export. Deploy to GitHub Pages runs only from `main`. Hosted builds need no database, container runtime, or LLM API keys.
+
+## Local static build
 
 ```bash
-./scripts/bootstrap.sh
+cd apps/observatory
+npm ci
+npm test
+npm run build
+GITHUB_PAGES=1 npm run build
 ```
 
-## One verification command
+`npm test` re-exports JSON and runs `validate-data`. `npm run build` writes `out/` for local serving. Pages builds set `GITHUB_PAGES=1` so `basePath` and `assetPrefix` resolve under `/cyber-observatory`. Serve `out/` behind that prefix and confirm JSON and `_next` assets load.
 
-```bash
-./scripts/verify.sh
-```
+Local owner-console setup for `apps/web` is in `RUNBOOK.md`.
 
-Open http://127.0.0.1:3000. Owner console: http://127.0.0.1:3000/admin with the local fixture in `.env.example`.
+## Further notes
 
-The static Pages shell lives in `apps/observatory`. Build it with `npm run build` in that directory. The intended public URL is `https://yannhowe.github.io/cyber-observatory/`.
+Static-app notes are in `apps/observatory/README.md`. User stories are in `apps/observatory/USER_STORIES.md`. Collection and source rules are in `SOURCES.md` and `AGENTS.md`.
 
-Production activation, paid services and live collection stay disabled until the owner approves them.
+Production activation, paid services, and live collection stay disabled until the owner approves them.
