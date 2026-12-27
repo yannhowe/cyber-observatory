@@ -22,6 +22,14 @@ Healthy and collected on 27 December 2026: SingCERT alerts RSS, CyberSecurity Ma
 
 Unavailable: MyCERT, Id-SIRTII/CC, CERT-PH, NCSC New Zealand, OAIC, Bangkok Post, Philippine Daily Inquirer, Khmer Times. Partial, not collected: PDPC, ThaiCERT, VNCERT/CC, GovCERT.HK, PCPD, JPCERT/CC, IPA, NCO Japan, and the remaining news seeds whose terms were incomplete.
 
+## Expanded SENA feeds • 27 December 2026
+
+Yann approved personal non-commercial metadata collection of TWCERT/CC, CNA, Malay Mail, RNZ, and PDPC Singapore. Local national news RSS is Tier-1 discovery. A company or regulator notice replaces a news lead when one is available.
+
+A later health check on 27 December 2026, 15:36 Asia/Singapore, rechecked the expanded manifest. Healthy: NPC Philippines, Rappler, GMA SciTech, Philstar, VnExpress Số hóa, Tuổi Trẻ News, CamCERT, Phnom Penh Post, Cambodia Daily, PDPC, RansomLook `/api/recent` and the November and December post lists, DataBreaches.net, BleepingComputer, The Record, and DataBreachToday Asia `/rss-feeds`. RansomLook rows are stored as claims. Article text, leak-site descriptions, and stolen files were not stored.
+
+Unavailable on that check, with no bypass: MyCERT HTTP 403, CERT-PH HTTP 403, Philippine Daily Inquirer HTTP 403, Khmer Times HTTP 403, NCSC New Zealand HTTP 403, Id-SIRTII/CC HTTP 403, OAIC HTTP 403, Bangkok Post HTTP 451. VNCERT/CC stayed partial.
+
 Support RSS/Atom, public JSON and APIs, government and regulatory pages, permitted web extraction, search and Google News discovery and public threat-claim aggregators. Prefer structured feeds. Respect access restrictions, licences, robots policies, retry headers and host limits. Allow only approved destinations, restrict redirects and block private address ranges, metadata endpoints and unsafe schemes. Limit response sizes, time and parser resources. Disable external XML entities. Do not execute page scripts or follow embedded instructions.
 
 Adapt intervals to update rate, reliability, urgency and quota. Use conditional requests. Retain metadata, URLs, facts, summaries and evidence locators only. Process permitted text transiently, including in model calls. Redact logs. If extraction is deferred, retain a refetch job and mark unrecoverable gaps.

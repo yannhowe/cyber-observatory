@@ -28,14 +28,22 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from check_sources_loader import load_checker
 from sena_worker.parse import ParseError, parse_feed
 
-# Official feeds and previously approved news sources. Collection still requires a healthy health-check row.
+# Official feeds, Tier-1 local news, discovery feeds and owner-approved sources.
+# Collection still requires a healthy health-check row.
 APPROVED = {
     "SingCERT",
     "CNA",
     "PDPC",
     "Malay Mail",
+    "MyCERT",
     "CyberSecurity Malaysia",
     "ANTARA",
+    "NPC Philippines",
+    "GMA SciTech",
+    "Philstar",
+    "Rappler",
+    "VnExpress",
+    "Tuoi Tre News",
     "TWCERT/CC",
     "TWCERT/CC TVN",
     "HKCERT",
@@ -49,8 +57,16 @@ APPROVED = {
     "AusCERT",
     "ACSC",
     "NZ Privacy Commissioner",
+    "NCSC",
     "RNZ",
     "CamCERT",
+    "Phnom Penh Post",
+    "Cambodia Daily",
+    "RansomLook",
+    "DataBreaches.net",
+    "BleepingComputer",
+    "The Record",
+    "DataBreachToday Asia",
 }
 SKIP_HTML = re.compile(r"login|log-in|signin|sign-in|member|portal\.|complaint|report-incident|/form/", re.I)
 MAX_ITEMS = 40
@@ -151,51 +167,76 @@ def main() -> None:
             if robots.get("result") == "disallowed":
                 summary.append({"publisher": candidate["publisher"], "collected": 0, "failure": "robots disallow", "robots": robots.get("result")})
                 continue
-            fetched = checker.fetch(candidate["endpoint"], hosts)
             cur.execute("SELECT id, language FROM sources WHERE feed_url = %s AND is_demo = false", (candidate["endpoint"],))
             source = cur.fetchone()
             if not source:
                 summary.append({"publisher": candidate["publisher"], "collected": 0, "failure": "source row missing"})
                 continue
             source_id, language = source
-            if not fetched.get("ok"):
+            endpoints = [candidate["endpoint"], *(candidate.get("extra_endpoints") or [])]
+            items = []
+            failure = None
+            fetched = {"ok": False, "status": None, "url": candidate["endpoint"]}
+            for endpoint in endpoints:
+                fetched = checker.fetch(endpoint, hosts)
+                if not fetched.get("ok"):
+                    failure = fetched.get("error") or "fetch failed"
+                    continue
+                payload = fetched.get("payload") or b""
+                try:
+                    if candidate["method"] in {"rss", "atom", "json"}:
+                        parsed_items = parse_feed(candidate["method"], payload)
+                        limit = 400 if candidate["method"] == "json" else MAX_ITEMS
+                        for item in parsed_items[:limit]:
+                            url = item.get("url") or ""
+                            if url.startswith("/"):
+                                url = "https://www.ransomlook.io" + url
+                            items.append({
+                                "url": url,
+                                "title": (item.get("title") or "")[:300],
+                                "language": item.get("language") if item.get("language") not in {None, "", "und"} else language,
+                                "published": item.get("published") or "",
+                                "misp_uuid": item.get("misp_uuid") or "",
+                            })
+                    else:
+                        items.extend(html_items(fetched.get("url") or endpoint, payload, language))
+                    failure = None
+                except (ParseError, ValueError) as exc:
+                    failure = type(exc).__name__
+            if not items and failure:
                 cur.execute(
                     "INSERT INTO fetch_runs (source_id, finished_at, http_status, outcome, error_class) VALUES (%s, now(), %s, 'failed', %s)",
-                    (source_id, fetched.get("status"), fetched.get("error") or "fetch failed"),
+                    (source_id, fetched.get("status"), failure),
                 )
                 cur.execute(
                     "UPDATE sources SET approval = 'approved', rights = 'metadata-only', health = 'unavailable', last_success_at = last_success_at WHERE id = %s",
                     (source_id,),
                 )
-                summary.append({"publisher": candidate["publisher"], "collected": 0, "failure": fetched.get("error") or "fetch failed", "http_status": fetched.get("status")})
+                summary.append({"publisher": candidate["publisher"], "collected": 0, "failure": failure, "http_status": fetched.get("status")})
                 conn.commit()
                 continue
-            payload = fetched.get("payload") or b""
-            try:
-                if candidate["method"] in {"rss", "atom"}:
-                    parsed_items = parse_feed(candidate["method"], payload)
-                    items = [
-                        {
-                            "url": item.get("url") or "",
-                            "title": (item.get("title") or "")[:300],
-                            "language": item.get("language") if item.get("language") not in {None, "", "und"} else language,
-                            "published": item.get("published") or "",
-                        }
-                        for item in parsed_items[:MAX_ITEMS]
-                    ]
-                else:
-                    items = html_items(fetched.get("url") or candidate["endpoint"], payload, language)
-            except (ParseError, ValueError) as exc:
-                items = []
-                failure = type(exc).__name__
+            if candidate["role"] in {"cert", "regulator"}:
+                role = "advisory"
+            elif candidate.get("tier") == "claimed":
+                role = "claim"
             else:
-                failure = None
-            role = "advisory" if candidate["role"] in {"cert", "regulator"} else "report"
+                role = "report"
             collected = 0
+            seen_keys = set()
             for item in items:
                 url = item["url"]
-                if not url.startswith("https://") or not item["title"]:
+                if not item["title"]:
                     continue
+                if not url.startswith("https://"):
+                    uuid = item.get("misp_uuid") or ""
+                    if candidate["publisher"] == "RansomLook" and uuid:
+                        url = f"https://www.ransomlook.io/?misp_uuid={uuid}"
+                    else:
+                        continue
+                key = item.get("misp_uuid") or url
+                if key in seen_keys:
+                    continue
+                seen_keys.add(key)
                 digest = metadata_hash(url, item["title"], item["published"])
                 cur.execute(
                     """

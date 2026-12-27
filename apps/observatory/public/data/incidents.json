@@ -55418,7 +55418,7 @@
       {
         "title": "Yonsei University",
         "url": "https://biz.heraldcorp.com/article/10911079",
-        "publisher": "biz.heraldcorp.com"
+        "publisher": "Herald Business"
       }
     ],
     "taxonomy": [],
@@ -55448,7 +55448,7 @@
         "value": "d83f307c66e95c73",
         "title": "Yonsei University",
         "url": "https://biz.heraldcorp.com/article/10911079",
-        "publisher": "biz.heraldcorp.com"
+        "publisher": "Herald Business"
       }
     ],
     "technicalDetails": {
@@ -63390,7 +63390,7 @@
       {
         "title": "Korea Scientists and Engineers Mutual-Aid Association",
         "url": "https://biz.heraldcorp.com/article/10951667",
-        "publisher": "biz.heraldcorp.com"
+        "publisher": "Herald Business"
       }
     ],
     "taxonomy": [],
@@ -63420,7 +63420,7 @@
         "value": "a12223ade0d1ee44",
         "title": "Korea Scientists and Engineers Mutual-Aid Association",
         "url": "https://biz.heraldcorp.com/article/10951667",
-        "publisher": "biz.heraldcorp.com"
+        "publisher": "Herald Business"
       }
     ],
     "technicalDetails": {
@@ -64756,6 +64756,5022 @@
         "title": "Avant",
         "url": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/",
         "publisher": "securityweek.com"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "pcgg-breach-notice-2026",
+    "name": "Presidential Commission on Good Government",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "Presidential Commission on Good Government was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "pcgg",
+        "name": "Presidential Commission on Good Government",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "dict-ph-breach-notice-2026",
+    "name": "Department of Information and Communications Technology",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "Department of Information and Communications Technology was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "dict-ph",
+        "name": "Department of Information and Communications Technology",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "pagcor-breach-notice-2026",
+    "name": "Philippine Amusement and Gaming Corporation",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "Philippine Amusement and Gaming Corporation was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "pagcor",
+        "name": "Philippine Amusement and Gaming Corporation",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "doj-oadr-breach-notice-2026",
+    "name": "Department of Justice Office for Alternative Dispute Resolution",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "Department of Justice Office for Alternative Dispute Resolution was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "doj-oadr",
+        "name": "Department of Justice Office for Alternative Dispute Resolution",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "pcg-ph-breach-notice-2026",
+    "name": "Philippine Coast Guard",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "Philippine Coast Guard was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "pcg-ph",
+        "name": "Philippine Coast Guard",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "dti-ph-breach-notice-2026",
+    "name": "Department of Trade and Industry",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "Department of Trade and Industry was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "dti-ph",
+        "name": "Department of Trade and Industry",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "phivolcs-breach-notice-2026",
+    "name": "DOST-PHIVOLCS",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "research"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "DOST-PHIVOLCS was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "phivolcs",
+        "name": "DOST-PHIVOLCS",
+        "sector": "research"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "neust-breach-notice-2026",
+    "name": "Nueva Ecija University of Science and Technology",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "education"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "Nueva Ecija University of Science and Technology was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "neust",
+        "name": "Nueva Ecija University of Science and Technology",
+        "sector": "education"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ucn-ph-breach-notice-2026",
+    "name": "University of Camarines Norte",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "education"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "University of Camarines Norte was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "ucn-ph",
+        "name": "University of Camarines Norte",
+        "sector": "education"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "dilg-ouso-breach-notice-2026",
+    "name": "DILG Office of the Undersecretary for Operations",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "DILG Office of the Undersecretary for Operations was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "dilg-ouso",
+        "name": "DILG Office of the Undersecretary for Operations",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "bjmp-breach-notice-2026",
+    "name": "Bureau of Jail Management and Penology",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "Bureau of Jail Management and Penology was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "bjmp",
+        "name": "Bureau of Jail Management and Penology",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "doh-caraga-breach-notice-2026",
+    "name": "DOH Center for Health Development Caraga",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "healthcare"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "DOH Center for Health Development Caraga was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "doh-caraga",
+        "name": "DOH Center for Health Development Caraga",
+        "sector": "healthcare"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "lnu-ph-breach-notice-2026",
+    "name": "Leyte Normal University",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "education"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "Leyte Normal University was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "lnu-ph",
+        "name": "Leyte Normal University",
+        "sector": "education"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "up-pgh-breach-notice-2026",
+    "name": "University of the Philippines Philippine General Hospital",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "healthcare"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "University of the Philippines Philippine General Hospital was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "up-pgh",
+        "name": "University of the Philippines Philippine General Hospital",
+        "sector": "healthcare"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "da-ph-breach-notice-2026",
+    "name": "Department of Agriculture",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "Department of Agriculture was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "da-ph",
+        "name": "Department of Agriculture",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "psa-ph-breach-notice-2026",
+    "name": "Philippine Statistics Authority",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "Philippine Statistics Authority was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "psa-ph",
+        "name": "Philippine Statistics Authority",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "omb-ph-breach-notice-2026",
+    "name": "Office of the Ombudsman",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "suspected-breach"
+    ],
+    "severity": "",
+    "confidence": "medium",
+    "occurredAt": "2026-12-03",
+    "summary": "Office of the Ombudsman was named by the National Privacy Commission among government agencies that submitted personal data breach notifications from November 2026. The Commission said a notification does not conclude its assessment.",
+    "sources": [
+      {
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "reported",
+    "severityRationale": "Regulator said the agency notified a personal data breach. Assessment was not concluded.",
+    "organisations": [
+      {
+        "id": "omb-ph",
+        "name": "Office of the Ombudsman",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "NPC statement, 3 December 2026, naming the notifying agency",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "NPC received a personal data breach notification",
+        "title": "NPC issues show cause orders to government agencies over reported personal data breaches",
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/",
+        "publisher": "NPC Philippines"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "nguyen-tri-phuong-hospital-2026",
+    "name": "Nguyen Tri Phuong Hospital",
+    "markets": [
+      "VN"
+    ],
+    "sectors": [
+      "healthcare"
+    ],
+    "eventTypes": [
+      "disruption"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-27",
+    "summary": "Nguyen Tri Phuong Hospital in Ho Chi Minh City said a malware incident from 24 December 2026 slowed registration, payment and result systems. The hospital temporarily stopped accepting new outpatients on 25 December and said services returned to normal after the incident was contained.",
+    "sources": [
+      {
+        "title": "Gặp sự cố mã độc, bệnh viện ở TP HCM gián đoạn khám bệnh",
+        "url": "https://vnexpress.net/gap-su-co-ma-doc-benh-vien-o-tp-hcm-gian-doan-kham-benh-5160658.html",
+        "publisher": "VnExpress"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "VN",
+        "lat": 14.0583,
+        "lon": 108.2772
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Hospital leadership said a malware incident slowed systems and paused new outpatient intake.",
+    "organisations": [
+      {
+        "id": "nguyen-tri-phuong-hospital",
+        "name": "Nguyen Tri Phuong Hospital",
+        "sector": "healthcare"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "VnExpress report, 27 December 2026, citing hospital leadership",
+        "stance": "support",
+        "predicate": "service_disruption",
+        "value": "malware incident slowed hospital systems and paused new outpatient intake",
+        "title": "Gặp sự cố mã độc, bệnh viện ở TP HCM gián đoạn khám bệnh",
+        "url": "https://vnexpress.net/gap-su-co-ma-doc-benh-vien-o-tp-hcm-gian-doan-kham-benh-5160658.html",
+        "publisher": "VnExpress"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "cambodia-banks-nbc-2026",
+    "name": "Banks identified by the National Bank of Cambodia",
+    "markets": [
+      "KH"
+    ],
+    "sectors": [
+      "banking"
+    ],
+    "eventTypes": [
+      "unauthorised-transfer"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-24",
+    "summary": "National Bank of Cambodia governor Chea Serey said on 24 December 2026 that fraudsters had infiltrated the IT systems of several banks, accessed customer accounts and made unauthorised transfers. The NBC imposed a temporary limit on transfers between financial institutions. The banks were not named.",
+    "sources": [
+      {
+        "title": "NBC governor warns that fraudsters have hacked IT systems of several banks",
+        "url": "https://phnompenhpost.com/business/nbc-governor-warns-that-fraudsters-have-hacked-it-systems-of-several-banks/",
+        "publisher": "Phnom Penh Post"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "KH",
+        "lat": 12.5657,
+        "lon": 104.991
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "The central bank governor said fraudsters took control of several banks IT systems. Named banks were not published.",
+    "organisations": [
+      {
+        "id": "national-bank-of-cambodia-notified-banks",
+        "name": "Banks identified by the National Bank of Cambodia",
+        "sector": "banking"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "Phnom Penh Post report, 24 December 2026, citing the NBC governor",
+        "stance": "support",
+        "predicate": "unauthorised_access",
+        "value": "IT systems of several unnamed banks taken over; unauthorised transfers made",
+        "title": "NBC governor warns that fraudsters have hacked IT systems of several banks",
+        "url": "https://phnompenhpost.com/business/nbc-governor-warns-that-fraudsters-have-hacked-it-systems-of-several-banks/",
+        "publisher": "Phnom Penh Post"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "kfc-japan-2026",
+    "name": "KFC Japan",
+    "markets": [
+      "JP"
+    ],
+    "sectors": [
+      "food"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-23",
+    "summary": "KFC Japan said on 23 December 2026 that a third-party cloud data-analysis service it uses was accessed without authorisation on 18 December. The company said personal information of up to about 17.45 million app members may have leaked, and that credit card numbers and login passwords were not held. Some prepaid-card functions were suspended.",
+    "sources": [
+      {
+        "title": "外部事業者クラウドサービスへの不正アクセスに伴う個人情報流出の可能性に関するお詫びとお知らせ",
+        "url": "https://www.kfc.co.jp/notices/5fVyQ8CSOOJSgO4T7r2qVP",
+        "publisher": "KFC Japan"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "JP",
+        "lat": 36.2048,
+        "lon": 138.2529
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Company notice said unauthorised access to a third-party cloud analytics service may have leaked member data.",
+    "organisations": [
+      {
+        "id": "kfc-japan",
+        "name": "KFC Japan",
+        "sector": "food"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "KFC Japan notice, 23 December 2026",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "possible leakage of app-member personal information after third-party cloud access",
+        "title": "外部事業者クラウドサービスへの不正アクセスに伴う個人情報流出の可能性に関するお詫びとお知らせ",
+        "url": "https://www.kfc.co.jp/notices/5fVyQ8CSOOJSgO4T7r2qVP",
+        "publisher": "KFC Japan"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "korea-customs-travellers-2026",
+    "name": "Korea Customs Service",
+    "markets": [
+      "KR"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-25",
+    "summary": "The Korea Customs Service said on 25 December 2026 that a cyberattack on its online traveller customs-declaration website may have exposed personal information of about 860,000 people. The agency said it detected unusual access on 22 December, blocked it, and notified potentially affected users.",
+    "sources": [
+      {
+        "title": "Data of 860,000 people may have been exposed in AI-assisted hack of S. Korea customs declaration site",
+        "url": "https://en.yna.co.kr/view/AEN20261225002500320",
+        "publisher": "Yonhap"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "KR",
+        "lat": 35.9078,
+        "lon": 127.7669
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Agency said a cyberattack on its traveller customs-declaration site may have exposed personal data.",
+    "organisations": [
+      {
+        "id": "korea-customs-service",
+        "name": "Korea Customs Service",
+        "sector": "government"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "Yonhap report, 25 December 2026, citing the Korea Customs Service",
+        "stance": "support",
+        "predicate": "suspected_breach",
+        "value": "possible exposure of about 860,000 traveller records",
+        "title": "Data of 860,000 people may have been exposed in AI-assisted hack of S. Korea customs declaration site",
+        "url": "https://en.yna.co.kr/view/AEN20261225002500320",
+        "publisher": "Yonhap"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "snuh-kpn-payment-2026",
+    "name": "Seoul National University Hospital",
+    "markets": [
+      "KR"
+    ],
+    "sectors": [
+      "healthcare"
+    ],
+    "eventTypes": [
+      "data-breach"
+    ],
+    "severity": "",
+    "confidence": "high",
+    "occurredAt": "2026-12-24",
+    "summary": "Seoul National University Hospital said on 24 December 2026 that an unauthorised party accessed a merchant system operated by Korea Payment Networks on 12 December. The hospital said some patient numbers and encrypted card numbers were exposed, and that medical records and card verification codes were not exposed.",
+    "sources": [
+      {
+        "title": "Seoul National University Hospital hit by data breach at card payment contractor",
+        "url": "https://biz.heraldcorp.com/article/10980147",
+        "publisher": "Herald Business"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "KR",
+        "lat": 35.9078,
+        "lon": 127.7669
+      }
+    ],
+    "status": "confirmed",
+    "severityRationale": "Hospital notice said a card-payment contractor was breached and some patient payment data was exposed.",
+    "organisations": [
+      {
+        "id": "seoul-national-university-hospital",
+        "name": "Seoul National University Hospital",
+        "sector": "healthcare"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "Herald Business report, 24 December 2026, citing the hospital notice",
+        "stance": "support",
+        "predicate": "data_accessed",
+        "value": "patient numbers and encrypted card numbers from a payment contractor",
+        "title": "Seoul National University Hospital hit by data breach at card payment contractor",
+        "url": "https://biz.heraldcorp.com/article/10980147",
+        "publisher": "Herald Business"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-goodoc-20261226",
+    "name": "굿닥",
+    "markets": [
+      "KR"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-26",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming 굿닥. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "exfs team: 굿닥",
+        "url": "https://www.ransomlook.io/?misp_uuid=b0855884-abb7-5b95-8cb5-a85344d84e08",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "KR",
+        "lat": 35.9078,
+        "lon": 127.7669
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-goodoc-kr",
+        "name": "굿닥",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid b0855884-abb7-5b95-8cb5-a85344d84e08",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "exfs team: 굿닥",
+        "url": "https://www.ransomlook.io/?misp_uuid=b0855884-abb7-5b95-8cb5-a85344d84e08",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-law-firm-hyun-20261226",
+    "name": "법무법인(유한) 현",
+    "markets": [
+      "KR"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-26",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming 법무법인(유한) 현. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "exfs team: 법무법인(유한) 현",
+        "url": "https://www.ransomlook.io/?misp_uuid=dd1c49fe-14f0-5261-9f51-1fc2f439d495",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "KR",
+        "lat": 35.9078,
+        "lon": 127.7669
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-law-firm-hyun-kr",
+        "name": "법무법인(유한) 현",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid dd1c49fe-14f0-5261-9f51-1fc2f439d495",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "exfs team: 법무법인(유한) 현",
+        "url": "https://www.ransomlook.io/?misp_uuid=dd1c49fe-14f0-5261-9f51-1fc2f439d495",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-shinyoung-20261226",
+    "name": "신영",
+    "markets": [
+      "KR"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-26",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming 신영. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "exfs team: 신영",
+        "url": "https://www.ransomlook.io/?misp_uuid=454b124e-523c-5163-97bb-b876b014c4e3",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "KR",
+        "lat": 35.9078,
+        "lon": 127.7669
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-shinyoung-kr",
+        "name": "신영",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 454b124e-523c-5163-97bb-b876b014c4e3",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "exfs team: 신영",
+        "url": "https://www.ransomlook.io/?misp_uuid=454b124e-523c-5163-97bb-b876b014c4e3",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-cpm-agriculture-co-th-20261226",
+    "name": "cpm-agriculture.co.th",
+    "markets": [
+      "TH"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-26",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming cpm-agriculture.co.th. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "safepay: cpm-agriculture.co.th",
+        "url": "https://www.ransomlook.io/?misp_uuid=b5e7d4c2-d174-582f-865d-8a2232f329cc",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "TH",
+        "lat": 15.87,
+        "lon": 100.9925
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-cpm-agriculture-co-th",
+        "name": "cpm-agriculture.co.th",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid b5e7d4c2-d174-582f-865d-8a2232f329cc",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "safepay: cpm-agriculture.co.th",
+        "url": "https://www.ransomlook.io/?misp_uuid=b5e7d4c2-d174-582f-865d-8a2232f329cc",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-kokensha-jp-20261226",
+    "name": "kokensha.jp",
+    "markets": [
+      "JP"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-26",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming kokensha.jp. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "safepay: kokensha.jp",
+        "url": "https://www.ransomlook.io/?misp_uuid=98184263-50df-5be8-b115-ebb8f0e5fda6",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "JP",
+        "lat": 36.2048,
+        "lon": 138.2529
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-kokensha-jp",
+        "name": "kokensha.jp",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 98184263-50df-5be8-b115-ebb8f0e5fda6",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "safepay: kokensha.jp",
+        "url": "https://www.ransomlook.io/?misp_uuid=98184263-50df-5be8-b115-ebb8f0e5fda6",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-bp-sinopec-com-sg-20261226",
+    "name": "bp-sinopec.com.sg",
+    "markets": [
+      "SG"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-26",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming bp-sinopec.com.sg. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "safepay: bp-sinopec.com.sg",
+        "url": "https://www.ransomlook.io/?misp_uuid=dbc19cd3-f39f-5d02-9556-36e79e40a187",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "SG",
+        "lat": 1.3521,
+        "lon": 103.8198
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-bp-sinopec-com-sg",
+        "name": "bp-sinopec.com.sg",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid dbc19cd3-f39f-5d02-9556-36e79e40a187",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "safepay: bp-sinopec.com.sg",
+        "url": "https://www.ransomlook.io/?misp_uuid=dbc19cd3-f39f-5d02-9556-36e79e40a187",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-durq-com-tw-20261226",
+    "name": "durq.com.tw",
+    "markets": [
+      "TW"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-26",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming durq.com.tw. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "lockbit5: durq.com.tw",
+        "url": "https://www.ransomlook.io/?misp_uuid=e87f96a6-5ddd-5f83-b099-e5ef5debea7d",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "TW",
+        "lat": 23.6978,
+        "lon": 120.9605
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-durq-com-tw",
+        "name": "durq.com.tw",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid e87f96a6-5ddd-5f83-b099-e5ef5debea7d",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "lockbit5: durq.com.tw",
+        "url": "https://www.ransomlook.io/?misp_uuid=e87f96a6-5ddd-5f83-b099-e5ef5debea7d",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-esmt-https-www-esmt-com-tw-en-20261225",
+    "name": "ESMT (https://www.esmt.com.tw/en)",
+    "markets": [
+      "TW"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-25",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming ESMT (https://www.esmt.com.tw/en). The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "qilin: ESMT (https://www.esmt.com.tw/en)",
+        "url": "https://www.ransomlook.io/?misp_uuid=8bee69b8-dc70-5592-b59c-e65f3c03e276",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "TW",
+        "lat": 23.6978,
+        "lon": 120.9605
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-esmt-https-www-esmt-com-tw-en",
+        "name": "ESMT (https://www.esmt.com.tw/en)",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 8bee69b8-dc70-5592-b59c-e65f3c03e276",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "qilin: ESMT (https://www.esmt.com.tw/en)",
+        "url": "https://www.ransomlook.io/?misp_uuid=8bee69b8-dc70-5592-b59c-e65f3c03e276",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-aw-indonesia-20261222",
+    "name": "AW Indonesia",
+    "markets": [
+      "ID"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-22",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming AW Indonesia. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "the gentlemen: AW Indonesia",
+        "url": "https://www.ransomlook.io/?misp_uuid=ed3d8951-cae3-5d96-9d34-ef6b2b049306",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "ID",
+        "lat": -0.7893,
+        "lon": 113.9213
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-aw-indonesia",
+        "name": "AW Indonesia",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid ed3d8951-cae3-5d96-9d34-ef6b2b049306",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "the gentlemen: AW Indonesia",
+        "url": "https://www.ransomlook.io/?misp_uuid=ed3d8951-cae3-5d96-9d34-ef6b2b049306",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-tonkin-com-au-20261221",
+    "name": "tonkin.com.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-21",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming tonkin.com.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: tonkin.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=227fc8b4-5a60-55a0-8e18-a8deafe87a56",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-tonkin-com-au",
+        "name": "tonkin.com.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 227fc8b4-5a60-55a0-8e18-a8deafe87a56",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: tonkin.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=227fc8b4-5a60-55a0-8e18-a8deafe87a56",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-uq-edu-au-20261221",
+    "name": "uq.edu.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-21",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming uq.edu.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: uq.edu.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=f36f34ba-5762-5928-94a4-22e87af79a49",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-uq-edu-au",
+        "name": "uq.edu.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid f36f34ba-5762-5928-94a4-22e87af79a49",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: uq.edu.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=f36f34ba-5762-5928-94a4-22e87af79a49",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-wehi-edu-au-20261221",
+    "name": "wehi.edu.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-21",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming wehi.edu.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: wehi.edu.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=5639aca0-06b6-50e3-bc09-ee6f95002a4b",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-wehi-edu-au",
+        "name": "wehi.edu.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 5639aca0-06b6-50e3-bc09-ee6f95002a4b",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: wehi.edu.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=5639aca0-06b6-50e3-bc09-ee6f95002a4b",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-matchworks-com-au-20261221",
+    "name": "matchworks.com.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-21",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming matchworks.com.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: matchworks.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=6eb3324d-8522-574a-809f-8884dbc79a9b",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-matchworks-com-au",
+        "name": "matchworks.com.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 6eb3324d-8522-574a-809f-8884dbc79a9b",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: matchworks.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=6eb3324d-8522-574a-809f-8884dbc79a9b",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-metlifecare-co-nz-20261221",
+    "name": "metlifecare.co.nz",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-21",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming metlifecare.co.nz. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: metlifecare.co.nz",
+        "url": "https://www.ransomlook.io/?misp_uuid=fa389629-368e-564b-ba8d-dea6209ef486",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-metlifecare-co-nz",
+        "name": "metlifecare.co.nz",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid fa389629-368e-564b-ba8d-dea6209ef486",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: metlifecare.co.nz",
+        "url": "https://www.ransomlook.io/?misp_uuid=fa389629-368e-564b-ba8d-dea6209ef486",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-niwa-co-nz-20261221",
+    "name": "niwa.co.nz",
+    "markets": [
+      "NZ"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-21",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming niwa.co.nz. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: niwa.co.nz",
+        "url": "https://www.ransomlook.io/?misp_uuid=d4a1b575-e807-53a6-a185-74953821e8a1",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "NZ",
+        "lat": -40.9006,
+        "lon": 174.886
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-niwa-co-nz",
+        "name": "niwa.co.nz",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid d4a1b575-e807-53a6-a185-74953821e8a1",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: niwa.co.nz",
+        "url": "https://www.ransomlook.io/?misp_uuid=d4a1b575-e807-53a6-a185-74953821e8a1",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-pepsi-cola-products-philippines-inc-pcppi-20261218",
+    "name": "Pepsi-Cola Products Philippines, Inc. (PCPPI)",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-18",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming Pepsi-Cola Products Philippines, Inc. (PCPPI). The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "soul: Pepsi-Cola Products Philippines, Inc. (PCPPI)",
+        "url": "https://www.ransomlook.io/?misp_uuid=9a43f64a-3c5a-54d9-b2b9-f2f347250549",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-pepsi-cola-products-philippines-inc-pcppi",
+        "name": "Pepsi-Cola Products Philippines, Inc. (PCPPI)",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 9a43f64a-3c5a-54d9-b2b9-f2f347250549",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "soul: Pepsi-Cola Products Philippines, Inc. (PCPPI)",
+        "url": "https://www.ransomlook.io/?misp_uuid=9a43f64a-3c5a-54d9-b2b9-f2f347250549",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-legalaid-nsw-gov-au-20261216",
+    "name": "legalaid.nsw.gov.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-16",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming legalaid.nsw.gov.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: legalaid.nsw.gov.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=d1e1b42e-2da2-553e-a7b7-1d27b78542ab",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-legalaid-nsw-gov-au",
+        "name": "legalaid.nsw.gov.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid d1e1b42e-2da2-553e-a7b7-1d27b78542ab",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: legalaid.nsw.gov.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=d1e1b42e-2da2-553e-a7b7-1d27b78542ab",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-metrofin-com-au-20261216",
+    "name": "metrofin.com.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-16",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming metrofin.com.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: metrofin.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=326ad31a-5a17-51fe-b959-1e45833be775",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-metrofin-com-au",
+        "name": "metrofin.com.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 326ad31a-5a17-51fe-b959-1e45833be775",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: metrofin.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=326ad31a-5a17-51fe-b959-1e45833be775",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-muh-org-au-20261216",
+    "name": "muh.org.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-16",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming muh.org.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: muh.org.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=8fc09e17-59de-5637-a551-4c9398ba2bf9",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-muh-org-au",
+        "name": "muh.org.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 8fc09e17-59de-5637-a551-4c9398ba2bf9",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: muh.org.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=8fc09e17-59de-5637-a551-4c9398ba2bf9",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-hearing-com-au-20261216",
+    "name": "hearing.com.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-16",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming hearing.com.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: hearing.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=b0ab1b0c-1e7f-53eb-a8d8-c6fa5ca1ab83",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-hearing-com-au",
+        "name": "hearing.com.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid b0ab1b0c-1e7f-53eb-a8d8-c6fa5ca1ab83",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: hearing.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=b0ab1b0c-1e7f-53eb-a8d8-c6fa5ca1ab83",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-bom-gov-au-20261216",
+    "name": "bom.gov.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-16",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming bom.gov.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "memory hole: bom.gov.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=4c093091-c81e-5639-99b4-5d69c4daa2b5",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-bom-gov-au",
+        "name": "bom.gov.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 4c093091-c81e-5639-99b4-5d69c4daa2b5",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "memory hole: bom.gov.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=4c093091-c81e-5639-99b4-5d69c4daa2b5",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-r-f-property-australia-20261216",
+    "name": "R&F Property Australia",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-16",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming R&F Property Australia. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "inc ransom: R&F Property Australia",
+        "url": "https://www.ransomlook.io/?misp_uuid=268648d9-74cd-5281-80d1-581cba274719",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-r-f-property-australia",
+        "name": "R&F Property Australia",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 268648d9-74cd-5281-80d1-581cba274719",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "inc ransom: R&F Property Australia",
+        "url": "https://www.ransomlook.io/?misp_uuid=268648d9-74cd-5281-80d1-581cba274719",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-warrigal-com-au-20261216",
+    "name": "warrigal.com.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-16",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming warrigal.com.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: warrigal.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=ae151fa4-cce7-571d-b333-b362f4a662c7",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-warrigal-com-au",
+        "name": "warrigal.com.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid ae151fa4-cce7-571d-b333-b362f4a662c7",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: warrigal.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=ae151fa4-cce7-571d-b333-b362f4a662c7",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-amanaliving-com-au-20261216",
+    "name": "amanaliving.com.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-16",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming amanaliving.com.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: amanaliving.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=b7b98cba-a752-5279-9437-ac9690f74433",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-amanaliving-com-au",
+        "name": "amanaliving.com.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid b7b98cba-a752-5279-9437-ac9690f74433",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: amanaliving.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=b7b98cba-a752-5279-9437-ac9690f74433",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-cgw-com-au-20261214",
+    "name": "cgw.com.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-14",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming cgw.com.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: cgw.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=b53ec90c-5e5e-5c09-9d83-db6ca0f22b13",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-cgw-com-au",
+        "name": "cgw.com.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid b53ec90c-5e5e-5c09-9d83-db6ca0f22b13",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: cgw.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=b53ec90c-5e5e-5c09-9d83-db6ca0f22b13",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-cgn-korea-holdings-co-ltd-20261214",
+    "name": "CGN Korea Holdings Co., Ltd.",
+    "markets": [
+      "KR"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-14",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming CGN Korea Holdings Co., Ltd.. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "nightspire: CGN Korea Holdings Co., Ltd.",
+        "url": "https://www.ransomlook.io/?misp_uuid=4cdfbb36-2cbc-5874-af56-c4d7097750ec",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "KR",
+        "lat": 35.9078,
+        "lon": 127.7669
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-cgn-korea-holdings-co-ltd",
+        "name": "CGN Korea Holdings Co., Ltd.",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 4cdfbb36-2cbc-5874-af56-c4d7097750ec",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "nightspire: CGN Korea Holdings Co., Ltd.",
+        "url": "https://www.ransomlook.io/?misp_uuid=4cdfbb36-2cbc-5874-af56-c4d7097750ec",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-forhealth-group-australia-20261210",
+    "name": "ForHealth Group Australia",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-10",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming ForHealth Group Australia. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: ForHealth Group Australia",
+        "url": "https://www.ransomlook.io/?misp_uuid=34219bd2-e1ed-543d-95a0-d69c92dd5a95",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-forhealth-group-australia",
+        "name": "ForHealth Group Australia",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 34219bd2-e1ed-543d-95a0-d69c92dd5a95",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: ForHealth Group Australia",
+        "url": "https://www.ransomlook.io/?misp_uuid=34219bd2-e1ed-543d-95a0-d69c92dd5a95",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-cabrini-health-australia-20261210",
+    "name": "Cabrini Health Australia",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-10",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming Cabrini Health Australia. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: Cabrini Health Australia",
+        "url": "https://www.ransomlook.io/?misp_uuid=03636ccf-19b4-57f1-a7f4-a4d166b4b565",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-cabrini-health-australia",
+        "name": "Cabrini Health Australia",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 03636ccf-19b4-57f1-a7f4-a4d166b4b565",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: Cabrini Health Australia",
+        "url": "https://www.ransomlook.io/?misp_uuid=03636ccf-19b4-57f1-a7f4-a4d166b4b565",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-mind-australia-20261210",
+    "name": "Mind Australia",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-10",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming Mind Australia. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "2027 dataleaks: Mind Australia",
+        "url": "https://www.ransomlook.io/?misp_uuid=7f3dda95-7a3d-5327-8fba-9b5c0ffda2da",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-mind-australia",
+        "name": "Mind Australia",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 7f3dda95-7a3d-5327-8fba-9b5c0ffda2da",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "2027 dataleaks: Mind Australia",
+        "url": "https://www.ransomlook.io/?misp_uuid=7f3dda95-7a3d-5327-8fba-9b5c0ffda2da",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-mandom-malaysia-sdn-bhd-20261208",
+    "name": "Mandom (Malaysia) Sdn. Bhd",
+    "markets": [
+      "MY"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-08",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming Mandom (Malaysia) Sdn. Bhd. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "deadlock: Mandom (Malaysia) Sdn. Bhd",
+        "url": "https://www.ransomlook.io/?misp_uuid=43a036d0-7c50-5b26-ba01-bce02941398a",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "MY",
+        "lat": 4.2105,
+        "lon": 101.9758
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-mandom-malaysia-sdn-bhd",
+        "name": "Mandom (Malaysia) Sdn. Bhd",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 43a036d0-7c50-5b26-ba01-bce02941398a",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "deadlock: Mandom (Malaysia) Sdn. Bhd",
+        "url": "https://www.ransomlook.io/?misp_uuid=43a036d0-7c50-5b26-ba01-bce02941398a",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-cypress-com-tw-20261207",
+    "name": "cypress.com.tw",
+    "markets": [
+      "TW"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-07",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming cypress.com.tw. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "lockbit5: cypress.com.tw",
+        "url": "https://www.ransomlook.io/?misp_uuid=aabcea97-e838-59b5-8102-30208f18f18f",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "TW",
+        "lat": 23.6978,
+        "lon": 120.9605
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-cypress-com-tw",
+        "name": "cypress.com.tw",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid aabcea97-e838-59b5-8102-30208f18f18f",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "lockbit5: cypress.com.tw",
+        "url": "https://www.ransomlook.io/?misp_uuid=aabcea97-e838-59b5-8102-30208f18f18f",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-progas-com-au-20261204",
+    "name": "progas.com.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-04",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming progas.com.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "m3rx: progas.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=c3938814-1539-502e-9593-ee3bac912eb2",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-progas-com-au",
+        "name": "progas.com.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid c3938814-1539-502e-9593-ee3bac912eb2",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "m3rx: progas.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=c3938814-1539-502e-9593-ee3bac912eb2",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-pascongroup-com-au-20261204",
+    "name": "pascongroup.com.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-04",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming pascongroup.com.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "m3rx: pascongroup.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=876031a4-d067-56e2-ae64-544792edbb3d",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-pascongroup-com-au",
+        "name": "pascongroup.com.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 876031a4-d067-56e2-ae64-544792edbb3d",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "m3rx: pascongroup.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=876031a4-d067-56e2-ae64-544792edbb3d",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-starwood-furniture-indonesia-20261202",
+    "name": "Starwood Furniture Indonesia",
+    "markets": [
+      "ID"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-12-02",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming Starwood Furniture Indonesia. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "the gentlemen: Starwood Furniture Indonesia",
+        "url": "https://www.ransomlook.io/?misp_uuid=b4dfad6e-487a-5374-9058-c6a3165a358e",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "ID",
+        "lat": -0.7893,
+        "lon": 113.9213
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-starwood-furniture-indonesia",
+        "name": "Starwood Furniture Indonesia",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid b4dfad6e-487a-5374-9058-c6a3165a358e",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "the gentlemen: Starwood Furniture Indonesia",
+        "url": "https://www.ransomlook.io/?misp_uuid=b4dfad6e-487a-5374-9058-c6a3165a358e",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-obriengroupaustralia-com-au-20261123",
+    "name": "obriengroupaustralia.com.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-23",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming obriengroupaustralia.com.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "lockbit5: obriengroupaustralia.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=2b00474a-74f4-5585-8257-deb424cecdf2",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-obriengroupaustralia-com-au",
+        "name": "obriengroupaustralia.com.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 2b00474a-74f4-5585-8257-deb424cecdf2",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "lockbit5: obriengroupaustralia.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=2b00474a-74f4-5585-8257-deb424cecdf2",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-tiic-com-ph-20261121",
+    "name": "tiic.com.ph",
+    "markets": [
+      "PH"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-21",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming tiic.com.ph. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "safepay: tiic.com.ph",
+        "url": "https://www.ransomlook.io/?misp_uuid=15333d6d-6e7f-570c-910f-c11d3f827393",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "PH",
+        "lat": 12.8797,
+        "lon": 121.774
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-tiic-com-ph",
+        "name": "tiic.com.ph",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 15333d6d-6e7f-570c-910f-c11d3f827393",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "safepay: tiic.com.ph",
+        "url": "https://www.ransomlook.io/?misp_uuid=15333d6d-6e7f-570c-910f-c11d3f827393",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-santak-com-sg-20261121",
+    "name": "santak.com.sg",
+    "markets": [
+      "SG"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-21",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming santak.com.sg. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "safepay: santak.com.sg",
+        "url": "https://www.ransomlook.io/?misp_uuid=50f623a2-bd6f-5023-b54c-afe6f1c5e487",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "SG",
+        "lat": 1.3521,
+        "lon": 103.8198
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-santak-com-sg",
+        "name": "santak.com.sg",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 50f623a2-bd6f-5023-b54c-afe6f1c5e487",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "safepay: santak.com.sg",
+        "url": "https://www.ransomlook.io/?misp_uuid=50f623a2-bd6f-5023-b54c-afe6f1c5e487",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-wakao-co-jp-20261120",
+    "name": "wakao.co.jp",
+    "markets": [
+      "JP"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-20",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming wakao.co.jp. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "blackout: wakao.co.jp",
+        "url": "https://www.ransomlook.io/?misp_uuid=56e32833-6586-5283-8b77-e7570e0d52ee",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "JP",
+        "lat": 36.2048,
+        "lon": 138.2529
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-wakao-co-jp",
+        "name": "wakao.co.jp",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 56e32833-6586-5283-8b77-e7570e0d52ee",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "blackout: wakao.co.jp",
+        "url": "https://www.ransomlook.io/?misp_uuid=56e32833-6586-5283-8b77-e7570e0d52ee",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-cih-com-vn-20261118",
+    "name": "cih.com.vn",
+    "markets": [
+      "VN"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-18",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming cih.com.vn. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "lockbit5: cih.com.vn",
+        "url": "https://www.ransomlook.io/?misp_uuid=6757933c-74c3-5751-80b8-e7d9fcf7892f",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "VN",
+        "lat": 14.0583,
+        "lon": 108.2772
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-cih-com-vn",
+        "name": "cih.com.vn",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 6757933c-74c3-5751-80b8-e7d9fcf7892f",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "lockbit5: cih.com.vn",
+        "url": "https://www.ransomlook.io/?misp_uuid=6757933c-74c3-5751-80b8-e7d9fcf7892f",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-asia-fm-taiwan-inc-leaks-20261118",
+    "name": "ASIA FM Taiwan Inc leaks",
+    "markets": [
+      "TW"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-18",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming ASIA FM Taiwan Inc leaks. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "hyflock: ASIA FM Taiwan Inc leaks",
+        "url": "https://www.ransomlook.io/?misp_uuid=bf9f8a45-c8f4-5be0-a832-7c15a70c54b4",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "TW",
+        "lat": 23.6978,
+        "lon": 120.9605
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-asia-fm-taiwan-inc-leaks",
+        "name": "ASIA FM Taiwan Inc leaks",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid bf9f8a45-c8f4-5be0-a832-7c15a70c54b4",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "hyflock: ASIA FM Taiwan Inc leaks",
+        "url": "https://www.ransomlook.io/?misp_uuid=bf9f8a45-c8f4-5be0-a832-7c15a70c54b4",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-ministry-of-health-malaysia-20261117",
+    "name": "Ministry of Health Malaysia",
+    "markets": [
+      "MY"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-17",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming Ministry of Health Malaysia. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "panzer: Ministry of Health Malaysia",
+        "url": "https://www.ransomlook.io/?misp_uuid=f1f3de8a-281d-5733-a315-fa5e6420628f",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "MY",
+        "lat": 4.2105,
+        "lon": 101.9758
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-ministry-of-health-malaysia",
+        "name": "Ministry of Health Malaysia",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid f1f3de8a-281d-5733-a315-fa5e6420628f",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "panzer: Ministry of Health Malaysia",
+        "url": "https://www.ransomlook.io/?misp_uuid=f1f3de8a-281d-5733-a315-fa5e6420628f",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-kayaku-safety-systems-malaysia-sdn-bhd-20261115",
+    "name": "Kayaku Safety Systems Malaysia Sdn Bhd",
+    "markets": [
+      "MY"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-15",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming Kayaku Safety Systems Malaysia Sdn Bhd. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "qilin: Kayaku Safety Systems Malaysia Sdn Bhd",
+        "url": "https://www.ransomlook.io/?misp_uuid=89463e9e-78f4-5755-ab13-ff9c3d6533c0",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "MY",
+        "lat": 4.2105,
+        "lon": 101.9758
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-kayaku-safety-systems-malaysia-sdn-bhd",
+        "name": "Kayaku Safety Systems Malaysia Sdn Bhd",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 89463e9e-78f4-5755-ab13-ff9c3d6533c0",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "qilin: Kayaku Safety Systems Malaysia Sdn Bhd",
+        "url": "https://www.ransomlook.io/?misp_uuid=89463e9e-78f4-5755-ab13-ff9c3d6533c0",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-pt-fiber-networks-indonesia-altosdlp-surveillanc-20261115",
+    "name": "PT. Fiber Networks Indonesia (AltosDLP surveillance platform, fiber.net.id)",
+    "markets": [
+      "ID"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-15",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming PT. Fiber Networks Indonesia (AltosDLP surveillance platform, fiber.net.id). The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "pixelleaks: PT. Fiber Networks Indonesia (AltosDLP surveillance platform, fiber.net.id)",
+        "url": "https://www.ransomlook.io/?misp_uuid=91ae51fb-122a-504e-876e-34d958a9d69f",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "ID",
+        "lat": -0.7893,
+        "lon": 113.9213
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-pt-fiber-networks-indonesia-altosdlp-surveillanc",
+        "name": "PT. Fiber Networks Indonesia (AltosDLP surveillance platform, fiber.net.id)",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 91ae51fb-122a-504e-876e-34d958a9d69f",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "pixelleaks: PT. Fiber Networks Indonesia (AltosDLP surveillance platform, fiber.net.id)",
+        "url": "https://www.ransomlook.io/?misp_uuid=91ae51fb-122a-504e-876e-34d958a9d69f",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-pah-com-my-20261115",
+    "name": "pah.com.my",
+    "markets": [
+      "MY"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-15",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming pah.com.my. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "lockbit5: pah.com.my",
+        "url": "https://www.ransomlook.io/?misp_uuid=b9171075-ae6d-5606-9f73-f816602ba0ca",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "MY",
+        "lat": 4.2105,
+        "lon": 101.9758
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-pah-com-my",
+        "name": "pah.com.my",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid b9171075-ae6d-5606-9f73-f816602ba0ca",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "lockbit5: pah.com.my",
+        "url": "https://www.ransomlook.io/?misp_uuid=b9171075-ae6d-5606-9f73-f816602ba0ca",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-toyokiki-thailand-com-20261114",
+    "name": "toyokiki-thailand.com",
+    "markets": [
+      "TH"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-14",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming toyokiki-thailand.com. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "safepay: toyokiki-thailand.com",
+        "url": "https://www.ransomlook.io/?misp_uuid=9f342c21-6b2f-5b8b-a625-1c535245cdf3",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "TH",
+        "lat": 15.87,
+        "lon": 100.9925
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-toyokiki-thailand-com",
+        "name": "toyokiki-thailand.com",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 9f342c21-6b2f-5b8b-a625-1c535245cdf3",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "safepay: toyokiki-thailand.com",
+        "url": "https://www.ransomlook.io/?misp_uuid=9f342c21-6b2f-5b8b-a625-1c535245cdf3",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-beam-society-ibeam-platform-www-ibeam-hk-20261113",
+    "name": "BEAM Society (iBeam platform, www.ibeam.hk)",
+    "markets": [
+      "HK"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-13",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming BEAM Society (iBeam platform, www.ibeam.hk). The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "pixelleaks: BEAM Society (iBeam platform, www.ibeam.hk)",
+        "url": "https://www.ransomlook.io/?misp_uuid=65f9ca2c-ff45-5242-89d8-85f607dd9a3b",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "HK",
+        "lat": 22.3193,
+        "lon": 114.1694
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-beam-society-ibeam-platform-www-ibeam-hk",
+        "name": "BEAM Society (iBeam platform, www.ibeam.hk)",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 65f9ca2c-ff45-5242-89d8-85f607dd9a3b",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "pixelleaks: BEAM Society (iBeam platform, www.ibeam.hk)",
+        "url": "https://www.ransomlook.io/?misp_uuid=65f9ca2c-ff45-5242-89d8-85f607dd9a3b",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-millimed-thailand-i-herb-20261110",
+    "name": "Millimed Thailand (i-HERB)",
+    "markets": [
+      "TH"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-10",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming Millimed Thailand (i-HERB). The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "inc ransom: Millimed Thailand (i-HERB)",
+        "url": "https://www.ransomlook.io/?misp_uuid=2764f5af-e061-59d6-a4cc-ad54b9b4d6a5",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "TH",
+        "lat": 15.87,
+        "lon": 100.9925
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-millimed-thailand-i-herb",
+        "name": "Millimed Thailand (i-HERB)",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 2764f5af-e061-59d6-a4cc-ad54b9b4d6a5",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "inc ransom: Millimed Thailand (i-HERB)",
+        "url": "https://www.ransomlook.io/?misp_uuid=2764f5af-e061-59d6-a4cc-ad54b9b4d6a5",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-hong-bao-group-lovelywines-co-th-20261110",
+    "name": "HONG BAO GROUP (lovelywines.co.th)",
+    "markets": [
+      "TH"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-10",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming HONG BAO GROUP (lovelywines.co.th). The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "inc ransom: HONG BAO GROUP (lovelywines.co.th)",
+        "url": "https://www.ransomlook.io/?misp_uuid=02dd35b6-bec1-58fe-89b5-f0ea438ef84f",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "TH",
+        "lat": 15.87,
+        "lon": 100.9925
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-hong-bao-group-lovelywines-co-th",
+        "name": "HONG BAO GROUP (lovelywines.co.th)",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 02dd35b6-bec1-58fe-89b5-f0ea438ef84f",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "inc ransom: HONG BAO GROUP (lovelywines.co.th)",
+        "url": "https://www.ransomlook.io/?misp_uuid=02dd35b6-bec1-58fe-89b5-f0ea438ef84f",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-tds-tech-tdstech-com-vn-20261110",
+    "name": "TDS Tech (tdstech.com.vn)",
+    "markets": [
+      "VN"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-10",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming TDS Tech (tdstech.com.vn). The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "pixelleaks: TDS Tech (tdstech.com.vn)",
+        "url": "https://www.ransomlook.io/?misp_uuid=2ef6f21f-a9f2-5ff5-89c7-f1a2b0f5e935",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "VN",
+        "lat": 14.0583,
+        "lon": 108.2772
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-tds-tech-tdstech-com-vn",
+        "name": "TDS Tech (tdstech.com.vn)",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 2ef6f21f-a9f2-5ff5-89c7-f1a2b0f5e935",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "pixelleaks: TDS Tech (tdstech.com.vn)",
+        "url": "https://www.ransomlook.io/?misp_uuid=2ef6f21f-a9f2-5ff5-89c7-f1a2b0f5e935",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-unic-technology-thailand-co-ltd-20261109",
+    "name": "UNIC Technology (Thailand) Co., Ltd",
+    "markets": [
+      "TH"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-09",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming UNIC Technology (Thailand) Co., Ltd. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "krybit: UNIC Technology (Thailand) Co., Ltd",
+        "url": "https://www.ransomlook.io/?misp_uuid=0e784b22-3ad8-53d7-901a-7e82e68133e9",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "TH",
+        "lat": 15.87,
+        "lon": 100.9925
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-unic-technology-thailand-co-ltd",
+        "name": "UNIC Technology (Thailand) Co., Ltd",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 0e784b22-3ad8-53d7-901a-7e82e68133e9",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "krybit: UNIC Technology (Thailand) Co., Ltd",
+        "url": "https://www.ransomlook.io/?misp_uuid=0e784b22-3ad8-53d7-901a-7e82e68133e9",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-www-tasteofasia-com-hk-20261109",
+    "name": "www.tasteofasia.com.hk",
+    "markets": [
+      "HK"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-09",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming www.tasteofasia.com.hk. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "krybit: www.tasteofasia.com.hk",
+        "url": "https://www.ransomlook.io/?misp_uuid=db22891a-f127-5ddf-b9cd-7a2efe9df53f",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "HK",
+        "lat": 22.3193,
+        "lon": 114.1694
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-www-tasteofasia-com-hk",
+        "name": "www.tasteofasia.com.hk",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid db22891a-f127-5ddf-b9cd-7a2efe9df53f",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "krybit: www.tasteofasia.com.hk",
+        "url": "https://www.ransomlook.io/?misp_uuid=db22891a-f127-5ddf-b9cd-7a2efe9df53f",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-starmark-co-th-20261108",
+    "name": "starmark.co.th",
+    "markets": [
+      "TH"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-08",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming starmark.co.th. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "lockbit5: starmark.co.th",
+        "url": "https://www.ransomlook.io/?misp_uuid=3e8eff89-663c-58a8-ae7a-e7d1c53caa59",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "TH",
+        "lat": 15.87,
+        "lon": 100.9925
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-starmark-co-th",
+        "name": "starmark.co.th",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 3e8eff89-663c-58a8-ae7a-e7d1c53caa59",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "lockbit5: starmark.co.th",
+        "url": "https://www.ransomlook.io/?misp_uuid=3e8eff89-663c-58a8-ae7a-e7d1c53caa59",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-prospecthillcamberwell-com-au-20261104",
+    "name": "prospecthillcamberwell.com.au",
+    "markets": [
+      "AU"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-04",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming prospecthillcamberwell.com.au. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "safepay: prospecthillcamberwell.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=62c391c6-2fc3-5106-8866-7c779818cc26",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "AU",
+        "lat": -25.2744,
+        "lon": 133.7751
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-prospecthillcamberwell-com-au",
+        "name": "prospecthillcamberwell.com.au",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 62c391c6-2fc3-5106-8866-7c779818cc26",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "safepay: prospecthillcamberwell.com.au",
+        "url": "https://www.ransomlook.io/?misp_uuid=62c391c6-2fc3-5106-8866-7c779818cc26",
+        "publisher": "RansomLook"
+      }
+    ],
+    "technicalDetails": {
+      "initialAccess": "",
+      "attackVector": "",
+      "malwareFamily": "",
+      "ransomwareGroup": "",
+      "exploitedCves": [],
+      "cveEnrichment": [],
+      "mitreTechniques": [],
+      "affectedSystems": [],
+      "impactNotes": "",
+      "postMortems": []
+    }
+  },
+  {
+    "id": "ransomlook-synergy-co-id-20261101",
+    "name": "synergy.co.id",
+    "markets": [
+      "ID"
+    ],
+    "sectors": [
+      "unspecified"
+    ],
+    "eventTypes": [
+      "ransomware"
+    ],
+    "severity": "",
+    "confidence": "low",
+    "occurredAt": "2026-11-01",
+    "summary": "RansomLook recorded a ransomware leak-site claim naming synergy.co.id. The claim is unverified and is kept separate from confirmed breaches. Leak-site descriptions and stolen files were not stored.",
+    "sources": [
+      {
+        "title": "lockbit5: synergy.co.id",
+        "url": "https://www.ransomlook.io/?misp_uuid=0d302a66-d75b-5415-bc23-1b21bc465e24",
+        "publisher": "RansomLook"
+      }
+    ],
+    "taxonomy": [],
+    "actors": [],
+    "cves": [],
+    "geo": [
+      {
+        "market": "ID",
+        "lat": -0.7893,
+        "lon": 113.9213
+      }
+    ],
+    "status": "claimed",
+    "severityRationale": "Leak-site claim recorded by RansomLook. The organisation has not confirmed the allegation in this record.",
+    "organisations": [
+      {
+        "id": "claimed-synergy-co-id",
+        "name": "synergy.co.id",
+        "sector": "unspecified"
+      }
+    ],
+    "citations": [
+      {
+        "locator": "RansomLook metadata, misp_uuid 0d302a66-d75b-5415-bc23-1b21bc465e24",
+        "stance": "support",
+        "predicate": "ransomware_claim",
+        "value": "leak-site claim naming the organisation",
+        "title": "lockbit5: synergy.co.id",
+        "url": "https://www.ransomlook.io/?misp_uuid=0d302a66-d75b-5415-bc23-1b21bc465e24",
+        "publisher": "RansomLook"
       }
     ],
     "technicalDetails": {

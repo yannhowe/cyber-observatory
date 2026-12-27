@@ -33,7 +33,11 @@ test("export writes the required static files from real incidents", () => {
   }
   assert.ok(markets.find((market) => market.code === "PH")?.incidentCount > 0);
   assert.ok(markets.find((market) => market.code === "VN")?.incidentCount > 0);
-  assert.ok(markets.find((market) => market.code === "KH")?.incidentCount === 0);
+  assert.ok(markets.find((market) => market.code === "KH")?.incidentCount > 0);
+  assert.ok(incidents.some((incident) => incident.status === "claimed" && incident.confidence === "low"));
+  assert.ok(incidents.some((incident) => incident.id === "cambodia-banks-nbc-2026" && incident.status === "confirmed"));
+  assert.ok(incidents.some((incident) => incident.id === "nguyen-tri-phuong-hospital-2026"));
+  assert.ok(incidents.every((incident) => incident.status !== "claimed" || /unverified|claim/i.test(incident.summary)));
   assert.ok(incidents.some((incident) => incident.markets.includes("US") && incident.geo[0]?.lat != null));
   assert.ok(incidents.every((incident) => incident.sources.every((source) => !/example\.org/i.test(source.url))));
   assert.ok(incidents.every((incident) => !/harbourline|fixture/i.test(`${incident.id} ${incident.name}`)));

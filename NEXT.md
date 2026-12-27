@@ -6,21 +6,13 @@ Prioritised remaining work for the static observatory and the reviewed regional 
 
 ## 1. Verify Pages after the graph, charts, and incident export
 
-Confirm the Pages workflow has deployed current `main`, then verify https://yannhowe.github.io/cyber-observatory/ at 1440, 768, and 390. The repository export on `main` has 44 incidents.
+Confirm the Pages workflow has deployed current `main`, then verify https://yannhowe.github.io/cyber-observatory/ at 1440, 768, and 390. The repository export on `main` has 870 real incidents after the UMD slice. Fictional demo incidents are not published.
 
-## 2. Resolve source reuse and expand PH, VN, and KH
+## 2. Keep SENA feed coverage current
 
-Markets still without a published incident: PH, VN, KH.
+Yann approved personal non-commercial collection of TWCERT/CC, CNA, Malay Mail, RNZ, and PDPC Singapore. Local national news RSS is Tier-1 discovery and should be upgraded to a company or regulator notice when one is available.
 
-Yann still needs to decide reuse for:
-
-- TWCERT/CC
-- CNA
-- Malay Mail
-- RNZ
-- PDPC (terms restrict automated copying; the listing was not collected)
-
-After those decisions, expand permitted coverage for the Philippines, Vietnam, and Cambodia without bypassing 403 or 451 responses and without storing article text. CERT-PH and Khmer Times were unavailable on the last health check. VNCERT/CC stayed partial because terms were incomplete.
+PH, VN, and KH now have published incidents. RansomLook claims stay `claimed` and separate from confirmed breaches. Continue without bypassing 403 or 451 responses and without storing article text. MyCERT, CERT-PH, Khmer Times, and NCSC New Zealand were unavailable on the last health check. VNCERT/CC stayed partial because terms were incomplete.
 
 ## 3. Enrich verified actor, ATT&CK, CVE, and severity
 

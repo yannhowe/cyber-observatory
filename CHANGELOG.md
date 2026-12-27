@@ -141,6 +141,14 @@ Planning baseline • 25 December 2026. Interview requirements consolidated. No 
 - Local bootstrap now loads the 870-incident `real-incidents.sql` corpus only. Worker replay no longer publishes Harbourline or other market fixture incidents.
 - CISA KEV, NVD and EPSS rows remain lookup metadata for CVEs linked to real incidents.
 
+## 27 December 2026 • SENA feeds and RansomLook claims
+
+- Rebased the feeds work onto `main` at `e027683` after demo-data removal. The 870 real incidents, UMD rows, and `technicalDetails` export were kept. Fictional demo data was not restored.
+- Added or rechecked PH, VN, and KH feeds, RansomLook, DataBreaches.net, BleepingComputer, The Record, and DataBreachToday Asia. MyCERT and NCSC New Zealand returned HTTP 403 from this environment and stayed unavailable.
+- Recorded Yann's personal non-commercial approval for TWCERT/CC, CNA, Malay Mail, RNZ, and PDPC Singapore. Collection stayed metadata-only.
+- Reviewed new real incidents from NPC Philippines, VnExpress, Phnom Penh Post, KFC Japan, Yonhap, and Herald Business, plus named RansomLook claims with status `claimed`. Skipped UMD organisation, market, and 30-day date matches, and dropped unnamed leak-site titles.
+- Re-exported `apps/observatory/public/data` from the combined SQL.
+
 ## 27 December 2026 • Observatory shadcn upgrade
 
 - Rebased onto `main` at `907fb31`, which already contains the globe, map, Sigma graph, ECharts analytics, the 44-incident export, and the agent docs.

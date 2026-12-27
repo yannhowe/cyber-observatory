@@ -6,7 +6,7 @@
       "label": "Singapore",
       "meta": {
         "code": "SG",
-        "incidentCount": 58
+        "incidentCount": 60
       }
     },
     {
@@ -15,7 +15,7 @@
       "label": "Malaysia",
       "meta": {
         "code": "MY",
-        "incidentCount": 10
+        "incidentCount": 14
       }
     },
     {
@@ -24,7 +24,7 @@
       "label": "Thailand",
       "meta": {
         "code": "TH",
-        "incidentCount": 27
+        "incidentCount": 33
       }
     },
     {
@@ -33,7 +33,7 @@
       "label": "Indonesia",
       "meta": {
         "code": "ID",
-        "incidentCount": 16
+        "incidentCount": 20
       }
     },
     {
@@ -42,7 +42,7 @@
       "label": "Philippines",
       "meta": {
         "code": "PH",
-        "incidentCount": 43
+        "incidentCount": 62
       }
     },
     {
@@ -51,7 +51,7 @@
       "label": "Vietnam",
       "meta": {
         "code": "VN",
-        "incidentCount": 15
+        "incidentCount": 18
       }
     },
     {
@@ -60,7 +60,7 @@
       "label": "Taiwan",
       "meta": {
         "code": "TW",
-        "incidentCount": 38
+        "incidentCount": 42
       }
     },
     {
@@ -69,7 +69,7 @@
       "label": "Hong Kong",
       "meta": {
         "code": "HK",
-        "incidentCount": 22
+        "incidentCount": 24
       }
     },
     {
@@ -78,7 +78,7 @@
       "label": "South Korea",
       "meta": {
         "code": "KR",
-        "incidentCount": 95
+        "incidentCount": 101
       }
     },
     {
@@ -87,7 +87,7 @@
       "label": "Japan",
       "meta": {
         "code": "JP",
-        "incidentCount": 126
+        "incidentCount": 129
       }
     },
     {
@@ -96,7 +96,7 @@
       "label": "Australia",
       "meta": {
         "code": "AU",
-        "incidentCount": 100
+        "incidentCount": 120
       }
     },
     {
@@ -105,7 +105,7 @@
       "label": "New Zealand",
       "meta": {
         "code": "NZ",
-        "incidentCount": 39
+        "incidentCount": 41
       }
     },
     {
@@ -114,7 +114,7 @@
       "label": "Cambodia",
       "meta": {
         "code": "KH",
-        "incidentCount": 0
+        "incidentCount": 1
       }
     },
     {
@@ -19674,9 +19674,9 @@
       }
     },
     {
-      "id": "source:biz.heraldcorp.com",
+      "id": "source:Herald Business",
       "type": "source",
-      "label": "biz.heraldcorp.com",
+      "label": "Herald Business",
       "meta": {
         "url": "https://biz.heraldcorp.com/article/10911079"
       }
@@ -22848,6 +22848,1504 @@
       "label": "Avant",
       "meta": {
         "sector": "Finance and Insurance"
+      }
+    },
+    {
+      "id": "incident:pcgg-breach-notice-2026",
+      "type": "incident",
+      "label": "Presidential Commission on Good Government",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:pcgg",
+      "type": "organisation",
+      "label": "Presidential Commission on Good Government",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "source:NPC Philippines",
+      "type": "source",
+      "label": "NPC Philippines",
+      "meta": {
+        "url": "https://privacy.gov.ph/npc-issues-show-cause-orders-to-government-agencies-over-reported-personal-data-breaches/"
+      }
+    },
+    {
+      "id": "incident:dict-ph-breach-notice-2026",
+      "type": "incident",
+      "label": "Department of Information and Communications Technology",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:dict-ph",
+      "type": "organisation",
+      "label": "Department of Information and Communications Technology",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "incident:pagcor-breach-notice-2026",
+      "type": "incident",
+      "label": "Philippine Amusement and Gaming Corporation",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:pagcor",
+      "type": "organisation",
+      "label": "Philippine Amusement and Gaming Corporation",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "incident:doj-oadr-breach-notice-2026",
+      "type": "incident",
+      "label": "Department of Justice Office for Alternative Dispute Resolution",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:doj-oadr",
+      "type": "organisation",
+      "label": "Department of Justice Office for Alternative Dispute Resolution",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "incident:pcg-ph-breach-notice-2026",
+      "type": "incident",
+      "label": "Philippine Coast Guard",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:pcg-ph",
+      "type": "organisation",
+      "label": "Philippine Coast Guard",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "incident:dti-ph-breach-notice-2026",
+      "type": "incident",
+      "label": "Department of Trade and Industry",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:dti-ph",
+      "type": "organisation",
+      "label": "Department of Trade and Industry",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "incident:phivolcs-breach-notice-2026",
+      "type": "incident",
+      "label": "DOST-PHIVOLCS",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:phivolcs",
+      "type": "organisation",
+      "label": "DOST-PHIVOLCS",
+      "meta": {
+        "sector": "research"
+      }
+    },
+    {
+      "id": "incident:neust-breach-notice-2026",
+      "type": "incident",
+      "label": "Nueva Ecija University of Science and Technology",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:neust",
+      "type": "organisation",
+      "label": "Nueva Ecija University of Science and Technology",
+      "meta": {
+        "sector": "education"
+      }
+    },
+    {
+      "id": "incident:ucn-ph-breach-notice-2026",
+      "type": "incident",
+      "label": "University of Camarines Norte",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:ucn-ph",
+      "type": "organisation",
+      "label": "University of Camarines Norte",
+      "meta": {
+        "sector": "education"
+      }
+    },
+    {
+      "id": "incident:dilg-ouso-breach-notice-2026",
+      "type": "incident",
+      "label": "DILG Office of the Undersecretary for Operations",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:dilg-ouso",
+      "type": "organisation",
+      "label": "DILG Office of the Undersecretary for Operations",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "incident:bjmp-breach-notice-2026",
+      "type": "incident",
+      "label": "Bureau of Jail Management and Penology",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:bjmp",
+      "type": "organisation",
+      "label": "Bureau of Jail Management and Penology",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "incident:doh-caraga-breach-notice-2026",
+      "type": "incident",
+      "label": "DOH Center for Health Development Caraga",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:doh-caraga",
+      "type": "organisation",
+      "label": "DOH Center for Health Development Caraga",
+      "meta": {
+        "sector": "healthcare"
+      }
+    },
+    {
+      "id": "incident:lnu-ph-breach-notice-2026",
+      "type": "incident",
+      "label": "Leyte Normal University",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:lnu-ph",
+      "type": "organisation",
+      "label": "Leyte Normal University",
+      "meta": {
+        "sector": "education"
+      }
+    },
+    {
+      "id": "incident:up-pgh-breach-notice-2026",
+      "type": "incident",
+      "label": "University of the Philippines Philippine General Hospital",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:up-pgh",
+      "type": "organisation",
+      "label": "University of the Philippines Philippine General Hospital",
+      "meta": {
+        "sector": "healthcare"
+      }
+    },
+    {
+      "id": "incident:da-ph-breach-notice-2026",
+      "type": "incident",
+      "label": "Department of Agriculture",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:da-ph",
+      "type": "organisation",
+      "label": "Department of Agriculture",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "incident:psa-ph-breach-notice-2026",
+      "type": "incident",
+      "label": "Philippine Statistics Authority",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:psa-ph",
+      "type": "organisation",
+      "label": "Philippine Statistics Authority",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "incident:omb-ph-breach-notice-2026",
+      "type": "incident",
+      "label": "Office of the Ombudsman",
+      "meta": {
+        "occurredAt": "2026-12-03",
+        "eventTypes": [
+          "suspected-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:omb-ph",
+      "type": "organisation",
+      "label": "Office of the Ombudsman",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "incident:nguyen-tri-phuong-hospital-2026",
+      "type": "incident",
+      "label": "Nguyen Tri Phuong Hospital",
+      "meta": {
+        "occurredAt": "2026-12-27",
+        "eventTypes": [
+          "disruption"
+        ]
+      }
+    },
+    {
+      "id": "organisation:nguyen-tri-phuong-hospital",
+      "type": "organisation",
+      "label": "Nguyen Tri Phuong Hospital",
+      "meta": {
+        "sector": "healthcare"
+      }
+    },
+    {
+      "id": "source:VnExpress",
+      "type": "source",
+      "label": "VnExpress",
+      "meta": {
+        "url": "https://vnexpress.net/gap-su-co-ma-doc-benh-vien-o-tp-hcm-gian-doan-kham-benh-5160658.html"
+      }
+    },
+    {
+      "id": "incident:cambodia-banks-nbc-2026",
+      "type": "incident",
+      "label": "Banks identified by the National Bank of Cambodia",
+      "meta": {
+        "occurredAt": "2026-12-24",
+        "eventTypes": [
+          "unauthorised-transfer"
+        ]
+      }
+    },
+    {
+      "id": "organisation:national-bank-of-cambodia-notified-banks",
+      "type": "organisation",
+      "label": "Banks identified by the National Bank of Cambodia",
+      "meta": {
+        "sector": "banking"
+      }
+    },
+    {
+      "id": "event:unauthorised-transfer",
+      "type": "eventType",
+      "label": "unauthorised-transfer",
+      "meta": {}
+    },
+    {
+      "id": "source:Phnom Penh Post",
+      "type": "source",
+      "label": "Phnom Penh Post",
+      "meta": {
+        "url": "https://phnompenhpost.com/business/nbc-governor-warns-that-fraudsters-have-hacked-it-systems-of-several-banks/"
+      }
+    },
+    {
+      "id": "incident:kfc-japan-2026",
+      "type": "incident",
+      "label": "KFC Japan",
+      "meta": {
+        "occurredAt": "2026-12-23",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:kfc-japan",
+      "type": "organisation",
+      "label": "KFC Japan",
+      "meta": {
+        "sector": "food"
+      }
+    },
+    {
+      "id": "source:KFC Japan",
+      "type": "source",
+      "label": "KFC Japan",
+      "meta": {
+        "url": "https://www.kfc.co.jp/notices/5fVyQ8CSOOJSgO4T7r2qVP"
+      }
+    },
+    {
+      "id": "incident:korea-customs-travellers-2026",
+      "type": "incident",
+      "label": "Korea Customs Service",
+      "meta": {
+        "occurredAt": "2026-12-25",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:korea-customs-service",
+      "type": "organisation",
+      "label": "Korea Customs Service",
+      "meta": {
+        "sector": "government"
+      }
+    },
+    {
+      "id": "source:Yonhap",
+      "type": "source",
+      "label": "Yonhap",
+      "meta": {
+        "url": "https://en.yna.co.kr/view/AEN20261225002500320"
+      }
+    },
+    {
+      "id": "incident:snuh-kpn-payment-2026",
+      "type": "incident",
+      "label": "Seoul National University Hospital",
+      "meta": {
+        "occurredAt": "2026-12-24",
+        "eventTypes": [
+          "data-breach"
+        ]
+      }
+    },
+    {
+      "id": "organisation:seoul-national-university-hospital",
+      "type": "organisation",
+      "label": "Seoul National University Hospital",
+      "meta": {
+        "sector": "healthcare"
+      }
+    },
+    {
+      "id": "incident:ransomlook-goodoc-20261226",
+      "type": "incident",
+      "label": "굿닥",
+      "meta": {
+        "occurredAt": "2026-12-26",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-goodoc-kr",
+      "type": "organisation",
+      "label": "굿닥",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "source:RansomLook",
+      "type": "source",
+      "label": "RansomLook",
+      "meta": {
+        "url": "https://www.ransomlook.io/?misp_uuid=b0855884-abb7-5b95-8cb5-a85344d84e08"
+      }
+    },
+    {
+      "id": "incident:ransomlook-law-firm-hyun-20261226",
+      "type": "incident",
+      "label": "법무법인(유한) 현",
+      "meta": {
+        "occurredAt": "2026-12-26",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-law-firm-hyun-kr",
+      "type": "organisation",
+      "label": "법무법인(유한) 현",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-shinyoung-20261226",
+      "type": "incident",
+      "label": "신영",
+      "meta": {
+        "occurredAt": "2026-12-26",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-shinyoung-kr",
+      "type": "organisation",
+      "label": "신영",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-cpm-agriculture-co-th-20261226",
+      "type": "incident",
+      "label": "cpm-agriculture.co.th",
+      "meta": {
+        "occurredAt": "2026-12-26",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-cpm-agriculture-co-th",
+      "type": "organisation",
+      "label": "cpm-agriculture.co.th",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-kokensha-jp-20261226",
+      "type": "incident",
+      "label": "kokensha.jp",
+      "meta": {
+        "occurredAt": "2026-12-26",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-kokensha-jp",
+      "type": "organisation",
+      "label": "kokensha.jp",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-bp-sinopec-com-sg-20261226",
+      "type": "incident",
+      "label": "bp-sinopec.com.sg",
+      "meta": {
+        "occurredAt": "2026-12-26",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-bp-sinopec-com-sg",
+      "type": "organisation",
+      "label": "bp-sinopec.com.sg",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-durq-com-tw-20261226",
+      "type": "incident",
+      "label": "durq.com.tw",
+      "meta": {
+        "occurredAt": "2026-12-26",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-durq-com-tw",
+      "type": "organisation",
+      "label": "durq.com.tw",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-esmt-https-www-esmt-com-tw-en-20261225",
+      "type": "incident",
+      "label": "ESMT (https://www.esmt.com.tw/en)",
+      "meta": {
+        "occurredAt": "2026-12-25",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-esmt-https-www-esmt-com-tw-en",
+      "type": "organisation",
+      "label": "ESMT (https://www.esmt.com.tw/en)",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-aw-indonesia-20261222",
+      "type": "incident",
+      "label": "AW Indonesia",
+      "meta": {
+        "occurredAt": "2026-12-22",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-aw-indonesia",
+      "type": "organisation",
+      "label": "AW Indonesia",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-tonkin-com-au-20261221",
+      "type": "incident",
+      "label": "tonkin.com.au",
+      "meta": {
+        "occurredAt": "2026-12-21",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-tonkin-com-au",
+      "type": "organisation",
+      "label": "tonkin.com.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-uq-edu-au-20261221",
+      "type": "incident",
+      "label": "uq.edu.au",
+      "meta": {
+        "occurredAt": "2026-12-21",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-uq-edu-au",
+      "type": "organisation",
+      "label": "uq.edu.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-wehi-edu-au-20261221",
+      "type": "incident",
+      "label": "wehi.edu.au",
+      "meta": {
+        "occurredAt": "2026-12-21",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-wehi-edu-au",
+      "type": "organisation",
+      "label": "wehi.edu.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-matchworks-com-au-20261221",
+      "type": "incident",
+      "label": "matchworks.com.au",
+      "meta": {
+        "occurredAt": "2026-12-21",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-matchworks-com-au",
+      "type": "organisation",
+      "label": "matchworks.com.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-metlifecare-co-nz-20261221",
+      "type": "incident",
+      "label": "metlifecare.co.nz",
+      "meta": {
+        "occurredAt": "2026-12-21",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-metlifecare-co-nz",
+      "type": "organisation",
+      "label": "metlifecare.co.nz",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-niwa-co-nz-20261221",
+      "type": "incident",
+      "label": "niwa.co.nz",
+      "meta": {
+        "occurredAt": "2026-12-21",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-niwa-co-nz",
+      "type": "organisation",
+      "label": "niwa.co.nz",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-pepsi-cola-products-philippines-inc-pcppi-20261218",
+      "type": "incident",
+      "label": "Pepsi-Cola Products Philippines, Inc. (PCPPI)",
+      "meta": {
+        "occurredAt": "2026-12-18",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-pepsi-cola-products-philippines-inc-pcppi",
+      "type": "organisation",
+      "label": "Pepsi-Cola Products Philippines, Inc. (PCPPI)",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-legalaid-nsw-gov-au-20261216",
+      "type": "incident",
+      "label": "legalaid.nsw.gov.au",
+      "meta": {
+        "occurredAt": "2026-12-16",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-legalaid-nsw-gov-au",
+      "type": "organisation",
+      "label": "legalaid.nsw.gov.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-metrofin-com-au-20261216",
+      "type": "incident",
+      "label": "metrofin.com.au",
+      "meta": {
+        "occurredAt": "2026-12-16",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-metrofin-com-au",
+      "type": "organisation",
+      "label": "metrofin.com.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-muh-org-au-20261216",
+      "type": "incident",
+      "label": "muh.org.au",
+      "meta": {
+        "occurredAt": "2026-12-16",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-muh-org-au",
+      "type": "organisation",
+      "label": "muh.org.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-hearing-com-au-20261216",
+      "type": "incident",
+      "label": "hearing.com.au",
+      "meta": {
+        "occurredAt": "2026-12-16",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-hearing-com-au",
+      "type": "organisation",
+      "label": "hearing.com.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-bom-gov-au-20261216",
+      "type": "incident",
+      "label": "bom.gov.au",
+      "meta": {
+        "occurredAt": "2026-12-16",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-bom-gov-au",
+      "type": "organisation",
+      "label": "bom.gov.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-r-f-property-australia-20261216",
+      "type": "incident",
+      "label": "R&F Property Australia",
+      "meta": {
+        "occurredAt": "2026-12-16",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-r-f-property-australia",
+      "type": "organisation",
+      "label": "R&F Property Australia",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-warrigal-com-au-20261216",
+      "type": "incident",
+      "label": "warrigal.com.au",
+      "meta": {
+        "occurredAt": "2026-12-16",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-warrigal-com-au",
+      "type": "organisation",
+      "label": "warrigal.com.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-amanaliving-com-au-20261216",
+      "type": "incident",
+      "label": "amanaliving.com.au",
+      "meta": {
+        "occurredAt": "2026-12-16",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-amanaliving-com-au",
+      "type": "organisation",
+      "label": "amanaliving.com.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-cgw-com-au-20261214",
+      "type": "incident",
+      "label": "cgw.com.au",
+      "meta": {
+        "occurredAt": "2026-12-14",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-cgw-com-au",
+      "type": "organisation",
+      "label": "cgw.com.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-cgn-korea-holdings-co-ltd-20261214",
+      "type": "incident",
+      "label": "CGN Korea Holdings Co., Ltd.",
+      "meta": {
+        "occurredAt": "2026-12-14",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-cgn-korea-holdings-co-ltd",
+      "type": "organisation",
+      "label": "CGN Korea Holdings Co., Ltd.",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-forhealth-group-australia-20261210",
+      "type": "incident",
+      "label": "ForHealth Group Australia",
+      "meta": {
+        "occurredAt": "2026-12-10",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-forhealth-group-australia",
+      "type": "organisation",
+      "label": "ForHealth Group Australia",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-cabrini-health-australia-20261210",
+      "type": "incident",
+      "label": "Cabrini Health Australia",
+      "meta": {
+        "occurredAt": "2026-12-10",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-cabrini-health-australia",
+      "type": "organisation",
+      "label": "Cabrini Health Australia",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-mind-australia-20261210",
+      "type": "incident",
+      "label": "Mind Australia",
+      "meta": {
+        "occurredAt": "2026-12-10",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-mind-australia",
+      "type": "organisation",
+      "label": "Mind Australia",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-mandom-malaysia-sdn-bhd-20261208",
+      "type": "incident",
+      "label": "Mandom (Malaysia) Sdn. Bhd",
+      "meta": {
+        "occurredAt": "2026-12-08",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-mandom-malaysia-sdn-bhd",
+      "type": "organisation",
+      "label": "Mandom (Malaysia) Sdn. Bhd",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-cypress-com-tw-20261207",
+      "type": "incident",
+      "label": "cypress.com.tw",
+      "meta": {
+        "occurredAt": "2026-12-07",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-cypress-com-tw",
+      "type": "organisation",
+      "label": "cypress.com.tw",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-progas-com-au-20261204",
+      "type": "incident",
+      "label": "progas.com.au",
+      "meta": {
+        "occurredAt": "2026-12-04",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-progas-com-au",
+      "type": "organisation",
+      "label": "progas.com.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-pascongroup-com-au-20261204",
+      "type": "incident",
+      "label": "pascongroup.com.au",
+      "meta": {
+        "occurredAt": "2026-12-04",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-pascongroup-com-au",
+      "type": "organisation",
+      "label": "pascongroup.com.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-starwood-furniture-indonesia-20261202",
+      "type": "incident",
+      "label": "Starwood Furniture Indonesia",
+      "meta": {
+        "occurredAt": "2026-12-02",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-starwood-furniture-indonesia",
+      "type": "organisation",
+      "label": "Starwood Furniture Indonesia",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-obriengroupaustralia-com-au-20261123",
+      "type": "incident",
+      "label": "obriengroupaustralia.com.au",
+      "meta": {
+        "occurredAt": "2026-11-23",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-obriengroupaustralia-com-au",
+      "type": "organisation",
+      "label": "obriengroupaustralia.com.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-tiic-com-ph-20261121",
+      "type": "incident",
+      "label": "tiic.com.ph",
+      "meta": {
+        "occurredAt": "2026-11-21",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-tiic-com-ph",
+      "type": "organisation",
+      "label": "tiic.com.ph",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-santak-com-sg-20261121",
+      "type": "incident",
+      "label": "santak.com.sg",
+      "meta": {
+        "occurredAt": "2026-11-21",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-santak-com-sg",
+      "type": "organisation",
+      "label": "santak.com.sg",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-wakao-co-jp-20261120",
+      "type": "incident",
+      "label": "wakao.co.jp",
+      "meta": {
+        "occurredAt": "2026-11-20",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-wakao-co-jp",
+      "type": "organisation",
+      "label": "wakao.co.jp",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-cih-com-vn-20261118",
+      "type": "incident",
+      "label": "cih.com.vn",
+      "meta": {
+        "occurredAt": "2026-11-18",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-cih-com-vn",
+      "type": "organisation",
+      "label": "cih.com.vn",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-asia-fm-taiwan-inc-leaks-20261118",
+      "type": "incident",
+      "label": "ASIA FM Taiwan Inc leaks",
+      "meta": {
+        "occurredAt": "2026-11-18",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-asia-fm-taiwan-inc-leaks",
+      "type": "organisation",
+      "label": "ASIA FM Taiwan Inc leaks",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-ministry-of-health-malaysia-20261117",
+      "type": "incident",
+      "label": "Ministry of Health Malaysia",
+      "meta": {
+        "occurredAt": "2026-11-17",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-ministry-of-health-malaysia",
+      "type": "organisation",
+      "label": "Ministry of Health Malaysia",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-kayaku-safety-systems-malaysia-sdn-bhd-20261115",
+      "type": "incident",
+      "label": "Kayaku Safety Systems Malaysia Sdn Bhd",
+      "meta": {
+        "occurredAt": "2026-11-15",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-kayaku-safety-systems-malaysia-sdn-bhd",
+      "type": "organisation",
+      "label": "Kayaku Safety Systems Malaysia Sdn Bhd",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-pt-fiber-networks-indonesia-altosdlp-surveillanc-20261115",
+      "type": "incident",
+      "label": "PT. Fiber Networks Indonesia (AltosDLP surveillance platform, fiber.net.id)",
+      "meta": {
+        "occurredAt": "2026-11-15",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-pt-fiber-networks-indonesia-altosdlp-surveillanc",
+      "type": "organisation",
+      "label": "PT. Fiber Networks Indonesia (AltosDLP surveillance platform, fiber.net.id)",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-pah-com-my-20261115",
+      "type": "incident",
+      "label": "pah.com.my",
+      "meta": {
+        "occurredAt": "2026-11-15",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-pah-com-my",
+      "type": "organisation",
+      "label": "pah.com.my",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-toyokiki-thailand-com-20261114",
+      "type": "incident",
+      "label": "toyokiki-thailand.com",
+      "meta": {
+        "occurredAt": "2026-11-14",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-toyokiki-thailand-com",
+      "type": "organisation",
+      "label": "toyokiki-thailand.com",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-beam-society-ibeam-platform-www-ibeam-hk-20261113",
+      "type": "incident",
+      "label": "BEAM Society (iBeam platform, www.ibeam.hk)",
+      "meta": {
+        "occurredAt": "2026-11-13",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-beam-society-ibeam-platform-www-ibeam-hk",
+      "type": "organisation",
+      "label": "BEAM Society (iBeam platform, www.ibeam.hk)",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-millimed-thailand-i-herb-20261110",
+      "type": "incident",
+      "label": "Millimed Thailand (i-HERB)",
+      "meta": {
+        "occurredAt": "2026-11-10",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-millimed-thailand-i-herb",
+      "type": "organisation",
+      "label": "Millimed Thailand (i-HERB)",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-hong-bao-group-lovelywines-co-th-20261110",
+      "type": "incident",
+      "label": "HONG BAO GROUP (lovelywines.co.th)",
+      "meta": {
+        "occurredAt": "2026-11-10",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-hong-bao-group-lovelywines-co-th",
+      "type": "organisation",
+      "label": "HONG BAO GROUP (lovelywines.co.th)",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-tds-tech-tdstech-com-vn-20261110",
+      "type": "incident",
+      "label": "TDS Tech (tdstech.com.vn)",
+      "meta": {
+        "occurredAt": "2026-11-10",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-tds-tech-tdstech-com-vn",
+      "type": "organisation",
+      "label": "TDS Tech (tdstech.com.vn)",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-unic-technology-thailand-co-ltd-20261109",
+      "type": "incident",
+      "label": "UNIC Technology (Thailand) Co., Ltd",
+      "meta": {
+        "occurredAt": "2026-11-09",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-unic-technology-thailand-co-ltd",
+      "type": "organisation",
+      "label": "UNIC Technology (Thailand) Co., Ltd",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-www-tasteofasia-com-hk-20261109",
+      "type": "incident",
+      "label": "www.tasteofasia.com.hk",
+      "meta": {
+        "occurredAt": "2026-11-09",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-www-tasteofasia-com-hk",
+      "type": "organisation",
+      "label": "www.tasteofasia.com.hk",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-starmark-co-th-20261108",
+      "type": "incident",
+      "label": "starmark.co.th",
+      "meta": {
+        "occurredAt": "2026-11-08",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-starmark-co-th",
+      "type": "organisation",
+      "label": "starmark.co.th",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-prospecthillcamberwell-com-au-20261104",
+      "type": "incident",
+      "label": "prospecthillcamberwell.com.au",
+      "meta": {
+        "occurredAt": "2026-11-04",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-prospecthillcamberwell-com-au",
+      "type": "organisation",
+      "label": "prospecthillcamberwell.com.au",
+      "meta": {
+        "sector": "unspecified"
+      }
+    },
+    {
+      "id": "incident:ransomlook-synergy-co-id-20261101",
+      "type": "incident",
+      "label": "synergy.co.id",
+      "meta": {
+        "occurredAt": "2026-11-01",
+        "eventTypes": [
+          "ransomware"
+        ]
+      }
+    },
+    {
+      "id": "organisation:claimed-synergy-co-id",
+      "type": "organisation",
+      "label": "synergy.co.id",
+      "meta": {
+        "sector": "unspecified"
       }
     }
   ],
@@ -47514,7 +49012,7 @@
     },
     {
       "source": "incident:umd-yonsei-university-2026-10-22-d83f307c",
-      "target": "source:biz.heraldcorp.com",
+      "target": "source:Herald Business",
       "type": "cited",
       "weight": 1
     },
@@ -51108,7 +52606,7 @@
     },
     {
       "source": "incident:umd-korea-scientists-and-engineers-mutual-aid-associ-2026-11-27-a12223ad",
-      "target": "source:biz.heraldcorp.com",
+      "target": "source:Herald Business",
       "type": "cited",
       "weight": 1
     },
@@ -51704,6 +53202,1830 @@
       "source": "incident:umd-avant-2026-12-11-5fab9a6b",
       "target": "actor:n0n",
       "type": "attributed-actor",
+      "weight": 1
+    },
+    {
+      "source": "incident:pcgg-breach-notice-2026",
+      "target": "organisation:pcgg",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:pcgg-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:pcgg-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:pcgg-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:dict-ph-breach-notice-2026",
+      "target": "organisation:dict-ph",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:dict-ph-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:dict-ph-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:dict-ph-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:pagcor-breach-notice-2026",
+      "target": "organisation:pagcor",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:pagcor-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:pagcor-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:pagcor-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:doj-oadr-breach-notice-2026",
+      "target": "organisation:doj-oadr",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:doj-oadr-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:doj-oadr-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:doj-oadr-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:pcg-ph-breach-notice-2026",
+      "target": "organisation:pcg-ph",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:pcg-ph-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:pcg-ph-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:pcg-ph-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:dti-ph-breach-notice-2026",
+      "target": "organisation:dti-ph",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:dti-ph-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:dti-ph-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:dti-ph-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:phivolcs-breach-notice-2026",
+      "target": "organisation:phivolcs",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:phivolcs-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:phivolcs-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:phivolcs-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:neust-breach-notice-2026",
+      "target": "organisation:neust",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:neust-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:neust-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:neust-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ucn-ph-breach-notice-2026",
+      "target": "organisation:ucn-ph",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ucn-ph-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ucn-ph-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ucn-ph-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:dilg-ouso-breach-notice-2026",
+      "target": "organisation:dilg-ouso",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:dilg-ouso-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:dilg-ouso-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:dilg-ouso-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:bjmp-breach-notice-2026",
+      "target": "organisation:bjmp",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:bjmp-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:bjmp-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:bjmp-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:doh-caraga-breach-notice-2026",
+      "target": "organisation:doh-caraga",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:doh-caraga-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:doh-caraga-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:doh-caraga-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:lnu-ph-breach-notice-2026",
+      "target": "organisation:lnu-ph",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:lnu-ph-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:lnu-ph-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:lnu-ph-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:up-pgh-breach-notice-2026",
+      "target": "organisation:up-pgh",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:up-pgh-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:up-pgh-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:up-pgh-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:da-ph-breach-notice-2026",
+      "target": "organisation:da-ph",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:da-ph-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:da-ph-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:da-ph-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:psa-ph-breach-notice-2026",
+      "target": "organisation:psa-ph",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:psa-ph-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:psa-ph-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:psa-ph-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:omb-ph-breach-notice-2026",
+      "target": "organisation:omb-ph",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:omb-ph-breach-notice-2026",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:omb-ph-breach-notice-2026",
+      "target": "event:suspected-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:omb-ph-breach-notice-2026",
+      "target": "source:NPC Philippines",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:nguyen-tri-phuong-hospital-2026",
+      "target": "organisation:nguyen-tri-phuong-hospital",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:nguyen-tri-phuong-hospital-2026",
+      "target": "market:VN",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:nguyen-tri-phuong-hospital-2026",
+      "target": "event:disruption",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:nguyen-tri-phuong-hospital-2026",
+      "target": "source:VnExpress",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:cambodia-banks-nbc-2026",
+      "target": "organisation:national-bank-of-cambodia-notified-banks",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:cambodia-banks-nbc-2026",
+      "target": "market:KH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:cambodia-banks-nbc-2026",
+      "target": "event:unauthorised-transfer",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:cambodia-banks-nbc-2026",
+      "target": "source:Phnom Penh Post",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:kfc-japan-2026",
+      "target": "organisation:kfc-japan",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:kfc-japan-2026",
+      "target": "market:JP",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:kfc-japan-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:kfc-japan-2026",
+      "target": "source:KFC Japan",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:korea-customs-travellers-2026",
+      "target": "organisation:korea-customs-service",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:korea-customs-travellers-2026",
+      "target": "market:KR",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:korea-customs-travellers-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:korea-customs-travellers-2026",
+      "target": "source:Yonhap",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:snuh-kpn-payment-2026",
+      "target": "organisation:seoul-national-university-hospital",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:snuh-kpn-payment-2026",
+      "target": "market:KR",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:snuh-kpn-payment-2026",
+      "target": "event:data-breach",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:snuh-kpn-payment-2026",
+      "target": "source:Herald Business",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-goodoc-20261226",
+      "target": "organisation:claimed-goodoc-kr",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-goodoc-20261226",
+      "target": "market:KR",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-goodoc-20261226",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-goodoc-20261226",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-law-firm-hyun-20261226",
+      "target": "organisation:claimed-law-firm-hyun-kr",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-law-firm-hyun-20261226",
+      "target": "market:KR",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-law-firm-hyun-20261226",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-law-firm-hyun-20261226",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-shinyoung-20261226",
+      "target": "organisation:claimed-shinyoung-kr",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-shinyoung-20261226",
+      "target": "market:KR",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-shinyoung-20261226",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-shinyoung-20261226",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cpm-agriculture-co-th-20261226",
+      "target": "organisation:claimed-cpm-agriculture-co-th",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cpm-agriculture-co-th-20261226",
+      "target": "market:TH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cpm-agriculture-co-th-20261226",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cpm-agriculture-co-th-20261226",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-kokensha-jp-20261226",
+      "target": "organisation:claimed-kokensha-jp",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-kokensha-jp-20261226",
+      "target": "market:JP",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-kokensha-jp-20261226",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-kokensha-jp-20261226",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-bp-sinopec-com-sg-20261226",
+      "target": "organisation:claimed-bp-sinopec-com-sg",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-bp-sinopec-com-sg-20261226",
+      "target": "market:SG",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-bp-sinopec-com-sg-20261226",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-bp-sinopec-com-sg-20261226",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-durq-com-tw-20261226",
+      "target": "organisation:claimed-durq-com-tw",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-durq-com-tw-20261226",
+      "target": "market:TW",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-durq-com-tw-20261226",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-durq-com-tw-20261226",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-esmt-https-www-esmt-com-tw-en-20261225",
+      "target": "organisation:claimed-esmt-https-www-esmt-com-tw-en",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-esmt-https-www-esmt-com-tw-en-20261225",
+      "target": "market:TW",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-esmt-https-www-esmt-com-tw-en-20261225",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-esmt-https-www-esmt-com-tw-en-20261225",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-aw-indonesia-20261222",
+      "target": "organisation:claimed-aw-indonesia",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-aw-indonesia-20261222",
+      "target": "market:ID",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-aw-indonesia-20261222",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-aw-indonesia-20261222",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-tonkin-com-au-20261221",
+      "target": "organisation:claimed-tonkin-com-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-tonkin-com-au-20261221",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-tonkin-com-au-20261221",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-tonkin-com-au-20261221",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-uq-edu-au-20261221",
+      "target": "organisation:claimed-uq-edu-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-uq-edu-au-20261221",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-uq-edu-au-20261221",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-uq-edu-au-20261221",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-wehi-edu-au-20261221",
+      "target": "organisation:claimed-wehi-edu-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-wehi-edu-au-20261221",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-wehi-edu-au-20261221",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-wehi-edu-au-20261221",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-matchworks-com-au-20261221",
+      "target": "organisation:claimed-matchworks-com-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-matchworks-com-au-20261221",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-matchworks-com-au-20261221",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-matchworks-com-au-20261221",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-metlifecare-co-nz-20261221",
+      "target": "organisation:claimed-metlifecare-co-nz",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-metlifecare-co-nz-20261221",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-metlifecare-co-nz-20261221",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-metlifecare-co-nz-20261221",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-niwa-co-nz-20261221",
+      "target": "organisation:claimed-niwa-co-nz",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-niwa-co-nz-20261221",
+      "target": "market:NZ",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-niwa-co-nz-20261221",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-niwa-co-nz-20261221",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pepsi-cola-products-philippines-inc-pcppi-20261218",
+      "target": "organisation:claimed-pepsi-cola-products-philippines-inc-pcppi",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pepsi-cola-products-philippines-inc-pcppi-20261218",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pepsi-cola-products-philippines-inc-pcppi-20261218",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pepsi-cola-products-philippines-inc-pcppi-20261218",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-legalaid-nsw-gov-au-20261216",
+      "target": "organisation:claimed-legalaid-nsw-gov-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-legalaid-nsw-gov-au-20261216",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-legalaid-nsw-gov-au-20261216",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-legalaid-nsw-gov-au-20261216",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-metrofin-com-au-20261216",
+      "target": "organisation:claimed-metrofin-com-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-metrofin-com-au-20261216",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-metrofin-com-au-20261216",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-metrofin-com-au-20261216",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-muh-org-au-20261216",
+      "target": "organisation:claimed-muh-org-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-muh-org-au-20261216",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-muh-org-au-20261216",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-muh-org-au-20261216",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-hearing-com-au-20261216",
+      "target": "organisation:claimed-hearing-com-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-hearing-com-au-20261216",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-hearing-com-au-20261216",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-hearing-com-au-20261216",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-bom-gov-au-20261216",
+      "target": "organisation:claimed-bom-gov-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-bom-gov-au-20261216",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-bom-gov-au-20261216",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-bom-gov-au-20261216",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-r-f-property-australia-20261216",
+      "target": "organisation:claimed-r-f-property-australia",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-r-f-property-australia-20261216",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-r-f-property-australia-20261216",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-r-f-property-australia-20261216",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-warrigal-com-au-20261216",
+      "target": "organisation:claimed-warrigal-com-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-warrigal-com-au-20261216",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-warrigal-com-au-20261216",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-warrigal-com-au-20261216",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-amanaliving-com-au-20261216",
+      "target": "organisation:claimed-amanaliving-com-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-amanaliving-com-au-20261216",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-amanaliving-com-au-20261216",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-amanaliving-com-au-20261216",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cgw-com-au-20261214",
+      "target": "organisation:claimed-cgw-com-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cgw-com-au-20261214",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cgw-com-au-20261214",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cgw-com-au-20261214",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cgn-korea-holdings-co-ltd-20261214",
+      "target": "organisation:claimed-cgn-korea-holdings-co-ltd",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cgn-korea-holdings-co-ltd-20261214",
+      "target": "market:KR",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cgn-korea-holdings-co-ltd-20261214",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cgn-korea-holdings-co-ltd-20261214",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-forhealth-group-australia-20261210",
+      "target": "organisation:claimed-forhealth-group-australia",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-forhealth-group-australia-20261210",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-forhealth-group-australia-20261210",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-forhealth-group-australia-20261210",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cabrini-health-australia-20261210",
+      "target": "organisation:claimed-cabrini-health-australia",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cabrini-health-australia-20261210",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cabrini-health-australia-20261210",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cabrini-health-australia-20261210",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-mind-australia-20261210",
+      "target": "organisation:claimed-mind-australia",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-mind-australia-20261210",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-mind-australia-20261210",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-mind-australia-20261210",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-mandom-malaysia-sdn-bhd-20261208",
+      "target": "organisation:claimed-mandom-malaysia-sdn-bhd",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-mandom-malaysia-sdn-bhd-20261208",
+      "target": "market:MY",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-mandom-malaysia-sdn-bhd-20261208",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-mandom-malaysia-sdn-bhd-20261208",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cypress-com-tw-20261207",
+      "target": "organisation:claimed-cypress-com-tw",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cypress-com-tw-20261207",
+      "target": "market:TW",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cypress-com-tw-20261207",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cypress-com-tw-20261207",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-progas-com-au-20261204",
+      "target": "organisation:claimed-progas-com-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-progas-com-au-20261204",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-progas-com-au-20261204",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-progas-com-au-20261204",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pascongroup-com-au-20261204",
+      "target": "organisation:claimed-pascongroup-com-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pascongroup-com-au-20261204",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pascongroup-com-au-20261204",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pascongroup-com-au-20261204",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-starwood-furniture-indonesia-20261202",
+      "target": "organisation:claimed-starwood-furniture-indonesia",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-starwood-furniture-indonesia-20261202",
+      "target": "market:ID",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-starwood-furniture-indonesia-20261202",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-starwood-furniture-indonesia-20261202",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-obriengroupaustralia-com-au-20261123",
+      "target": "organisation:claimed-obriengroupaustralia-com-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-obriengroupaustralia-com-au-20261123",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-obriengroupaustralia-com-au-20261123",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-obriengroupaustralia-com-au-20261123",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-tiic-com-ph-20261121",
+      "target": "organisation:claimed-tiic-com-ph",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-tiic-com-ph-20261121",
+      "target": "market:PH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-tiic-com-ph-20261121",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-tiic-com-ph-20261121",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-santak-com-sg-20261121",
+      "target": "organisation:claimed-santak-com-sg",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-santak-com-sg-20261121",
+      "target": "market:SG",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-santak-com-sg-20261121",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-santak-com-sg-20261121",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-wakao-co-jp-20261120",
+      "target": "organisation:claimed-wakao-co-jp",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-wakao-co-jp-20261120",
+      "target": "market:JP",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-wakao-co-jp-20261120",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-wakao-co-jp-20261120",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cih-com-vn-20261118",
+      "target": "organisation:claimed-cih-com-vn",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cih-com-vn-20261118",
+      "target": "market:VN",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cih-com-vn-20261118",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-cih-com-vn-20261118",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-asia-fm-taiwan-inc-leaks-20261118",
+      "target": "organisation:claimed-asia-fm-taiwan-inc-leaks",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-asia-fm-taiwan-inc-leaks-20261118",
+      "target": "market:TW",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-asia-fm-taiwan-inc-leaks-20261118",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-asia-fm-taiwan-inc-leaks-20261118",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-ministry-of-health-malaysia-20261117",
+      "target": "organisation:claimed-ministry-of-health-malaysia",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-ministry-of-health-malaysia-20261117",
+      "target": "market:MY",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-ministry-of-health-malaysia-20261117",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-ministry-of-health-malaysia-20261117",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-kayaku-safety-systems-malaysia-sdn-bhd-20261115",
+      "target": "organisation:claimed-kayaku-safety-systems-malaysia-sdn-bhd",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-kayaku-safety-systems-malaysia-sdn-bhd-20261115",
+      "target": "market:MY",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-kayaku-safety-systems-malaysia-sdn-bhd-20261115",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-kayaku-safety-systems-malaysia-sdn-bhd-20261115",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pt-fiber-networks-indonesia-altosdlp-surveillanc-20261115",
+      "target": "organisation:claimed-pt-fiber-networks-indonesia-altosdlp-surveillanc",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pt-fiber-networks-indonesia-altosdlp-surveillanc-20261115",
+      "target": "market:ID",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pt-fiber-networks-indonesia-altosdlp-surveillanc-20261115",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pt-fiber-networks-indonesia-altosdlp-surveillanc-20261115",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pah-com-my-20261115",
+      "target": "organisation:claimed-pah-com-my",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pah-com-my-20261115",
+      "target": "market:MY",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pah-com-my-20261115",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-pah-com-my-20261115",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-toyokiki-thailand-com-20261114",
+      "target": "organisation:claimed-toyokiki-thailand-com",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-toyokiki-thailand-com-20261114",
+      "target": "market:TH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-toyokiki-thailand-com-20261114",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-toyokiki-thailand-com-20261114",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-beam-society-ibeam-platform-www-ibeam-hk-20261113",
+      "target": "organisation:claimed-beam-society-ibeam-platform-www-ibeam-hk",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-beam-society-ibeam-platform-www-ibeam-hk-20261113",
+      "target": "market:HK",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-beam-society-ibeam-platform-www-ibeam-hk-20261113",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-beam-society-ibeam-platform-www-ibeam-hk-20261113",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-millimed-thailand-i-herb-20261110",
+      "target": "organisation:claimed-millimed-thailand-i-herb",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-millimed-thailand-i-herb-20261110",
+      "target": "market:TH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-millimed-thailand-i-herb-20261110",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-millimed-thailand-i-herb-20261110",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-hong-bao-group-lovelywines-co-th-20261110",
+      "target": "organisation:claimed-hong-bao-group-lovelywines-co-th",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-hong-bao-group-lovelywines-co-th-20261110",
+      "target": "market:TH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-hong-bao-group-lovelywines-co-th-20261110",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-hong-bao-group-lovelywines-co-th-20261110",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-tds-tech-tdstech-com-vn-20261110",
+      "target": "organisation:claimed-tds-tech-tdstech-com-vn",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-tds-tech-tdstech-com-vn-20261110",
+      "target": "market:VN",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-tds-tech-tdstech-com-vn-20261110",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-tds-tech-tdstech-com-vn-20261110",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-unic-technology-thailand-co-ltd-20261109",
+      "target": "organisation:claimed-unic-technology-thailand-co-ltd",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-unic-technology-thailand-co-ltd-20261109",
+      "target": "market:TH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-unic-technology-thailand-co-ltd-20261109",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-unic-technology-thailand-co-ltd-20261109",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-www-tasteofasia-com-hk-20261109",
+      "target": "organisation:claimed-www-tasteofasia-com-hk",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-www-tasteofasia-com-hk-20261109",
+      "target": "market:HK",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-www-tasteofasia-com-hk-20261109",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-www-tasteofasia-com-hk-20261109",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-starmark-co-th-20261108",
+      "target": "organisation:claimed-starmark-co-th",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-starmark-co-th-20261108",
+      "target": "market:TH",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-starmark-co-th-20261108",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-starmark-co-th-20261108",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-prospecthillcamberwell-com-au-20261104",
+      "target": "organisation:claimed-prospecthillcamberwell-com-au",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-prospecthillcamberwell-com-au-20261104",
+      "target": "market:AU",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-prospecthillcamberwell-com-au-20261104",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-prospecthillcamberwell-com-au-20261104",
+      "target": "source:RansomLook",
+      "type": "cited",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-synergy-co-id-20261101",
+      "target": "organisation:claimed-synergy-co-id",
+      "type": "affects",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-synergy-co-id-20261101",
+      "target": "market:ID",
+      "type": "disclosed-in",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-synergy-co-id-20261101",
+      "target": "event:ransomware",
+      "type": "classified-as",
+      "weight": 1
+    },
+    {
+      "source": "incident:ransomlook-synergy-co-id-20261101",
+      "target": "source:RansomLook",
+      "type": "cited",
       "weight": 1
     }
   ]

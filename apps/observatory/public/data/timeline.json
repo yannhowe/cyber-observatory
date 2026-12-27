@@ -3220,7 +3220,7 @@
     },
     {
       "date": "2026-11-01",
-      "count": 8,
+      "count": 9,
       "incidentIds": [
         "forest-and-bird-2026",
         "flight-centre-2026",
@@ -3229,7 +3229,8 @@
         "the-spinoff-2026",
         "nzme-2026",
         "rnz-systems-2026",
-        "umd-federal-state-statistics-service-rosstat-2026-11-01-29c23391"
+        "umd-federal-state-statistics-service-rosstat-2026-11-01-29c23391",
+        "ransomlook-synergy-co-id-20261101"
       ]
     },
     {
@@ -3257,12 +3258,13 @@
     },
     {
       "date": "2026-11-04",
-      "count": 4,
+      "count": 5,
       "incidentIds": [
         "umd-nsw-health-2026-11-04-73deb82d",
         "umd-le-centre-national-de-l-expertise-hospitali-re-c-2026-11-04-6d278b13",
         "umd-level-infinite-proxima-beta-pte-limited-2026-11-04-mw3qs7hl",
-        "umd-bank-sinopac-2026-11-04-04a8165a"
+        "umd-bank-sinopac-2026-11-04-04a8165a",
+        "ransomlook-prospecthillcamberwell-com-au-20261104"
       ]
     },
     {
@@ -3294,8 +3296,15 @@
       ]
     },
     {
+      "date": "2026-11-08",
+      "count": 1,
+      "incidentIds": [
+        "ransomlook-starmark-co-th-20261108"
+      ]
+    },
+    {
       "date": "2026-11-09",
-      "count": 13,
+      "count": 15,
       "incidentIds": [
         "umd-undisclosed-french-slaughterhouse-2026-11-09-02035c1e",
         "umd-brenner-basistunnel-bbt-se-2026-11-09-0c1eb660",
@@ -3309,18 +3318,23 @@
         "umd-iris-plaza-2026-11-09-c7f18ad7",
         "umd-mitsui-sumitomo-insurance-2026-11-09-e12ea431",
         "umd-securities-and-exchange-commission-philippines-2026-11-09-0a48598b",
-        "umd-eztravel-2026-11-09-c253a379"
+        "umd-eztravel-2026-11-09-c253a379",
+        "ransomlook-unic-technology-thailand-co-ltd-20261109",
+        "ransomlook-www-tasteofasia-com-hk-20261109"
       ]
     },
     {
       "date": "2026-11-10",
-      "count": 5,
+      "count": 8,
       "incidentIds": [
         "umd-edion-corporation-2026-11-10-oj8a3ktu",
         "umd-undisclosed-kazakh-government-organization-2026-11-10-cb76576d",
         "umd-undisclosed-romanian-government-organization-2026-11-10-9e3245a5",
         "umd-sph-media-2026-11-10-b8d05188",
-        "umd-chainstack-2026-11-10-c880f39c"
+        "umd-chainstack-2026-11-10-c880f39c",
+        "ransomlook-millimed-thailand-i-herb-20261110",
+        "ransomlook-hong-bao-group-lovelywines-co-th-20261110",
+        "ransomlook-tds-tech-tdstech-com-vn-20261110"
       ]
     },
     {
@@ -3349,19 +3363,30 @@
       ]
     },
     {
+      "date": "2026-11-13",
+      "count": 1,
+      "incidentIds": [
+        "ransomlook-beam-society-ibeam-platform-www-ibeam-hk-20261113"
+      ]
+    },
+    {
       "date": "2026-11-14",
-      "count": 2,
+      "count": 3,
       "incidentIds": [
         "umd-bookeasy-2026-11-14-c7924282",
-        "umd-keisei-electric-railway-co-2026-11-14-c2a9889f"
+        "umd-keisei-electric-railway-co-2026-11-14-c2a9889f",
+        "ransomlook-toyokiki-thailand-com-20261114"
       ]
     },
     {
       "date": "2026-11-15",
-      "count": 2,
+      "count": 5,
       "incidentIds": [
         "umd-sega-fave-corporation-2026-11-15-246da969",
-        "umd-fullerton-health-2026-11-15-970329b7"
+        "umd-fullerton-health-2026-11-15-970329b7",
+        "ransomlook-kayaku-safety-systems-malaysia-sdn-bhd-20261115",
+        "ransomlook-pt-fiber-networks-indonesia-altosdlp-surveillanc-20261115",
+        "ransomlook-pah-com-my-20261115"
       ]
     },
     {
@@ -3375,12 +3400,21 @@
       ]
     },
     {
+      "date": "2026-11-17",
+      "count": 1,
+      "incidentIds": [
+        "ransomlook-ministry-of-health-malaysia-20261117"
+      ]
+    },
+    {
       "date": "2026-11-18",
-      "count": 3,
+      "count": 5,
       "incidentIds": [
         "umd-wellington-it-2026-11-18-b8e27c29",
         "umd-osaki-electric-2026-11-18-47036f9e",
-        "umd-global-commercial-technology-co-ltd-2026-11-18-5hts3g3s"
+        "umd-global-commercial-technology-co-ltd-2026-11-18-5hts3g3s",
+        "ransomlook-cih-com-vn-20261118",
+        "ransomlook-asia-fm-taiwan-inc-leaks-20261118"
       ]
     },
     {
@@ -3392,7 +3426,7 @@
     },
     {
       "date": "2026-11-20",
-      "count": 8,
+      "count": 9,
       "incidentIds": [
         "umd-total-waste-solutions-tws-2026-11-20-51c80ca7",
         "umd-ministry-of-home-affairs-india-2026-11-20-ba35bb10",
@@ -3401,7 +3435,16 @@
         "umd-sbc-medical-group-ltd-2026-11-20-b61e72fa",
         "umd-plaid-inc-karte-2026-11-20-d6528570",
         "umd-new-zealand-defence-force-2026-11-20-8qcyygia",
-        "umd-joyride-ph-2026-11-20-f0bfc181"
+        "umd-joyride-ph-2026-11-20-f0bfc181",
+        "ransomlook-wakao-co-jp-20261120"
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "count": 2,
+      "incidentIds": [
+        "ransomlook-tiic-com-ph-20261121",
+        "ransomlook-santak-com-sg-20261121"
       ]
     },
     {
@@ -3413,10 +3456,11 @@
     },
     {
       "date": "2026-11-23",
-      "count": 2,
+      "count": 3,
       "incidentIds": [
         "umd-l-t-technology-services-2026-11-23-67df74be",
-        "umd-samsung-securities-2026-11-23-94eb2402"
+        "umd-samsung-securities-2026-11-23-94eb2402",
+        "ransomlook-obriengroupaustralia-com-au-20261123"
       ]
     },
     {
@@ -3495,23 +3539,43 @@
     },
     {
       "date": "2026-12-02",
-      "count": 1,
+      "count": 2,
       "incidentIds": [
-        "umd-govern-d-andorra-portal-de-l-empleat-2026-12-02-3e363f36"
+        "umd-govern-d-andorra-portal-de-l-empleat-2026-12-02-3e363f36",
+        "ransomlook-starwood-furniture-indonesia-20261202"
       ]
     },
     {
       "date": "2026-12-03",
-      "count": 1,
+      "count": 18,
       "incidentIds": [
-        "uob-kay-hian-2026"
+        "uob-kay-hian-2026",
+        "pcgg-breach-notice-2026",
+        "dict-ph-breach-notice-2026",
+        "pagcor-breach-notice-2026",
+        "doj-oadr-breach-notice-2026",
+        "pcg-ph-breach-notice-2026",
+        "dti-ph-breach-notice-2026",
+        "phivolcs-breach-notice-2026",
+        "neust-breach-notice-2026",
+        "ucn-ph-breach-notice-2026",
+        "dilg-ouso-breach-notice-2026",
+        "bjmp-breach-notice-2026",
+        "doh-caraga-breach-notice-2026",
+        "lnu-ph-breach-notice-2026",
+        "up-pgh-breach-notice-2026",
+        "da-ph-breach-notice-2026",
+        "psa-ph-breach-notice-2026",
+        "omb-ph-breach-notice-2026"
       ]
     },
     {
       "date": "2026-12-04",
-      "count": 1,
+      "count": 3,
       "incidentIds": [
-        "shadowcloud-taiwan-2026"
+        "shadowcloud-taiwan-2026",
+        "ransomlook-progas-com-au-20261204",
+        "ransomlook-pascongroup-com-au-20261204"
       ]
     },
     {
@@ -3529,18 +3593,29 @@
       ]
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-07",
       "count": 1,
       "incidentIds": [
-        "woolworths-online-2026"
+        "ransomlook-cypress-com-tw-20261207"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "count": 2,
+      "incidentIds": [
+        "woolworths-online-2026",
+        "ransomlook-mandom-malaysia-sdn-bhd-20261208"
       ]
     },
     {
       "date": "2026-12-10",
-      "count": 2,
+      "count": 5,
       "incidentIds": [
         "changi-airport-2026",
-        "icecream-media-2026"
+        "icecream-media-2026",
+        "ransomlook-forhealth-group-australia-20261210",
+        "ransomlook-cabrini-health-australia-20261210",
+        "ransomlook-mind-australia-20261210"
       ]
     },
     {
@@ -3560,10 +3635,12 @@
     },
     {
       "date": "2026-12-14",
-      "count": 2,
+      "count": 4,
       "incidentIds": [
         "acnc-charity-portal-2026",
-        "parking-sg-2026"
+        "parking-sg-2026",
+        "ransomlook-cgw-com-au-20261214",
+        "ransomlook-cgn-korea-holdings-co-ltd-20261214"
       ]
     },
     {
@@ -3575,9 +3652,17 @@
     },
     {
       "date": "2026-12-16",
-      "count": 1,
+      "count": 9,
       "incidentIds": [
-        "eclass-2026"
+        "eclass-2026",
+        "ransomlook-legalaid-nsw-gov-au-20261216",
+        "ransomlook-metrofin-com-au-20261216",
+        "ransomlook-muh-org-au-20261216",
+        "ransomlook-hearing-com-au-20261216",
+        "ransomlook-bom-gov-au-20261216",
+        "ransomlook-r-f-property-australia-20261216",
+        "ransomlook-warrigal-com-au-20261216",
+        "ransomlook-amanaliving-com-au-20261216"
       ]
     },
     {
@@ -3590,57 +3675,90 @@
     },
     {
       "date": "2026-12-18",
-      "count": 1,
+      "count": 2,
       "incidentIds": [
-        "oceania-healthcare-2026"
+        "oceania-healthcare-2026",
+        "ransomlook-pepsi-cola-products-philippines-inc-pcppi-20261218"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "count": 6,
+      "incidentIds": [
+        "ransomlook-tonkin-com-au-20261221",
+        "ransomlook-uq-edu-au-20261221",
+        "ransomlook-wehi-edu-au-20261221",
+        "ransomlook-matchworks-com-au-20261221",
+        "ransomlook-metlifecare-co-nz-20261221",
+        "ransomlook-niwa-co-nz-20261221"
       ]
     },
     {
       "date": "2026-12-22",
-      "count": 3,
+      "count": 4,
       "incidentIds": [
         "rhcnz-2026",
         "bpac-clinical-solutions-2026",
-        "taumata-arowai-2026"
+        "taumata-arowai-2026",
+        "ransomlook-aw-indonesia-20261222"
       ]
     },
     {
       "date": "2026-12-23",
-      "count": 2,
+      "count": 3,
       "incidentIds": [
         "fmg-2026",
-        "regis-healthcare-2026"
+        "regis-healthcare-2026",
+        "kfc-japan-2026"
       ]
     },
     {
       "date": "2026-12-24",
-      "count": 5,
+      "count": 7,
       "incidentIds": [
         "foodstuffs-nz-2026",
         "maybank2u-2026",
         "seremban-whatsapp-impersonation-2026",
         "nhg-health-crm-2026",
-        "dell-international-korea-2026"
+        "dell-international-korea-2026",
+        "cambodia-banks-nbc-2026",
+        "snuh-kpn-payment-2026"
       ]
     },
     {
       "date": "2026-12-25",
-      "count": 2,
+      "count": 4,
       "incidentIds": [
         "coastguard-nz-2026",
-        "digital-agency-mynaportal-2026"
+        "digital-agency-mynaportal-2026",
+        "korea-customs-travellers-2026",
+        "ransomlook-esmt-https-www-esmt-com-tw-en-20261225"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "count": 7,
+      "incidentIds": [
+        "ransomlook-goodoc-20261226",
+        "ransomlook-law-firm-hyun-20261226",
+        "ransomlook-shinyoung-20261226",
+        "ransomlook-cpm-agriculture-co-th-20261226",
+        "ransomlook-kokensha-jp-20261226",
+        "ransomlook-bp-sinopec-com-sg-20261226",
+        "ransomlook-durq-com-tw-20261226"
       ]
     },
     {
       "date": "2026-12-27",
-      "count": 6,
+      "count": 7,
       "incidentIds": [
         "nz-police-riod-2026",
         "hellofresh-2026",
         "kmart-yotpo-2026",
         "skycity-omnihyper-2026",
         "bunnings-2026",
-        "doordash-2026"
+        "doordash-2026",
+        "nguyen-tri-phuong-hospital-2026"
       ]
     }
   ]

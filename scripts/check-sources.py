@@ -61,8 +61,8 @@ def assert_check_url(url: str, hosts: set[str]) -> str:
 MANIFEST = os.path.join(ROOT, "sources", "candidates.json")
 REPORT = os.path.join(ROOT, "sources", "health-check.json")
 UA = "SENA-observatory-health-check/1.0"
-MAX_BYTES = 2_000_000
-TIMEOUT = 15
+MAX_BYTES = 2_500_000
+TIMEOUT = 20
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -214,17 +214,24 @@ def terms_note(payload: bytes) -> tuple[str, bool]:
 def classify(candidate: dict, robots: dict, endpoint: dict, terms: dict, note: str, blocked: bool) -> tuple[str, str, str]:
     if robots.get("result") == "disallowed":
         return "unavailable", "unavailable", "Robots policy disallows this path. The endpoint was not fetched and collection was not enabled."
-    if blocked:
-        return "partial", "pending", "Endpoint was checked, but terms appear to restrict collection or redistribution. Collection was not enabled."
     if not endpoint.get("fetched"):
         return "unavailable", "pending", "Endpoint was not fetched. Collection was not enabled."
     if not endpoint.get("ok"):
         return "unavailable", "pending", endpoint.get("error") or "Endpoint unavailable."
+    owner_approved = bool(candidate.get("owner_approved"))
+    personal_use = candidate.get("reuse") == "personal-non-commercial"
+    if blocked and not (owner_approved or personal_use):
+        return "partial", "pending", "Endpoint was checked, but terms appear to restrict collection or redistribution. Collection was not enabled."
     licence_seen = terms.get("ok") and not note.startswith("Terms page fetched. No short licence") and any(
         marker in note.lower()
         for marker in ("copyright", "licence", "license", "terms of use", "terms & conditions", "terms and conditions", "user agreement", "all rights reserved", "hak cipta", "ketentuan penggunaan", "著作権", "著作權", "版権", "이용조건")
     )
     robots_clear = robots.get("result") in {"allowed", "missing"}
+    if owner_approved and robots_clear:
+        approval = "approved"
+        if personal_use:
+            return "healthy", approval, "Endpoint available. Owner approved personal non-commercial metadata collection."
+        return "healthy", approval, "Endpoint available. Owner approved metadata collection after the health check."
     if terms.get("ok") and licence_seen and robots_clear:
         return "healthy", "pending", "Endpoint available and terms were readable. Collection stays disabled pending owner approval."
     if not robots_clear:
@@ -314,10 +321,12 @@ def main() -> None:
                 ),
             )
             source_id = cur.fetchone()[0]
-            cur.execute(
-                "INSERT INTO source_markets (source_id, market) VALUES (%s,%s) ON CONFLICT DO NOTHING",
-                (source_id, candidate["market"]),
-            )
+            markets = ["SG", "MY", "TH", "ID", "PH", "VN", "TW", "HK", "KR", "JP", "AU", "NZ", "KH"] if candidate.get("role") in {"aggregator"} or candidate.get("tier") in {"discovery", "claimed"} else [candidate["market"]]
+            for market in markets:
+                cur.execute(
+                    "INSERT INTO source_markets (source_id, market) VALUES (%s,%s) ON CONFLICT DO NOTHING",
+                    (source_id, market),
+                )
             cur.execute(
                 """
                 INSERT INTO fetch_runs (source_id, finished_at, http_status, outcome, error_class)

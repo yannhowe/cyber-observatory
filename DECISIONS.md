@@ -26,6 +26,9 @@
 - One shell scrubber owns playback. It writes `from`, `to`, `asOf`, and `playbackDate` on the shared filter object so later globe, map, graph, and chart mounts can follow the same clock.
 - On 27 December 2026 Yann approved official regional feeds and a review of public disclosures into incidents. Collection stayed metadata-only. TWCERT/CC, CNA, Malay Mail and RNZ reuse terms still need an owner decision before any wider reuse; titles and outbound links stay in the same short-summary pattern as the existing incident pages.
 - PDPC terms restrict automated copying without permission, so the PDPC listing was not collected. Public PDPC decision pages were still reviewed as incident sources.
+- On 27 December 2026 Yann approved personal non-commercial collection of TWCERT/CC, CNA, Malay Mail, RNZ, and PDPC Singapore, and removed the reuse-terms holds for those sources. Collection remains metadata-only.
+- Local national news RSS in SENA is Tier-1 discovery. A discovered item is upgraded to a company or regulator notice when one is available.
+- RansomLook is the primary ransomware leak-site tracker. Its rows are published as `claimed` and stay distinct from confirmed breaches. Dedup uses organisation aliases, market, and disclosure date within 30 days, plus group and victim or `misp_uuid` for claims.
 - Reviewed incidents record organisation sector as industry and `incident_markets` as location. Actors, CVEs and ATT&CK terms are left empty unless a public report supports them.
 - The static observatory JSON in `apps/observatory/public/data` is re-exported from the reviewed `real-incidents.sql`. Actor, CVE, taxonomy and severity stay empty when that SQL has no evidenced codes.
 

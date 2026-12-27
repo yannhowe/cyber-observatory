@@ -16,7 +16,7 @@ Array of incident records.
 | `sectors` | string[] | Organisation sectors |
 | `eventTypes` | string[] | Recorded event types |
 | `severity` | string | Empty when the source row has no severity code |
-| `confidence` | string | `high` from confirmed status, `medium` from reported status |
+| `confidence` | string | `high` from confirmed status, `medium` from reported status, `low` from claimed status |
 | `occurredAt` | string | Disclosure date `YYYY-MM-DD` |
 | `summary` | string | Short public summary |
 | `sources` | `{title,url,publisher}[]` | Cited public reports |
@@ -24,7 +24,7 @@ Array of incident records.
 | `actors` | string[] | Named actors from SQL assertions when a public source or the UMD workbook records them; otherwise empty |
 | `cves` | string[] | Empty until a public report names a CVE with regional evidence |
 | `geo` | `{market,lat,lon}[]` | Country or observatory-market centroids, not incident locations |
-| `status` | string | `confirmed` or `reported` |
+| `status` | string | `confirmed`, `reported`, or `claimed`. Claimed leak-site allegations stay distinct from confirmed breaches |
 | `severityRationale` | string | Source rationale text |
 | `organisations` | `{id,name,sector}[]` | Linked organisations |
 | `citations` | object[] | Evidence locators with source URL |
