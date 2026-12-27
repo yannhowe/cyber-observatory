@@ -48,19 +48,12 @@ export const JPAC_BOUNDS: [[number, number], [number, number]] = [
   [186, 54],
 ];
 
-export const GLOBAL_BOUNDS: [[number, number], [number, number]] = [
-  [-168, -56],
-  [192, 74],
-];
-
-export function mapBoundsForRegion(region: "jpac" | "global"): [[number, number], [number, number]] {
-  return region === "global" ? GLOBAL_BOUNDS : JPAC_BOUNDS;
+export function mapBoundsForRegion(_region?: "jpac"): [[number, number], [number, number]] {
+  return JPAC_BOUNDS;
 }
 
-export function globeHomeForRegion(region: "jpac" | "global") {
-  return region === "global"
-    ? { lat: 18, lng: 12, altitude: 2.35 }
-    : { lat: 6, lng: 122, altitude: 1.72 };
+export function globeHomeForRegion(_region?: "jpac") {
+  return { lat: 6, lng: 122, altitude: 1.72 };
 }
 
 function ringCentroid(ring: Position[]): { lon: number; lat: number; area: number } | null {

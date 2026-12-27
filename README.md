@@ -1,12 +1,12 @@
-# Open Directory of Cyber Incidents
+# JAPAC Open Directory of Cyber Incidents
 
 **Live site:** [https://yannhowe.github.io/cyber-observatory/](https://yannhowe.github.io/cyber-observatory/)
 
-Personal independent public directory maintained by Yann Howe Kwan. The published corpus is 943 real disclosed incidents, including claimed leak-site rows kept distinct from confirmed breaches. Parser fixtures stay in worker tests and are not published. Each published row keeps cited sources and does not invent missing fields.
+Personal independent public directory maintained by Yann Howe Kwan. The published static corpus is 684 real disclosed JPAC incidents, including claimed leak-site rows kept distinct from confirmed breaches. The reviewed SQL corpus still holds 943 real incidents so public codes stay stable. Parser fixtures stay in worker tests and are not published. Each published row keeps cited sources and does not invent missing fields.
 
 ## What the live site shows
 
-Region defaults to **JPAC**. **Global** reveals every exported market. Counts are published records, not attack rates.
+The directory is JPAC-only. Counts are published records, not attack rates.
 
 Shipped tabs are **Spatial**, **Analytics**, **Graph**, and **Directory**. **Spatial** is the default.
 
@@ -14,7 +14,7 @@ Shipped tabs are **Spatial**, **Analytics**, **Graph**, and **Directory**. **Spa
 - **Spatial** shows a 3D Globe and a 2D Map with an incident-count choropleth and legend. Neither toolbar shows activity, severity, or sector overlay buttons. A market pill or map hotspot opens a flyout drawer listing the filtered incidents for that market.
 - **Graph** opens a focused relationship slice by default, with **Focused**, **Top 100**, and **All**, plus a `Showing X of Y nodes` caption.
 - **Directory** (`?tab=directory` or legacy `?view=directory`) lists Incidents, Companies, Adversaries, and Source Reports for the current filtered corpus. Tables support in-tab search, column sort, and client-side CSV or JSON export. Row click opens the existing flyout. Legacy `?view=record` links open Spatial. Legacy `?view=graph` still opens Graph. Address-bar URLs restore the current tab, filters, Graph node, and drawer.
-- **From** and **Through** date inputs sit with a dual-thumb slider and filter the current view. **Reset all filters** restores JPAC and the full exported window. Clicking the header logo or title clears filters and drawers and returns to Spatial home with a clean URL.
+- **From** and **Through** date inputs sit with a dual-thumb slider and filter the current view. **Reset all filters** restores the JPAC directory and the full exported window. Clicking the header logo or title clears filters and drawers and returns to Spatial home with a clean URL.
 - Permanent public IDs are `INC-YYYY-NNNN` for incidents and `RPT-YYYY-NNNN` for cited reports.
 
 The flyout drawer still holds the market incident list, incident detail, Back, clickable sources, and the **Record** lens. Flyout cards stay inside the drawer width.

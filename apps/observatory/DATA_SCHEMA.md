@@ -51,7 +51,7 @@ Array of incident records.
 
 ## `markets.json`
 
-Array covering the 13 observatory markets, followed by any additional country codes present on exported incidents.
+Array covering the 27 JPAC markets: `JP, KR, TW, HK, MO, CN, SG, MY, ID, TH, VN, PH, KH, LA, MM, BN, TL, AU, NZ, IN, PK, BD, LK, NP, MN, PG, FJ`. The published static export omits every non-JPAC market and every incident with no JPAC market.
 
 | Field | Type |
 |---|---|
@@ -64,7 +64,7 @@ Array covering the 13 observatory markets, followed by any additional country co
 
 A zero count means no exported incident is linked to that market. It is not a claim that no activity occurred.
 
-The static UI defaults to a JPAC region scope. That scope is a client filter. `markets.json` and `incidents.json` still export every reviewed market and incident.
+The static UI is JPAC-only. `incidents.json`, `markets.json`, `graph.json`, `timeline.json`, and `meta.json` publish only JPAC incidents and markets. `apps/web/data/real-incidents.sql` still holds the full reviewed corpus so public `INC-YYYY-NNNN` and `RPT-YYYY-NNNN` codes for JPAC rows stay stable.
 
 ## `graph.json`
 

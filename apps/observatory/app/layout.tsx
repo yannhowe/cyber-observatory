@@ -24,8 +24,8 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata = {
-  title: "Open Directory of Cyber Incidents",
-  description: "Public, evidence-backed directory of real cyber incidents.",
+  title: "JAPAC Open Directory of Cyber Incidents",
+  description: "Public, evidence-backed JAPAC directory of real cyber incidents.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

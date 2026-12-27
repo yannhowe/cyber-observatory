@@ -31,7 +31,7 @@ const { buildIncidentRows, filterDirectoryRows } = await import("./directory.ts"
 
 const root = dirname(fileURLToPath(import.meta.url));
 const incidents = JSON.parse(readFileSync(join(root, "../public/data/incidents.json"), "utf8"));
-const globalFilters = { ...EMPTY_FILTERS, region: "global" };
+const jpacFilters = { ...EMPTY_FILTERS };
 
 function paletteIncidentHits(query) {
   return incidents.filter(
@@ -48,8 +48,8 @@ test("palette matcher rejects scattered-letter queries such as sgrp and zzz", ()
 });
 
 test("multi-word queries match tokens in any order", () => {
-  const singaporeRansomware = applyFilters(incidents, { ...globalFilters, query: "singapore ransomware" });
-  const ransomwareSingapore = applyFilters(incidents, { ...globalFilters, query: "ransomware singapore" });
+  const singaporeRansomware = applyFilters(incidents, { ...jpacFilters, query: "singapore ransomware" });
+  const ransomwareSingapore = applyFilters(incidents, { ...jpacFilters, query: "ransomware singapore" });
   assert.ok(singaporeRansomware.length > 0);
   assert.deepEqual(
     singaporeRansomware.map((incident) => incident.id).sort(),
@@ -57,8 +57,8 @@ test("multi-word queries match tokens in any order", () => {
   );
   assert.ok(singaporeRansomware.every((incident) => incident.markets.includes("SG")));
 
-  const indonesiaBank = applyFilters(incidents, { ...globalFilters, query: "indonesia bank" });
-  const bankIndonesia = applyFilters(incidents, { ...globalFilters, query: "bank indonesia" });
+  const indonesiaBank = applyFilters(incidents, { ...jpacFilters, query: "indonesia bank" });
+  const bankIndonesia = applyFilters(incidents, { ...jpacFilters, query: "bank indonesia" });
   assert.ok(indonesiaBank.length > 0);
   assert.deepEqual(
     indonesiaBank.map((incident) => incident.id).sort(),
@@ -66,9 +66,9 @@ test("multi-word queries match tokens in any order", () => {
   );
   assert.ok(indonesiaBank.every((incident) => incident.markets.includes("ID")));
 
-  const breachData = applyFilters(incidents, { ...globalFilters, query: "breach data" });
-  const dataBreach = applyFilters(incidents, { ...globalFilters, query: "data breach" });
-  const titledBreach = applyFilters(incidents, { ...globalFilters, query: "Data Breach" });
+  const breachData = applyFilters(incidents, { ...jpacFilters, query: "breach data" });
+  const dataBreach = applyFilters(incidents, { ...jpacFilters, query: "data breach" });
+  const titledBreach = applyFilters(incidents, { ...jpacFilters, query: "Data Breach" });
   assert.ok(breachData.length > 0);
   assert.equal(breachData.length, dataBreach.length);
   assert.equal(dataBreach.length, titledBreach.length);
@@ -78,7 +78,7 @@ test("multi-word queries match tokens in any order", () => {
 
 test("Singapore matches every SG incident", () => {
   const sgIncidents = incidents.filter((incident) => incident.markets.includes("SG"));
-  const matched = applyFilters(incidents, { ...globalFilters, query: "Singapore" });
+  const matched = applyFilters(incidents, { ...jpacFilters, query: "Singapore" });
   assert.equal(sgIncidents.length, 60);
   assert.ok(sgIncidents.every((incident) => matched.some((row) => row.id === incident.id)));
   assert.ok(paletteIncidentHits("Singapore").length >= sgIncidents.length);
@@ -86,8 +86,8 @@ test("Singapore matches every SG incident", () => {
 
 test("Cloud / CSPM matches cloud-cspm incidents", () => {
   const classified = incidents.filter((incident) => (incident.controlCategories ?? []).includes("cloud-cspm"));
-  const matched = applyFilters(incidents, { ...globalFilters, query: "Cloud / CSPM" });
-  assert.equal(classified.length, 38);
+  const matched = applyFilters(incidents, { ...jpacFilters, query: "Cloud / CSPM" });
+  assert.equal(classified.length, 30);
   assert.ok(classified.every((incident) => matched.some((row) => row.id === incident.id)));
   assert.ok(matched.every((incident) => (incident.controlCategories ?? []).includes("cloud-cspm")));
   assert.ok(paletteIncidentHits("Cloud / CSPM").every((incident) => (incident.controlCategories ?? []).includes("cloud-cspm")));
@@ -98,12 +98,12 @@ test("US matches the market code as a whole token rather than letters inside oth
     const haystack = `${incident.name} ${incident.summary} ${incident.markets.join(" ")}`.toLowerCase();
     return haystack.includes("us");
   });
-  const matched = applyFilters(incidents, { ...globalFilters, query: "US" });
+  const matched = applyFilters(incidents, { ...jpacFilters, query: "US" });
   const usMarket = incidents.filter((incident) => incident.markets.includes("US"));
-  assert.ok(substringHits.length > 500);
+  assert.ok(substringHits.length > 100);
+  assert.equal(usMarket.length, 0);
+  assert.equal(matched.length, 0);
   assert.ok(matched.length < substringHits.length);
-  assert.ok(usMarket.every((incident) => matched.some((row) => row.id === incident.id)));
-  assert.ok(matched.every((incident) => incident.markets.includes("US")));
   const unrelated = incidents.find(
     (incident) => !incident.markets.includes("US") && `${incident.summary} ${incident.name}`.toLowerCase().includes("us"),
   );
@@ -112,7 +112,7 @@ test("US matches the market code as a whole token rather than letters inside oth
 });
 
 test("IN does not match every incident through the letters inside ordinary words", () => {
-  const matched = applyFilters(incidents, { ...globalFilters, query: "IN" });
+  const matched = applyFilters(incidents, { ...jpacFilters, query: "IN" });
   const india = incidents.filter((incident) => incident.markets.includes("IN"));
   assert.ok(india.length > 0);
   assert.ok(matched.length < incidents.length);

@@ -82,11 +82,11 @@ test("an empty industry param means all industries, not the first facet", () => 
   assert.equal(sessionToParams(session).has("industry"), false);
 });
 
-test("region=global round-trips and an omitted region means the JPAC default", () => {
-  const globalSession = parseSessionParams(new URLSearchParams("region=global&location=US"));
-  assert.equal(globalSession.filters.region, "global");
-  assert.deepEqual(globalSession.filters.markets, ["US"]);
-  assert.equal(sessionToParams(globalSession).get("region"), "global");
+test("legacy region=global is ignored and non-JPAC locations drop out of the session", () => {
+  const legacy = parseSessionParams(new URLSearchParams("region=global&location=US,SG"));
+  assert.equal(legacy.filters.region, "jpac");
+  assert.deepEqual(legacy.filters.markets, ["SG"]);
+  assert.equal(sessionToParams(legacy).has("region"), false);
   const omitted = parseSessionParams(new URLSearchParams("industry=healthcare"));
   assert.equal(omitted.filters.region, "jpac");
   assert.equal(sessionToParams(omitted).has("region"), false);
@@ -160,21 +160,15 @@ test("control=cloud-cspm restores the widened Cloud / CSPM counts from the regen
   const session = parseSessionParams(new URLSearchParams("control=cloud-cspm"), defaultSession());
   assert.deepEqual(session.filters.controlCategories, ["cloud-cspm"]);
   assert.equal(sessionToParams(session).get("control"), "cloud-cspm");
-  const globalMatches = applyFilters(incidents, {
-    ...EMPTY_FILTERS,
-    ...session.filters,
-    region: "global",
-  });
   const jpacMatches = applyFilters(incidents, {
     ...EMPTY_FILTERS,
     ...session.filters,
     region: "jpac",
   });
-  assert.equal(incidents.filter((incident) => (incident.controlCategories || []).includes("cloud-cspm")).length, 38);
-  assert.equal(globalMatches.length, 38);
+  assert.equal(incidents.filter((incident) => (incident.controlCategories || []).includes("cloud-cspm")).length, 30);
   assert.equal(jpacMatches.length, 30);
   assert.ok(jpacMatches.every((incident) => incidentInScope(incident, { ...EMPTY_FILTERS, region: "jpac" })));
-  assert.ok(globalMatches.some((incident) => incident.incidentCode === "INC-2024-0029"));
+  assert.ok(jpacMatches.some((incident) => incident.incidentCode === "INC-2024-0029"));
 });
 
 test("legacy record view params fall back to Spatial and graph stays Graph", async () => {
@@ -244,7 +238,7 @@ test("serialize omits defaults and deserialize restores a full shareable view", 
     filters: {
       ...defaultSession().filters,
       query: "filmworks",
-      region: "global",
+      region: "jpac",
       sectors: ["Information"],
       industry: ["Information"],
       markets: ["JP"],
@@ -408,7 +402,7 @@ test("header brand home reset clears filters, drawers, drill-down, and URL param
     defaultSession(),
   );
   assert.equal(busy.view, "graph");
-  assert.equal(busy.filters.region, "global");
+  assert.equal(busy.filters.region, "jpac");
   assert.equal(busy.filters.query, "filmworks");
   assert.deepEqual(busy.filters.markets, ["JP"]);
   assert.deepEqual(busy.filters.sectors, ["Information"]);
@@ -462,8 +456,9 @@ test("header brand home reset clears filters, drawers, drill-down, and URL param
   assert.match(appSource, /onClick=\{resetToHome\}/);
   assert.match(appSource, /function resetToHome\(\)/);
   assert.match(appSource, /commitSession\(homeSession\(\), "push"\)/);
-  assert.match(appSource, /<h1 className="reveal-heading">Open Directory of Cyber Incidents<\/h1>/);
-  assert.match(appSource, /Public evidence-backed record/);
+  assert.match(appSource, /<h1 className="reveal-heading">JAPAC Open Directory of Cyber Incidents<\/h1>/);
+  assert.match(appSource, /JAPAC evidence-backed record/);
+  assert.match(appSource, /commitSession\(homeSession\(\), "push"\)/);
   assert.match(cssSource, /\.brand \{[\s\S]*cursor: pointer/);
   assert.match(cssSource, /\.brand:focus-visible/);
   assert.match(cssSource, /\.masthead \{[\s\S]*z-index: 60/);

@@ -30,7 +30,7 @@ import {
 } from "@/lib/graph-url";
 import { incidentsForIds, incidentsForMarket } from "@/lib/market-list";
 import { resolveSliceMembers } from "@/lib/slice";
-import { incidentInScope, regionAllowsMarket, visibleIncidentMarkets, visibleMarkets } from "@/lib/region";
+import { incidentInScope, visibleIncidentMarkets, visibleMarkets } from "@/lib/region";
 import { reportedAffectedIndividuals, uniqueVictimOrganisations } from "@/lib/metrics";
 import {
   DEFAULT_DIRECTORY_SORT,
@@ -50,7 +50,6 @@ import type {
   Incident,
   ObservatoryData,
   PresetView,
-  RegionScope,
   SessionState,
   SpatialSurface,
   VizSelection,
@@ -468,7 +467,7 @@ function ObservatoryShell() {
   if (error) {
     return (
       <main className="stage">
-        <h1>Open Directory of Cyber Incidents</h1>
+        <h1>JAPAC Open Directory of Cyber Incidents</h1>
         <p>{error}</p>
       </main>
     );
@@ -481,7 +480,7 @@ function ObservatoryShell() {
   const viz = { data, filters, onSelect, timeMs, playing: false };
   const shareUrl = typeof window === "undefined" ? "" : shareableUrl(session);
   const directoryCopy =
-    "Public, evidence-backed directory of real cyber incidents. Counts are published records, not attack rates.";
+    "Public, evidence-backed JAPAC directory of real cyber incidents. Counts are published records, not attack rates.";
   const showGlobe = session.spatial !== "map";
   const showMap = session.spatial !== "globe";
 
@@ -496,8 +495,8 @@ function ObservatoryShell() {
         >
           <span className="reticle" aria-hidden="true" />
           <span className="brand-copy">
-            <h1 className="reveal-heading">Open Directory of Cyber Incidents</h1>
-            <p>Public evidence-backed record</p>
+            <h1 className="reveal-heading">JAPAC Open Directory of Cyber Incidents</h1>
+            <p>JAPAC evidence-backed record</p>
           </span>
         </button>
         <div className="mast-actions">
@@ -545,28 +544,8 @@ function ObservatoryShell() {
             markets={visibleMarkets(data.markets, filters)}
             selectedIndustry={filters.sectors[0] ?? ""}
             selectedLocation={filters.markets[0] ?? ""}
-            region={filters.region}
             onIndustry={(value) => patchFilters({ sectors: value ? [value] : [], industry: value ? [value] : [] })}
             onLocation={(value) => patchFilters({ markets: value ? [value] : [], location: value ? [value] : [] })}
-            onRegion={(region: RegionScope) => {
-              const location = filters.markets.filter((code) => regionAllowsMarket(code, region));
-              const keepIncident = !selected || selected.markets.some((code) => regionAllowsMarket(code, region));
-              const keepMarket = !selectedMarket || regionAllowsMarket(selectedMarket, region);
-              const keepGroup = selectedGroup?.kind !== "slice";
-              commitSession(
-                (current) => ({
-                  ...current,
-                  incidentId: keepIncident ? current.incidentId : "",
-                  country: keepMarket ? current.country : "",
-                  groupKind: keepIncident && keepGroup ? current.groupKind : "",
-                  groupKey: keepIncident && keepGroup ? current.groupKey : "",
-                  slice: keepGroup ? current.slice : "",
-                  sliceTitle: keepGroup ? current.sliceTitle : "",
-                  filters: withPlaybackClock({ ...current.filters, region, markets: location, location }),
-                }),
-                "replace",
-              );
-            }}
             onReset={resetAllFilters}
           />
 
@@ -610,7 +589,7 @@ function ObservatoryShell() {
                   <p className="muted telemetry">
                     {incidents.length} incidents
                     {filters.sectors[0] ? ` · ${filters.sectors[0]}` : ""}
-                    {filters.markets[0] ? ` · ${filters.markets[0]}` : filters.region === "jpac" ? " · JPAC" : ""}
+                    {filters.markets[0] ? ` · ${filters.markets[0]}` : " · JPAC"}
                   </p>
                 </div>
                 {showGlobe ? (

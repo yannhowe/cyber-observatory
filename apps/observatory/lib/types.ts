@@ -166,7 +166,7 @@ export type ObservatoryData = {
   meta: ObservatoryMeta;
 };
 
-export type RegionScope = "jpac" | "global";
+export type RegionScope = "jpac";
 
 export type FilterState = {
   query: string;
