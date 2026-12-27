@@ -72,7 +72,7 @@ function SheetContent({
           <SheetPrimitive.Close data-slot="sheet-close" asChild>
             <Button
               variant="ghost"
-              className="absolute top-2 right-2 size-11 rounded-xl text-foreground/80 hover:bg-muted"
+              className="absolute top-2 right-2 z-20 size-11 rounded-xl text-foreground/80 hover:bg-muted"
               size="icon"
             >
               <XIcon
