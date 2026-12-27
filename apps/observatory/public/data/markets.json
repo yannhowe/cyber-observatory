@@ -2,13 +2,13 @@
   {
     "code": "SG",
     "name": "Singapore",
-    "incidentCount": 58,
+    "incidentCount": 60,
     "severityBreakdown": {
       "critical": 1,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 57
+      "unspecified": 59
     },
     "lat": 1.3521,
     "lon": 103.8198
@@ -16,13 +16,13 @@
   {
     "code": "MY",
     "name": "Malaysia",
-    "incidentCount": 10,
+    "incidentCount": 14,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 10
+      "unspecified": 14
     },
     "lat": 4.2105,
     "lon": 101.9758
@@ -30,13 +30,13 @@
   {
     "code": "TH",
     "name": "Thailand",
-    "incidentCount": 27,
+    "incidentCount": 33,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 27
+      "unspecified": 33
     },
     "lat": 15.87,
     "lon": 100.9925
@@ -44,13 +44,13 @@
   {
     "code": "ID",
     "name": "Indonesia",
-    "incidentCount": 16,
+    "incidentCount": 20,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 16
+      "unspecified": 20
     },
     "lat": -0.7893,
     "lon": 113.9213
@@ -58,13 +58,13 @@
   {
     "code": "PH",
     "name": "Philippines",
-    "incidentCount": 43,
+    "incidentCount": 62,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 43
+      "unspecified": 62
     },
     "lat": 12.8797,
     "lon": 121.774
@@ -72,13 +72,13 @@
   {
     "code": "VN",
     "name": "Vietnam",
-    "incidentCount": 15,
+    "incidentCount": 18,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 15
+      "unspecified": 18
     },
     "lat": 14.0583,
     "lon": 108.2772
@@ -86,13 +86,13 @@
   {
     "code": "TW",
     "name": "Taiwan",
-    "incidentCount": 38,
+    "incidentCount": 42,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 38
+      "unspecified": 42
     },
     "lat": 23.6978,
     "lon": 120.9605
@@ -100,13 +100,13 @@
   {
     "code": "HK",
     "name": "Hong Kong",
-    "incidentCount": 22,
+    "incidentCount": 24,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 22
+      "unspecified": 24
     },
     "lat": 22.3193,
     "lon": 114.1694
@@ -114,13 +114,13 @@
   {
     "code": "KR",
     "name": "South Korea",
-    "incidentCount": 95,
+    "incidentCount": 101,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 95
+      "unspecified": 101
     },
     "lat": 35.9078,
     "lon": 127.7669
@@ -128,13 +128,13 @@
   {
     "code": "JP",
     "name": "Japan",
-    "incidentCount": 126,
+    "incidentCount": 129,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 126
+      "unspecified": 129
     },
     "lat": 36.2048,
     "lon": 138.2529
@@ -142,13 +142,13 @@
   {
     "code": "AU",
     "name": "Australia",
-    "incidentCount": 100,
+    "incidentCount": 120,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 100
+      "unspecified": 120
     },
     "lat": -25.2744,
     "lon": 133.7751
@@ -156,13 +156,13 @@
   {
     "code": "NZ",
     "name": "New Zealand",
-    "incidentCount": 39,
+    "incidentCount": 41,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 39
+      "unspecified": 41
     },
     "lat": -40.9006,
     "lon": 174.886
@@ -170,13 +170,13 @@
   {
     "code": "KH",
     "name": "Cambodia",
-    "incidentCount": 0,
+    "incidentCount": 1,
     "severityBreakdown": {
       "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unspecified": 0
+      "unspecified": 1
     },
     "lat": 12.5657,
     "lon": 104.991

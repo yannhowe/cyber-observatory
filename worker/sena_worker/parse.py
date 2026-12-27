@@ -5,7 +5,7 @@ import json
 from defusedxml import ElementTree as ET
 
 
-MAX_BYTES = 1_000_000
+MAX_BYTES = 2_500_000
 
 
 class ParseError(ValueError):
@@ -28,16 +28,29 @@ def parse_feed(method: str, payload: bytes) -> list[dict]:
 
 def _parse_json(payload: bytes) -> list[dict]:
     data = json.loads(payload.decode("utf-8"))
-    items = data["items"] if isinstance(data, dict) else data
+    items = data["items"] if isinstance(data, dict) and "items" in data else data
+    if not isinstance(items, list):
+        raise ParseError("json feed is not a list")
     out = []
     for item in items:
+        if not isinstance(item, dict):
+            continue
+        title = str(item.get("title") or item.get("post_title") or "")[:300]
+        url = str(item.get("url") or item.get("link") or "")
+        published = str(item.get("published") or item.get("discovered") or "")
+        group = str(item.get("group_name") or "")
+        misp_uuid = str(item.get("misp_uuid") or "")
+        if group and title:
+            title = f"{group}: {title}"[:300]
         out.append(
             {
-                "title": str(item.get("title", ""))[:300],
-                "url": str(item.get("url", "")),
+                "title": title,
+                "url": url,
                 "language": str(item.get("language", "und")),
-                "published": str(item.get("published", "")),
-                "summary": str(item.get("summary", ""))[:500],
+                "published": published,
+                "summary": "",
+                "group_name": group,
+                "misp_uuid": misp_uuid,
             }
         )
     return out

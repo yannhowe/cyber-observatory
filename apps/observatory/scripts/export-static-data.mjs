@@ -214,6 +214,13 @@ function publisherFromUrl(url) {
     if (host.endsWith("opengovsg.substack.com")) return "Open Government Products";
     if (host.endsWith("bunnings.co.nz") || host.endsWith("bunnings.com.au")) return "Bunnings";
     if (host.endsWith("imda.gov.sg")) return "IMDA";
+    if (host.endsWith("privacy.gov.ph")) return "NPC Philippines";
+    if (host.endsWith("vnexpress.net")) return "VnExpress";
+    if (host.endsWith("phnompenhpost.com")) return "Phnom Penh Post";
+    if (host.endsWith("kfc.co.jp")) return "KFC Japan";
+    if (host.endsWith("yna.co.kr")) return "Yonhap";
+    if (host.endsWith("heraldcorp.com")) return "Herald Business";
+    if (host.endsWith("ransomlook.io")) return "RansomLook";
     return host;
   } catch {
     return "";
@@ -228,6 +235,7 @@ function publisherFor(article) {
 function confidenceFromStatus(status) {
   if (status === "confirmed") return "high";
   if (status === "reported") return "medium";
+  if (status === "claimed") return "low";
   return "";
 }
 
@@ -776,7 +784,8 @@ function buildExport(corpus, catalog) {
       "MITRE ATT&CK terms are labelled observed or inferred and are never invented as official equivalences.",
       "Actor nodes appear in graph.json only when actor fields are populated.",
       "geo coordinates are country or observatory-market centroids, not incident locations.",
-      "confidence is derived from the published status field: confirmed=high, reported=medium.",
+      "confidence is derived from the published status field: confirmed=high, reported=medium, claimed=low.",
+      "Claimed ransomware leak-site allegations stay distinct from confirmed breaches.",
       "UMD Cyber Events Database rows keep cited source URLs and named actors when the workbook provides them.",
       "The exported corpus contains only real published incidents. Demo rows are rejected rather than hidden by a toggle.",
     ],

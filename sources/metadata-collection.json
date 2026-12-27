@@ -12,8 +12,11 @@
     },
     {
       "publisher": "PDPC",
-      "collected": 0,
-      "failure": "source is not healthy"
+      "collected": 10,
+      "seen": 10,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
     },
     {
       "publisher": "CNA",
@@ -22,6 +25,11 @@
       "failure": null,
       "http_status": 200,
       "robots": "allowed"
+    },
+    {
+      "publisher": "MyCERT",
+      "collected": 0,
+      "failure": "source is not healthy"
     },
     {
       "publisher": "CyberSecurity Malaysia",
@@ -43,6 +51,54 @@
       "publisher": "ANTARA",
       "collected": 20,
       "seen": 20,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "NPC Philippines",
+      "collected": 9,
+      "seen": 9,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "Rappler",
+      "collected": 10,
+      "seen": 10,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "GMA SciTech",
+      "collected": 15,
+      "seen": 15,
+      "failure": null,
+      "http_status": 200,
+      "robots": "missing"
+    },
+    {
+      "publisher": "Philstar",
+      "collected": 10,
+      "seen": 10,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "VnExpress",
+      "collected": 40,
+      "seen": 40,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "Tuoi Tre News",
+      "collected": 40,
+      "seen": 40,
       "failure": null,
       "http_status": 200,
       "robots": "allowed"
@@ -125,11 +181,16 @@
     },
     {
       "publisher": "ACSC",
-      "collected": 10,
-      "seen": 10,
+      "collected": 11,
+      "seen": 11,
       "failure": null,
       "http_status": 200,
       "robots": "allowed"
+    },
+    {
+      "publisher": "NCSC",
+      "collected": 0,
+      "failure": "source is not healthy"
     },
     {
       "publisher": "NZ Privacy Commissioner",
@@ -141,7 +202,7 @@
     },
     {
       "publisher": "RNZ",
-      "collected": 40,
+      "collected": 38,
       "seen": 40,
       "failure": null,
       "http_status": 200,
@@ -151,6 +212,62 @@
       "publisher": "CamCERT",
       "collected": 14,
       "seen": 14,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "Phnom Penh Post",
+      "collected": 10,
+      "seen": 10,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "Cambodia Daily",
+      "collected": 20,
+      "seen": 20,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "RansomLook",
+      "collected": 800,
+      "seen": 900,
+      "failure": null,
+      "http_status": 200,
+      "robots": "missing"
+    },
+    {
+      "publisher": "DataBreaches.net",
+      "collected": 10,
+      "seen": 10,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "BleepingComputer",
+      "collected": 15,
+      "seen": 15,
+      "failure": null,
+      "http_status": 200,
+      "robots": "allowed"
+    },
+    {
+      "publisher": "The Record",
+      "collected": 5,
+      "seen": 5,
+      "failure": null,
+      "http_status": 200,
+      "robots": "missing"
+    },
+    {
+      "publisher": "DataBreachToday Asia",
+      "collected": 20,
+      "seen": 20,
       "failure": null,
       "http_status": 200,
       "robots": "allowed"
