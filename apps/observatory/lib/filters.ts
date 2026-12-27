@@ -1,4 +1,5 @@
 import { DEFAULT_REGION, incidentInScope } from "./region";
+import { incidentMatchesSearch } from "./search";
 import type { FilterState, Incident } from "./types";
 
 export const EMPTY_FILTERS: FilterState = {
@@ -69,29 +70,8 @@ export function matchesFilters(incident: Incident, filters: FilterState) {
     );
     if (!matches) return false;
   }
-  if (filters.query.trim()) {
-    const haystack = [
-      incident.name,
-      incident.summary,
-      incident.id,
-      incident.incidentCode,
-      ...incident.sources.map((source) => source.reportCode),
-      ...incident.citations.map((citation) => citation.reportCode),
-      ...incident.markets,
-      ...incident.sectors,
-      ...incident.eventTypes,
-      ...incident.sources.map((source) => `${source.title} ${source.publisher}`),
-      ...incident.actors,
-      ...incident.cves,
-      ...incident.taxonomy.map((term) => `${term.id} ${term.label}`),
-      incident.technicalDetails?.initialAccess ?? "",
-      incident.technicalDetails?.malwareFamily ?? "",
-      incident.technicalDetails?.affectedSystems.join(" ") ?? "",
-      ...(incident.controlCategories ?? []),
-    ]
-      .join(" ")
-      .toLowerCase();
-    if (!haystack.includes(filters.query.trim().toLowerCase())) return false;
+  if (filters.query.trim() && !incidentMatchesSearch(incident, filters.query)) {
+    return false;
   }
   return true;
 }

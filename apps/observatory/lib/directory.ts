@@ -1,5 +1,6 @@
 import { controlCategoryLabel, incidentControlCategories } from "./controlCategories";
 import { organisationKey } from "./metrics";
+import { directoryRowMarketCodes, directoryRowSearchText, matchesSearchQuery } from "./search";
 import type { DirectoryTab, Incident, SortDirection } from "./types";
 
 export type { DirectoryTab, SortDirection };
@@ -236,16 +237,14 @@ export function buildReportRows(incidents: Incident[]): ReportDirectoryRow[] {
 }
 
 export function rowSearchText(row: Record<string, unknown>) {
-  return Object.values(row)
-    .filter((value) => value != null && typeof value !== "object")
-    .join(" ")
-    .toLowerCase();
+  return directoryRowSearchText(row).toLowerCase();
 }
 
 export function filterDirectoryRows<T extends Record<string, unknown>>(rows: T[], query: string) {
-  const needle = query.trim().toLowerCase();
-  if (!needle) return rows;
-  return rows.filter((row) => rowSearchText(row).includes(needle));
+  if (!query.trim()) return rows;
+  return rows.filter((row) =>
+    matchesSearchQuery(rowSearchText(row), query, { marketCodes: directoryRowMarketCodes(row) }),
+  );
 }
 
 function compareValues(left: unknown, right: unknown) {

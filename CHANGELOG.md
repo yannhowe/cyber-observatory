@@ -2,6 +2,14 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 27 December 2026 • Observatory search matching
+
+- Rebased onto `main` at `d2ebbcb` after pull request #41. The incident ingest runbook, header brand home, monthly stacked-bar tooltip totals, canonical Title Case event-type labels, and the taxonomy-normalize export stay in place.
+- Header command palette, filter-rail search, and Directory table search now split the query on whitespace and require every token to match, in any order. Scattered-letter fuzzy matches such as `sgrp` no longer return incidents.
+- Searchable incident text includes full country names, readable control-category labels, summaries, actors, CVEs, and victim organisations, as well as codes, sectors, event types, and report codes.
+- Two-letter market codes such as `US` and `IN` match as market tokens, so they no longer hit unrelated words that merely contain those letters.
+- Clearing a search field and then typing during the 220ms dissolve keeps the new query instead of wiping it.
+
 ## 27 December 2026 • Incident ingest runbook
 
 - Added `INGEST.md` with source-check commands, public-code and vocabulary rules, a worked SQL template, export and validation commands, and a pull-request checklist.

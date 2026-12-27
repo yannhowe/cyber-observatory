@@ -9,6 +9,7 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
+import { paletteIncidentKeywords, paletteIncidentValue } from "@/lib/search";
 import type { Incident, PresetView } from "@/lib/types";
 
 export function CommandPalette({
@@ -57,7 +58,8 @@ export function CommandPalette({
           {incidents.map((incident) => (
             <CommandItem
               key={incident.id}
-              value={`${incident.incidentCode} ${incident.name} ${incident.markets.join(" ")} ${incident.sectors.join(" ")} ${incident.sources.map((source) => source.reportCode).join(" ")}`}
+              value={paletteIncidentValue(incident)}
+              keywords={paletteIncidentKeywords(incident)}
               onSelect={() => onIncident(incident)}
             >
               {incident.incidentCode} · {incident.name}
