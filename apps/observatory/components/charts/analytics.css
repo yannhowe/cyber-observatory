@@ -23,19 +23,23 @@
 .kpi-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.55rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
 }
 
 .kpi-card {
-  border: 1px solid var(--line);
-  background: var(--bg);
-  padding: 0.55rem 0.65rem 0.35rem;
+  border-right: 1px solid var(--line);
+  padding: 0.55rem 0.7rem 0.35rem;
+}
+
+.kpi-card:last-child {
+  border-right: 0;
 }
 
 .kpi-card strong {
   display: block;
-  font-family: var(--font-display), "Newsreader", serif;
-  font-size: 1.2rem;
+  font-family: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+  font-size: 1.15rem;
   font-weight: 500;
 }
 
@@ -58,7 +62,7 @@
 
 .chart-block h3 {
   margin: 0;
-  font-family: var(--font-display), "Newsreader", serif;
+  font-family: var(--font-syne), "Syne", sans-serif;
   font-size: 1rem;
   font-weight: 500;
 }

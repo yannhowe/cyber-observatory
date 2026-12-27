@@ -2,6 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { formatDate } from "@/lib/format";
 import type { GraphNode, VizProps } from "@/lib/types";
 import { scopedIncidents } from "../charts/chartModel";
@@ -88,23 +90,24 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
     >
       <div className="graph-main">
         <div className="graph-toolbar">
-          <input
+          <Input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Find a node"
             aria-label="Find a node"
           />
-          <button
+          <Button
             type="button"
-            className="chip"
+            variant="outline"
+            size="sm"
             onClick={() => {
               setFocusId(null);
               setSelectedId(null);
             }}
           >
             Clear focus
-          </button>
+          </Button>
         </div>
         <p className="graph-scope">
           Industry {industry.length ? industry.join(", ") : "all"} · Location {location.length ? location.join(", ") : "all"} ·{" "}
@@ -112,14 +115,21 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
           {playing ? " · playing" : ""}
         </p>
         <div className="graph-types" role="group" aria-label="Node type filters">
-          <button type="button" className="chip" aria-pressed={!enabledTypes.length} onClick={() => setEnabledTypes([])}>
+          <Button
+            type="button"
+            size="sm"
+            variant={!enabledTypes.length ? "default" : "outline"}
+            aria-pressed={!enabledTypes.length}
+            onClick={() => setEnabledTypes([])}
+          >
             All types
-          </button>
+          </Button>
           {availableTypes.map((type) => (
-            <button
+            <Button
               key={type}
               type="button"
-              className="chip"
+              size="sm"
+              variant={enabledTypes.includes(type) ? "default" : "outline"}
               aria-pressed={enabledTypes.includes(type)}
               onClick={() => {
                 setEnabledTypes((current) =>
@@ -128,7 +138,7 @@ export function NetworkView({ data, filters, onSelect, timeMs, playing }: VizPro
               }}
             >
               {NODE_TYPE_LABELS[type] ?? type}
-            </button>
+            </Button>
           ))}
         </div>
         {displayGraph.nodes.length ? (

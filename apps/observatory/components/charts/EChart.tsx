@@ -45,7 +45,7 @@ export default function EChart({ option, onEvents, ariaLabel, height = 260 }: Pr
       {
         animation: !reducedMotion(),
         backgroundColor: "transparent",
-        textStyle: { color: token("--ink", "#e7eee8"), fontFamily: "IBM Plex Sans, sans-serif" },
+        textStyle: { color: token("--ink", "#e6eef3"), fontFamily: "IBM Plex Sans, sans-serif" },
         ...option,
       },
       { notMerge: true },

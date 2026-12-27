@@ -35,3 +35,5 @@
 - Yann switched `yannhowe/cyber-observatory` to public. Public reading stays without a login. Agents must not change repository visibility.
 - After pull requests #2 and #6 merged, `apps/observatory` and the Pages deploy live on `main`.
 - Pull requests #8 and #5 later merged. `main` now includes the graph, charts, and the 44-incident export. Remaining work is Pages verification, source-reuse decisions, coding enrichment, validation, and optional polish.
+- The observatory UI uses shadcn/ui with Radix primitives and CSS variable tokens. Tailwind 4 is required by the current shadcn component set. Industry and Location stay first-class URL and localStorage filters, with All industries and All locations as the unset labels. Empty actor, CVE, taxonomy, and severity fields stay empty.
+- The shadcn upgrade starts from `main` at `907fb31` after the globe, map, graph, charts, 44-incident export, and agent docs landed. It keeps those views and does not change evidence standards.

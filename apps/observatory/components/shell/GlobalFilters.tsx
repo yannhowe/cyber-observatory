@@ -1,6 +1,8 @@
 "use client";
 
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Baseline, Market, Persona } from "@/lib/types";
+import { FilterCombobox } from "./FilterCombobox";
 
 export function GlobalFilters({
   industries,
@@ -27,55 +29,33 @@ export function GlobalFilters({
 }) {
   return (
     <div className="global-filters">
-      <div className="lens-row" role="group" aria-label="Persona lens">
-        <button type="button" className="chip" aria-pressed={persona === "analyst"} onClick={() => onPersona("analyst")}>
-          Analyst
-        </button>
-        <button type="button" className="chip" aria-pressed={persona === "cloud-se"} onClick={() => onPersona("cloud-se")}>
-          Cloud SE Briefing
-        </button>
-        <button type="button" className="chip" aria-pressed={persona === "customer"} onClick={() => onPersona("customer")}>
-          Customer Exposure
-        </button>
-      </div>
-      <label>
-        Industry
-        <select
-          value={selectedIndustry}
-          aria-label="Industry"
-          onChange={(event) => onIndustry(event.target.value)}
-        >
-          <option value="">All industries</option>
-          {industries.map((industry) => (
-            <option key={industry} value={industry}>
-              {industry}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Location
-        <select
-          value={selectedLocation}
-          aria-label="Location"
-          onChange={(event) => onLocation(event.target.value)}
-        >
-          <option value="">All locations</option>
-          {markets.map((market) => (
-            <option key={market.code} value={market.code}>
-              {market.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <div className="lens-row" role="group" aria-label="Industry baseline">
-        <button type="button" className="chip" aria-pressed={baseline === "peer"} onClick={() => onBaseline("peer")}>
-          Peer baseline
-        </button>
-        <button type="button" className="chip" aria-pressed={baseline === "global"} onClick={() => onBaseline("global")}>
-          Global baseline
-        </button>
-      </div>
+      <Tabs value={persona} onValueChange={(value) => onPersona(value as Persona)}>
+        <TabsList variant="line" aria-label="Persona lens">
+          <TabsTrigger value="analyst">Analyst</TabsTrigger>
+          <TabsTrigger value="cloud-se">Cloud SE Briefing</TabsTrigger>
+          <TabsTrigger value="customer">Customer Exposure</TabsTrigger>
+        </TabsList>
+      </Tabs>
+      <FilterCombobox
+        label="Industry"
+        allLabel="All industries"
+        value={selectedIndustry}
+        options={industries.map((industry) => ({ value: industry, label: industry }))}
+        onChange={onIndustry}
+      />
+      <FilterCombobox
+        label="Location"
+        allLabel="All locations"
+        value={selectedLocation}
+        options={markets.map((market) => ({ value: market.code, label: market.name }))}
+        onChange={onLocation}
+      />
+      <Tabs value={baseline} onValueChange={(value) => onBaseline(value as Baseline)}>
+        <TabsList variant="line" aria-label="Industry baseline">
+          <TabsTrigger value="peer">Peer baseline</TabsTrigger>
+          <TabsTrigger value="global">Global baseline</TabsTrigger>
+        </TabsList>
+      </Tabs>
     </div>
   );
 }

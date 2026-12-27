@@ -55,7 +55,7 @@
 
 .graph-side h3 {
   margin: 0;
-  font-family: var(--font-display), "Newsreader", serif;
+  font-family: var(--font-syne), "Syne", sans-serif;
   font-size: 1rem;
   font-weight: 500;
 }

@@ -10,7 +10,7 @@ These stories are wired to the static observatory UI. They use only recorded pub
 
 Wired UI:
 
-1. Choose **Cloud SE Briefing** in the persona row. The observatory map opens and the peer baseline is selected.
+1. Choose **Cloud SE Briefing** in the lens tabs. The observatory map opens and the peer baseline is selected.
 2. Set **Industry** and **Location**. Those values write to `industry` and `location` query params and to localStorage.
 3. Use the shared time scrubber to move the window. Playback writes `from`, `to`, `asOf`, and `playbackDate`, and passes `timeMs` and `playing` to the viz mounts.
 4. Click a ticker item or map mark. The evidence drawer opens. The **Account brief** tab shows talking points, a peer summary, and **Copy shareable link**.
@@ -26,7 +26,7 @@ Talking points repeat the organisation, markets, date, industry, event type, sta
 
 Wired UI:
 
-1. Choose **Customer Exposure**. Overview opens and the global baseline is selected.
+1. Choose **Customer Exposure** in the lens tabs. Overview opens and the global baseline is selected.
 2. Filter by **Industry** and **Location**. The shareable URL keeps those filters.
 3. Read the overview counts and disclosure list. Counts are published records, not attack rates.
 4. Open an incident to read the summary and public citations. The account brief uses customer wording and repeats that the brief is not an exposure score.

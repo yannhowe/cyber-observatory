@@ -34,3 +34,5 @@ The shell writes one playback clock onto `filters.from`, `filters.to`, `filters.
 Industry and Location stay first-class: `filters.sectors` / `filters.industry` and `filters.markets` / `filters.location`.
 Those values sync to `industry` and `location` query params and to localStorage.
 User stories are in `USER_STORIES.md`.
+
+The shell uses shadcn/ui with Radix primitives: Command for Cmd/Ctrl+K, Sheet for the evidence and account-brief drawer, combobox filters for Industry and Location, Tabs for lenses and views, and Slider for playback. Industry and Location still write `industry` and `location` query params and localStorage.

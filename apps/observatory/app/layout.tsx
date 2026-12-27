@@ -1,17 +1,25 @@
 import type { ReactNode } from "react";
-import { IBM_Plex_Sans, Newsreader } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Syne } from "next/font/google";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
-const display = Newsreader({
+const display = Syne({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-syne",
   display: "swap",
 });
 
 const sans = IBM_Plex_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-sans",
+  variable: "--font-ibm",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-ibm-mono",
   display: "swap",
 });
 
@@ -22,8 +30,10 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" className={`${display.variable} ${sans.variable}`}>
-      <body>{children}</body>
+    <html lang="en" data-theme="dark" className={`dark ${display.variable} ${sans.variable} ${mono.variable}`}>
+      <body>
+        <TooltipProvider delayDuration={180}>{children}</TooltipProvider>
+      </body>
     </html>
   );
 }

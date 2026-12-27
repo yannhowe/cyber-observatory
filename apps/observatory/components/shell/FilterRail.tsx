@@ -1,5 +1,10 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
 import type { FilterState } from "@/lib/types";
 
 type Facets = {
@@ -27,37 +32,40 @@ export function FilterRail({
 }) {
   return (
     <aside className={`filter-rail${open ? " is-open" : ""}`} aria-label="Cross filters">
-      <h2>More filters</h2>
-      <label className="filter-group">
-        <h3>Search</h3>
-        <input
-          className="search-field"
-          value={filters.query}
-          onChange={(event) => onQuery(event.target.value)}
-          placeholder="Name, market, source"
+      <ScrollArea className="h-full">
+        <h2>More filters</h2>
+        <label className="filter-group">
+          <h3>Search</h3>
+          <Input
+            value={filters.query}
+            onChange={(event) => onQuery(event.target.value)}
+            placeholder="Name, market, source"
+          />
+        </label>
+        <FacetGroup
+          title="Event type"
+          values={facets.eventTypes}
+          selected={filters.eventTypes}
+          onToggle={(value) => onToggle("eventTypes", value)}
         />
-      </label>
-      <FacetGroup
-        title="Event type"
-        values={facets.eventTypes}
-        selected={filters.eventTypes}
-        onToggle={(value) => onToggle("eventTypes", value)}
-      />
-      <FacetGroup
-        title="Severity"
-        values={facets.severities}
-        selected={filters.severities}
-        onToggle={(value) => onToggle("severities", value)}
-      />
-      <FacetGroup
-        title="Confidence"
-        values={facets.confidences}
-        selected={filters.confidences}
-        onToggle={(value) => onToggle("confidences", value)}
-      />
-      <button type="button" className="ghost-btn" onClick={onClear}>
-        Clear filters
-      </button>
+        <Separator className="my-3" />
+        <FacetGroup
+          title="Severity"
+          values={facets.severities}
+          selected={filters.severities}
+          onToggle={(value) => onToggle("severities", value)}
+        />
+        <Separator className="my-3" />
+        <FacetGroup
+          title="Confidence"
+          values={facets.confidences}
+          selected={filters.confidences}
+          onToggle={(value) => onToggle("confidences", value)}
+        />
+        <Button type="button" variant="outline" className="mt-2" onClick={onClear}>
+          Clear filters
+        </Button>
+      </ScrollArea>
     </aside>
   );
 }
@@ -67,29 +75,29 @@ function FacetGroup({
   values,
   selected,
   onToggle,
-  labelFor,
 }: {
   title: string;
   values: string[];
   selected: string[];
   onToggle: (value: string) => void;
-  labelFor?: (value: string) => string;
 }) {
   return (
     <div className="filter-group">
       <h3>{title}</h3>
       <div className="chip-row">
         {values.map((value) => (
-          <button
+          <Button
             key={value}
             type="button"
-            className="chip"
+            size="sm"
+            variant={selected.includes(value) ? "default" : "outline"}
             aria-pressed={selected.includes(value)}
             onClick={() => onToggle(value)}
           >
-            {labelFor ? labelFor(value) : value}
-          </button>
+            {value}
+          </Button>
         ))}
+        {!values.length && <Badge variant="outline">None recorded</Badge>}
       </div>
     </div>
   );

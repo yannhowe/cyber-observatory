@@ -6,7 +6,7 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ["var(--font-display)", "Palatino Linotype", "serif"],
+        display: ["var(--font-display)", "Syne", "sans-serif"],
         sans: ["var(--font-sans)", "IBM Plex Sans", "sans-serif"],
         mono: ["var(--font-mono)", "IBM Plex Mono", "monospace"],
       },
