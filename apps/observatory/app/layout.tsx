@@ -26,7 +26,7 @@ const mono = IBM_Plex_Mono({
 
 export const metadata = {
   title: "JAPAC Open Directory of Cyber Incidents",
-  description: "Public, evidence-backed JAPAC directory of real cyber incidents.",
+  description: "Real cyber incidents in Japan and Asia-Pacific, with cited sources.",
 };
 
 export const viewport: Viewport = {

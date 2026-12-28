@@ -126,7 +126,7 @@ export function ActivityTicker({
     return (
       <div className="ticker" role="status">
         <span className="ticker-label">Verified</span>
-        <p className="muted">No verified incidents in the current window.</p>
+        <p className="muted">No incidents match your filters.</p>
       </div>
     );
   }
@@ -136,7 +136,7 @@ export function ActivityTicker({
   return (
     <div
       className={`ticker${paused ? " is-paused" : ""}${reduceMotion ? " is-static" : ""}`}
-      aria-label="Verified incident activity"
+      aria-label="Verified incidents"
       data-hold-ms={TICKER_HOLD_MS}
       data-interval-ms={TICKER_INTERVAL_MS}
       data-slide-ms={TICKER_SLIDE_MS}

@@ -150,7 +150,7 @@ function ObservatoryShell() {
     loadObservatoryData()
       .then(setData)
       .catch((cause: unknown) => {
-        setError(cause instanceof Error ? cause.message : "Unable to load observatory data.");
+        setError(cause instanceof Error ? cause.message : "Could not load incident data. Reload to try again.");
       });
   }, []);
 
@@ -225,8 +225,7 @@ function ObservatoryShell() {
   const selectedGroup = session.slice
     ? {
         kind: "slice" as const,
-        title: session.sliceTitle || "Selected slice",
-        subtitle: "Published incidents in this chart slice.",
+        title: session.sliceTitle || "Selected incidents",
         incidentIds: sliceIncidentIds,
       }
     : session.groupKind && session.groupKey
@@ -503,8 +502,6 @@ function ObservatoryShell() {
 
   const viz = { data, filters, onSelect, timeMs, playing: false };
   const shareUrl = typeof window === "undefined" ? "" : shareableUrl(session);
-  const directoryCopy =
-    "Public, evidence-backed JAPAC directory of real cyber incidents. Counts are published records, not attack rates.";
 
   return (
     <div className={`shell${reduceMotion ? " reduce-motion" : ""}`}>
@@ -518,7 +515,7 @@ function ObservatoryShell() {
           <span className="reticle" aria-hidden="true" />
           <span className="brand-copy">
             <h1 className="reveal-heading">JAPAC Open Directory of Cyber Incidents</h1>
-            <p>JAPAC evidence-backed record</p>
+            <p>Cited from public reports</p>
           </span>
         </button>
         <div className="mast-actions">
@@ -595,7 +592,7 @@ function ObservatoryShell() {
 
           <Tabs className="view-tabs" value={view} onValueChange={(next) => patchSession({ view: next as PresetView }, "push")}>
             <SlidingPills activeKey={view} className="view-tabs-pills">
-              <TabsList className="view-tabs-list" aria-label="Preset views">
+              <TabsList className="view-tabs-list" aria-label="Views">
                 {VIEWS.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -614,11 +611,11 @@ function ObservatoryShell() {
               <div className="overview-stack">
                 <section className="observatory-focal">
                   <div className="focal-copy">
-                    <p className="briefing">{directoryCopy}</p>
+                    <p className="briefing">Counts are published records, not attack rates.</p>
                     <p className="muted telemetry">
                       {incidents.length} incidents
                       {filters.sectors[0] ? ` · ${filters.sectors[0]}` : ""}
-                      {filters.markets[0] ? ` · ${filters.markets[0]}` : " · JPAC"}
+                      {filters.markets[0] ? ` · ${filters.markets[0]}` : " · JAPAC"}
                     </p>
                   </div>
                   <MapView {...viz} />
@@ -627,11 +624,11 @@ function ObservatoryShell() {
                   <div className="readout reveal-stagger">
                     <TiltCard>
                       <RollingNumber value={incidents.length} />
-                      <span>real incidents</span>
+                      <span>incidents</span>
                     </TiltCard>
                     <TiltCard>
                       <RollingNumber value={uniqueOrgs} />
-                      <span>unique victim organisations</span>
+                      <span>victim organisations</span>
                     </TiltCard>
                     <TiltCard>
                       {affected.reported ? (
@@ -639,22 +636,22 @@ function ObservatoryShell() {
                       ) : (
                         <strong>—</strong>
                       )}
-                      <span>reported affected individuals</span>
+                      <span>affected individuals</span>
                       <em>
-                        reported on {affected.reported} of {affected.total} incidents
+                        reported in {affected.reported} of {affected.total} incidents
                       </em>
                     </TiltCard>
                     <TiltCard>
                       <RollingNumber value={new Set(incidents.flatMap((incident) => visibleIncidentMarkets(incident.markets, filters))).size} />
-                      <span>markets with incidents</span>
+                      <span>markets</span>
                     </TiltCard>
                     <TiltCard>
                       <RollingNumber value={new Set(incidents.flatMap((incident) => incident.sectors)).size} />
-                      <span>industries with incidents</span>
+                      <span>industries</span>
                     </TiltCard>
                     <TiltCard>
                       <RollingNumber value={new Set(incidents.flatMap((incident) => incident.actors)).size} />
-                      <span>attributed actors</span>
+                      <span>named actors</span>
                     </TiltCard>
                     <TiltCard>
                       <RollingNumber value={new Set(incidents.flatMap((incident) => incident.taxonomy.map((term) => term.id))).size} />
@@ -694,11 +691,7 @@ function ObservatoryShell() {
               <section className="panel">
                 <div className="panel-head">
                   <h2>Relationship graph</h2>
-                  <p>
-                    {data.incidents.some((incident) => incident.actors.length)
-                      ? "Actor nodes appear when a public source names an actor. The default Focused view keeps the highest-degree clusters and most recent linked incidents."
-                      : "No actor attribution is present in the current export"}
-                  </p>
+                  <p>Click a node to highlight its links. Click again for details. Thicker links share more incidents.</p>
                 </div>
                 <NetworkView
                   {...viz}
@@ -752,7 +745,7 @@ function ObservatoryShell() {
       </div>
 
       <footer className="footer">
-        Built and maintained by Yann Howe Kwan · Sources are public reports · Full article text is not published
+        By Yann Howe Kwan · Public reports only · No full article text
       </footer>
 
       <CommandPalette
@@ -803,7 +796,6 @@ function ObservatoryShell() {
               ? selectedGroup.kind === "slice"
                 ? {
                     title: selectedGroup.title,
-                    subtitle: selectedGroup.subtitle || "Published incidents in this chart slice.",
                     incidents: incidentsForIds(incidents, selectedGroup.incidentIds),
                   }
                 : {

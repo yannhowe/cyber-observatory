@@ -318,9 +318,9 @@ export default function MapCanvas({
           `<strong>${escapeHtml(present(String(feature.properties?.name ?? "")) || String(feature.properties?.incidentId ?? ""))}</strong>`,
           marketName ? `<div>${escapeHtml(marketName)}</div>` : "",
           present(String(feature.properties?.severity ?? "")) ? `<div>Severity: ${escapeHtml(String(feature.properties?.severity))}</div>` : "",
-          present(String(feature.properties?.sector ?? "")) ? `<div>Sector: ${escapeHtml(String(feature.properties?.sector))}</div>` : "",
+          present(String(feature.properties?.sector ?? "")) ? `<div>Industry: ${escapeHtml(String(feature.properties?.sector))}</div>` : "",
           incident && joinPresent(incident.eventTypes) ? `<div>${escapeHtml(joinPresent(incident.eventTypes))}</div>` : "",
-          "<div>Plotted at the published market centroid.</div>",
+          "<div>Plotted at the market centroid.</div>",
         ]
           .filter(Boolean)
           .join(""),

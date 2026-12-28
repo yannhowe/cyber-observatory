@@ -44,5 +44,5 @@ export function visibleIncidentMarkets(incidentMarkets: string[], _filters?: Fil
 export function locationCaption(filters: FilterState) {
   const selected = selectedLocations(filters);
   if (selected.length) return selected.join(", ");
-  return "JPAC";
+  return "JAPAC";
 }

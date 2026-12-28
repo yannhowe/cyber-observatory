@@ -29,9 +29,6 @@ export function AccountBrief({
     <section className="brief-panel" aria-label="Incident record">
       <h3>Incident record</h3>
       <p className="telemetry">{incident.incidentCode}</p>
-      <p className="muted">
-        {related.length} other recorded incidents share this industry
-      </p>
       {typeof incident.affectedIndividuals === "number" && incident.affectedIndividuals > 0 ? (
         <p>
           Reported affected individuals: {formatCount(incident.affectedIndividuals)}
@@ -45,7 +42,7 @@ export function AccountBrief({
       </ul>
       <Separator className="my-3" />
       <h3>Source articles</h3>
-      {links.length === 0 && <p className="muted">No source article URLs are attached to this record.</p>}
+      {links.length === 0 && <p className="muted">No source articles.</p>}
       {links.map((link) => (
         <a
           key={link.url}
@@ -65,7 +62,7 @@ export function AccountBrief({
       ))}
       <Separator className="my-3" />
       <h3>Related incidents</h3>
-      {related.length === 0 && <p className="muted">No other recorded incidents share this industry.</p>}
+      {related.length === 0 && <p className="muted">No other incidents in this industry.</p>}
       <ul className="peer-list">
         {related.map((peer) => (
           <li key={peer.id}>
@@ -81,7 +78,7 @@ export function AccountBrief({
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <CopyAction
           value={shareUrl}
-          idleLabel="Copy shareable link"
+          idleLabel="Copy link"
           doneLabel="Link copied"
           confetti
         />

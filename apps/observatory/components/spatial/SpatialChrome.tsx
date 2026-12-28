@@ -6,7 +6,7 @@ import type { Market } from "@/lib/types";
 export function SpatialToolbar({ onReset }: { onReset: () => void }) {
   return (
     <div className="spatial-toolbar">
-      <p className="spatial-note">Published incidents by market. Empty coded fields stay empty.</p>
+      <p className="spatial-note">Incidents by market</p>
       <div className="spatial-toggles">
         <Button type="button" size="sm" variant="ghost" onClick={onReset}>
           Reset view

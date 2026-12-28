@@ -32,7 +32,7 @@ Analytics uses first-order counts. It has a monthly stacked chart by country or 
 
 **Graph** opens a Focused slice, with Top 100 and All expansions. Category nodes keep weighted co-occurrence links, including when Incident nodes are hidden. Control Category is a graph node. The first node click highlights relationships. A second click on the same node opens the details drawer.
 
-**Directory** (`?view=directory`) lists Incidents, Companies, Adversaries, and Source Reports. Tables support in-tab search, column sort, and client-side CSV or JSON export of the current table. A collapsed **Sources we crawl** bar expands to the crawl-source catalog.
+**Directory** (`?view=directory`) lists Incidents, Companies, Adversaries, and Source reports. Tables support in-tab search, column sort, and client-side CSV or JSON export of the current table. A collapsed **Sources we crawl** bar expands to the crawl-source catalog.
 
 The incident drawer is a right-side panel on wide viewports and a bottom sheet at 639 CSS pixels or narrower. Legacy `view=record`, `view=spatial`, and `view=analytics` query params open Overview.
 

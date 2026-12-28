@@ -69,7 +69,7 @@ test("Analytics slice clicks open a group list and keep Back to the slice", () =
   assert.match(app, /selectSlice\(selection.title, selection.incidentIds/);
   assert.match(app, /incidentsForIds\(incidents, selectedGroup.incidentIds\)/);
   assert.match(app, /selectListedIncident/);
-  assert.match(drawer, /group\?\.subtitle/);
+  assert.match(drawer, /Matches your filters\. Latest first\./);
   assert.match(drawer, /onBackToMarket/);
   assert.match(drawer, /marketListTitle/);
   assert.match(drawer, /w-full min-w-0/);

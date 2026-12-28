@@ -1,92 +1,65 @@
-# Open Directory of JAPAC Cyber Incidents
+# JAPAC Open Directory of Cyber Incidents
 
-**Live site:** [https://yannhowe.github.io/cyber-observatory/](https://yannhowe.github.io/cyber-observatory/)
+**Live site:** https://yannhowe.github.io/cyber-observatory/
 
-A personal, independent public directory of real disclosed cyber incidents across Japan and Asia-Pacific. Counts are published records, not attack rates. The live corpus is 684 JAPAC incidents, each with cited sources and a permanent `INC-YYYY-NNNN` code. Cited reports use `RPT-YYYY-NNNN`. The reviewed SQL file still holds 943 real incidents so those public codes stay stable. Empty actor, CVE, taxonomy, and severity fields stay empty.
+A personal, independent directory of 684 disclosed cyber incidents in 27 Japan and Asia-Pacific markets. Every incident cites its sources. Counts are published records, not attack rates.
 
-The UI title is **JAPAC Open Directory of Cyber Incidents**. Filter labels say **JPAC**. Both names refer to the same 27-market published set.
+Incidents have permanent `INC-YYYY-NNNN` codes. Reports have `RPT-YYYY-NNNN` codes. Actor, CVE, technique, and severity fields stay empty unless a source supports them.
 
 ## Walkthrough
 
-Shipped tabs are **Overview**, **Graph**, and **Directory**. Overview is the default.
-
 ### Overview
 
-Overview is the briefing surface. A compact 2D map sits at the top. Country fills use a stepped incident-count scale (`0`, `1–9`, `10–39`, `40–99`, `100+`) with a legend. Circle markers grow with each market’s incident count, and compact markets such as Singapore stay tappable above larger neighbours. **Reset view** restores the map camera. A country marker or market pill opens every matching incident.
-
-Below the map, first-order KPIs count real incidents, unique victim organisations, reported affected individuals, markets, industries, attributed actors, and ATT&CK techniques. The affected-individuals figure sums only cited people counts and is captioned with how many incidents reported a figure.
-
-The **Published incidents** block then shows:
-
-- A monthly stacked bar chart, grouped by country or industry. Hovering a month shows **Total: N incidents**, then the non-zero segments.
-- An ECharts Sankey with three modes: Country → Industry → Event Type, Actor → Industry → Country, and Country → Industry → Control Category.
-- Breakdowns bars for countries, industries, attack types, control categories, and named actors.
-
-Tapping a Sankey node, band, or bar brushes the charts and opens the matching incident list. **Back to overview** clears that slice.
-
-Useful for a regional threat briefing: open Overview, set the date window, read the map and KPIs, then switch the monthly stack or Sankey to the industry or control-category view you need.
+- The map colours and sizes each market by incident count. Click a marker to list its incidents.
+- The KPIs count incidents, victim organisations, affected individuals, markets, industries, named actors, and ATT&CK techniques. Affected individuals sums only the figures that reports state.
+- The charts show monthly incidents, flows between categories, and top-8 breakdowns. Click a bar or band to list its incidents.
 
 ### Graph
 
-Graph maps relationships across markets, organisations, sectors, event types, control categories, and, when a public source names them, actors. Edges between categories are weighted by shared-incident count. Control Category is a first-class node.
-
-The default **Focused** slice keeps about 36 high-degree and recent nodes. **Top 100** and **All** expand the same filtered graph. A `Showing X of Y nodes` caption stays visible. Node-type chips can hide or show Incident, Actor, Technique, CVE, and Evidence nodes.
-
-The first click on a node highlights that node and its neighbours. The second click on the same node opens details: an incident, a market list, or a group list such as **Application · N incidents**. Empty canvas or Escape clears the focus.
-
-Useful for adversary and control-gap mapping: hide Incident nodes, keep Market, Sector, Event type, and Control category visible, then follow weighted links such as market–sector or event type–control category.
+- Links join markets, organisations, industries, event types, control categories, and named actors. Thicker links share more incidents.
+- Click a node to highlight its links. Click again for details. Press Escape to clear.
+- **Focused** shows about 36 nodes. **Top 100** and **All** show more.
 
 ### Directory
 
-Directory is the lookup table. It lists Incidents, Companies, Adversaries, and Source Reports for the current filters. Each table has its own search, column sort, and client-side CSV or JSON export. A row opens the matching incident or group list.
+- Search, sort, and export incidents, companies, adversaries, and source reports as CSV or JSON.
+- **Sources we crawl** lists each source and its health status.
 
-A collapsed **Sources we crawl** bar expands to the configured CERT, regulator, news, aggregator, and dataset catalog, with market, category, health status, and an outbound URL.
+### Filters and links
 
-Useful for incident lookup: search a victim, public code, or country name, export the current table, or copy the address bar to share the same filtered view.
+- Filter by industry, location, search, and date. **More filters** adds control category and event type.
+- The URL saves the current view. Copy it to share.
 
-### Filters, ticker, and incident detail
-
-**Industry**, **Location**, and **Search** sit in the top bar with **More filters** and **Reset all filters**. **More filters** opens a left slide-out for control category and event type. **From** and **Through** date inputs stay in sync with a dual-thumb slider.
-
-The verified ticker advances one cited headline every second. Clicking a headline opens that incident.
-
-On a wide viewport the incident detail opens as a right-side drawer. At 639 CSS pixels or narrower, or when the viewport is 480 CSS pixels tall or shorter, it opens as a bottom sheet. The drawer shows the public code, summary, control categories, cited sources, technical details when a report recorded them, related incidents, and **Copy shareable link**. A market or chart slice opens as a scrollable list first; **Back** returns to that list.
-
-Every meaningful click writes a shareable query string. Overview is the omitted default. Graph and Directory write `view=graph` and `view=directory`. Filters, Graph node, Directory table, date window, and the open drawer restore from the URL.
-
-## Architecture and data pipeline
-
-Reviewed incident SQL lives at `apps/web/data/real-incidents.sql`. `apps/observatory/scripts/export-static-data.mjs` reads that SQL and writes:
-
-- `incidents.json`, `markets.json`, `timeline.json`, `meta.json`
-- `graph.json` with incident spokes and weighted cross-category edges
-- `sources.json` from the crawl-source catalog
-
-The published JSON is JAPAC-only. Incidents with no JAPAC market stay in the SQL corpus so public codes stay stable. GitHub Actions runs `ci / verify` and `pages / build` from that export. Deploy to GitHub Pages runs only from `main`. Hosted builds need no database, container runtime, or LLM API keys.
-
-Adding or updating a reviewed incident follows `INGEST.md`: check approved sources, review a public report into SQL, keep public codes stable, export, validate, test, and open a pull request.
-
-## Local development and verification
+## Run locally
 
 ```bash
 cd apps/observatory
 npm ci
-npm test
-npm run build
-GITHUB_PAGES=1 npm run build
 npm run dev
 ```
 
-`npm test` re-exports JSON, runs `validate-data`, and runs the export, validator, and session tests. `npm run build` writes `out/` for local serving. Pages builds set `GITHUB_PAGES=1` so `basePath` and `assetPrefix` resolve under `/cyber-observatory`. `npm run dev` serves on port 3001 after exporting JSON.
+Open http://localhost:3001.
 
-To refresh the static data after a SQL change:
+Check a change:
 
 ```bash
-cd apps/observatory
-npm run export-data
-npm run validate-data
+npm test
+npm run build
+GITHUB_PAGES=1 npm run build
 ```
 
-Local owner-console setup for `apps/web` is in `RUNBOOK.md`. Static-app notes are in `apps/observatory/README.md`. User stories are in `apps/observatory/USER_STORIES.md`. Collection rules are in `SOURCES.md` and `AGENTS.md`.
+## Data
 
-Production activation, paid services, and live collection stay disabled until the owner approves them.
+`apps/web/data/real-incidents.sql` holds 943 reviewed incidents. `npm run export-data` writes the 684 JAPAC incidents to static JSON in `apps/observatory/public/data`. The rest stay in SQL so public codes never change.
+
+GitHub Actions deploys `main` to GitHub Pages. It needs no database or API keys.
+
+Production activation, paid services, and live collection need owner approval.
+
+## Docs
+
+- `INGEST.md`: add or update incidents
+- `SOURCES.md`: approved sources
+- `AGENTS.md`: engineering and evidence rules
+- `RUNBOOK.md`: `apps/web` owner console
+- `apps/observatory/README.md`: static app

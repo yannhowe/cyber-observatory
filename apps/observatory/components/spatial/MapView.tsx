@@ -45,7 +45,7 @@ export function MapView({ data, filters, onSelect, timeMs, playing }: VizProps) 
   return (
     <section
       className="spatial-root"
-      aria-label="Regional threat map"
+      aria-label="Incident map"
       data-time-ms={timeMs}
       data-playing={playing ? "true" : "false"}
       data-as-of={spatial.clock.asOf}
@@ -71,12 +71,7 @@ export function MapView({ data, filters, onSelect, timeMs, playing }: VizProps) 
         <CountLegend theme={chrome.theme} />
       </div>
       <div className="spatial-footer">
-        <p className="spatial-status">
-          {incidents.length} incidents
-          {spatial.clock.from ? ` from ${spatial.clock.from}` : ""}
-          {spatial.clock.playhead ? ` through ${spatial.clock.playhead}` : ""}.
-          Click a country marker or incident mark to open the evidence drawer.
-        </p>
+        <p className="spatial-status">Click a marker to see its incidents.</p>
         <SpatialMarketList
           markets={markets}
           counts={counts}

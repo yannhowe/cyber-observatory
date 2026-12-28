@@ -2,6 +2,13 @@
 
 Planning baseline • 25 December 2026. Interview requirements consolidated. No implementation, provider validation or production release claimed. Append dated entries for schema changes, methodology revisions, coverage changes and releases.
 
+## 28 December 2026 • Shorten UI copy and README
+
+- Cut captions, chart info tooltips, KPI labels, empty states, and drawer notes. Text that repeated a heading or a nearby control is gone.
+- Labels now use one name per thing: JAPAC (was JPAC), Event types (was Attack types), Named actors (was Attributed actors), and Industry on the Graph (was Sector). **Copy shareable link** is now **Copy link**.
+- `README.md` is about a third of its previous length.
+- Incident data, URL parameters, evidence standards, and coverage stay unchanged.
+
 ## 28 December 2026 • Refresh README and agent docs
 
 - Rewrote `README.md` as a current walkthrough of Overview, Graph, Directory, filters, the incident drawer, shareable links, and the static export pipeline.
