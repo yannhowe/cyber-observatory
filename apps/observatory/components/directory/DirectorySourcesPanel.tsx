@@ -33,9 +33,7 @@ export function DirectorySourcesPanel({ sources }: { sources: CrawlSource[] }) {
       </button>
       {open ? (
         <div id="directory-sources-panel" className="directory-sources-panel">
-          <p className="muted directory-sources-note">
-            Configured CERT, regulator, news, aggregator, and dataset endpoints, with the latest health-check status.
-          </p>
+          <p className="muted directory-sources-note">Status is from the latest health check.</p>
           <div className="directory-sources-table-wrap">
             <table className="incident-table directory-sources-table">
               <thead>

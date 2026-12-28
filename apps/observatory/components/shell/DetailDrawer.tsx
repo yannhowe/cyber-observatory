@@ -19,7 +19,7 @@ import { visibleImpactNotes } from "@/lib/drawer-copy";
 import { uniqueEvidenceLinks } from "@/lib/evidence";
 import { formatDate, severityLabel } from "@/lib/format";
 import { formatCount } from "@/lib/metrics";
-import { marketBackLabel, marketIncidentCountLabel, marketListTitle } from "@/lib/market-list";
+import { marketBackLabel, marketListTitle } from "@/lib/market-list";
 import type { Incident, Market, TechnicalDetails } from "@/lib/types";
 import { AccountBrief } from "./AccountBrief";
 
@@ -134,7 +134,7 @@ function SourceArticles({ incident }: { incident: Incident }) {
     <section className="drawer-section" aria-label="Source articles">
       <h3>Source articles</h3>
       {links.length === 0 && incident.citations.length === 0 && incident.sources.length === 0 && (
-        <p className="muted">No citations are attached to this record.</p>
+        <p className="muted">No source articles.</p>
       )}
       {links.map((link) => (
         <a
@@ -148,7 +148,6 @@ function SourceArticles({ incident }: { incident: Incident }) {
             {link.reportCode ? `${link.reportCode} · ` : ""}
             {link.publisher || link.title || link.url}
           </strong>
-          {link.title && link.publisher && link.title !== link.publisher && <span className="muted">{link.title}</span>}
           <span className="evidence-link">
             {link.title || link.url} <ExternalLink size={12} aria-hidden="true" />
           </span>
@@ -156,7 +155,7 @@ function SourceArticles({ incident }: { incident: Incident }) {
       ))}
       {incident.citations.length > 0 && (
         <>
-          <h3>Evidence citations</h3>
+          <h3>Citations</h3>
           {incident.citations.map((citation) => (
             <article key={`${citation.url}-${citation.locator}-${citation.predicate}-${citation.value}`} className="citation">
               <strong>
@@ -249,7 +248,7 @@ export function DetailDrawer({
   incident: Incident | null;
   market: Market | null;
   marketIncidents: Incident[];
-  group?: { title: string; subtitle?: string; incidents: Incident[] } | null;
+  group?: { title: string; incidents: Incident[] } | null;
   incidents: Incident[];
   shareUrl: string;
   lens?: "evidence" | "brief";
@@ -271,11 +270,6 @@ export function DetailDrawer({
   const marketCount = listIncidents.length;
   const title = showingList ? marketListTitle(marketName, marketCount) : incident?.name || "Incident";
   const severity = incident ? severityLabel(incident.severity) : "";
-  const listDescription = showingList
-    ? group?.subtitle
-      ? `${group.subtitle} ${marketIncidentCountLabel(marketCount)}.`
-      : `Filtered published incidents for ${marketName}. ${marketIncidentCountLabel(marketCount)}.`
-    : "";
 
   return (
     <Sheet
@@ -302,12 +296,12 @@ export function DetailDrawer({
           )}
           <SheetTitle className="min-w-0 max-w-full break-words pr-12">{title}</SheetTitle>
           {showingList ? (
-            <SheetDescription className="min-w-0 max-w-full break-words pr-12">{listDescription}</SheetDescription>
+            <SheetDescription className="min-w-0 max-w-full break-words pr-12">Matches your filters. Latest first.</SheetDescription>
           ) : incident ? (
             <>
               <SheetDescription className="sr-only">
                 {incident.incidentCode ? `${incident.incidentCode}. ` : ""}
-                Recorded markets, date, and status for {incident.name}.
+                Markets, date, and status.
               </SheetDescription>
               <IncidentMetaPills incident={incident} />
             </>
@@ -318,7 +312,7 @@ export function DetailDrawer({
             <div className="drawer-body box-border w-full min-w-0 max-w-full pt-3">
               <IncidentFlyoutList
                 label={`${marketName} incidents`}
-                emptyLabel={`No filtered incidents are recorded for ${marketName}.`}
+                emptyLabel={`No incidents for ${marketName} match your filters.`}
                 incidents={listIncidents}
                 onSelectIncident={onSelectMarketIncident}
               />
@@ -328,7 +322,7 @@ export function DetailDrawer({
           <Tabs value={tab} onValueChange={(value) => setTab(value as "evidence" | "brief")} className="flex min-h-0 min-w-0 w-full max-w-full flex-1 flex-col">
             <div className="drawer-tabs px-4 pt-3">
               <SlidingPills activeKey={tab} className="drawer-tabs-pills">
-                <TabsList className="h-11 w-full" aria-label="Drawer lenses">
+                <TabsList className="h-11 w-full" aria-label="Incident views">
                   <TabsTrigger value="evidence" className="min-h-10 flex-1 px-3">
                     Evidence
                   </TabsTrigger>

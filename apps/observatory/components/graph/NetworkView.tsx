@@ -27,7 +27,7 @@ import "./network.css";
 
 const SigmaCanvas = dynamic(() => import("./SigmaCanvas"), {
   ssr: false,
-  loading: () => <SpatialSkeleton label="Loading relationship graph…" />,
+  loading: () => <SpatialSkeleton label="Loading graph…" />,
 });
 
 export function NetworkView({
@@ -235,8 +235,8 @@ export function NetworkView({
           </div>
         </div>
         <p className="graph-scope">
-          Industry {industry.length ? industry.join(", ") : "all"} · Location {location} ·{" "}
-          {incidents.length} incidents through {clock.playhead ? formatDate(clock.playhead) : "the full span"}
+          {industry.length ? industry.join(", ") : "All industries"} · {location} · {incidents.length} incidents
+          {clock.playhead ? ` through ${formatDate(clock.playhead)}` : ""}
           {playing ? " · playing" : ""}
         </p>
         <div className="graph-types" role="group" aria-label="Node type filters">
@@ -282,7 +282,7 @@ export function NetworkView({
               <p>
                 {detailsOpen
                   ? `Details open for ${selected.label}.`
-                  : `Showing relationships for ${selected.label} — click again to open details`}
+                  : `Links for ${selected.label}. Click again for details.`}
               </p>
               <div className="graph-focus-actions">
                 {detailsOpen ? null : (
@@ -305,7 +305,7 @@ export function NetworkView({
               onSelect={onCanvasSelect}
             />
           ) : (
-            <p className="graph-empty">No documented relationships match the current industry, location, or time window.</p>
+            <p className="graph-empty">No links match your filters.</p>
           )}
         </div>
         <div className="graph-legend">
@@ -318,12 +318,12 @@ export function NetworkView({
           <span className="graph-showing">
             Showing {displayGraph.nodes.length} of {fullGraph.nodes.length} nodes
             {` · ${displayGraph.edges.length} links`}
-            {focusId ? " · relationships" : ` · ${graphScopeLabel(scope)}`}
+            {focusId ? " · node selected" : ` · ${graphScopeLabel(scope)}`}
           </span>
         </div>
       </div>
       <aside className="graph-side">
-        <h3>Inspection</h3>
+        <h3>Selected node</h3>
         {selected ? (
           <NodeInspection
             node={selected}
@@ -333,10 +333,10 @@ export function NetworkView({
           />
         ) : (
           <p className="muted">
-            Click a node to highlight its relationships. Click the same node again to open details. The default Focused view keeps the highest-degree clusters and most recent linked incidents so labels stay readable. Top 100 and All expand the same filtered graph. Type filters still hide source, actor, technique, and CVE nodes until you turn them on. Direct category links use shared-incident counts as weight.
+            None. Focused shows the most connected and recent nodes. Some node types start hidden. Use the type filters to show them.
           </p>
         )}
-        <h3>List equivalent</h3>
+        <h3>Links</h3>
         <ol className="graph-list">
           {displayGraph.edges.slice(0, 60).map((edge) => {
             const source = displayGraph.nodes.find((node) => node.id === edge.source);
@@ -398,7 +398,7 @@ function NodeInspection({
             })}
           </ul>
         ) : (
-          "None in the current filter."
+          "None match your filters."
         )}
       </dd>
       <dt>Linked incidents</dt>
@@ -414,7 +414,7 @@ function NodeInspection({
             ))}
           </ul>
         ) : (
-          "None in the current filter."
+          "None match your filters."
         )}
       </dd>
     </dl>

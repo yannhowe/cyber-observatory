@@ -48,7 +48,7 @@ export function GlobalFilters({
       />
       <FilterCombobox
         label="Location"
-        allLabel="All JPAC locations"
+        allLabel="All JAPAC locations"
         value={selectedLocation}
         options={markets.map((market) => ({ value: market.code, label: market.name }))}
         onChange={onLocation}

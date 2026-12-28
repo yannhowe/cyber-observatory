@@ -197,12 +197,12 @@ test("overview analytics no longer publish velocity or sparkline widgets", () =>
   for (const source of [analytics, model, shell]) {
     assert.equal(/velocity|sparkline|sparkSeries/i.test(source), false);
   }
-  assert.match(analytics, /Stacked by Country/);
-  assert.match(analytics, /Stacked by Industry/);
+  assert.match(analytics, /By country/);
+  assert.match(analytics, /By industry/);
   assert.match(analytics, /type: "sankey"/);
-  assert.match(analytics, /Country → Industry → Event Type/);
+  assert.match(analytics, /Country → Industry → Event type/);
   assert.match(analytics, /Actor → Industry → Country/);
-  assert.match(analytics, /Country → Industry → Control Category/);
+  assert.match(analytics, /Country → Industry → Control category/);
   assert.match(analytics, /sankeyGraph\(windowedCountryPeer/);
   assert.match(analytics, /chart-block-sankey/);
   assert.match(analytics, /Back to overview/);
@@ -235,9 +235,9 @@ test("analytics publishes three chart blocks and drops sparse ATT&CK charts", ()
   assert.match(analytics, /<TabsTrigger key=\{tab\.id\} value=\{tab\.id\}>/);
   assert.match(analytics, /label: "Countries"/);
   assert.match(analytics, /label: "Industries"/);
-  assert.match(analytics, /label: "Attack types"/);
+  assert.match(analytics, /label: "Event types"/);
   assert.match(analytics, /label: "Control categories"/);
-  assert.match(analytics, /label: "Attributed actors"/);
+  assert.match(analytics, /label: "Named actors"/);
   assert.match(analytics, /controlCategoryLabel\(mark\.key\)/);
   assert.match(analytics, /UNCLASSIFIED_CONTROL/);
   assert.match(analytics, /openMembers/);
@@ -250,9 +250,9 @@ test("analytics publishes three chart blocks and drops sparse ATT&CK charts", ()
   assert.match(analytics, /monthlyInfoCopy\(stackMode\)/);
   assert.match(analytics, /flowInfoCopy\(sankeyMode\)/);
   assert.match(analytics, /breakdownInfoCopy\(breakdownMode\)/);
-  assert.match(analytics, /Helps security leaders and analysts see when published incident volume spiked/);
-  assert.match(analytics, /Helps researchers and defenders trace how/);
-  assert.match(analytics, /Helps you quickly rank the top/);
+  assert.match(analytics, /Published incidents per month, split by/);
+  assert.match(analytics, /Wider bands mean more incidents/);
+  assert.match(analytics, /by incident count/);
   assert.match(info, /aria-label=\{`About \$\{title\}`\}/);
   assert.match(info, /TooltipContent/);
   assert.match(info, /PopoverContent/);

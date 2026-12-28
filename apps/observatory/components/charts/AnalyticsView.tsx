@@ -45,35 +45,31 @@ const STACK_COLORS = ["#c9a45a", "#6f9a82", "#7d8fb3", "#d0893b", "#d06a52", "#8
 const BREAKDOWN_TABS: { id: BreakdownMode; label: string }[] = [
   { id: "countries", label: "Countries" },
   { id: "industries", label: "Industries" },
-  { id: "attack-types", label: "Attack types" },
+  { id: "attack-types", label: "Event types" },
   { id: "control-categories", label: "Control categories" },
-  { id: "actors", label: "Attributed actors" },
+  { id: "actors", label: "Named actors" },
 ];
 
 function monthlyInfoCopy(mode: StackMode) {
-  return mode === "industry"
-    ? "Helps security leaders and analysts see when published incident volume spiked and which industry drove each wave."
-    : "Helps security leaders and analysts see when published incident volume spiked and which country drove each wave.";
+  return `Published incidents per month, split by ${mode}.`;
 }
 
 function flowInfoCopy(mode: SankeyMode) {
   if (mode === "actor-industry-country") {
-    return "Helps researchers and defenders trace how named actors, industries, and countries connect across multi-hop paths.";
+    return "Named actors, the industries they hit, and where. Wider bands mean more incidents.";
   }
   if (mode === "country-industry-control") {
-    return "Helps researchers and defenders trace how countries, industries, and control gaps connect across multi-hop paths.";
+    return "Countries, industries, and control categories. Wider bands mean more incidents.";
   }
-  return "Helps researchers and defenders trace how countries, industries, and attack types connect across multi-hop paths.";
+  return "Countries, industries, and event types. Wider bands mean more incidents.";
 }
 
 function breakdownInfoCopy(mode: BreakdownMode) {
-  if (mode === "industries") return "Helps you quickly rank the top industries in the current filter window.";
-  if (mode === "attack-types") return "Helps you quickly rank the top attack types in the current filter window.";
-  if (mode === "control-categories") {
-    return "Helps you quickly rank the top control categories, including Unclassified and Cloud / CSPM, in the current filter window.";
-  }
-  if (mode === "actors") return "Helps you quickly rank the top named actors in the current filter window.";
-  return "Helps you quickly rank the top countries in the current filter window.";
+  if (mode === "industries") return "Top 8 industries by incident count.";
+  if (mode === "attack-types") return "Top 8 event types by incident count.";
+  if (mode === "control-categories") return "Control categories by incident count, including Unclassified.";
+  if (mode === "actors") return "Top 8 named actors by incident count.";
+  return "Top 8 countries by incident count.";
 }
 
 function token(name: string, fallback: string) {
@@ -197,7 +193,7 @@ export function AnalyticsView({
   const windowStart = clock.from || bounds.min;
   const windowEnd = clock.playhead || bounds.max;
 
-  const openMembers = (members: string[], title = "Selected slice", token = "") => {
+  const openMembers = (members: string[], title = "Selected incidents", token = "") => {
     if (!members.length) return;
     setBrush(members);
     const sliceToken = token || `ids:${members.join(",")}`;
@@ -244,7 +240,7 @@ export function AnalyticsView({
   return (
     <section
       className="analytics-view"
-      aria-label="Analytical charts"
+      aria-label="Charts"
       data-time-ms={timeMs}
       data-playing={playing ? "true" : "false"}
       data-stack-mode={stackMode}
@@ -252,9 +248,9 @@ export function AnalyticsView({
       <div className="analytics-toolbar">
         <div>
           <p>
-            Industry {industry.length ? industry.join(", ") : "all"}, location {location}.
-            Window {windowStart ? formatDate(windowStart) : "start"} – {windowEnd ? formatDate(windowEnd) : "end"}
-            {playing ? " · playing" : ""}. Counts are published incidents.
+            {industry.length ? industry.join(", ") : "All industries"} · {location} ·{" "}
+            {windowStart ? formatDate(windowStart) : "start"} to {windowEnd ? formatDate(windowEnd) : "end"}
+            {playing ? " · playing" : ""}
           </p>
         </div>
         <Button type="button" variant="outline" size="sm" onClick={clearBrush}>
@@ -264,10 +260,10 @@ export function AnalyticsView({
 
       {brush ? (
         <div className="kpi-row">
-          <Kpi label="Incidents in selection" value={windowedPeer.length} />
-          <Kpi label="Markets with incidents" value={marketsInPeer} />
-          <Kpi label="Industries with incidents" value={sectorsInPeer} />
-          <Kpi label="Attributed actors" value={actorsInPeer} />
+          <Kpi label="Incidents" value={windowedPeer.length} />
+          <Kpi label="Markets" value={marketsInPeer} />
+          <Kpi label="Industries" value={sectorsInPeer} />
+          <Kpi label="Named actors" value={actorsInPeer} />
           <Kpi label="ATT&CK techniques" value={techniquesInPeer} />
         </div>
       ) : null}
@@ -279,13 +275,13 @@ export function AnalyticsView({
               <h3>Monthly incidents</h3>
               <ChartInfo title="Monthly incidents" copy={monthlyInfoCopy(stackMode)} />
             </div>
-            <p>Month on the horizontal axis, published incident count on the vertical axis. Long-tail categories are grouped as Other.</p>
+            <p>Smaller groups count as Other.</p>
           </div>
           <Tabs value={stackMode} onValueChange={(value) => setStackMode(value as StackMode)}>
             <SlidingPills activeKey={stackMode}>
               <TabsList aria-label="Stacked chart grouping">
-                <TabsTrigger value="country">Stacked by Country</TabsTrigger>
-                <TabsTrigger value="industry">Stacked by Industry</TabsTrigger>
+                <TabsTrigger value="country">By country</TabsTrigger>
+                <TabsTrigger value="industry">By industry</TabsTrigger>
               </TabsList>
             </SlidingPills>
           </Tabs>
@@ -311,7 +307,7 @@ export function AnalyticsView({
             }}
           />
         ) : (
-          <p className="chart-empty">No dated incidents in the current industry, location, or time window.</p>
+          <p className="chart-empty">No incidents match your filters.</p>
         )}
         <details className="chart-list-wrap">
           <summary>Monthly totals</summary>
@@ -337,12 +333,12 @@ export function AnalyticsView({
               <ChartInfo title="Flow" copy={flowInfoCopy(sankeyMode)} />
             </div>
             <p>
-              First-order counts of published incidents. Long-tail countries, industries, actors, and event types fold into Other.
+              Smaller groups count as Other.
               {sankeyMode === "actor-industry-country"
-                ? " Only incidents with a named actor are shown."
+                ? " Only incidents with a named actor."
                 : ""}
               {sankeyMode === "country-industry-control"
-                ? " An incident with more than one control category contributes one flow per category."
+                ? " An incident counts once per control category."
                 : ""}
             </p>
           </div>
@@ -350,9 +346,9 @@ export function AnalyticsView({
             <Tabs value={sankeyMode} onValueChange={(value) => setSankeyMode(value as SankeyMode)}>
               <SlidingPills activeKey={sankeyMode}>
                 <TabsList aria-label="Sankey flow grouping">
-                  <TabsTrigger value="country-industry-event">Country → Industry → Event Type</TabsTrigger>
+                  <TabsTrigger value="country-industry-event">Country → Industry → Event type</TabsTrigger>
                   <TabsTrigger value="actor-industry-country">Actor → Industry → Country</TabsTrigger>
-                  <TabsTrigger value="country-industry-control">Country → Industry → Control Category</TabsTrigger>
+                  <TabsTrigger value="country-industry-control">Country → Industry → Control category</TabsTrigger>
                 </TabsList>
               </SlidingPills>
             </Tabs>
@@ -432,8 +428,8 @@ export function AnalyticsView({
         ) : (
           <p className="chart-empty">
             {sankeyMode === "actor-industry-country"
-              ? "No named actor is recorded on the current incidents."
-              : "No incidents in the current industry, location, or time window."}
+              ? "No named actors match your filters."
+              : "No incidents match your filters."}
           </p>
         )}
       </article>
@@ -445,7 +441,7 @@ export function AnalyticsView({
               <h3>Breakdowns</h3>
               <ChartInfo title="Breakdowns" copy={breakdownInfoCopy(breakdownMode)} />
             </div>
-            <p>Ranked first-order counts of published incidents in the current window. Click a bar to open that slice list.</p>
+            <p>Click a bar to list its incidents.</p>
           </div>
           <Tabs value={breakdownMode} onValueChange={(value) => setBreakdownMode(value as BreakdownMode)}>
             <SlidingPills activeKey={breakdownMode}>
@@ -488,11 +484,6 @@ export function AnalyticsView({
                 : breakdownMode
           }
           onSelect={openMembers}
-          empty={
-            breakdownMode === "actors"
-              ? "No actor is named on the current incidents."
-              : undefined
-          }
         />
       </article>
     </section>
@@ -684,7 +675,6 @@ function BreakdownChart({
   barOption,
   barKind,
   onSelect,
-  empty,
 }: {
   title: string;
   marks: CountMark[];
@@ -692,10 +682,9 @@ function BreakdownChart({
   barOption: (marks: CountMark[], color: string) => EChartsOption;
   barKind: string;
   onSelect: (members: string[], title: string, token?: string) => void;
-  empty?: string;
 }) {
   if (!marks.length) {
-    return <p className="chart-empty">{empty || `No ${title.toLowerCase()} in the current window.`}</p>;
+    return <p className="chart-empty">{`No ${title.toLowerCase()} match your filters.`}</p>;
   }
   return (
     <>
@@ -744,7 +733,7 @@ function ListEquivalent({
   tokenFor?: (mark: CountMark) => string;
 }) {
   return (
-    <ol className="chart-list" aria-label={`${title} list equivalent`}>
+    <ol className="chart-list" aria-label={`${title} list`}>
       {marks.map((mark) => (
         <li key={mark.key}>
           <button type="button" onClick={() => onSelect(mark.members, titleFor(mark), tokenFor?.(mark))}>

@@ -45,7 +45,7 @@ export default function SvgThreatMap({
 
   return (
     <div className="spatial-canvas svg-threat-map" data-spatial="map" data-map-engine="svg">
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label="Regional threat map">
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label="Incident map">
         <rect width={WIDTH} height={HEIGHT} fill={dark ? "#0c100e" : "#e8e1d2"} />
         {world.map((item) => (
           <path

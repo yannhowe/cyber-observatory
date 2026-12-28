@@ -70,7 +70,7 @@ export function TimeScrubber({
       </div>
       <div className="scrubber-field">
         <span className="muted telemetry">
-          Window {formatDate(start)} – {formatDate(end)}
+          Window {formatDate(start)} to {formatDate(end)}
         </span>
         <Tooltip>
           <TooltipTrigger asChild>
@@ -80,7 +80,7 @@ export function TimeScrubber({
               step={1}
               value={[fromIndex, toIndex]}
               aria-label="Date window"
-              aria-valuetext={`${formatDate(start)} – ${formatDate(end)}`}
+              aria-valuetext={`${formatDate(start)} to ${formatDate(end)}`}
               onValueChange={(next) => {
                 const nextFrom = dateFromIndex(min, next[0] ?? 0);
                 const nextTo = dateFromIndex(min, next[1] ?? days);
@@ -90,12 +90,12 @@ export function TimeScrubber({
             />
           </TooltipTrigger>
           <TooltipContent className="telemetry">
-            {formatDate(start)} – {formatDate(end)}
+            {formatDate(start)} to {formatDate(end)}
           </TooltipContent>
         </Tooltip>
       </div>
       <span className="muted telemetry scrubber-span">
-        {formatDate(min)} – {formatDate(max)}
+        {formatDate(min)} to {formatDate(max)}
       </span>
     </div>
   );

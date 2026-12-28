@@ -187,12 +187,12 @@ export function DirectoryView({
 
   const emptyLabel =
     tab === "adversaries"
-      ? "No named adversaries match the current filters."
+      ? "No adversaries match your filters."
       : tab === "companies"
-        ? "No victim organisations match the current filters."
+        ? "No companies match your filters."
         : tab === "reports"
-          ? "No source reports match the current filters."
-          : "No incidents match the current filters.";
+          ? "No source reports match your filters."
+          : "No incidents match your filters.";
 
   return (
     <section className="panel directory-view">

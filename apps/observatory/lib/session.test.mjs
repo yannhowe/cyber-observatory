@@ -241,9 +241,9 @@ test("the shell keeps Overview, Graph, and Directory tabs and the flyout Record 
   assert.match(cssSource, /cursor: pointer/);
   assert.match(graphSource, /useState<GraphScope>\("focused"\)/);
   assert.match(graphSource, /Showing \{displayGraph\.nodes\.length\} of \{fullGraph\.nodes\.length\} nodes/);
-  assert.match(graphSource, /Focused/);
-  assert.match(graphSource, /Top 100/);
-  assert.match(graphSource, /click again to open details/);
+  assert.match(graphSource, /Focused shows/);
+  assert.match(graphSource, /"focused", "top100", "all"/);
+  assert.match(graphSource, /Click again for details/);
   assert.match(graphSource, /onNodeFocus/);
   assert.match(graphSource, /highlightIds/);
   assert.match(appSource, /applyGraphFocus/);
@@ -530,7 +530,7 @@ test("header brand home reset clears filters, drawers, drill-down, and URL param
   assert.match(appSource, /function resetToHome\(\)/);
   assert.match(appSource, /commitSession\(homeSession\(\), "push"\)/);
   assert.match(appSource, /<h1 className="reveal-heading">JAPAC Open Directory of Cyber Incidents<\/h1>/);
-  assert.match(appSource, /JAPAC evidence-backed record/);
+  assert.match(appSource, /Cited from public reports/);
   assert.match(appSource, /commitSession\(homeSession\(\), "push"\)/);
   assert.match(cssSource, /\.brand \{[\s\S]*cursor: pointer/);
   assert.match(cssSource, /\.brand:focus-visible/);

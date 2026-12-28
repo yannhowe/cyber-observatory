@@ -51,9 +51,7 @@ export function FilterRail({
       <SheetContent id="more-filters-drawer" side="left" className="filter-rail filter-drawer" showCloseButton>
         <SheetHeader className="filter-drawer-head">
           <SheetTitle>More filters</SheetTitle>
-          <SheetDescription>
-            Refine the current view with control category and event type.
-          </SheetDescription>
+          <SheetDescription>Applies to every tab.</SheetDescription>
         </SheetHeader>
         <ScrollArea className="filter-drawer-body">
           <FacetGroup

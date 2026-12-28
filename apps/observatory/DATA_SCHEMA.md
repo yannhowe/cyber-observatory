@@ -64,7 +64,7 @@ Array covering the 27 JPAC markets: `JP, KR, TW, HK, MO, CN, SG, MY, ID, TH, VN,
 
 A zero count means no exported incident is linked to that market. It is not a claim that no activity occurred.
 
-The static UI is JAPAC-only. `incidents.json`, `markets.json`, `graph.json`, `timeline.json`, `sources.json`, and `meta.json` publish only JAPAC incidents and markets. `apps/web/data/real-incidents.sql` still holds the full reviewed corpus so public `INC-YYYY-NNNN` and `RPT-YYYY-NNNN` codes for JAPAC rows stay stable. The product title uses JAPAC. Some UI labels still say JPAC for the same 27-market set.
+The static UI is JAPAC-only. `incidents.json`, `markets.json`, `graph.json`, `timeline.json`, `sources.json`, and `meta.json` publish only JAPAC incidents and markets. `apps/web/data/real-incidents.sql` still holds the full reviewed corpus so public `INC-YYYY-NNNN` and `RPT-YYYY-NNNN` codes for JAPAC rows stay stable.
 
 ## `graph.json`
 

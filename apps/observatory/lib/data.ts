@@ -4,7 +4,7 @@ import type { ObservatoryData } from "./types";
 async function readJson<T>(path: string): Promise<T> {
   const response = await fetch(withBasePath(path));
   if (!response.ok) {
-    throw new Error(`Failed to load ${path}: ${response.status}`);
+    throw new Error(`Could not load ${path} (${response.status}). Reload to try again.`);
   }
   return response.json() as Promise<T>;
 }

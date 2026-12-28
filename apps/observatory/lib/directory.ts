@@ -9,7 +9,7 @@ export const DIRECTORY_TABS: { id: DirectoryTab; label: string }[] = [
   { id: "incidents", label: "Incidents" },
   { id: "companies", label: "Companies" },
   { id: "adversaries", label: "Adversaries" },
-  { id: "reports", label: "Source Reports" },
+  { id: "reports", label: "Source reports" },
 ];
 
 export type IncidentDirectoryRow = {

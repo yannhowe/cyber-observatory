@@ -30,7 +30,7 @@ export const NODE_COLORS: Record<string, string> = {
 export const NODE_TYPE_LABELS: Record<string, string> = {
   incident: "Incident",
   organisation: "Organisation",
-  sector: "Sector",
+  sector: "Industry",
   market: "Market",
   eventType: "Event type",
   source: "Evidence",
